@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.59.0] - 2026-11-28
+
 ### Added
 
 - **`sc-ui`: Building Blocks UI as data** (umbrella feature `ui`, module `ui`; opt-in, not part of `foundations`). `Canvases` reads every `BuildingBlocks_Canvas` (HUD panels, screens) as a widget tree with stable paths (`Base/ScanResults/Mass_Holder/Mass_Result`), raw geometry and the layout the data decides (`Layout`: a `Placement` — `Solved` / `Anchored` / `Runtime` — plus a `Repeat` for list templates; anchors, pivots, percent sizes, flex lines and wrapping lists). Text widgets carry a `TextStyle` (font style, px, case, alignment, spacing, kerning, each with its `Provenance`) and a `TextSource`: a fixed loc key, or the folded binding graph (`TextExpr`: number formats with places and separators, suffix combines, choices such as the difficulty labels). `TextFields` resolves text-field presets through the standard text-field canvas, by default and per brand (Drake HUD labels: Audimat Mono 26 px, letter spacing 2). `FontStyles` reads the font style records. `Canvases::hosted` lists the canvases a screen nests, each with its frame on the 2D screen it is drawn on. The `hud_layout_probe` example re-proves the mining scan panel against Starlume's measured rows.
