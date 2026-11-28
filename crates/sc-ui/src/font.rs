@@ -25,7 +25,9 @@ pub struct FontStyle {
     pub paint_file: String,
     /// `isBold`.
     pub bold: bool,
-    /// `scaleModifier`: multiply a widget's font size by it.
+    /// `scaleModifier`, raw. It does **not** shrink the em size: Golem
+    /// captures match Audimat Mono (0.96) at the widget's unscaled size.
+    /// What it scales instead is unknown.
     pub scale: f32,
     /// `leadingModifier`.
     pub leading: f32,

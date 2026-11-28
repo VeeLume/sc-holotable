@@ -3,14 +3,16 @@
 //!
 //! # Units
 //!
-//! - [`TextStyle::px`] is the widget's font size in the canvas's reference
-//!   pixels, as written. It does **not** include the font style's
-//!   [`scale`](crate::FontStyle::scale); multiply by it to get the rendered
-//!   size.
-//! - [`TextStyle::letter_spacing`] and [`TextStyle::line_spacing`] are the
-//!   raw Scaleform values. Style sheets set line spacing in step with font
-//!   size (`-9` at 32 px, `-120` at 300 px), which reads as pixels at the
-//!   element's size, but that is **unverified** against captures.
+//! - [`TextStyle::px`] is the widget's font size (em) in the canvas's
+//!   reference pixels, as written, and is the size the text renders at.
+//!   Checked against Golem captures (2026-11-28): the Drake labels match at
+//!   26 px and the throttle readout at 36 px times the panel scale, with
+//!   the font style's [`scale`](crate::FontStyle::scale) (0.96 for Audimat
+//!   Mono) **not** applied to the em size.
+//! - [`TextStyle::letter_spacing`] is in reference pixels at the element's
+//!   size: Audimat Mono's `2` at 26 px matched the captures as 0.08 em.
+//!   [`TextStyle::line_spacing`] is the raw value; style sheets set it in
+//!   step with font size (`-9` at 32 px, `-120` at 300 px), unverified.
 
 use sc_extract::{Guid, LocaleKey};
 use serde::{Deserialize, Serialize};
@@ -147,7 +149,8 @@ pub struct TextStyle {
     /// The font style record (`BuildingBlocks_FontStyle`, see
     /// [`crate::FontStyles`]).
     pub font_style: Styled<Option<Guid>>,
-    /// Font size in reference pixels, without the font style's scale.
+    /// Font size (em) in reference pixels; the rendered size (see the
+    /// module docs on the font style's scale).
     pub px: Styled<Option<f32>>,
     /// Letter case applied before drawing.
     pub case: Styled<TextCase>,
