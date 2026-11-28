@@ -78,6 +78,11 @@ pub enum Error {
     #[error("unrecognized object-container format: {0}")]
     ObjectContainerFormat(String),
 
+    // ── UI fonts ─────────────────────────────────────────────────────────
+    /// A `FontConfig.xml` was not a `<FontConfig>` document.
+    #[error("malformed FontConfig.xml: {0}")]
+    FontConfig(String),
+
     // ── Geometry ─────────────────────────────────────────────────────────
     /// An IVO geometry file (`.cgf` / `.cga` and its `m` companion) was
     /// malformed or lacked the chunk asked for.

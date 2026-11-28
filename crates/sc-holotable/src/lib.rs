@@ -43,6 +43,7 @@
 //! | `loot` | `loot` | loot tables of both generations, what their entries pick, and the corpses, actors and world containers carrying them (pulls `items`, `tags`) |
 //! | `refining` | `refining` | refining processes and the star-map places with a refinery (pulls `locations`) |
 //! | `travel` | `travel` | leg costs for a ship's drive, detours around bodies, routes across jump links (pulls `locations`, `vehicles`) |
+//! | `ui` | `ui` | Building Blocks canvases (HUD layouts): widget trees, text styles and sources, the static layout solve, font styles; opt-in, not part of `foundations` |
 //! | `mining-items` | `mining_items` | mining modules and gadgets, and the shared mining modifier types |
 //! | `mining` | `mining` | rock properties, breakability, the charge simulation, rock spawns and fracture trees (pulls `resources`, `tags`, `ship-weapons`, `mining-items`) |
 //! | `crafting` | `crafting` | blueprints + product stats (pulls `items`, `resources` and all four sheets) |
@@ -191,6 +192,14 @@ pub mod travel {
     pub use sc_travel::*;
 }
 
+#[cfg(feature = "ui")]
+pub mod ui {
+    //! Building Blocks UI as data ([`sc_ui`]): HUD and screen canvases with
+    //! their widget trees, text styles and sources, the layout the data
+    //! decides, and font styles.
+    pub use sc_ui::*;
+}
+
 #[cfg(feature = "acquisitions")]
 pub mod acquisitions {
     //! How a player comes by an item or a vehicle ([`sc_acquisitions`]):
@@ -264,9 +273,9 @@ pub mod prelude {
     };
     #[cfg(feature = "extract")]
     pub use sc_extract::{
-        AssetConfig, AssetData, AssetSource, CrcIndex, Datacore, ExtractSnapshot, Guid, LocaleKey,
-        LocaleMap, ProcessedSnapshot, RecordCollection, RecordPath, RecordPaths, SnapshotMeta,
-        class_crc,
+        AssetConfig, AssetData, AssetSource, CrcIndex, Datacore, ExtractSnapshot, FontConfig, Guid,
+        LocaleKey, LocaleMap, ProcessedSnapshot, RecordCollection, RecordPath, RecordPaths,
+        SnapshotMeta, class_crc,
     };
     #[cfg(feature = "gathering")]
     pub use sc_gathering::{
@@ -325,6 +334,9 @@ pub mod prelude {
     pub use sc_travel::{
         Hop, HopKind, Plan, Route, Stop, StopId, Tour, TourEnd, Travel, Tunnel, Visit,
     };
+    // `Placement` stays in `ui`: the prelude's is sc-locations'.
+    #[cfg(feature = "ui")]
+    pub use sc_ui::{Canvas, Canvases, FontStyle, FontStyles, Widget};
     #[cfg(feature = "vehicles")]
     pub use sc_vehicles::{
         Defense, Flight, ItemportModifiers, Loadout, NetworkParams, PortContainers, PowerNetwork,

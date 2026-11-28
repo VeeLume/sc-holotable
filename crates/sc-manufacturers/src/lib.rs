@@ -8,7 +8,8 @@
 //! # Walk
 //!
 //! Typed pool surface (`scitemmanufacturer` feature): reads the typed
-//! `code` field and the `SCItemLocalization` keys directly.
+//! `code` field, the `SCItemLocalization` keys and the Building Blocks
+//! brand style directly.
 //!
 //! # Not yet modelled: manufacturer *kind*
 //!
@@ -22,8 +23,8 @@
 //! The distinction is **emergent from how a manufacturer is referenced**, not
 //! a field on the record, so classifying it needs referencing-side analysis.
 //! Deferred until a consumer needs it. The typed `logo*` fields and the
-//! Reference fields (`building_blocks_style`, …) are also available on the
-//! record for the UI/paint use case when that lands.
+//! other Reference fields (`dashboard_canvas_config`, …) are also available
+//! on the record for the UI/paint use case when that lands.
 
 use std::collections::HashMap;
 
@@ -47,6 +48,11 @@ pub struct Manufacturer {
     pub name_key: Option<LocaleKey>,
     /// Localization key for the description.
     pub description_key: Option<LocaleKey>,
+    /// The manufacturer's Building Blocks brand style
+    /// (`buildingBlocksStyle`, a `BuildingBlocks_Style` record), e.g.
+    /// Drake's `S_DRAK_HUD`. Its ships' HUD text fields are styled under
+    /// it: pass it as the brand to `sc_ui::TextFields::resolve`.
+    pub ui_style: Option<Guid>,
 }
 
 /// Flat lookup over every `SCItemManufacturer` record in the DCB.
@@ -123,6 +129,7 @@ fn manufacturer_for(guid: Guid, m: &SCItemManufacturer, pools: &DataPools) -> Ma
         code: m.code.clone(),
         name_key,
         description_key,
+        ui_style: m.building_blocks_style,
     }
 }
 
@@ -177,6 +184,7 @@ mod tests {
             code: code.to_string(),
             name_key: Some(LocaleKey::new(format!("@manufacturer_Name{code}"))),
             description_key: Some(LocaleKey::new(format!("@manufacturer_Desc{code}"))),
+            ui_style: None,
         }
     }
 

@@ -3219,6 +3219,7 @@ dependencies = [
  "sc-resources",
  "sc-tags",
  "sc-travel",
+ "sc-ui",
  "sc-vehicles",
  "sc-weapons",
  "serde",
@@ -3449,6 +3450,19 @@ dependencies = [
  "serde",
  "serde_json",
  "tracing",
+]
+
+[[package]]
+name = "sc-ui"
+version = "0.0.0"
+dependencies = [
+ "sc-discovery",
+ "sc-extract",
+ "sc-manufacturers",
+ "serde",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]

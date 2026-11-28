@@ -1,0 +1,20 @@
+[package]
+name = "sc-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# `ui-buildingblocks` decodes the Building Blocks records under
+# ui/buildingblocks: canvases (BuildingBlocks_Canvas) with their widget trees
+# and binding graphs, and font styles (BuildingBlocks_FontStyle).
+sc-extract = { workspace = true, features = ["ui-buildingblocks"] }
+serde = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+sc-discovery = { workspace = true }
+# The probe takes the Golem's brand from its manufacturer.
+sc-manufacturers = { workspace = true }
+serde_json = { workspace = true }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
