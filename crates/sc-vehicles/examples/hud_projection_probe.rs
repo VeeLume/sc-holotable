@@ -1,0 +1,118 @@
+//! Where a ship's HUD card and its pilot's eye sit (DRAK Golem by default):
+//! the stock loadout placed in the ship frame (x right, y forward, z up,
+//! metres), the HUD projector on the dashboard's `display_hud` port, the
+//! pilot seat and the helper nodes its geometry carries.
+//!
+//! LIVE 4.10, Golem: the seat's `pos_sit_pilot` bone (where the seated
+//! actor attaches, `SCItemSeatParams.actorAttachment`) is at
+//! (0, 6.718, −0.491), facing +y; adding the seated stance's view offset
+//! (`actor/stanceinfo/dimensions/seated`, (0, 0.16, 0.8)) puts the eye at
+//! (0, 6.878, 0.309). The HUD projector sits at (0.008, 7.318, 0.310): at
+//! eye height, centred, 0.44 m ahead, its card plane facing the eye.
+//!
+//! ```bash
+//! cargo run -p sc-vehicles --release --example hud_projection_probe [-- SHIP_RECORD_NAME]
+//! ```
+
+use std::collections::HashMap;
+
+use sc_extract::{
+    AssetConfig, AssetData, AssetSource, Datacore, Guid, MeshGeometry, RecordCollection,
+};
+use sc_items::Items;
+use sc_vehicles::{GeometryPaths, HullGeometry, PortContainers, Vehicles, apply, mul};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let install = sc_discovery::discover_primary()?;
+    println!("{} v{}", install.channel, install.short_version());
+    let assets = AssetSource::from_install(&install)?;
+    let data = AssetData::extract(&assets, &AssetConfig::standard())?;
+    let datacore = Datacore::parse(&assets, &data)?;
+    let items = Items::build(datacore.records());
+    let containers = PortContainers::build(&datacore, &assets);
+    let vehicles = Vehicles::build(&datacore, &items, &containers, &assets);
+    let paths = GeometryPaths::build(&datacore);
+    let names: HashMap<Guid, String> = datacore
+        .db()
+        .all_records()
+        .filter(|r| r.type_name() == Some("EntityClassDefinition"))
+        .filter_map(|r| Some((r.id(), r.name()?.rsplit('.').next()?.to_string())))
+        .collect();
+    let ship_name = std::env::args()
+        .nth(1)
+        .unwrap_or_else(|| "DRAK_Golem".into());
+    // A probe's label lookup, not a join.
+    let (_, ship) = vehicles
+        .iter()
+        .find(|(g, _)| names.get(g) == Some(&ship_name))
+        .ok_or("no ship")?;
+    let hull =
+        HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &paths).ok_or("no hull")?;
+
+    println!("\nplacements (ship frame):");
+    for p in &hull.placements {
+        let lower = p.path.to_ascii_lowercase();
+        if !(lower.contains("seat") || lower.contains("dashboard") || lower.contains("hud")) {
+            continue;
+        }
+        let t = p.transform;
+        println!(
+            "  {:<55} {:<45} at [{:.3} {:.3} {:.3}]  x-axis [{:.3} {:.3} {:.3}] y-axis [{:.3} {:.3} {:.3}]",
+            p.path,
+            names.get(&p.item).map(String::as_str).unwrap_or("?"),
+            t[0][3],
+            t[1][3],
+            t[2][3],
+            t[0][0],
+            t[1][0],
+            t[2][0],
+            t[0][1],
+            t[1][1],
+            t[2][1],
+        );
+        // The item's own helper nodes, local to its frame.
+        let Some(path) = paths.get(&p.item) else {
+            continue;
+        };
+        match MeshGeometry::read(&assets, path) {
+            Ok(g) => {
+                for (i, n) in g.nodes.iter().enumerate() {
+                    let l = n.name.to_ascii_lowercase();
+                    if !(l.contains("sit")
+                        || l.contains("eye")
+                        || l.contains("hud")
+                        || l.contains("camera"))
+                    {
+                        continue;
+                    }
+                    // Compose the node's parent chain, then the item's frame.
+                    let mut local = n.transform;
+                    let mut at = g.nodes[i].parent;
+                    while let Some(j) = at {
+                        local = mul(&g.nodes[j].transform, &local);
+                        at = g.nodes[j].parent;
+                    }
+                    let world = mul(&p.transform, &local);
+                    let o = apply(&world, [0.0, 0.0, 0.0]);
+                    let fwd = apply(&world, [0.0, 1.0, 0.0]);
+                    let up = apply(&world, [0.0, 0.0, 1.0]);
+                    println!(
+                        "      node {:<30} ship [{:.3} {:.3} {:.3}]  +y→ [{:.3} {:.3} {:.3}]  +z→ [{:.3} {:.3} {:.3}]",
+                        n.name,
+                        o[0],
+                        o[1],
+                        o[2],
+                        fwd[0] - o[0],
+                        fwd[1] - o[1],
+                        fwd[2] - o[2],
+                        up[0] - o[0],
+                        up[1] - o[1],
+                        up[2] - o[2],
+                    );
+                }
+            }
+            Err(e) => println!("      geometry {path}: {e}"),
+        }
+    }
+    Ok(())
+}
