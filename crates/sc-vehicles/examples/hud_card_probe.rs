@@ -10,19 +10,22 @@
 //! 1920 × 1080 mining dashboard.
 //!
 //! LIVE 4.10, screenshots 2026-11-29 at 2560×1440, eye from `r_DisplayInfo`
-//! (rounded to 1 cm), camera looking along the ship's +y:
+//! (rounded to 1 cm), the view along the pilot seat's sit frame
+//! ([`Camera::along`]: level in the Golem, 0.96° nose-down in the Hyun):
 //!
 //! | shot | LASER RANGE | CHARGE LEVEL | projected |
 //! |---|---|---|---|
 //! | Golem, FOV 60, eye (0, 6.61, 0.30) | (992.5, 1159.0) | (1563.5, 1159.0) | (992.9, 1148.6) / (1559.9, 1148.6) |
 //! | Golem, FOV 63, same eye | (1011.5, 1129.5) | (1549.0, 1131.5) | (1009.5, 1123.8) / (1543.7, 1123.8) |
-//! | Hyun, FOV 63, eye (0, 10.41, 2.51) | (1055.5, 824.5) | (1480.5, 826.0) | (1049.1, 848.2) / (1478.5, 848.2) |
+//! | Hyun, FOV 60, eye (0, 10.40, 2.51) | (1042.0, 827.0) | (1492.0, 828.5) | (1038.6, 833.2) / (1487.5, 833.2) |
+//! | Hyun, FOV 63, eye (0, 10.41, 2.51) | (1055.5, 824.5) | (1480.5, 826.0) | (1049.5, 828.4) / (1478.2, 828.4) |
+//! | Hyun, FOV 84, eye (0, 10.42, 2.51) | (1120.0, 790.0) | (1415.5, 790.0) | (1120.9, 795.0) / (1416.7, 795.0) |
 //!
 //! Measured are glyph-box centres of the orange (Golem) or lilac (Hyun)
-//! title text. Spacing agrees to 1.1%; 1 cm of eye position is 17–20 px
-//! here, and `r_DisplayInfo` rounds it to 1 cm. The Hyun's titles sit
-//! 23 px higher than projected, more than that rounding explains (open).
-//! The card's own 0.9 m width would put the Golem titles 510 px apart.
+//! title text. Spacing agrees to 1.1%, positions to 2–10 px; 1 cm of eye
+//! position is 16–20 px here, and `r_DisplayInfo` rounds it to 1 cm. A
+//! level view would put the Hyun's titles 20–25 px lower. The card's own
+//! 0.9 m width would put the Golem titles 510 px apart.
 //!
 //! ```bash
 //! cargo run -p sc-vehicles --release --example hud_card_probe [-- SHIP FOV EYE_X EYE_Y EYE_Z]
@@ -69,14 +72,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .ok_or("no ship")?;
     let hull = HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &visuals, &paths)
         .ok_or("no hull")?;
-    let camera = Camera {
-        position: eye,
-        right: [1.0, 0.0, 0.0],
-        up: [0.0, 0.0, 1.0],
-        forward: [0.0, 1.0, 0.0],
-        vertical_fov: fov,
-        viewport: [2560.0, 1440.0],
-    };
+    // The pilot's view looks along the pilot seat's sit frame. The seat is
+    // picked by its port name: a probe's label, not a join.
+    let seat = hull
+        .placements
+        .iter()
+        .find(|p| p.sit.is_some() && p.path.to_ascii_lowercase().contains("seat_pilot"))
+        .ok_or("no pilot seat")?;
+    let sit = seat.sit.ok_or("no sit frame")?;
+    let camera = Camera::along(&sit, eye, fov, [2560.0, 1440.0]);
+    println!(
+        "{}: forward [{:.4} {:.4} {:.4}]",
+        seat.path, camera.forward[0], camera.forward[1], camera.forward[2]
+    );
     println!("{ship_name}: eye {eye:?}, FOV {fov}, 2560x1440");
 
     let displays = Displays::build(&datacore);

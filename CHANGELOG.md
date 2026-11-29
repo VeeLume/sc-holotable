@@ -13,6 +13,15 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **`sc_ui::Camera::along`**: a camera looking along a frame's +y (its +z up), such as the pilot seat's `Placement::sit`: the pilot's view with free look centred. The GAMA Hyun's seat rests 0.96° nose-down, which moves its mining titles 20–25 px against a level view; through the seat's frame they land within 4–6 px of the screenshots at FOV 60, 63 and 84 (`hud_card_probe`).
+
+### Changed (breaking)
+
+- **`sc_items_visuals::Visual` gains `actor_bone`** (`SCItemSeatParams.actorAttachment.boneName`, the node a seated character attaches to). Code building a `Visual` literal adds `actor_bone: None`.
+- **`sc_vehicles::Placement` gains `sit`**: for a seat, the actor bone's frame in the ship frame, in the seat's seated pose. Code building a `Placement` literal adds `sit: None`.
+
 ## [v0.60.0] - 2026-11-29
 
 ### Fixed

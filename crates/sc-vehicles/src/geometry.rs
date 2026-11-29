@@ -111,6 +111,15 @@ pub struct Placement {
     pub transform: Transform,
     /// The item mesh's bounds in its own frame; `None` without geometry.
     pub bounds: Option<Aabb>,
+    /// For a seat, where a seated character attaches, in the ship frame:
+    /// the node `SCItemSeatParams.actorAttachment.boneName` names
+    /// ([`Visual::actor_bone`](sc_items_visuals::Visual::actor_bone)), in
+    /// the seat's seated pose. Its +y is the way the character faces and
+    /// the pilot's view looks with free look centred (the GAMA Hyun's,
+    /// 0.96° nose-down, puts its mining titles 4–6 px from where the
+    /// screen shows them, 21–27 px with a level view). `None` for other
+    /// items or when the node is missing.
+    pub sit: Option<Transform>,
 }
 
 /// An axis-aligned box.
@@ -351,12 +360,28 @@ fn place(
             }
         }
         let bounds = mesh.as_ref().and_then(|m| m.bounds);
+        // The seat's own node: a lookup within one record's geometry.
+        let sit = ctx
+            .visuals
+            .get(&item)
+            .and_then(|v| v.actor_bone.as_deref())
+            .and_then(|bone| {
+                let node = mesh
+                    .as_ref()
+                    .and_then(|m| m.helpers.get(&bone.to_ascii_lowercase()));
+                if node.is_none() {
+                    warn!(%item, bone, "seat actor bone not in its geometry");
+                }
+                node
+            })
+            .map(|node| mul(&transform, node));
         let child_helpers = mesh.map(|m| m.helpers).unwrap_or_default();
         out.push(Placement {
             path: path.clone(),
             item,
             transform,
             bounds,
+            sit,
         });
         place(
             ctx,

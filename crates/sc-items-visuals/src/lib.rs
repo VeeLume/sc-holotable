@@ -90,6 +90,10 @@ pub struct Visual {
     /// [`sc_extract::AnimationDatabase::ROOT`]
     /// ([`AnimationDatabase::record_path`](sc_extract::AnimationDatabase::record_path)).
     pub animation_database: Option<String>,
+    /// `SCItemSeatParams.actorAttachment.boneName`: the node of the item's
+    /// geometry a seated character attaches to (`pos_sit_pilot`); `None`
+    /// for items that are not seats.
+    pub actor_bone: Option<String>,
 }
 
 /// An `SGeometryNodeParams`.
@@ -341,6 +345,7 @@ fn visual(
     let mut geometry_tags = String::new();
     let mut grid = None;
     let mut animation_database = None;
+    let mut actor_bone = None;
     for c in &ecd.components {
         match c {
             DataForgeComponentParamsPtr::SGeometryResourceParams(h) => {
@@ -371,6 +376,13 @@ fn visual(
                     .filter(|v| v.x >= 1.0 && v.y >= 1.0)
                     .map(|v| [v.x as u32, v.y as u32]);
             }
+            DataForgeComponentParamsPtr::SCItemSeatParams(h) => {
+                actor_bone = h
+                    .get(pools)
+                    .and_then(|s| s.actor_attachment)
+                    .and_then(|a| a.get(pools))
+                    .and_then(|a| non_empty(&a.bone_name));
+            }
             DataForgeComponentParamsPtr::SAnimationControllerParams(h) => {
                 animation_database = animation_database
                     .or_else(|| h.get(pools).and_then(|a| non_empty(&a.animation_database)));
@@ -388,6 +400,7 @@ fn visual(
         default_loadout,
         grid,
         animation_database,
+        actor_bone,
     })
 }
 
@@ -599,6 +612,7 @@ mod tests {
             default_loadout: Vec::new(),
             grid: None,
             animation_database: None,
+            actor_bone: None,
         }
     }
 

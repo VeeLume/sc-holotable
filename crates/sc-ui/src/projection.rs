@@ -32,6 +32,10 @@
 //!   1920-px canvas in a 1920-px root, so which of the two widths sets the
 //!   scale, and the card `scale` factor, are not tested.
 //!
+//! In a ship the view looks along the pilot seat's sit frame with free
+//! look centred ([`Camera::along`]); the eye's place is measured for now
+//! (`r_DisplayInfo`).
+//!
 //! Screen pixels have their origin at the top-left corner, y down, like
 //! canvas pixels.
 //!
@@ -86,6 +90,27 @@ impl Camera {
             right: [1.0, 0.0, 0.0],
             up: [0.0, 0.0, 1.0],
             forward: [0.0, 1.0, 0.0],
+            vertical_fov,
+            viewport,
+        }
+    }
+
+    /// A camera at `position` looking along `frame`'s +y with its +z up and
+    /// +x right (a row-major 3×4 transform; its translation is ignored):
+    /// in a ship, the pilot seat's `sc_vehicles::Placement::sit`, with
+    /// free look centred.
+    pub fn along(
+        frame: &[[f32; 4]; 3],
+        position: [f32; 3],
+        vertical_fov: f32,
+        viewport: [f32; 2],
+    ) -> Self {
+        let column = |j: usize| -> [f32; 3] { normalise(std::array::from_fn(|i| frame[i][j])) };
+        Self {
+            position,
+            right: column(0),
+            up: column(2),
+            forward: column(1),
             vertical_fov,
             viewport,
         }
