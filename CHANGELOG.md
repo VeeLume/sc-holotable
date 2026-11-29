@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.60.0] - 2026-11-29
+
 ### Fixed
 
 - **`sc-ui` sizes `PercentOfWidth` / `PercentOfHeight` against the widget's own other axis** (an aspect lock), not the parent's: a height of 0.77 `PercentOfWidth` is 0.77 of the widget's own width. Naming the axis being sized, they still take the parent's. The player lens's AR stage (`H_HUD_Vehicle_Ports`) now lays out (it sized to zero height before); the `hud_ar_stage_probe` example re-proves its scale against screenshots in four ships.
