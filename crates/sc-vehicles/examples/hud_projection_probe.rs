@@ -10,9 +10,13 @@
 //! seated stance's view offset puts the eye 27 cm too far forward, so the
 //! eye is measured, not derived.
 //!
-//! Animated seats (the GAMA Hyun's `gama_kit_seat_02_a.cga`) are placed in
-//! their bind pose, which is the deployed (boarding) pose, not flight: the
-//! flight pose is the end of the seat's `_retract.caf`.
+//! Animated seats are shown in their seated pose, as `HullGeometry` places
+//! them: the end of their `SeatState` `Retract` clip. The GAMA Hyun's seat
+//! (`gama_kit_seat_02_a.cga`) is bound lowered out of the ship for
+//! boarding; seated, `Sit_Pos_Pilot` is at (0, 10.489, 1.784) and the
+//! projector at (0, 11.238, 2.523), axes as the Golem's. The base eye
+//! (`r_DisplayInfo`, FOV 60) is (0, 10.40, 2.51): 0.838 m behind it, and
+//! 9 cm behind / 0.73 m above the sit node (Golem: 11 cm / 0.79 m).
 //!
 //! ```bash
 //! cargo run -p sc-vehicles --release --example hud_projection_probe [-- SHIP_RECORD_NAME]
@@ -95,7 +99,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             continue;
         };
         match MeshGeometry::read(&assets, path) {
-            Ok(g) => {
+            Ok(mut g) => {
+                // The seated pose, as HullGeometry places the item's children.
+                if let Some((clip, frame)) = seated_pose(&assets, &visuals, &p.item, path) {
+                    let posed = clip.pose_nodes(&g.nodes, frame);
+                    for (n, t) in g.nodes.iter_mut().zip(posed) {
+                        n.transform = t;
+                    }
+                }
                 for (i, n) in g.nodes.iter().enumerate() {
                     let l = n.name.to_ascii_lowercase();
                     if !(l.contains("sit")
@@ -135,4 +146,34 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     Ok(())
+}
+
+/// The end of the item's `SeatState` `Retract` clip (see `HullGeometry::read`).
+fn seated_pose(
+    assets: &AssetSource,
+    visuals: &sc_items_visuals::Visuals,
+    item: &Guid,
+    geometry: &str,
+) -> Option<(sc_extract::AnimationClip, f32)> {
+    use sc_extract::{AnimationClips, AnimationDatabase, ChrParams};
+    let adb = visuals.get(item)?.animation_database.as_deref()?;
+    let adb = AnimationDatabase::read(assets, &AnimationDatabase::record_path(adb)).ok()?;
+    let play = adb
+        .fragment("SeatState", "Retract")?
+        .layers
+        .first()?
+        .first()?
+        .clone();
+    let params = ChrParams::read(assets, &ChrParams::path_for(geometry)).ok()?;
+    let clip = AnimationClips::read(assets, params.clip(&play.name)?)
+        .ok()?
+        .clips
+        .into_iter()
+        .next()?;
+    let frame = if play.speed < 0.0 {
+        0.0
+    } else {
+        f32::from(clip.last_frame())
+    };
+    Some((clip, frame))
 }

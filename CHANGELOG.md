@@ -13,7 +13,14 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **Mannequin animation setup in `sc-extract`**: `ChrParams` reads a geometry's `.chrparams` (clip name → `.caf`, `ChrParams::path_for` finds it next to the geometry) and `AnimationDatabase` a Mannequin `.adb` (`Fragment`s by id, fragment tags and tags, each layer's `FragmentClip`s with their playback speed; `AnimationDatabase::record_path` resolves an entity's `AnimationDatabase` value). `AnimationClip::pose_nodes` poses a rigid `.cga` node tree with a clip at a frame; `MeshNode::controller_id` is the CRC-32 of the node name a `.cga` clip keys its channels by.
+
 ### Changed (breaking)
+
+- **`sc_items_visuals::Visual` gains `animation_database`** (`SAnimationControllerParams.AnimationDatabase`). Code building a `Visual` literal adds `animation_database: None`.
+- **`HullGeometry` places seats in their seated pose**: a seat whose Mannequin database has a `SeatState` fragment tagged `Retract` is posed at that clip's end (its start when played backwards) before its helpers place its children. The GAMA Hyun's seat geometry is bound in its boarding pose; seated, its HUD projector moves from 4.5 m above the sitter to 0.75 m ahead of the eye.
 
 - **`sc_vehicles::HullGeometry::read` takes `&Visuals`** (after `vehicles`) and places each item where its port puts it: the helper node and offset the holder's `SItemPortDef.AttachmentImplementation` names, and the item's own `ItemOffsetHelperName` helper, instead of the node named after the port at zero offset. Ports naming no helper (every hull port) keep the old rule. Fixes items whose helper is named differently from their port (the Prospector's HUD projector sat at the seat origin, 1.2 m from its helper `Screen_UI_HUD`; the Golem's attaches to `hud_plane`, turned 90°). Callers build `sc_items_visuals::Visuals::build(&datacore, &items)` and pass it.
 

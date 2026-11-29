@@ -5,7 +5,8 @@
 use std::collections::{BTreeMap, HashMap};
 
 use sc_extract::{
-    AssetSource, Datacore, Guid, Mesh, MeshGeometry, MeshNode, PhysicsProxies, RecordCollection,
+    AnimationClip, AnimationClips, AnimationDatabase, AssetSource, ChrParams, Datacore, Guid, Mesh,
+    MeshGeometry, MeshNode, PhysicsProxies, RecordCollection,
 };
 use sc_items_visuals::Visuals;
 use serde::{Deserialize, Serialize};
@@ -152,7 +153,10 @@ impl HullGeometry {
     /// read through `visuals`), and may name the attached item's own helper
     /// that meets it (`ItemOffsetHelperName`). A port that names no helper,
     /// every hull port among them, uses the node named after the port: the
-    /// engine's attach rule, joined by name within one mesh.
+    /// engine's attach rule, joined by name within one mesh. A seat whose
+    /// Mannequin database has a `SeatState` `Retract` fragment is posed at
+    /// that clip's end, the pose it holds with someone in it; other animated
+    /// items stay in their bind pose.
     pub fn read(
         assets: &AssetSource,
         vehicle: &Vehicle,
@@ -307,9 +311,14 @@ fn place(
         }
         let path = format!("{prefix}{}", m.port);
         let mesh = ctx.paths.get(&item).and_then(|p| {
+            let pose = seated_pose(ctx, &item, p);
+            let key = match &pose {
+                Some((clip, frame)) => format!("{}@{}#{frame}", p.to_ascii_lowercase(), clip.name),
+                None => p.to_ascii_lowercase(),
+            };
             meshes
-                .entry(p.to_ascii_lowercase())
-                .or_insert_with(|| read_item(ctx.assets, p))
+                .entry(key)
+                .or_insert_with(|| read_item(ctx.assets, p, pose.as_ref()))
                 .clone()
         });
         // The holder's port definition: the port is the holder's own, so
@@ -405,8 +414,69 @@ fn invert(m: &Transform) -> Transform {
     o
 }
 
-fn read_item(assets: &AssetSource, path: &str) -> Option<ItemMesh> {
-    let g = MeshGeometry::read(assets, path).ok()?;
+/// The pose a seated item rests in: the end of the clip its Mannequin
+/// database plays for the `SeatState` fragment tagged `Retract` (its start
+/// when played backwards). `None` for an item without one.
+///
+/// Mannequin names fragments and clips by string; there is no typed path
+/// from the record to the clip. Which state is active while seated is the
+/// game's logic, not data: `Retract` is what a seated actor's measured eye
+/// matches (the Golem's seat rests retracted in its bind pose, the GAMA
+/// Hyun's is bound deployed, lowered out of the ship for boarding).
+fn seated_pose(ctx: &PlaceContext, item: &Guid, geometry: &str) -> Option<(AnimationClip, f32)> {
+    let adb = ctx.visuals.get(item)?.animation_database.as_deref()?;
+    let adb = match AnimationDatabase::read(ctx.assets, &AnimationDatabase::record_path(adb)) {
+        Ok(a) => a,
+        Err(error) => {
+            warn!(adb, %error, "animation database unreadable; item left in its bind pose");
+            return None;
+        }
+    };
+    let play = adb
+        .fragment("SeatState", "Retract")?
+        .layers
+        .first()?
+        .first()?
+        .clone();
+    let params = match ChrParams::read(ctx.assets, &ChrParams::path_for(geometry)) {
+        Ok(p) => p,
+        Err(error) => {
+            warn!(geometry, %error, "no chrparams; seat left in its bind pose");
+            return None;
+        }
+    };
+    let Some(path) = params.clip(&play.name) else {
+        warn!(geometry, clip = %play.name, "seat clip not in its chrparams; left in its bind pose");
+        return None;
+    };
+    let clip = match AnimationClips::read(ctx.assets, path) {
+        Ok(c) => c.clips.into_iter().next()?,
+        Err(error) => {
+            warn!(path, %error, "seat clip unreadable; left in its bind pose");
+            return None;
+        }
+    };
+    let frame = if play.speed < 0.0 {
+        0.0
+    } else {
+        f32::from(clip.last_frame())
+    };
+    debug!(geometry, clip = %clip.name, frame, "seat posed retracted");
+    Some((clip, frame))
+}
+
+fn read_item(
+    assets: &AssetSource,
+    path: &str,
+    pose: Option<&(AnimationClip, f32)>,
+) -> Option<ItemMesh> {
+    let mut g = MeshGeometry::read(assets, path).ok()?;
+    if let Some((clip, frame)) = pose {
+        let posed = clip.pose_nodes(&g.nodes, *frame);
+        for (node, t) in g.nodes.iter_mut().zip(posed) {
+            node.transform = t;
+        }
+    }
     let world = world_transforms(&g.nodes);
     let mut bounds: Option<Aabb> = None;
     for s in &g.submeshes {

@@ -97,6 +97,10 @@ pub enum Error {
     #[error("malformed character definition: {0}")]
     Character(String),
 
+    /// A `.chrparams` or Mannequin `.adb` was not the document it should be.
+    #[error("malformed animation setup: {0}")]
+    Mannequin(String),
+
     /// A vehicle XML was not a `<Vehicle>` document.
     #[error("malformed vehicle XML: {0}")]
     VehicleXml(String),

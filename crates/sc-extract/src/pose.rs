@@ -35,7 +35,7 @@
 
 use std::collections::HashMap;
 
-use crate::{AnimationClip, BoneChannel, Keyframe, Skeleton};
+use crate::{AnimationClip, BoneChannel, Keyframe, MeshNode, Skeleton};
 
 const IDENTITY: [f32; 4] = [0.0, 0.0, 0.0, 1.0];
 
@@ -165,6 +165,85 @@ impl AnimationClip {
             .max()
             .unwrap_or(0)
     }
+}
+
+impl AnimationClip {
+    /// A rigid node tree (a `.cga`'s [`MeshNode`]s) with this clip at
+    /// `frame`: each node's parent-relative transform (3 × 4 row-major, as
+    /// [`MeshNode::transform`]). A node the clip animates
+    /// ([`MeshNode::controller_id`]) takes the clip's rotation and position,
+    /// each held at its bind value when the clip has no keys for it; the rest
+    /// keep their bind transform. Animated nodes lose any bind scale.
+    pub fn pose_nodes(&self, nodes: &[MeshNode], frame: f32) -> Vec<[[f32; 4]; 3]> {
+        let channels: HashMap<u32, &BoneChannel> =
+            self.channels.iter().map(|c| (c.bone_hash, c)).collect();
+        nodes
+            .iter()
+            .map(|n| {
+                let t = n.transform;
+                let Some(c) = channels.get(&n.controller_id()) else {
+                    return t;
+                };
+                let p = c.position_at(frame).unwrap_or([t[0][3], t[1][3], t[2][3]]);
+                let mut m = match c.rotation_at(frame) {
+                    Some(q) => matrix(q),
+                    None => std::array::from_fn(|r| [t[r][0], t[r][1], t[r][2], 0.0]),
+                };
+                for (row, v) in m.iter_mut().zip(p) {
+                    row[3] = v;
+                }
+                m
+            })
+            .collect()
+    }
+}
+
+impl MeshNode {
+    /// What an animation channel names this node by
+    /// ([`BoneChannel::bone_hash`]): the CRC-32 of its name, case kept.
+    pub fn controller_id(&self) -> u32 {
+        crc32(self.name.as_bytes())
+    }
+}
+
+/// CRC-32 (IEEE, reflected).
+fn crc32(data: &[u8]) -> u32 {
+    let mut c = !0u32;
+    for &b in data {
+        c ^= u32::from(b);
+        for _ in 0..8 {
+            c = if c & 1 != 0 {
+                (c >> 1) ^ 0xEDB8_8320
+            } else {
+                c >> 1
+            };
+        }
+    }
+    !c
+}
+
+/// A unit quaternion `(x, y, z, w)` as a 3 × 4 rotation, zero translation.
+fn matrix([x, y, z, w]: [f32; 4]) -> [[f32; 4]; 3] {
+    [
+        [
+            1.0 - 2.0 * (y * y + z * z),
+            2.0 * (x * y - z * w),
+            2.0 * (x * z + y * w),
+            0.0,
+        ],
+        [
+            2.0 * (x * y + z * w),
+            1.0 - 2.0 * (x * x + z * z),
+            2.0 * (y * z - x * w),
+            0.0,
+        ],
+        [
+            2.0 * (x * z - y * w),
+            2.0 * (y * z + x * w),
+            1.0 - 2.0 * (x * x + y * y),
+            0.0,
+        ],
+    ]
 }
 
 impl BoneChannel {
@@ -371,5 +450,26 @@ mod tests {
         let mid = nlerp(IDENTITY, flipped, 0.5);
         let eighth = (std::f32::consts::PI / 8.0).sin();
         assert!(close([mid[2].abs()], [eighth]));
+    }
+
+    #[test]
+    fn node_controller_id_is_crc32_of_the_name() {
+        // Hashes read from gama_kit_seat_02_a_deploy.caf.
+        let node = |name: &str| MeshNode {
+            name: name.into(),
+            parent: None,
+            properties: String::new(),
+            volume: 0.0,
+            transform: [
+                [1.0, 0.0, 0.0, 0.0],
+                [0.0, 1.0, 0.0, 0.0],
+                [0.0, 0.0, 1.0, 0.0],
+            ],
+        };
+        assert_eq!(node("anim_seat").controller_id(), 0x646F_9712);
+        assert_eq!(
+            node("ANIM_control_geo_left_00").controller_id(),
+            0x0A7A_F3E4
+        );
     }
 }
