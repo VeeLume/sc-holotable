@@ -3,12 +3,16 @@
 //! metres), the HUD projector on the dashboard's `display_hud` port, the
 //! pilot seat and the helper nodes its geometry carries.
 //!
-//! LIVE 4.10, Golem: the seat's `pos_sit_pilot` bone (where the seated
-//! actor attaches, `SCItemSeatParams.actorAttachment`) is at
-//! (0, 6.718, −0.491), facing +y; adding the seated stance's view offset
-//! (`actor/stanceinfo/dimensions/seated`, (0, 0.16, 0.8)) puts the eye at
-//! (0, 6.878, 0.309). The HUD projector sits at (0.008, 7.318, 0.310): at
-//! eye height, centred, 0.44 m ahead, its card plane facing the eye.
+//! LIVE 4.10, Golem: the projector hangs on the dashboard's `hud_plane`
+//! (the port's `AttachmentImplementation` helper, turned 90° about x) at
+//! (0.008, 7.316, 0.309), axes x right, y down, z forward; the base eye
+//! (`r_DisplayInfo`, FOV 60) is (0, 6.61, 0.30), 0.706 m behind it. The
+//! seated stance's view offset puts the eye 27 cm too far forward, so the
+//! eye is measured, not derived.
+//!
+//! Animated seats (the GAMA Hyun's `gama_kit_seat_02_a.cga`) are placed in
+//! their bind pose, which is the deployed (boarding) pose, not flight: the
+//! flight pose is the end of the seat's `_retract.caf`.
 //!
 //! ```bash
 //! cargo run -p sc-vehicles --release --example hud_projection_probe [-- SHIP_RECORD_NAME]
