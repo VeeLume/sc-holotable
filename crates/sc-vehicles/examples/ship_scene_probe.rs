@@ -88,8 +88,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     // The placement walk and the scene agree on what is drawn.
-    let geometry =
-        HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &paths).ok_or("no hull")?;
+    let geometry = HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &visuals, &paths)
+        .ok_or("no hull")?;
     let placed = geometry
         .placements
         .iter()

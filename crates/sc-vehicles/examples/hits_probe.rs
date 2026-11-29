@@ -42,6 +42,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let components = ShipComponents::build(&datacore, &items);
     let healths = ComponentHealths::build(&datacore);
     let paths = GeometryPaths::build(&datacore);
+    let visuals = sc_items_visuals::Visuals::build(&datacore, &items);
     let weapons = Weapons::build(&datacore, &items);
     let names: HashMap<Guid, String> = datacore
         .db()
@@ -53,8 +54,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .iter()
         .find(|(g, _)| names.get(g).map(String::as_str) == Some("RSI_Constellation_Mk5_Centaurus"))
         .ok_or("no Centaurus")?;
-    let geometry =
-        HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &paths).ok_or("no hull")?;
+    let geometry = HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &visuals, &paths)
+        .ok_or("no hull")?;
     let raycaster = Raycaster::new(&geometry.collision);
     let defense = Defense::compute(ship, &ship.stock, &vehicles, &components);
     let target = Target {

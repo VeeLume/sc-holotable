@@ -136,8 +136,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // The library's HullGeometry: parts and placements.
     let paths = GeometryPaths::build(&datacore);
-    let hull =
-        HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &paths).ok_or("no hull")?;
+    let visuals = sc_items_visuals::Visuals::build(&datacore, &items);
+    let hull = HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &visuals, &paths)
+        .ok_or("no hull")?;
     let triangles: usize = hull.parts.iter().map(|p| p.indices.len() / 3).sum();
     let (mut lo, mut hi) = ([f32::MAX; 3], [f32::MIN; 3]);
     for p in &hull.parts {

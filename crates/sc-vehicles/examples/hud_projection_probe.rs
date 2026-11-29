@@ -32,6 +32,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let containers = PortContainers::build(&datacore, &assets);
     let vehicles = Vehicles::build(&datacore, &items, &containers, &assets);
     let paths = GeometryPaths::build(&datacore);
+    let visuals = sc_items_visuals::Visuals::build(&datacore, &items);
     let names: HashMap<Guid, String> = datacore
         .db()
         .all_records()
@@ -46,13 +47,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .iter()
         .find(|(g, _)| names.get(g) == Some(&ship_name))
         .ok_or("no ship")?;
-    let hull =
-        HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &paths).ok_or("no hull")?;
+    let hull = HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &visuals, &paths)
+        .ok_or("no hull")?;
 
     println!("\nplacements (ship frame):");
     for p in &hull.placements {
         let lower = p.path.to_ascii_lowercase();
-        if !(lower.contains("seat") || lower.contains("dashboard") || lower.contains("hud")) {
+        if !["seat", "dashboard", "hud", "cab", "turret"]
+            .iter()
+            .any(|k| lower.contains(k))
+        {
             continue;
         }
         let t = p.transform;

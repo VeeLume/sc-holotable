@@ -13,6 +13,10 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Changed (breaking)
+
+- **`sc_vehicles::HullGeometry::read` takes `&Visuals`** (after `vehicles`) and places each item where its port puts it: the helper node and offset the holder's `SItemPortDef.AttachmentImplementation` names, and the item's own `ItemOffsetHelperName` helper, instead of the node named after the port at zero offset. Ports naming no helper (every hull port) keep the old rule. Fixes items whose helper is named differently from their port (the Prospector's HUD projector sat at the seat origin, 1.2 m from its helper `Screen_UI_HUD`; the Golem's attaches to `hud_plane`, turned 90°). Callers build `sc_items_visuals::Visuals::build(&datacore, &items)` and pass it.
+
 ## [v0.59.0] - 2026-11-28
 
 ### Added

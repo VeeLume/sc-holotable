@@ -7,6 +7,7 @@ use std::collections::{BTreeMap, HashMap};
 use sc_extract::{
     AssetSource, Datacore, Guid, Mesh, MeshGeometry, MeshNode, PhysicsProxies, RecordCollection,
 };
+use sc_items_visuals::Visuals;
 use serde::{Deserialize, Serialize};
 use tracing::{debug, warn};
 
@@ -144,14 +145,20 @@ impl HullGeometry {
     /// the nearest node above it (itself included) named after a damage
     /// part: the engine names a damage part's mesh node after the
     /// vehicle-XML `Part` (`node=Part` in the node properties). The proxies
-    /// kept are those ray queries test ([`sc_extract::ProxyKind::hits_rays`]). An item sits on the helper node named after its
-    /// port, in the hull or in the item above it: the engine's own attach
-    /// rule, joined by name within one mesh.
+    /// kept are those ray queries test ([`sc_extract::ProxyKind::hits_rays`]).
+    ///
+    /// An item sits where its port puts it. An item's port names its helper
+    /// node and an offset from it (`SItemPortDef.AttachmentImplementation`,
+    /// read through `visuals`), and may name the attached item's own helper
+    /// that meets it (`ItemOffsetHelperName`). A port that names no helper,
+    /// every hull port among them, uses the node named after the port: the
+    /// engine's attach rule, joined by name within one mesh.
     pub fn read(
         assets: &AssetSource,
         vehicle: &Vehicle,
         loadout: &[Mounted],
         vehicles: &Vehicles,
+        visuals: &Visuals,
         paths: &GeometryPaths,
     ) -> Option<Self> {
         let path = vehicle.geometry.as_deref()?;
@@ -242,14 +249,19 @@ impl HullGeometry {
         let mut placements = Vec::new();
         let mut meshes: HashMap<String, Option<ItemMesh>> = HashMap::new();
         let helpers = helper_map(&hull, &world);
+        let ctx = PlaceContext {
+            vehicles,
+            visuals,
+            paths,
+            assets,
+        };
         place(
+            &ctx,
             loadout,
+            None,
             "",
             &IDENTITY,
             &helpers,
-            vehicles,
-            paths,
-            assets,
             &mut meshes,
             &mut placements,
         );
@@ -269,6 +281,7 @@ impl HullGeometry {
 }
 
 /// An item mesh's bounds and helper nodes, in its own frame.
+#[derive(Clone)]
 struct ItemMesh {
     bounds: Option<Aabb>,
     helpers: HashMap<String, Transform>,
@@ -276,13 +289,12 @@ struct ItemMesh {
 
 #[allow(clippy::too_many_arguments)]
 fn place(
+    ctx: &PlaceContext,
     level: &[Mounted],
+    holder: Option<&Guid>,
     prefix: &str,
     parent: &Transform,
     helpers: &HashMap<String, Transform>,
-    vehicles: &Vehicles,
-    paths: &GeometryPaths,
-    assets: &AssetSource,
     meshes: &mut HashMap<String, Option<ItemMesh>>,
     out: &mut Vec<Placement>,
 ) {
@@ -290,23 +302,47 @@ fn place(
         let Some(item) = m.item else {
             continue;
         };
-        if vehicles.get(&item).is_some() {
+        if ctx.vehicles.get(&item).is_some() {
             continue;
         }
         let path = format!("{prefix}{}", m.port);
-        let local = helpers.get(&m.port.to_ascii_lowercase());
-        if local.is_none() {
-            debug!(port = %m.port, "no helper node; placed at its holder");
-        }
-        let transform = mul(parent, local.unwrap_or(&IDENTITY));
-        let mesh = paths.get(&item).and_then(|p| {
+        let mesh = ctx.paths.get(&item).and_then(|p| {
             meshes
                 .entry(p.to_ascii_lowercase())
-                .or_insert_with(|| read_item(assets, p))
-                .as_ref()
+                .or_insert_with(|| read_item(ctx.assets, p))
+                .clone()
         });
-        let bounds = mesh.and_then(|m| m.bounds);
-        let child_helpers = mesh.map(|m| m.helpers.clone()).unwrap_or_default();
+        // The holder's port definition: the port is the holder's own, so
+        // this is a lookup within one record, not a cross-record join.
+        let port = holder.and_then(|h| ctx.visuals.get(h)).and_then(|v| {
+            v.ports
+                .iter()
+                .find(|p| p.name.eq_ignore_ascii_case(&m.port))
+        });
+        let helper_name = port
+            .and_then(|p| p.helper.as_deref())
+            .unwrap_or(&m.port)
+            .to_ascii_lowercase();
+        let local = helpers.get(&helper_name);
+        if local.is_none() {
+            debug!(port = %m.port, helper = %helper_name, "no helper node; placed at its holder");
+        }
+        let mut transform = mul(parent, local.unwrap_or(&IDENTITY));
+        if let Some(p) = port {
+            transform = mul(&transform, &offset(p.offset.position, p.offset.rotation));
+            // The item's own helper meets the port's, not its origin.
+            if let Some(h) = p.item_offset_helper.as_deref() {
+                match mesh
+                    .as_ref()
+                    .and_then(|m| m.helpers.get(&h.to_ascii_lowercase()))
+                {
+                    Some(t) => transform = mul(&transform, &invert(t)),
+                    None => debug!(port = %m.port, helper = h, "item offset helper not found"),
+                }
+            }
+        }
+        let bounds = mesh.as_ref().and_then(|m| m.bounds);
+        let child_helpers = mesh.map(|m| m.helpers).unwrap_or_default();
         out.push(Placement {
             path: path.clone(),
             item,
@@ -314,17 +350,59 @@ fn place(
             bounds,
         });
         place(
+            ctx,
             &m.children,
+            Some(&item),
             &format!("{path}/"),
             &transform,
             &child_helpers,
-            vehicles,
-            paths,
-            assets,
             meshes,
             out,
         );
     }
+}
+
+/// What [`place`] reads from, unchanged down the loadout tree.
+struct PlaceContext<'a> {
+    vehicles: &'a Vehicles,
+    visuals: &'a Visuals,
+    paths: &'a GeometryPaths,
+    assets: &'a AssetSource,
+}
+
+/// A port offset as authored: position, then CryEngine `Ang3` degrees
+/// (rotation = Rz · Ry · Rx).
+fn offset(position: [f32; 3], [x, y, z]: [f32; 3]) -> Transform {
+    let (sx, cx) = x.to_radians().sin_cos();
+    let (sy, cy) = y.to_radians().sin_cos();
+    let (sz, cz) = z.to_radians().sin_cos();
+    [
+        [
+            cy * cz,
+            sx * sy * cz - cx * sz,
+            cx * sy * cz + sx * sz,
+            position[0],
+        ],
+        [
+            cy * sz,
+            sx * sy * sz + cx * cz,
+            cx * sy * sz - sx * cz,
+            position[1],
+        ],
+        [-sy, sx * cy, cx * cy, position[2]],
+    ]
+}
+
+/// The inverse of a rigid transform (rotation transposed).
+fn invert(m: &Transform) -> Transform {
+    let mut o = [[0.0; 4]; 3];
+    for r in 0..3 {
+        for c in 0..3 {
+            o[r][c] = m[c][r];
+        }
+        o[r][3] = -(o[r][0] * m[0][3] + o[r][1] * m[1][3] + o[r][2] * m[2][3]);
+    }
+    o
 }
 
 fn read_item(assets: &AssetSource, path: &str) -> Option<ItemMesh> {
@@ -426,4 +504,53 @@ pub fn mul(a: &Transform, b: &Transform) -> Transform {
 /// `m` applied to point `p`.
 pub fn apply(m: &Transform, p: [f32; 3]) -> [f32; 3] {
     std::array::from_fn(|r| m[r][0] * p[0] + m[r][1] * p[1] + m[r][2] * p[2] + m[r][3])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// `offset` is the matrix of `ang3_quaternion`, the scene's own reading
+    /// of a port offset.
+    #[test]
+    fn offset_matches_the_scene_rotation() {
+        for angles in [[-90.0, 0.0, 0.0], [77.5, 0.0, 0.0], [12.0, -35.0, 140.0]] {
+            let [x, y, z, w] = sc_items_visuals::ang3_quaternion(angles);
+            let q = [
+                [
+                    1.0 - 2.0 * (y * y + z * z),
+                    2.0 * (x * y - z * w),
+                    2.0 * (x * z + y * w),
+                ],
+                [
+                    2.0 * (x * y + z * w),
+                    1.0 - 2.0 * (x * x + z * z),
+                    2.0 * (y * z - x * w),
+                ],
+                [
+                    2.0 * (x * z - y * w),
+                    2.0 * (y * z + x * w),
+                    1.0 - 2.0 * (x * x + y * y),
+                ],
+            ];
+            let m = offset([0.0; 3], angles);
+            for r in 0..3 {
+                for c in 0..3 {
+                    assert!((m[r][c] - q[r][c]).abs() < 1e-5, "{angles:?} [{r}][{c}]");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn invert_undoes_a_rigid_transform() {
+        let t = offset([0.3, -0.45, 0.2], [77.5, 10.0, -20.0]);
+        let i = mul(&t, &invert(&t));
+        for (r, row) in i.iter().enumerate() {
+            for (c, v) in row.iter().enumerate() {
+                let want = if r == c { 1.0 } else { 0.0 };
+                assert!((v - want).abs() < 1e-5);
+            }
+        }
+    }
 }

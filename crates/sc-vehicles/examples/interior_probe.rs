@@ -24,6 +24,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let containers = PortContainers::build(&datacore, &assets);
     let vehicles = Vehicles::build(&datacore, &items, &containers, &assets);
     let paths = GeometryPaths::build(&datacore);
+    let visuals = sc_items_visuals::Visuals::build(&datacore, &items);
     let names: HashMap<Guid, String> = datacore
         .db()
         .all_records()
@@ -118,8 +119,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     // Inside the hull.
-    let hull =
-        HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &paths).ok_or("no hull")?;
+    let hull = HullGeometry::read(&assets, ship, &ship.stock, &vehicles, &visuals, &paths)
+        .ok_or("no hull")?;
     let (mut lo, mut hi) = ([f32::MAX; 3], [f32::MIN; 3]);
     for p in hull.collision.iter().flat_map(|m| &m.positions) {
         for k in 0..3 {
