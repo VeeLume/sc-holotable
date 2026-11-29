@@ -111,13 +111,19 @@ pub struct Frame {
     pub position: [f32; 2],
     /// `positionOffset`, added to [`Frame::position`].
     pub position_offset: [f32; 2],
+    /// The third component of `position` plus `positionOffset`'s: where
+    /// the widget sits along a 3D scene's depth axis (a ship HUD root
+    /// scene: metres away from the viewer). Not used by the 2D solve;
+    /// [`crate::Surface::card`] takes a card's.
+    pub z: f32,
     /// `anchor`: the point in the parent (fractions of its size) the
     /// widget hangs from.
     pub anchor: [f32; 2],
     /// `pivot`: the point in the widget (fractions of its size) placed at
     /// the anchor.
     pub pivot: [f32; 2],
-    /// `scale`. Not applied by the solve.
+    /// `scale`, applied about the pivot point to the widget and everything
+    /// inside it ([`Layout::scale`]).
     pub scale: [f32; 2],
     /// Width.
     pub width: Dim,
@@ -134,6 +140,7 @@ impl Default for Frame {
         Self {
             position: [0.0; 2],
             position_offset: [0.0; 2],
+            z: 0.0,
             anchor: [0.0; 2],
             pivot: [0.0; 2],
             scale: [1.0; 2],

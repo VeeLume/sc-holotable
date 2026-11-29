@@ -34,3 +34,5 @@ tracing = { workspace = true }
 sc-discovery = { workspace = true }
 # ore_pods_probe: which ore pods are crafted.
 sc-crafting = { workspace = true }
+# hud_card_probe: the HUD root canvas a projector names, projected to screen.
+sc-ui = { workspace = true }

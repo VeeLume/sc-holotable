@@ -3476,6 +3476,7 @@ dependencies = [
  "sc-items-ship-components",
  "sc-items-visuals",
  "sc-resources",
+ "sc-ui",
  "sc-weapons",
  "serde",
  "tracing",

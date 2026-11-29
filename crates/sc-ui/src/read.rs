@@ -132,6 +132,7 @@ macro_rules! define_widget_dispatch {
                     frame: Frame {
                         position: vec2(w.position, pools, [0.0; 2]),
                         position_offset: vec2(w.position_offset, pools, [0.0; 2]),
+                        z: z(w.position, pools) + z(w.position_offset, pools),
                         anchor: vec2(w.anchor, pools, [0.0; 2]),
                         pivot: vec2(w.pivot, pools, [0.0; 2]),
                         scale: vec2(w.scale, pools, [1.0; 2]),
@@ -501,6 +502,10 @@ fn non_empty(key: &LocaleKey) -> Option<LocaleKey> {
 
 fn vec2(h: Option<Handle<Vec3>>, pools: &DataPools, default: [f32; 2]) -> [f32; 2] {
     h.and_then(|h| h.get(pools)).map_or(default, |v| [v.x, v.y])
+}
+
+fn z(h: Option<Handle<Vec3>>, pools: &DataPools) -> f32 {
+    h.and_then(|h| h.get(pools)).map_or(0.0, |v| v.z)
 }
 
 fn dim(

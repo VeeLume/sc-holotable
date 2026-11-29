@@ -14,9 +14,10 @@
 //! `rootcontainer` 0.85): the titles at x 705 / 1215 (510 apart), y 816.3.
 //! Screenshots at rendered vertical FOV 60 / 63 / 84: 450 / 425 / 294.5 px
 //! apart, K 7.08e-4 / 7.10e-4 / 7.22e-4. Both ships host the dashboard on
-//! the same 0.9 m `card_Mining` and their projector records differ only in
-//! render layer and ray effects. K times the eye-to-projector distance
-//! (0.706 Golem, 0.838 Hyun) is 6.10e-4 / 5.93e-4 m per dashboard px.
+//! the same `card_Mining`, 0.1 m nearer the pilot than the projector. K
+//! times the eye-to-card distance (0.606 Golem, 0.738 Hyun) is 5.24e-4 /
+//! 5.22e-4 m per dashboard px: 1/1920, the canvas's design width spanning
+//! the card's scale of 1 m (`sc_ui::Surface::card`, `hud_card_probe`).
 //!
 //! ```bash
 //! cargo run -p sc-ui --release --example hud_fov_scale_probe [-- DASHBOARD_RECORD_NAME]

@@ -20,10 +20,10 @@
 //!   widgets, each with the rect it is laid out in.
 //! - [`Surface`] and [`Camera`]: where a laid-out canvas lands on the
 //!   player's screen, as boxes in screen pixels (the flight HUD's AR stage
-//!   from the data; ship HUD cards at a scale the caller passes).
+//!   and ship HUD cards, from the data).
 //!
 //! What is **not** data: the values (runtime bindings), the layout of
-//! auto-sized content, a ship HUD card's metres per canvas pixel, and
+//! auto-sized content, the flight HUD's runtime block row, and
 //! head-tracking sway (see [`Surface`]).
 //!
 //! Canvases are keyed by record GUID. Their names and paths come from

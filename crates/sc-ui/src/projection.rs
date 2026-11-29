@@ -18,12 +18,19 @@
 //!   shows them at ±0.261), and the rows sit `tan` 0.004–0.035 lower per
 //!   seat than the stage puts them.
 //! - **Ship HUD cards** ([`Surface::card`]): a card in a ship's HUD root
-//!   scene is fixed to the ship (the projector's frame), so the eye's place
-//!   matters. How a card maps its canvas's pixels to metres is **not** in
-//!   the data yet: the mining card (`card_Mining`, 0.9 × 0.9 m, hosting a
-//!   1920 × 1080 dashboard) measures about 6.0 × 10⁻⁴ m per dashboard pixel
-//!   in the Golem and the Hyun, 1.28 times 0.9 m / 1920. The caller passes
-//!   the scale.
+//!   scene is fixed to the ship (the projector's `hud_plane` frame: x right,
+//!   y down, z away from the pilot, metres), so the eye's place matters.
+//!   The canvas a card hosts is centred on the card, its design width
+//!   spanning the card's `scale` in metres, at the card's `position.z`: the
+//!   card's own size bounds it but does not scale it. Measured (LIVE 4.10,
+//!   `card_Mining`, 0.9 × 0.9 at z −0.1, scale 1, 1920 px dashboards):
+//!   the LASER RANGE / CHARGE LEVEL titles land 566.8 / 534.0 px apart in
+//!   the Golem at FOV 60 / 63 (screenshots 571.0 / 537.5) and 429.6 px in
+//!   the Hyun at 63 (425.0), within 2–7 px of where they are across, eye
+//!   from `r_DisplayInfo` (which rounds to 1 cm, 17–20 px here); the card's
+//!   0.9 m would put them 510 px apart. Every card in the data hosts a
+//!   1920-px canvas in a 1920-px root, so which of the two widths sets the
+//!   scale, and the card `scale` factor, are not tested.
 //!
 //! Screen pixels have their origin at the top-left corner, y down, like
 //! canvas pixels.
@@ -48,7 +55,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::{Layout, Rect};
+use crate::{Layout, Rect, Widget};
 
 /// The player's view: a pinhole camera.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -136,24 +143,36 @@ impl Surface {
         }
     }
 
-    /// A canvas drawn on a card of a ship's HUD root scene, centred on the
-    /// card (unverified), at `metres_per_px` (not in the data; see the
-    /// module docs).
+    /// The canvas hosted by a card of a ship's HUD root scene (see the
+    /// module docs): `card` is the card widget, `layout` its solved layout
+    /// in the root scene, `canvas` the hosted canvas's design size. `None`
+    /// when the card's rect is not solved.
     ///
-    /// `scene` places the HUD root scene in the world: a row-major 3×4
-    /// transform whose x axis is the scene's right and y axis its down (a
-    /// projector's `hud_plane` frame: x right, y down, z forward). `card` is
-    /// the card widget's solved rect in scene metres, `canvas` the hosted
-    /// canvas's size in its pixels.
-    pub fn card(scene: &[[f32; 4]; 3], card: Rect, canvas: [f32; 2], metres_per_px: f32) -> Self {
-        let point = |x: f32, y: f32| {
-            std::array::from_fn(|i| scene[i][0] * x + scene[i][1] * y + scene[i][3])
-        };
+    /// `scene` places the root scene in the world: a row-major 3×4
+    /// transform whose x, y and z axes are the scene's right, down and away
+    /// from the viewer (a projector's `hud_plane` frame in a ship).
+    pub fn card(
+        scene: &[[f32; 4]; 3],
+        card: &Widget,
+        layout: &Layout,
+        canvas: [f32; 2],
+    ) -> Option<Self> {
+        let rect = layout.placement.rect()?;
         let column = |j: usize| -> [f32; 3] { std::array::from_fn(|i| scene[i][j]) };
+        let metres_per_px = layout.scale[0].abs() / canvas[0].max(f32::EPSILON);
         let x_axis = scale(normalise(column(0)), metres_per_px);
         let y_axis = scale(normalise(column(1)), metres_per_px);
-        let centre: [f32; 3] = point(card.x + card.w / 2.0, card.y + card.h / 2.0);
-        Self {
+        let centre = add(
+            column(3),
+            add(
+                add(
+                    scale(column(0), rect.x + rect.w / 2.0),
+                    scale(column(1), rect.y + rect.h / 2.0),
+                ),
+                scale(column(2), card.frame.z),
+            ),
+        );
+        Some(Self {
             origin: sub(
                 centre,
                 add(
@@ -163,7 +182,7 @@ impl Surface {
             ),
             x_axis,
             y_axis,
-        }
+        })
     }
 
     /// The world point of canvas point `p`.
@@ -256,28 +275,61 @@ mod tests {
 
     #[test]
     fn card_maps_its_centre_and_scale() {
-        // A scene 0.7 m ahead of the eye, x right, y down (z up negated).
+        // A projector 0.8 m ahead of the eye, x right, y down, z away; the
+        // card 0.1 m towards the eye, so 0.7 m away.
         let scene = [
             [1.0, 0.0, 0.0, 0.0],
-            [0.0, 0.0, 1.0, 0.7],
+            [0.0, 0.0, 1.0, 0.8],
             [0.0, -1.0, 0.0, 0.0],
         ];
         let camera = Camera::forward_view(60.0, [2560.0, 1440.0]);
-        let surface = Surface::card(
-            &scene,
-            Rect::new(-0.45, -0.45, 0.9, 0.9),
-            [1920.0, 1080.0],
-            6e-4,
-        );
+        let card = Widget {
+            frame: crate::Frame {
+                z: -0.1,
+                ..crate::Frame::default()
+            },
+            ..test_widget()
+        };
+        let layout = Layout {
+            placement: crate::Placement::Solved(Rect::new(-0.45, -0.45, 0.9, 0.9)),
+            repeat: None,
+            scale: [1.0, 1.0],
+        };
+        let surface = Surface::card(&scene, &card, &layout, [1920.0, 1080.0]).expect("solved");
         let centre = surface
             .project(Rect::new(960.0, 540.0, 0.0, 0.0), &camera)
             .expect("in front");
         assert!(close(centre.x, 1280.0) && close(centre.y, 720.0));
-        // 100 dashboard px = 0.06 m at 0.7 m.
+        // 192 dashboard px = 0.1 m at 0.7 m.
         let b = surface
-            .project(Rect::new(960.0, 540.0, 100.0, 0.0), &camera)
+            .project(Rect::new(960.0, 540.0, 192.0, 0.0), &camera)
             .expect("in front");
-        assert!(close(b.w, 0.06 / 0.7 * camera.focal()));
+        assert!(close(b.w, 0.1 / 0.7 * camera.focal()));
+    }
+
+    fn test_widget() -> Widget {
+        Widget {
+            id: crate::WidgetId(0),
+            path: String::new(),
+            name: String::new(),
+            parent: None,
+            children: Vec::new(),
+            kind: crate::WidgetKind::Card,
+            active: true,
+            affects_layout: true,
+            layer: 0,
+            alpha: 1.0,
+            frame: crate::Frame::default(),
+            flex: None,
+            style_tags: Vec::new(),
+            text: None,
+            content: None,
+            layout: Layout {
+                placement: crate::Placement::Runtime,
+                repeat: None,
+                scale: [1.0, 1.0],
+            },
+        }
     }
 
     #[test]
