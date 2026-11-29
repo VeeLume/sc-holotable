@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.62.0] - 2026-11-29
+
 ### Added
 
 - **The pilot's eye from data (`sc-vehicles`)**: `Pilot::read(&assets, Body::Female | Body::Male)` reads a body's skeleton and clips once; `Pilot::eye(&assets, seat_placement, &visuals)` gives the `Eye` of a player seated there: `HeadCam` in the seat's flying idle (routed through the player's Mannequin database by the seat's control template and class tag), placed in the seat's sit frame, with the view direction and the idle's sway. `Eye::at_fov` applies the camera's FOV pull-back read from the executable. Against `r_DisplayInfo` the eye sits 1.9–2.6 cm ahead and within 1 cm in height on the Hyun, Golem and MOTH (5.1 cm ahead, 2.6 cm up on the Constellation Mk5), which widens the mining titles 3–4%. `hud_eye_probe` and `hud_card_probe` use it.
