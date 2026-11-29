@@ -234,7 +234,7 @@ fn seat_state_fragments(
     assets: &AssetSource,
     adb: &str,
     class_tag: &str,
-) -> Result<Vec<(String, String, Vec<String>)>, Box<dyn std::error::Error>> {
+) -> Result<Vec<SeatFragment>, Box<dyn std::error::Error>> {
     let root = object_container::decode(&assets.read_data(adb)?)?.ok_or("empty adb")?;
     let mut out = Vec::new();
     for list in root.children_named("FragmentList") {
@@ -251,23 +251,27 @@ fn seat_state_fragments(
             || sub
                 .children_named("FragmentID")
                 .any(|f| f.attr("Name") == Some("SeatState"));
-        if routes_seat_state && (tags.is_empty() || tags.eq_ignore_ascii_case(class_tag)) {
-            if let Some(file) = sub.attr("File") {
-                // A tagged sub-database overrides the fallback: list it first.
-                let mut inner = seat_state_fragments(assets, file, class_tag)?;
-                if tags.is_empty() {
-                    out.append(&mut inner);
-                } else {
-                    inner.append(&mut out);
-                    out = inner;
-                }
+        if routes_seat_state
+            && (tags.is_empty() || tags.eq_ignore_ascii_case(class_tag))
+            && let Some(file) = sub.attr("File")
+        {
+            // A tagged sub-database overrides the fallback: list it first.
+            let mut inner = seat_state_fragments(assets, file, class_tag)?;
+            if tags.is_empty() {
+                out.append(&mut inner);
+            } else {
+                inner.append(&mut out);
+                out = inner;
             }
         }
     }
     Ok(out)
 }
 
-fn fragment(f: &XmlNode) -> (String, String, Vec<String>) {
+/// `(Tags, FragTags, first layer's clips)` of one `SeatState` option.
+type SeatFragment = (String, String, Vec<String>);
+
+fn fragment(f: &XmlNode) -> SeatFragment {
     let clips = f
         .children_named("AnimLayer")
         .next()
