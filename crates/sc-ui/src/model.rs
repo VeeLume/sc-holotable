@@ -56,9 +56,11 @@ pub enum SizeMode {
     Fixed,
     /// A fraction of the parent's size on the same axis.
     Percent,
-    /// A fraction of the parent's width.
+    /// A fraction of the widget's own width, when sizing its height (an
+    /// aspect lock); of the parent's width when sizing its width.
     PercentOfWidth,
-    /// A fraction of the parent's height.
+    /// A fraction of the widget's own height, when sizing its width; of the
+    /// parent's height when sizing its height.
     PercentOfHeight,
     /// A fraction of the parent's depth (3D canvases).
     PercentOfDepth,

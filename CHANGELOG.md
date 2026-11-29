@@ -13,6 +13,10 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`sc-ui` sizes `PercentOfWidth` / `PercentOfHeight` against the widget's own other axis** (an aspect lock), not the parent's: a height of 0.77 `PercentOfWidth` is 0.77 of the widget's own width. Naming the axis being sized, they still take the parent's. The player lens's AR stage (`H_HUD_Vehicle_Ports`) now lays out (it sized to zero height before); the `hud_ar_stage_probe` example re-proves its scale against screenshots in four ships.
+
 ### Added
 
 - **Mannequin animation setup in `sc-extract`**: `ChrParams` reads a geometry's `.chrparams` (clip name → `.caf`, `ChrParams::path_for` finds it next to the geometry) and `AnimationDatabase` a Mannequin `.adb` (`Fragment`s by id, fragment tags and tags, each layer's `FragmentClip`s with their playback speed; `AnimationDatabase::record_path` resolves an entity's `AnimationDatabase` value). `AnimationClip::pose_nodes` poses a rigid `.cga` node tree with a clip at a frame; `MeshNode::controller_id` is the CRC-32 of the node name a `.cga` clip keys its channels by.

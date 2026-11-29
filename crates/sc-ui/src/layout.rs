@@ -102,15 +102,29 @@ impl Solver<'_> {
     }
 }
 
-/// A size on one axis, when the data decides it.
-fn length(d: &Dim, frame: Rect, along_width: bool) -> Option<f32> {
-    match d.mode {
+/// A widget's width and height in a parent `frame`, each when the data
+/// decides it. `PercentOfWidth` / `PercentOfHeight` are a fraction of the
+/// widget's own other axis (an aspect lock): the vehicle AR stage's
+/// `base_Transform` sizes its height 0.77 of its own width under a 0 × 0
+/// parent. Naming the axis being sized, they fall back to the parent's.
+fn size(f: &crate::model::Frame, frame: Rect) -> (Option<f32>, Option<f32>) {
+    let base = |d: &Dim, along_width: bool| match d.mode {
         SizeMode::Fixed => Some(d.value),
         SizeMode::Percent => Some(d.value * if along_width { frame.w } else { frame.h }),
-        SizeMode::PercentOfWidth => Some(d.value * frame.w),
-        SizeMode::PercentOfHeight => Some(d.value * frame.h),
+        SizeMode::PercentOfWidth if along_width => Some(d.value * frame.w),
+        SizeMode::PercentOfHeight if !along_width => Some(d.value * frame.h),
         _ => None,
-    }
+    };
+    let (w, h) = (base(&f.width, true), base(&f.height, false));
+    let w = w.or_else(|| match f.width.mode {
+        SizeMode::PercentOfHeight => h.map(|h| f.width.value * h),
+        _ => None,
+    });
+    let h = h.or_else(|| match f.height.mode {
+        SizeMode::PercentOfWidth => w.map(|w| f.height.value * w),
+        _ => None,
+    });
+    (w, h)
 }
 
 fn shrink(r: Rect, e: Edges) -> Rect {
@@ -129,8 +143,7 @@ fn absolute(w: &Widget, frame: Rect) -> Placement {
         frame.x + f.anchor[0] * frame.w + f.position[0] + f.position_offset[0],
         frame.y + f.anchor[1] * frame.h + f.position[1] + f.position_offset[1],
     ];
-    let width = length(&f.width, frame, true);
-    let height = length(&f.height, frame, false);
+    let (width, height) = size(f, frame);
     match (width, height) {
         (Some(w), Some(h)) => Placement::Solved(Rect::new(
             point[0] - f.pivot[0] * w,
@@ -156,8 +169,8 @@ fn list_first(
     if flex.justify != FlexAlign::Start {
         return None;
     }
-    let w = length(&template.frame.width, inner, true)?;
-    let h = length(&template.frame.height, inner, false)?;
+    let (w, h) = size(&template.frame, inner);
+    let (w, h) = (w?, h?);
     let m = template.frame.margin;
     let first = Rect::new(inner.x + m.left, inner.y + m.top, w, h);
     let outer_w = w + m.left + m.right;
@@ -227,9 +240,9 @@ fn flex_items(inner: Rect, flex: &Flex, items: &[&Widget]) -> Vec<Placement> {
     // Outer sizes (margins included) along main and cross, while known.
     let mut sizes = Vec::new();
     for item in items {
-        let w = length(&item.frame.width, inner, true);
-        let h = length(&item.frame.height, inner, false);
-        let (Some(w), Some(h)) = (w, h) else { break };
+        let (Some(w), Some(h)) = size(&item.frame, inner) else {
+            break;
+        };
         let m = item.frame.margin;
         let (main, cross) = if row {
             (w + m.left + m.right, h + m.top + m.bottom)
@@ -327,8 +340,7 @@ fn flex_items(inner: Rect, flex: &Flex, items: &[&Widget]) -> Vec<Placement> {
             FlexAlign::Center => (cross_len / 2.0, 0.5),
             _ => (0.0, 0.0),
         };
-        let w = length(&item.frame.width, inner, true);
-        let h = length(&item.frame.height, inner, false);
+        let (w, h) = size(&item.frame, inner);
         let (point, pivot) = if row {
             (
                 [inner.x + next_main + m.left, inner.y + cross_pos + m.top],
