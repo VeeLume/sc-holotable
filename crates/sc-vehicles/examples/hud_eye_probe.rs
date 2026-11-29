@@ -24,12 +24,20 @@
 //! +2.6 / −0.7 cm, +2.2 cm, ARGO MOTH pilot +1.9 / −0.7 cm, +2.5 cm, RSI
 //! Constellation Mk5 pilot (HOTAS R/L) +5.1 / +2.6 cm. The pull accounts
 //! for the measured 1–2 cm forward move from FOV 60 to 84 (`r_DisplayInfo`
-//! rounds to 1 cm). Open: ~2.2 cm forward left on three seats (not the
-//! look-pose layer, neutral at centre; `EyeStabilization1P` 0.5 and the
-//! Golem clip's `Head_LowPass` channel are not modelled), and the
+//! rounds to 1 cm). Open: ~2.2 cm forward left on three seats, and the
 //! Constellation. Turret seats (`ctrl_Turret_standard`) route through tagged
 //! fragments this probe does not follow. The idle loops move `HeadCam` by
 //! at most ±1.5 mm.
+//!
+//! Head stabilisation adds no offset at rest (LIVE 4.10 executable). Each
+//! seat idle's `EyeStabilization1P` 0.5 and the default head weight 1.0
+//! (`HeadStabilization1P` only on enter/exit fragments) feed CryAnimation's
+//! first-person aim adjust (`DirectionalIK_Definition`: `HeadCam`, four neck
+//! and four spine joints). Eye stabilisation only rotates `HeadCam` (roll
+//! out). The neck and spine rotate by the angle between the camera's +Y and
+//! its target, which is ~0 here (the "HeadCam forward in ship" line). The
+//! `Head_LowPass` channel and the G-stress offset on it go through a
+//! critically damped follow that settles on the animated value.
 //!
 //! ```bash
 //! cargo run -p sc-vehicles --release --example hud_eye_probe [-- SHIP_RECORD_NAME [female|male]]
@@ -189,6 +197,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .next()
             .ok_or("empty clip")?;
         let mut pose = Pose::new(&skeleton);
+        pose.apply(&clip, 0.0, 1.0);
+        let cam_q = pose.model_space()[head_cam].rotation;
+        let cam_forward = {
+            let f = rotate(cam_q, [0.0, 1.0, 0.0]);
+            let a = apply(&seat_bone, f);
+            let o = apply(&seat_bone, [0.0; 3]);
+            [a[0] - o[0], a[1] - o[1], a[2] - o[2]]
+        };
+        println!(
+            "  HeadCam forward in ship [{:.4} {:.4} {:.4}]",
+            cam_forward[0], cam_forward[1], cam_forward[2]
+        );
         let mut eyes = Vec::new();
         for f in 0..=clip.last_frame() {
             pose.reset();
@@ -231,6 +251,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let f = apply(&seat_bone, [0.0, 1.0, 0.0]);
             [f[0] - bone_at[0], f[1] - bone_at[1], f[2] - bone_at[2]]
         };
+        let up = {
+            let u = apply(&seat_bone, [0.0, 0.0, 1.0]);
+            [u[0] - bone_at[0], u[1] - bone_at[1], u[2] - bone_at[2]]
+        };
+        println!(
+            "  seat bone forward [{:.4} {:.4} {:.4}] up [{:.4} {:.4} {:.4}]",
+            forward[0], forward[1], forward[2], up[0], up[1], up[2]
+        );
         for fov in [60.0f32, 84.0] {
             let d = fov_pull(fov);
             println!(
@@ -254,6 +282,21 @@ fn fov_pull(v: f32) -> f32 {
     const K: f32 = 0.05058;
     const REFERENCE_HALF_ANGLE: f32 = 32.5;
     K / 2.0 * (1.0 / REFERENCE_HALF_ANGLE.to_radians().tan() - 1.0 / (v / 2.0).to_radians().tan())
+}
+
+/// `v` rotated by the unit quaternion `q` (`x, y, z, w`).
+fn rotate(q: [f32; 4], v: [f32; 3]) -> [f32; 3] {
+    let [x, y, z, w] = q;
+    let t = [
+        2.0 * (y * v[2] - z * v[1]),
+        2.0 * (z * v[0] - x * v[2]),
+        2.0 * (x * v[1] - y * v[0]),
+    ];
+    [
+        v[0] + w * t[0] + (y * t[2] - z * t[1]),
+        v[1] + w * t[1] + (z * t[0] - x * t[2]),
+        v[2] + w * t[2] + (x * t[1] - y * t[0]),
+    ]
 }
 
 /// Every `SeatState` fragment reachable from `adb` through its sub-databases
