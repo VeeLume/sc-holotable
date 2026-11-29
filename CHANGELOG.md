@@ -20,6 +20,7 @@ pinned. Both tag kinds are monotonic and immutable.
 ### Added
 
 - **Mannequin animation setup in `sc-extract`**: `ChrParams` reads a geometry's `.chrparams` (clip name → `.caf`, `ChrParams::path_for` finds it next to the geometry) and `AnimationDatabase` a Mannequin `.adb` (`Fragment`s by id, fragment tags and tags, each layer's `FragmentClip`s with their playback speed; `AnimationDatabase::record_path` resolves an entity's `AnimationDatabase` value). `AnimationClip::pose_nodes` poses a rigid `.cga` node tree with a clip at a frame; `MeshNode::controller_id` is the CRC-32 of the node name a `.cga` clip keys its channels by.
+- **Screen boxes in `sc-ui`**: `Camera` (a pinhole at the eye with the rendered vertical FOV and the viewport) and `Surface` (a canvas laid on a flat rectangle in the world) turn a solved layout into screen-pixel boxes (`Surface::boxes`, `Surface::project`). `Surface::stage` is the player lens's AR stage 1 m ahead of the camera, which carries the flight HUD; `Surface::card` is a canvas on a ship HUD card, at a metres-per-pixel scale the caller passes (not in the data yet). Not modelled: where each flight HUD block sits in the stage's runtime flex row, and a per-seat vertical offset of the flight HUD.
 
 ### Changed (breaking)
 

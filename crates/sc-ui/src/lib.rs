@@ -18,11 +18,13 @@
 //!   with [`sc_extract::FontConfig`].
 //! - [`Canvases::hosted`]: the canvases a screen nests through canvas
 //!   widgets, each with the rect it is laid out in.
+//! - [`Surface`] and [`Camera`]: where a laid-out canvas lands on the
+//!   player's screen, as boxes in screen pixels (the flight HUD's AR stage
+//!   from the data; ship HUD cards at a scale the caller passes).
 //!
 //! What is **not** data: the values (runtime bindings), the layout of
-//! auto-sized content, and how a HUD is projected into the world (the
-//! projection scale and head-tracking sway). A reader fits one scale and
-//! origin per panel from a capture; every rect and size then follows.
+//! auto-sized content, a ship HUD card's metres per canvas pixel, and
+//! head-tracking sway (see [`Surface`]).
 //!
 //! Canvases are keyed by record GUID. Their names and paths come from
 //! [`sc_extract::RecordPaths`] (labels, never join keys).
@@ -82,6 +84,7 @@
 mod font;
 mod layout;
 mod model;
+mod projection;
 mod read;
 mod style;
 mod text;
@@ -98,6 +101,7 @@ pub use model::{
     CanvasSizing, Dim, Edges, Flex, FlexAlign, FlexDirection, FlexWrap, Frame, Layout, Placement,
     Rect, Repeat, SizeMode, Widget, WidgetId, WidgetKind,
 };
+pub use projection::{Camera, Surface};
 pub use style::{PresetRule, TextFields};
 pub use text::{
     Choice, HAlign, NumberFormat, Operand, Provenance, Styled, TextCase, TextExpr, TextPreset,
