@@ -70,6 +70,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             t[1][1],
             t[2][1],
         );
+        // The item mesh's bounds, carried into the ship frame.
+        if let Some(b) = &p.bounds {
+            let pts: Vec<[f32; 3]> = b.corners().iter().map(|c| apply(&t, *c)).collect();
+            let lo: [f32; 3] =
+                std::array::from_fn(|i| pts.iter().map(|q| q[i]).fold(f32::MAX, f32::min));
+            let hi: [f32; 3] =
+                std::array::from_fn(|i| pts.iter().map(|q| q[i]).fold(f32::MIN, f32::max));
+            println!(
+                "      bounds ship x {:.3}..{:.3}  y {:.3}..{:.3}  z {:.3}..{:.3}",
+                lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]
+            );
+        }
         // The item's own helper nodes, local to its frame.
         let Some(path) = paths.get(&p.item) else {
             continue;
