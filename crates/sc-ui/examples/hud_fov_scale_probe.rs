@@ -12,8 +12,18 @@
 //! 1.540 is closer. The dashboard centre sits 121–126 dashboard px above
 //! the screen centre at both FOVs: the card's own offset, not the camera.
 //!
+//! GAMA Hyun (`FlightController_HeadUpDisplay_GAMA_Hyun_Mining`): the same
+//! titles at x 660 / 1260 but y 855.3. Screenshots at 2560×1440,
+//! 2026-11-29, rendered vertical FOV 60 / 63 / 84: 450 / 425 / 294.5 px
+//! apart, scale 0.750 / 0.708 / 0.491, so K = scale·tan(v/2)/(H/2) is
+//! 6.01e-4 / 6.03e-4 / 6.14e-4 against the Golem's 7.56e-4 at 60. Both
+//! ships host the mining dashboard on the same 0.9 m `card_Mining` and
+//! their HUD projector records differ only in render layer and ray
+//! effects, so the K ratio (1.258) is the eye → card distance ratio.
+//! The dashboard centre sits ~172 dashboard px above the screen centre.
+//!
 //! ```bash
-//! cargo run -p sc-ui --release --example hud_fov_scale_probe
+//! cargo run -p sc-ui --release --example hud_fov_scale_probe [-- DASHBOARD_RECORD_NAME]
 //! ```
 
 use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore, Guid, LocaleKey};
@@ -34,10 +44,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .unwrap_or_default()
     };
     let canvases = Canvases::build(datacore.records());
+    let dashboard_name = std::env::args()
+        .nth(1)
+        .unwrap_or_else(|| "FlightController_HeadUpDisplay_DRAK_Golem_Mining".into());
     // A probe's label lookup, not a join.
     let dashboard = canvases
         .iter()
-        .find(|(g, _)| name(g) == "FlightController_HeadUpDisplay_DRAK_Golem_Mining")
+        .find(|(g, _)| name(g) == dashboard_name)
         .map(|(g, _)| *g)
         .ok_or("dashboard")?;
     let text = |k: &LocaleKey| {
