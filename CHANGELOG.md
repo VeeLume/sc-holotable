@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.61.0] - 2026-11-29
+
 ### Added
 
 - **`sc_ui::Camera::along`**: a camera looking along a frame's +y (its +z up), such as the pilot seat's `Placement::sit`: the pilot's view with free look centred. The GAMA Hyun's seat rests 0.96° nose-down, which moves its mining titles 20–25 px against a level view; through the seat's frame they land within 4–6 px of the screenshots at FOV 60, 63 and 84 (`hud_card_probe`).
