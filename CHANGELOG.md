@@ -23,6 +23,7 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ### Changed (breaking)
 
+- **`sc-ui` applies widget `scale`**: a widget's scale acts about its pivot point on the widget and everything inside it, so `Layout` placements (and `Hosted` frames) are in canvas pixels with every scale on the way applied. `Layout` gains `scale`, the accumulated factor; a canvas hosted with `CanvasSizing::Size` is laid out at its host's unscaled size. The mining dashboards' `rootcontainer` (0.875 Golem, 0.85 Hyun) now moves their titles (Golem LASER RANGE / CHARGE LEVEL 525 px apart instead of 600). Code building a `Layout` literal adds `scale: [1.0, 1.0]`.
 - **`sc_items_visuals::Visual` gains `animation_database`** (`SAnimationControllerParams.AnimationDatabase`). Code building a `Visual` literal adds `animation_database: None`.
 - **`HullGeometry` places seats in their seated pose**: a seat whose Mannequin database has a `SeatState` fragment tagged `Retract` is posed at that clip's end (its start when played backwards) before its helpers place its children. The GAMA Hyun's seat geometry is bound in its boarding pose; seated, its HUD projector moves from 4.5 m above the sitter to 0.75 m ahead of the eye.
 

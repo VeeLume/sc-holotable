@@ -3,24 +3,20 @@
 //! FRACTURE MODE mode label. Their spacing on screen, divided by their
 //! spacing here, is the dashboard → screen scale at a given FOV.
 //!
-//! LIVE 4.10: the two titles are centred at dashboard x 660 and 1260
-//! (600 px apart, symmetric about 960). Golem screenshots at 2560×1440,
-//! 2026-11-29: 565.9 px apart at FOV 85 (stored vertical 54.5364), 373.3
-//! px at FOV 116, so the scale is 0.943 and 0.622 (ratio 1.517; vertical
-//! spacing agrees to 0.1 %). A card at a fixed distance would give
-//! tan(58°)/tan(42.5°) = 1.747; the vertical-FOV ratio 83.98/54.54 =
-//! 1.540 is closer. The dashboard centre sits 121–126 dashboard px above
-//! the screen centre at both FOVs: the card's own offset, not the camera.
+//! LIVE 4.10, with the dashboard's `rootcontainer` scale (0.875) applied:
+//! the two titles are centred at dashboard x 697.5 and 1222.5 (525 px
+//! apart, symmetric about 960), y 1054.5. Golem screenshots at 2560×1440,
+//! 2026-11-29: 565.9 px apart at FOV 85 (rendered vertical 60), 373.3 px
+//! at FOV 116 (rendered 84), so 1.078 / 0.711 screen px per dashboard px
+//! and K = scale·tan(v/2)/(H/2) = 8.64e-4 / 8.89e-4.
 //!
-//! GAMA Hyun (`FlightController_HeadUpDisplay_GAMA_Hyun_Mining`): the same
-//! titles at x 660 / 1260 but y 855.3. Screenshots at 2560×1440,
-//! 2026-11-29, rendered vertical FOV 60 / 63 / 84: 450 / 425 / 294.5 px
-//! apart, scale 0.750 / 0.708 / 0.491, so K = scale·tan(v/2)/(H/2) is
-//! 6.01e-4 / 6.03e-4 / 6.14e-4 against the Golem's 7.56e-4 at 60. Both
-//! ships host the mining dashboard on the same 0.9 m `card_Mining` and
-//! their HUD projector records differ only in render layer and ray
-//! effects, so the K ratio (1.258) is the eye → card distance ratio.
-//! The dashboard centre sits ~172 dashboard px above the screen centre.
+//! GAMA Hyun (`FlightController_HeadUpDisplay_GAMA_Hyun_Mining`,
+//! `rootcontainer` 0.85): the titles at x 705 / 1215 (510 apart), y 816.3.
+//! Screenshots at rendered vertical FOV 60 / 63 / 84: 450 / 425 / 294.5 px
+//! apart, K 7.08e-4 / 7.10e-4 / 7.22e-4. Both ships host the dashboard on
+//! the same 0.9 m `card_Mining` and their projector records differ only in
+//! render layer and ray effects. K times the eye-to-projector distance
+//! (0.706 Golem, 0.838 Hyun) is 6.10e-4 / 5.93e-4 m per dashboard px.
 //!
 //! ```bash
 //! cargo run -p sc-ui --release --example hud_fov_scale_probe [-- DASHBOARD_RECORD_NAME]

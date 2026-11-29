@@ -14,6 +14,7 @@ pub(crate) fn solve(widgets: &[Widget], library: &[WidgetId], size: [f32; 2]) ->
             Layout {
                 placement: Placement::Runtime,
                 repeat: None,
+                scale: [1.0, 1.0],
             };
             widgets.len()
         ],
@@ -23,7 +24,7 @@ pub(crate) fn solve(widgets: &[Widget], library: &[WidgetId], size: [f32; 2]) ->
     for w in widgets {
         if w.parent.is_none() && !library.contains(&w.id) {
             let placement = absolute(w, canvas);
-            solver.subtree(w.id, placement, None);
+            solver.subtree(w.id, placement, None, Xf::IDENTITY);
         }
     }
     solver.out
@@ -36,20 +37,37 @@ struct Solver<'a> {
 }
 
 impl Solver<'_> {
-    fn subtree(&mut self, id: WidgetId, placement: Placement, repeat: Option<Repeat>) {
+    /// Lay out `id` at `placement` (in its parent's own, unscaled
+    /// coordinates) under `xf`, the parent's coordinates → canvas pixels.
+    /// `repeat` is already in canvas pixels.
+    fn subtree(&mut self, id: WidgetId, placement: Placement, repeat: Option<Repeat>, xf: Xf) {
         let i = id.index();
         if self.done[i] {
             return; // a cycle or a template reached twice
         }
         self.done[i] = true;
-        let rect = placement.rect();
-        self.out[i] = Layout { placement, repeat };
         let w = &self.widgets[i];
+        let rect = placement.rect();
+        // The widget's scale acts about its pivot point, on itself and
+        // everything inside it; its siblings do not move.
+        let pivot_point = match &placement {
+            Placement::Solved(r) => {
+                Some([r.x + w.frame.pivot[0] * r.w, r.y + w.frame.pivot[1] * r.h])
+            }
+            Placement::Anchored { point, .. } => Some(*point),
+            Placement::Runtime => None,
+        };
+        let inner_xf = pivot_point.map_or(xf, |p| xf.scaled_about(p, w.frame.scale));
+        self.out[i] = Layout {
+            placement: inner_xf.placement(&placement),
+            repeat,
+            scale: inner_xf.s,
+        };
 
         let children = w.children.clone();
         let Some(rect) = rect else {
             for c in children {
-                self.subtree(c, Placement::Runtime, None);
+                self.subtree(c, Placement::Runtime, None, inner_xf);
             }
             return;
         };
@@ -81,7 +99,7 @@ impl Solver<'_> {
             }
         }
         for (c, p) in placed {
-            self.subtree(c, p, repeat);
+            self.subtree(c, p, repeat, inner_xf);
         }
 
         // A list solved outside any other list: lay out its template.
@@ -95,9 +113,70 @@ impl Solver<'_> {
         {
             let t = *t;
             match list_first(id, inner, flex, &self.widgets[t.index()]) {
-                Some((first, r)) => self.subtree(t, Placement::Solved(first), Some(r)),
-                None => self.subtree(t, Placement::Runtime, None),
+                Some((first, r)) => {
+                    let r = Repeat {
+                        step: inner_xf.vector(r.step),
+                        line_step: inner_xf.vector(r.line_step),
+                        ..r
+                    };
+                    self.subtree(t, Placement::Solved(first), Some(r), inner_xf)
+                }
+                None => self.subtree(t, Placement::Runtime, None, inner_xf),
             }
+        }
+    }
+}
+
+/// An axis-aligned map from a widget's own coordinates to canvas pixels:
+/// `p ↦ t + s·p`, the composed `scale`s of its ancestors.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Xf {
+    s: [f32; 2],
+    t: [f32; 2],
+}
+
+impl Xf {
+    const IDENTITY: Self = Self {
+        s: [1.0, 1.0],
+        t: [0.0, 0.0],
+    };
+
+    fn point(&self, p: [f32; 2]) -> [f32; 2] {
+        [self.t[0] + self.s[0] * p[0], self.t[1] + self.s[1] * p[1]]
+    }
+
+    fn vector(&self, v: [f32; 2]) -> [f32; 2] {
+        [self.s[0] * v[0], self.s[1] * v[1]]
+    }
+
+    /// A rect mapped, kept with a positive size when a scale flips it.
+    fn rect(&self, r: Rect) -> Rect {
+        let [x, y] = self.point([r.x, r.y]);
+        let [w, h] = self.vector([r.w, r.h]);
+        Rect::new(x.min(x + w), y.min(y + h), w.abs(), h.abs())
+    }
+
+    fn placement(&self, p: &Placement) -> Placement {
+        match p {
+            Placement::Solved(r) => Placement::Solved(self.rect(*r)),
+            Placement::Anchored { point, pivot, size } => Placement::Anchored {
+                point: self.point(*point),
+                pivot: *pivot,
+                size: [
+                    size[0].map(|w| (w * self.s[0]).abs()),
+                    size[1].map(|h| (h * self.s[1]).abs()),
+                ],
+            },
+            Placement::Runtime => Placement::Runtime,
+        }
+    }
+
+    /// `self` after scaling by `k` about `pivot` (in the coordinates `self`
+    /// maps from).
+    fn scaled_about(&self, pivot: [f32; 2], k: [f32; 2]) -> Self {
+        Self {
+            s: [self.s[0] * k[0], self.s[1] * k[1]],
+            t: self.point([pivot[0] * (1.0 - k[0]), pivot[1] * (1.0 - k[1])]),
         }
     }
 }
@@ -386,6 +465,7 @@ mod tests {
             layout: Layout {
                 placement: Placement::Runtime,
                 repeat: None,
+                scale: [1.0, 1.0],
             },
         }
     }

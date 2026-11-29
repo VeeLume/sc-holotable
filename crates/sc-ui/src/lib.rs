@@ -52,8 +52,14 @@
 //! - **Nested canvases** ([`Canvases::hosted`]): a canvas widget lays out
 //!   what it hosts at its own size; a card draws it into a texture in the
 //!   world, which starts a new 2D screen.
+//! - **Scale**: a widget's `scale` acts about its pivot point on the widget
+//!   and everything inside it; its siblings keep their places. Placements
+//!   are in canvas pixels with every scale applied ([`Layout::scale`]):
+//!   the mining dashboards wrap their content in a `rootcontainer` scaled
+//!   0.875 (Golem) / 0.85 (Hyun), the flight HUD's AR stage is 200 units
+//!   at 0.0065 (`hud_ar_stage_probe`).
 //! - Inactive widgets are laid out like active ones (unverified: Flash may
-//!   collapse them). A widget's `scale` is not applied.
+//!   collapse them).
 //!
 //! ```no_run
 //! use sc_ui::{Canvases, FontStyles, Placement, RecordCollection, TextSource};
@@ -214,6 +220,7 @@ impl Hosted {
                         line_step: [r.line_step[0] * sx, r.line_step[1] * sy],
                         ..r
                     }),
+                    scale: [l.scale[0] * sx, l.scale[1] * sy],
                 })
                 .collect(),
         )
@@ -273,6 +280,7 @@ impl Canvases {
             };
             let mut nested = Vec::new();
             for (w, l) in canvas.widgets.iter().zip(layouts) {
+                let scale = l.scale;
                 let WidgetKind::Canvas {
                     canvas: Some(inner),
                     sizing,
@@ -299,7 +307,15 @@ impl Canvases {
                 let full = Rect::new(0.0, 0.0, inner_canvas.size[0], inner_canvas.size[1]);
                 let (screen, frame, layout_size) = match (in_card, sizing) {
                     (true, _) => (*inner, full, inner_canvas.size),
-                    (false, CanvasSizing::Size) => (host.screen, frame, [frame.w, frame.h]),
+                    // Laid out at the host's own size, drawn at its scale.
+                    (false, CanvasSizing::Size) => (
+                        host.screen,
+                        frame,
+                        [
+                            frame.w / scale[0].abs().max(f32::EPSILON),
+                            frame.h / scale[1].abs().max(f32::EPSILON),
+                        ],
+                    ),
                     (false, _) => (host.screen, frame, inner_canvas.size),
                 };
                 nested.push(Hosted {
@@ -403,6 +419,7 @@ fn project_one(guid: Guid, c: &BuildingBlocks_Canvas, pools: &DataPools) -> Canv
                 layout: Layout {
                     placement: Placement::Runtime,
                     repeat: None,
+                    scale: [1.0, 1.0],
                 },
             }
         })

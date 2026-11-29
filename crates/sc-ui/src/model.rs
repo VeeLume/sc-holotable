@@ -354,13 +354,17 @@ impl Repeat {
 }
 
 /// A widget's solved layout: where it sits, and how it repeats when it is
-/// part of a list template.
+/// part of a list template. In the canvas's pixels with every `scale` on
+/// the way applied, the widget's own included.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Layout {
     /// Where it sits (the first instance, for a list template's part).
     pub placement: Placement,
     /// How a list repeats it.
     pub repeat: Option<Repeat>,
+    /// Canvas pixels per pixel of the widget's own content: the product of
+    /// its own and its ancestors' `scale` (negative where one flips).
+    pub scale: [f32; 2],
 }
 
 impl Layout {
