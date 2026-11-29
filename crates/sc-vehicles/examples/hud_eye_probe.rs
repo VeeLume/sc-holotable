@@ -11,21 +11,25 @@
 //! `SeatState` option tagged with the control template plays the idle
 //! (`cockpit_dualstick_n_idle_sq_01`), named through the skeleton's
 //! `.chrparams` wildcard (`*` = every `.caf` under its `#filepath`, by file
-//! stem). The first-person camera is the `HeadCam` bone (the exe resolves
-//! it by name; `ca_HeadStabilization` and friends smooth it).
+//! stem). The first-person camera is the `HeadCam` bone: the first-person
+//! camera view hashes `"HeadCam"` as its joint (`HudCam` and `HelmetCam`
+//! sit on it). `CSCActorView::UpdateView` then pulls the camera along its
+//! forward axis by a function of the FOV ([`fov_pull`]).
 //!
-//! LIVE 4.10, female character, against `r_DisplayInfo` at FOV 60 (data −
-//! measured, forward / up): GAMA Hyun (HOTAS C/L) +2.6 / +0.1 cm (the male
-//! skeleton's eye sits 6 cm higher; the measured height is the female's to
-//! the mm), DRAK Golem (dual stick; its idle keys `HeadCam` itself, so both
-//! skeletons agree) +3.0 / −0.7 cm, ARGO MOTH pilot +2.3 / −0.7 cm, RSI
-//! Constellation Mk5 pilot (HOTAS R/L) +5.5 / +2.6 cm. Open: the systematic
-//! ~2.6 cm forward (the camera also moves 2 cm forward at FOV 84, so likely
-//! a FOV-dependent pull-back in code; `EyeStabilization1P` 0.5 and the
+//! LIVE 4.10, female character, against `r_DisplayInfo` (data − measured,
+//! forward / up, pull applied, FOV 60 then forward at 84): GAMA Hyun
+//! (HOTAS C/L) +2.2 / +0.1 cm, +1.8 cm (the male skeleton's eye sits 6 cm
+//! higher; the measured height is the female's to the mm), DRAK Golem
+//! (dual stick; its idle keys `HeadCam` itself, so both skeletons agree)
+//! +2.6 / −0.7 cm, +2.2 cm, ARGO MOTH pilot +1.9 / −0.7 cm, +2.5 cm, RSI
+//! Constellation Mk5 pilot (HOTAS R/L) +5.1 / +2.6 cm. The pull accounts
+//! for the measured 1–2 cm forward move from FOV 60 to 84 (`r_DisplayInfo`
+//! rounds to 1 cm). Open: ~2.2 cm forward left on three seats (not the
+//! look-pose layer, neutral at centre; `EyeStabilization1P` 0.5 and the
 //! Golem clip's `Head_LowPass` channel are not modelled), and the
-//! Constellation. Turret seats (`ctrl_Turret_standard`) route through
-//! tagged fragments this probe does not follow. The idle loops move
-//! `HeadCam` by at most ±1.5 mm.
+//! Constellation. Turret seats (`ctrl_Turret_standard`) route through tagged
+//! fragments this probe does not follow. The idle loops move `HeadCam` by
+//! at most ±1.5 mm.
 //!
 //! ```bash
 //! cargo run -p sc-vehicles --release --example hud_eye_probe [-- SHIP_RECORD_NAME [female|male]]
@@ -222,8 +226,34 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             eye[1],
             eye[2]
         );
+        // The camera: HeadCam pulled along the view's forward axis by FOV.
+        let forward = {
+            let f = apply(&seat_bone, [0.0, 1.0, 0.0]);
+            [f[0] - bone_at[0], f[1] - bone_at[1], f[2] - bone_at[2]]
+        };
+        for fov in [60.0f32, 84.0] {
+            let d = fov_pull(fov);
+            println!(
+                "  camera at vertical FOV {fov}: pull {:+.4} m → [{:.3} {:.3} {:.3}]",
+                d,
+                eye[0] + forward[0] * d,
+                eye[1] + forward[1] * d,
+                eye[2] + forward[2] * d
+            );
+        }
     }
     Ok(())
+}
+
+/// `CSCActorView::UpdateView` (LIVE 4.10, @0x144f74c80) moves the camera
+/// along its forward axis by `k/2 · (1/tan 32.5° − 1/tan(v/2))`, `k` =
+/// 0.05058, `v` = the vertical FOV in degrees (floored at 0.9 × a
+/// `FOVGlobalSettings` field, below any pilot seat's FOV): 4 mm back at 60°,
+/// 11.6 mm forward at 84°. Constants read from the executable.
+fn fov_pull(v: f32) -> f32 {
+    const K: f32 = 0.05058;
+    const REFERENCE_HALF_ANGLE: f32 = 32.5;
+    K / 2.0 * (1.0 / REFERENCE_HALF_ANGLE.to_radians().tan() - 1.0 / (v / 2.0).to_radians().tan())
 }
 
 /// Every `SeatState` fragment reachable from `adb` through its sub-databases
