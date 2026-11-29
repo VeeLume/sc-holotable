@@ -1,9 +1,10 @@
 //! A ship's mining dashboard on screen, from data: the HUD projector's
 //! placement, the HUD root canvas it names, the card that hosts the
-//! dashboard ([`Surface::card`]) and a camera at the eye.
+//! dashboard ([`Surface::hosted_card`]) and a camera at the eye.
 //!
-//! The chain is typed: the projector item's `UIBuildingBlocksEntityComponentParams`
-//! layers name the HUD root canvas (`H_HUD_DRAK_Golem`), a scene in metres
+//! The chain is typed: [`Displays`] reads the projector item's
+//! `UIBuildingBlocksEntityComponentParams` layers, which name the HUD root
+//! canvas (`H_HUD_DRAK_Golem`), a scene in metres
 //! in the projector's frame (x right, y down, z away from the pilot) whose
 //! `card_Mining` (0.9 × 0.9 at (−0.01, −0.05, −0.1), scale 1) hosts the
 //! 1920 × 1080 mining dashboard.
@@ -29,12 +30,11 @@
 
 use std::collections::HashMap;
 
-use sc_extract::generated::DataForgeComponentParamsPtr;
 use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore, Guid, RecordCollection};
 use sc_items::Items;
 use sc_items_visuals::Visuals;
-use sc_ui::{Camera, Canvases, Surface, TextSource, WidgetKind};
-use sc_vehicles::{GeometryPaths, HullGeometry, PortContainers, Vehicles};
+use sc_ui::{Camera, Canvases, Placement, Rect, Surface, TextSource};
+use sc_vehicles::{Displays, GeometryPaths, HullGeometry, PortContainers, Vehicles};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args().skip(1);
@@ -56,7 +56,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let visuals = Visuals::build(&datacore, &items);
     let paths = GeometryPaths::build(&datacore);
     let canvases = Canvases::build(datacore.records());
-    let store = datacore.records();
     let names: HashMap<Guid, String> = datacore
         .db()
         .all_records()
@@ -80,70 +79,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     println!("{ship_name}: eye {eye:?}, FOV {fov}, 2560x1440");
 
+    let displays = Displays::build(&datacore);
     for p in &hull.placements {
-        // The HUD root canvases the item's Building Blocks layers name.
-        let Some(ecd) = store
-            .records
-            .multi_feature
-            .entity_class_definition
-            .get(&p.item)
-            .and_then(|h| h.get(&store.pools))
-        else {
-            continue;
-        };
-        let mut roots: Vec<Guid> = ecd
-            .components
-            .iter()
-            .filter_map(|c| match c {
-                DataForgeComponentParamsPtr::UIBuildingBlocksEntityComponentParams(h) => {
-                    h.get(&store.pools)
-                }
-                _ => None,
-            })
-            .flat_map(|ui| ui.layers.iter().filter_map(|l| l.get(&store.pools)))
-            .flat_map(|l| l.default_view.into_iter().chain(l.views.iter().copied()))
-            .filter_map(|v| v.get(&store.pools)?.component?.get(&store.pools)?.canvas)
-            .collect();
-        // A layer's default view is also among its views.
-        let mut seen = std::collections::HashSet::new();
-        roots.retain(|g| seen.insert(*g));
-        for root_guid in roots {
-            let Some(root) = canvases.get(&root_guid) else {
-                continue;
-            };
-            let root_layout = root.layout(root.size);
-            for h in canvases.hosted(&root_guid) {
+        // The canvases the item displays: a HUD projector names its root.
+        for view in displays.get(&p.item).map_or(&[][..], |d| &d.views) {
+            for h in canvases.hosted(&view.canvas) {
                 // A canvas drawn into one of the root's cards.
-                let Some(&(host_canvas, host_widget)) = h.via.last() else {
+                let Some(surface) = Surface::hosted_card(&canvases, &h, &p.transform) else {
                     continue;
                 };
-                if host_canvas != root_guid || h.screen != h.canvas {
-                    continue;
-                }
-                let Some(card) = root
-                    .ancestors(host_widget)
-                    .find(|a| matches!(a.kind, WidgetKind::Card))
-                else {
-                    continue;
-                };
-                let Some(surface) = Surface::card(
-                    &p.transform,
-                    card,
-                    &root_layout[card.id.index()],
-                    h.layout_size,
-                ) else {
-                    continue;
-                };
-                println!(
-                    "{} on {} > {} ({}, z {})",
-                    p.path,
-                    name(&root_guid),
-                    card.path,
-                    name(&h.canvas),
-                    card.frame.z
-                );
-                // The canvases drawn on that card's screen, the titles in them.
-                for inner in canvases.hosted(&h.canvas).into_iter().chain([h.clone()]) {
+                println!("{} on {} > {}", p.path, name(&view.canvas), name(&h.canvas));
+                // The canvases on that card's screen and their titles.
+                let on_card = canvases
+                    .hosted(&h.canvas)
+                    .into_iter()
+                    .chain([h.clone()])
+                    .filter(|inner| inner.screen == h.canvas);
+                for inner in on_card {
                     let (Some(canvas), Some(layout)) =
                         (canvases.get(&inner.canvas), inner.layout(&canvases))
                     else {
@@ -160,8 +112,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         }
                         // Titles hang from their centre: project the anchor.
                         let at = match &layout[w.id.index()].placement {
-                            sc_ui::Placement::Anchored { point, .. } => surface
-                                .project(sc_ui::Rect::new(point[0], point[1], 0.0, 0.0), &camera)
+                            Placement::Anchored { point, .. } => surface
+                                .project(Rect::new(point[0], point[1], 0.0, 0.0), &camera)
                                 .map(|r| format!("centre ({:.1}, {:.1})", r.x, r.y)),
                             _ => boxes[w.id.index()].map(|r| {
                                 format!("box [{:.1} {:.1} {:.1}x{:.1}]", r.x, r.y, r.w, r.h)

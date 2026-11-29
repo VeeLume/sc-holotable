@@ -42,6 +42,7 @@ mod container;
 mod crew;
 mod damage;
 mod defense;
+mod display;
 mod distribution;
 mod flight;
 mod geometry;
@@ -66,6 +67,7 @@ pub use damage::{
     ComponentHealths, ComponentHit, Condition, DamageRules, Exposure, HitReport, Shot, Target,
 };
 pub use defense::{Defense, Shield};
+pub use display::{Display, Displays, View};
 pub use distribution::{
     Allocation, Consumer, ItemReadout, Plant, Pool, PowerNetwork, Readout, Signals,
 };

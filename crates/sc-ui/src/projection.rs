@@ -55,7 +55,9 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::{Layout, Rect, Widget};
+use sc_extract::RecordCollection;
+
+use crate::{Canvases, Hosted, Layout, Rect, Widget, WidgetKind};
 
 /// The player's view: a pinhole camera.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -141,6 +143,33 @@ impl Surface {
             x_axis,
             y_axis,
         }
+    }
+
+    /// The surface of a canvas drawn into a card of the root scene `hosted`
+    /// comes from ([`Canvases::hosted`] of a HUD root canvas): the card is
+    /// the nearest card around the canvas widget hosting it. `None` unless
+    /// that canvas widget sits in the root itself, inside a card whose rect
+    /// is solved. The canvases nested in it share its surface: they are on
+    /// its screen ([`crate::Hosted::screen`]).
+    ///
+    /// `scene` places the root scene in the world, as for [`Surface::card`]:
+    /// in a ship, the HUD projector's placement
+    /// (`sc_vehicles::HullGeometry::placements`, the projector named by
+    /// `sc_vehicles::Displays`).
+    pub fn hosted_card(
+        canvases: &Canvases,
+        hosted: &Hosted,
+        scene: &[[f32; 4]; 3],
+    ) -> Option<Self> {
+        let [(root_guid, host)] = hosted.via[..] else {
+            return None;
+        };
+        let root = canvases.get(&root_guid)?;
+        let card = root
+            .ancestors(host)
+            .find(|a| matches!(a.kind, WidgetKind::Card))?;
+        let layout = root.layout(root.size).into_iter().nth(card.id.index())?;
+        Self::card(scene, card, &layout, hosted.layout_size)
     }
 
     /// The canvas hosted by a card of a ship's HUD root scene (see the
