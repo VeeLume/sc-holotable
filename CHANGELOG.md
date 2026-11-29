@@ -13,6 +13,15 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **The pilot's eye from data (`sc-vehicles`)**: `Pilot::read(&assets, Body::Female | Body::Male)` reads a body's skeleton and clips once; `Pilot::eye(&assets, seat_placement, &visuals)` gives the `Eye` of a player seated there: `HeadCam` in the seat's flying idle (routed through the player's Mannequin database by the seat's control template and class tag), placed in the seat's sit frame, with the view direction and the idle's sway. `Eye::at_fov` applies the camera's FOV pull-back read from the executable. Against `r_DisplayInfo` the eye sits 1.9–2.6 cm ahead and within 1 cm in height on the Hyun, Golem and MOTH (5.1 cm ahead, 2.6 cm up on the Constellation Mk5), which widens the mining titles 3–4%. `hud_eye_probe` and `hud_card_probe` use it.
+- **`sc_extract::AnimationDatabase::sub_databases`** (`<SubADB>` routes: tags, file, fragment ids; a routing-only database now parses) and **`ChrParams::wildcards` / `ChrParams::wildcard_clips`** (a skeleton's `name="*"` entry: every `.caf` under its `#filepath`, by file stem).
+
+### Changed (breaking)
+
+- **`sc_items_visuals::Visual::actor_bone` becomes `Visual::seat: Option<Seat>`**: the seat's actor bone, control template and Mannequin class tag. Read `visual.seat.as_ref()?.actor_bone` where `visual.actor_bone` was; code building a `Visual` literal writes `seat: None`.
+
 ## [v0.61.0] - 2026-11-29
 
 ### Added

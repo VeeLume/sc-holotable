@@ -44,6 +44,7 @@ mod damage;
 mod defense;
 mod display;
 mod distribution;
+mod eye;
 mod flight;
 mod geometry;
 mod interior;
@@ -71,6 +72,7 @@ pub use display::{Display, Displays, View};
 pub use distribution::{
     Allocation, Consumer, ItemReadout, Plant, Pool, PowerNetwork, Readout, Signals,
 };
+pub use eye::{Body, Eye, Pilot};
 pub use flight::{Accelerations, Burn, Flight, port_axes};
 pub use geometry::{
     Aabb, GeometryPaths, HullGeometry, PartMesh, Placement, Transform, apply, mul, port_frames,

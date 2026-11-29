@@ -33,6 +33,8 @@
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 
+use std::collections::HashMap;
+
 use crate::object_container::{self, XmlNode};
 use crate::{AssetSource, Error, Result};
 
@@ -40,6 +42,10 @@ use crate::{AssetSource, Error, Result};
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct ChrParams {
     pub clips: Vec<ChrClip>,
+    /// Folders whose every `.caf` is a clip named by its file stem: the
+    /// `name="*"` entries (a character skeleton's `path="*/*.caf"` under its
+    /// `#filepath`). Resolve them with [`ChrParams::wildcard_clips`].
+    pub wildcards: Vec<String>,
 }
 
 /// One `<Animation>` entry naming a clip file.
@@ -80,10 +86,16 @@ impl ChrParams {
             .and_then(|e| e.attr("path"))
             .unwrap_or_default()
             .trim_end_matches(['/', '\\']);
+        let wildcards = entries
+            .iter()
+            .filter(|e| e.attr("name") == Some("*"))
+            .map(|_| folder.to_string())
+            .filter(|f| !f.is_empty())
+            .collect();
         let clips = entries
             .iter()
             .filter_map(|e| Some((e.attr("name")?, e.attr("path")?)))
-            .filter(|(name, _)| !name.starts_with(['$', '#']))
+            .filter(|(name, _)| !name.starts_with(['$', '#', '*']))
             .map(|(name, path)| ChrClip {
                 name: name.to_string(),
                 path: if path.contains(['/', '\\']) || folder.is_empty() {
@@ -93,15 +105,49 @@ impl ChrParams {
                 },
             })
             .collect();
-        Ok(Self { clips })
+        Ok(Self { clips, wildcards })
     }
 
-    /// The clip file `name` plays (case-insensitive).
+    /// The clip file `name` plays (case-insensitive), among the named
+    /// entries; wildcard clips come from [`ChrParams::wildcard_clips`].
     pub fn clip(&self, name: &str) -> Option<&str> {
         self.clips
             .iter()
             .find(|c| c.name.eq_ignore_ascii_case(name))
             .map(|c| c.path.as_str())
+    }
+
+    /// Every loose `.caf` under the [`ChrParams::wildcards`] folders, keyed
+    /// by lower-case file stem (the name a fragment plays it by), at any
+    /// depth: the female skeleton's seat idles sit three folders down
+    /// (`spaceships/cockpit_types/cockpit_dualstick/`). One scan of the
+    /// archive listing; keep the map. A stem found twice keeps its first
+    /// path, in archive order.
+    pub fn wildcard_clips(&self, assets: &AssetSource) -> HashMap<String, String> {
+        let folders: Vec<String> = self
+            .wildcards
+            .iter()
+            .map(|f| format!("{}/", f.to_ascii_lowercase().replace('\\', "/")))
+            .collect();
+        let mut out = HashMap::new();
+        if folders.is_empty() {
+            return out;
+        }
+        for entry in assets.find(|p| p.len() > 4 && p[p.len() - 4..].eq_ignore_ascii_case(".caf")) {
+            let path = entry.name.replace('\\', "/");
+            let lower = path.to_ascii_lowercase();
+            let lower = lower.strip_prefix("data/").unwrap_or(&lower);
+            if !folders.iter().any(|f| lower.starts_with(f.as_str())) {
+                continue;
+            }
+            let stem = lower
+                .rsplit('/')
+                .next()
+                .and_then(|f| f.strip_suffix(".caf"))
+                .unwrap_or_default();
+            out.entry(stem.to_string()).or_insert(path);
+        }
+        out
     }
 }
 
@@ -110,6 +156,26 @@ impl ChrParams {
 pub struct AnimationDatabase {
     /// In file order.
     pub fragments: Vec<Fragment>,
+    /// The databases it routes fragments to (`<SubADB>`), in file order.
+    pub sub_databases: Vec<SubDatabase>,
+}
+
+/// One `<SubADB>`: fragments routed to another database file.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SubDatabase {
+    /// `Tags`, split on `+`; empty for an untagged route.
+    pub tags: Vec<String>,
+    /// The database file (`Animations/Mannequin/ADB/…`).
+    pub file: String,
+    /// The fragment ids routed (`<FragmentID Name=…>`); empty routes all.
+    pub fragment_ids: Vec<String>,
+}
+
+impl SubDatabase {
+    /// Whether this route takes fragment `id`.
+    pub fn routes(&self, id: &str) -> bool {
+        self.fragment_ids.is_empty() || self.fragment_ids.iter().any(|f| f.eq_ignore_ascii_case(id))
+    }
 }
 
 /// One fragment option.
@@ -156,10 +222,10 @@ impl AnimationDatabase {
     /// Parse `.adb` bytes.
     pub fn parse(bytes: &[u8]) -> Result<Self> {
         let root = object_container::decode(bytes)?.ok_or_else(|| bad("no XML document"))?;
-        let list = root
-            .find_all("FragmentList")
-            .next()
-            .ok_or_else(|| bad("no <FragmentList>"))?;
+        let list = root.find_all("FragmentList").next();
+        if list.is_none() && root.find_all("SubADB").next().is_none() {
+            return Err(bad("no <FragmentList> or <SubADB>"));
+        }
         let split = |s: Option<&str>| -> Vec<String> {
             s.unwrap_or_default()
                 .split('+')
@@ -169,7 +235,7 @@ impl AnimationDatabase {
                 .collect()
         };
         let mut fragments = Vec::new();
-        for id in &list.children {
+        for id in list.iter().flat_map(|l| &l.children) {
             for f in id.children_named("Fragment") {
                 fragments.push(Fragment {
                     id: id.tag.clone(),
@@ -194,7 +260,23 @@ impl AnimationDatabase {
                 });
             }
         }
-        Ok(Self { fragments })
+        let sub_databases = root
+            .find_all("SubADB")
+            .filter_map(|sub| {
+                Some(SubDatabase {
+                    tags: split(sub.attr("Tags")),
+                    file: sub.attr("File")?.to_string(),
+                    fragment_ids: sub
+                        .children_named("FragmentID")
+                        .filter_map(|f| f.attr("Name").map(str::to_string))
+                        .collect(),
+                })
+            })
+            .collect();
+        Ok(Self {
+            fragments,
+            sub_databases,
+        })
     }
 
     /// The default option (no `Tags`) of fragment `id` carrying `frag_tag`,
@@ -242,6 +324,37 @@ mod tests {
             ChrParams::path_for("Objects/Seats/kit/x.cga"),
             "Objects/Seats/kit/x.chrparams"
         );
+    }
+
+    #[test]
+    fn chrparams_keeps_wildcard_folders() {
+        let p = ChrParams::parse(
+            br##"<Params><AnimationList>
+                <Animation name="#filepath" path="Animations/Characters/Human/female_v2"/>
+                <Animation name="*" path="*/*.caf"/>
+            </AnimationList></Params>"##,
+        )
+        .unwrap();
+        assert!(p.clips.is_empty());
+        assert_eq!(p.wildcards, ["Animations/Characters/Human/female_v2"]);
+    }
+
+    #[test]
+    fn adb_reads_sub_database_routes() {
+        let db = AnimationDatabase::parse(
+            br##"<AnimDB><FragmentList/><SubADBs>
+                <SubADB Tags="ESPR_Talon_Seat" File="Animations/Mannequin/ADB/Players/Seats/talon.adb">
+                    <FragmentID Name="SeatState"/>
+                </SubADB>
+                <SubADB File="Animations/Mannequin/ADB/Players/Seats/all.adb"/>
+            </SubADBs></AnimDB>"##,
+        )
+        .unwrap();
+        assert_eq!(db.sub_databases.len(), 2);
+        assert_eq!(db.sub_databases[0].tags, ["ESPR_Talon_Seat"]);
+        assert!(db.sub_databases[0].routes("seatstate"));
+        assert!(!db.sub_databases[0].routes("Locomotion"));
+        assert!(db.sub_databases[1].routes("Locomotion"));
     }
 
     #[test]

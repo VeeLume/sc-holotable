@@ -96,7 +96,7 @@ pub use filters::{is_playable_ship, is_playable_weapon};
 pub use font_config::{FontConfig, FontMap};
 pub use graph::ReferenceGraph;
 pub use locale::{LocaleKey, LocaleMap, is_placeholder, strip_locale_metadata};
-pub use mannequin::{AnimationDatabase, ChrClip, ChrParams, Fragment, FragmentClip};
+pub use mannequin::{AnimationDatabase, ChrClip, ChrParams, Fragment, FragmentClip, SubDatabase};
 pub use material::{Material, MaterialLayer, MaterialTexture, SubMaterial};
 pub use mesh::{BoneWeights, Mesh, MeshGeometry, MeshNode, Submesh, zone_hash};
 pub use object_container::{IncludedObject, IncludedObjects, Socpak, XmlNode};

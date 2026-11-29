@@ -113,7 +113,7 @@ pub struct Placement {
     pub bounds: Option<Aabb>,
     /// For a seat, where a seated character attaches, in the ship frame:
     /// the node `SCItemSeatParams.actorAttachment.boneName` names
-    /// ([`Visual::actor_bone`](sc_items_visuals::Visual::actor_bone)), in
+    /// ([`Seat::actor_bone`](sc_items_visuals::Seat::actor_bone)), in
     /// the seat's seated pose. Its +y is the way the character faces and
     /// the pilot's view looks with free look centred (the GAMA Hyun's,
     /// 0.96° nose-down, puts its mining titles 4–6 px from where the
@@ -364,7 +364,7 @@ fn place(
         let sit = ctx
             .visuals
             .get(&item)
-            .and_then(|v| v.actor_bone.as_deref())
+            .and_then(|v| v.seat.as_ref()?.actor_bone.as_deref())
             .and_then(|bone| {
                 let node = mesh
                     .as_ref()

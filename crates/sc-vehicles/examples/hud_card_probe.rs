@@ -27,8 +27,14 @@
 //! level view would put the Hyun's titles 20–25 px lower. The card's own
 //! 0.9 m width would put the Golem titles 510 px apart.
 //!
+//! Without an eye on the command line the eye is the data's
+//! ([`Pilot::eye`], female body, at the FOV): it sits 2–3 cm ahead of
+//! `r_DisplayInfo`'s, so the titles come out 2.6–4.3% wider apart (Golem
+//! FOV 60: 592 px against 571; Hyun 63: 437 against 425) and up to 12 px
+//! off at the card's edges.
+//!
 //! ```bash
-//! cargo run -p sc-vehicles --release --example hud_card_probe [-- SHIP FOV EYE_X EYE_Y EYE_Z]
+//! cargo run -p sc-vehicles --release --example hud_card_probe [-- SHIP FOV [EYE_X EYE_Y EYE_Z]]
 //! ```
 
 use std::collections::HashMap;
@@ -37,17 +43,14 @@ use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore, Guid, RecordColl
 use sc_items::Items;
 use sc_items_visuals::Visuals;
 use sc_ui::{Camera, Canvases, Placement, Rect, Surface, TextSource};
-use sc_vehicles::{Displays, GeometryPaths, HullGeometry, PortContainers, Vehicles};
+use sc_vehicles::{Body, Displays, GeometryPaths, HullGeometry, Pilot, PortContainers, Vehicles};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args().skip(1);
     let ship_name = args.next().unwrap_or_else(|| "DRAK_Golem".into());
     let fov: f32 = args.next().map_or(Ok(60.0), |a| a.parse())?;
-    let eye: Vec<f32> = args.map(|a| a.parse()).collect::<Result<_, _>>()?;
-    let eye: [f32; 3] = match eye[..] {
-        [x, y, z] => [x, y, z],
-        _ => [0.0, 6.61, 0.30], // the Golem's r_DisplayInfo eye at FOV 60
-    };
+    // An eye given on the command line (r_DisplayInfo) replaces the data's.
+    let measured_eye: Vec<f32> = args.map(|a| a.parse()).collect::<Result<_, _>>()?;
 
     let install = sc_discovery::discover_primary()?;
     let assets = AssetSource::from_install(&install)?;
@@ -80,6 +83,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .find(|p| p.sit.is_some() && p.path.to_ascii_lowercase().contains("seat_pilot"))
         .ok_or("no pilot seat")?;
     let sit = seat.sit.ok_or("no sit frame")?;
+    let eye = match measured_eye[..] {
+        [x, y, z] => [x, y, z],
+        _ => {
+            let pilot = Pilot::read(&assets, Body::Female).ok_or("no pilot skeleton")?;
+            pilot
+                .eye(&assets, seat, &visuals)
+                .ok_or("no eye for the pilot seat")?
+                .at_fov(fov)
+        }
+    };
     let camera = Camera::along(&sit, eye, fov, [2560.0, 1440.0]);
     println!(
         "{}: forward [{:.4} {:.4} {:.4}]",

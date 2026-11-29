@@ -33,8 +33,9 @@
 //!   scale, and the card `scale` factor, are not tested.
 //!
 //! In a ship the view looks along the pilot seat's sit frame with free
-//! look centred ([`Camera::along`]); the eye's place is measured for now
-//! (`r_DisplayInfo`).
+//! look centred ([`Camera::along`]). The eye comes from data
+//! (`sc_vehicles::Pilot::eye`, 2–3 cm ahead of the game's, which widens a
+//! 0.7 m card by 3–4%) or from the game's `r_DisplayInfo`.
 //!
 //! Screen pixels have their origin at the top-left corner, y down, like
 //! canvas pixels.

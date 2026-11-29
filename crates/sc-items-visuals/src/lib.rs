@@ -90,10 +90,24 @@ pub struct Visual {
     /// [`sc_extract::AnimationDatabase::ROOT`]
     /// ([`AnimationDatabase::record_path`](sc_extract::AnimationDatabase::record_path)).
     pub animation_database: Option<String>,
-    /// `SCItemSeatParams.actorAttachment.boneName`: the node of the item's
-    /// geometry a seated character attaches to (`pos_sit_pilot`); `None`
-    /// for items that are not seats.
+    /// What a seat tells the character sitting in it; `None` for items
+    /// that are not seats.
+    pub seat: Option<Seat>,
+}
+
+/// A seat's `SCItemSeatParams`, with the Mannequin tag its item carries.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct Seat {
+    /// `actorAttachment.boneName`: the node of the seat's geometry a seated
+    /// character attaches to (`pos_sit_pilot`).
     pub actor_bone: Option<String>,
+    /// `controlTemplate`: the fragment tag the character's `SeatState`
+    /// options are chosen by (`ctrl_DualStick_pedals`).
+    pub control_template: String,
+    /// `SAttachableComponentParams.AttachDef.mannequinTags.mannequinClassTag`:
+    /// the tag that routes the character's seat fragments to a seat's own
+    /// Mannequin database (`ESPR_Talon_Seat`); empty when it has none.
+    pub class_tag: String,
 }
 
 /// An `SGeometryNodeParams`.
@@ -345,7 +359,8 @@ fn visual(
     let mut geometry_tags = String::new();
     let mut grid = None;
     let mut animation_database = None;
-    let mut actor_bone = None;
+    let mut seat: Option<Seat> = None;
+    let mut class_tag = String::new();
     for c in &ecd.components {
         match c {
             DataForgeComponentParamsPtr::SGeometryResourceParams(h) => {
@@ -367,21 +382,32 @@ fn visual(
                 }
             }
             DataForgeComponentParamsPtr::SAttachableComponentParams(h) => {
-                grid = h
+                let def = h
                     .get(pools)
                     .and_then(|a| a.attach_def)
-                    .and_then(|d| d.get(pools))
+                    .and_then(|d| d.get(pools));
+                class_tag = def
+                    .and_then(|d| d.mannequin_tags)
+                    .and_then(|t| t.get(pools))
+                    .map(|t| t.mannequin_class_tag.clone())
+                    .unwrap_or_default();
+                grid = def
                     .and_then(|d| d.inventory_occupancy_fixed_grid_dimensions_uiv4)
                     .and_then(|v| v.get(pools))
                     .filter(|v| v.x >= 1.0 && v.y >= 1.0)
                     .map(|v| [v.x as u32, v.y as u32]);
             }
             DataForgeComponentParamsPtr::SCItemSeatParams(h) => {
-                actor_bone = h
-                    .get(pools)
-                    .and_then(|s| s.actor_attachment)
-                    .and_then(|a| a.get(pools))
-                    .and_then(|a| non_empty(&a.bone_name));
+                if let Some(params) = h.get(pools) {
+                    seat = Some(Seat {
+                        actor_bone: params
+                            .actor_attachment
+                            .and_then(|a| a.get(pools))
+                            .and_then(|a| non_empty(&a.bone_name)),
+                        control_template: params.control_template.clone(),
+                        class_tag: String::new(),
+                    });
+                }
             }
             DataForgeComponentParamsPtr::SAnimationControllerParams(h) => {
                 animation_database = animation_database
@@ -389,6 +415,9 @@ fn visual(
             }
             _ => {}
         }
+    }
+    if let Some(seat) = &mut seat {
+        seat.class_tag = class_tag;
     }
     let params = geometry_params?;
     Some(Visual {
@@ -400,7 +429,7 @@ fn visual(
         default_loadout,
         grid,
         animation_database,
-        actor_bone,
+        seat,
     })
 }
 
@@ -612,7 +641,7 @@ mod tests {
             default_loadout: Vec::new(),
             grid: None,
             animation_database: None,
-            actor_bone: None,
+            seat: None,
         }
     }
 
