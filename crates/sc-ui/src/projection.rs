@@ -7,8 +7,14 @@
 //!
 //! - **Flight HUD** ([`Surface::stage`]): the player lens's AR stage
 //!   (`H_HUD_Vehicle_Ports`, `base_AR Container/base_Transform`) lies
-//!   `cardStageRadius` (1 m) in front of the camera and moves with it. With
-//!   every scale applied its layout is in metres, so one unit at the stage
+//!   `cardStageRadius` (1 m) from the eye. It follows the eye's position
+//!   but faces along the ship: with free look it stays on the ship's axis
+//!   while the view turns. Head turned 44° in the Golem (FOV 63, eye 3 cm
+//!   off): CPLD, SCM GUN, speed and H-FUEL land 8–14 px from that model, 60
+//!   px from a stage fixed in the ship and ~950 px from one locked to the
+//!   view (`r_DisplayInfo`'s camera angles round to 1°, 20 px). The visor's
+//!   own text (GIMBAL, GROUP, chat) is another layer, fixed on screen. With
+//!   every scale applied the stage's layout is in metres, so one unit
 //!   subtends `tan θ = units / radius` (`hud_ar_stage_probe`). Measured
 //!   (LIVE 4.10, four ships, 2560 × 1440): sizes and spacing inside a block
 //!   to ±1 px (R-ALT to VSI 21.4 px at FOV 60, 13.8 px at 84; measured
@@ -84,7 +90,9 @@ pub struct Camera {
 
 impl Camera {
     /// A camera at the origin looking along +y with +z up (x right): the
-    /// frame for camera-locked surfaces such as [`Surface::stage`].
+    /// view with free look centred, in a frame whose +y is the ship's
+    /// forward. Build [`Surface::stage`] from it; with the head turned,
+    /// project the stage's boxes with the turned camera at the same eye.
     pub fn forward_view(vertical_fov: f32, viewport: [f32; 2]) -> Self {
         Self {
             position: [0.0; 3],
@@ -151,9 +159,13 @@ pub struct Surface {
 }
 
 impl Surface {
-    /// The player lens's AR stage, `radius` metres in front of `camera`
-    /// (the projectors' `cardStageRadius`, 1 m), centred on the view axis.
-    /// `stage` is the stage widget's solved rect
+    /// The player lens's AR stage, `radius` metres along `camera`'s view
+    /// (the projectors' `cardStageRadius`, 1 m), centred on that axis.
+    /// Pass the view with free look centred ([`Camera::along`] the pilot
+    /// seat's sit frame, or [`Camera::forward_view`]): the stage follows
+    /// the eye's position but not the head's turn, so for a turned head
+    /// keep this surface and project it with the turned camera at the same
+    /// eye. `stage` is the stage widget's solved rect
     /// (`base_AR Container/base_Transform` in `H_HUD_Vehicle_Ports`); a
     /// layout unit is a metre.
     pub fn stage(camera: &Camera, stage: Rect, radius: f32) -> Self {

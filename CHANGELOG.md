@@ -13,6 +13,10 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`sc_ui::Surface::stage` docs: the flight HUD stage faces along the ship, not the view.** It sits 1 m from the eye and follows the eye's position, but free look turns the view, not the stage. Build the stage with free look centred (`Camera::along` the pilot seat's sit frame, or `Camera::forward_view`) and, for a turned head, project its boxes with the turned camera at the same eye. Measured with the head turned 44° in the Golem: 8–14 px from this model, ~950 px from a view-locked stage. No code changed; the docs called the stage camera-locked.
+
 ## [v0.62.0] - 2026-11-29
 
 ### Added

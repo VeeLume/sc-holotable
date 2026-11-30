@@ -8,7 +8,8 @@
 //! Their `base_AR Container/base_Transform` is 200 units wide, its height
 //! 0.77 of its own width, at scale 0.0065: a 1.3 × 1.0 m stage, laid out in
 //! metres once the scale is applied. The stage sits 1 m from the eye (the
-//! projectors' `cardStageRadius`).
+//! projectors' `cardStageRadius`), facing along the ship: free look turns
+//! the view, not the stage. This probe projects it with free look centred.
 //!
 //! LIVE 4.10, screenshots 2026-11-29 at 2560×1440 (`r_DisplayInfo`, FOV
 //! 60 / 63 / 84) in the GAMA Hyun, DRAK Golem, ARGO MOTH and RSI
