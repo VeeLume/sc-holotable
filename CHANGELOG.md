@@ -13,6 +13,14 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **Style colours (`sc-ui`)**: `Styles` (every `BuildingBlocks_Style` record, by GUID, with `StylesBuilder`) of `Style`, whose `color(ColorRole)` / `colors()` give the style's palette as `Rgba` (`hex()` → `#FF9E39`). `ColorRole` is `BB_ColorStyle` in the order a style lists its 17 colours (Base, Positive, … ContactParty, … MissionObjectives); shared colour records (`c_default_contact_party`, …) are followed. A ship's MFD and HUD colours are its manufacturer's brand style: `styles.get(manufacturer.ui_style.as_ref()?)`. Drake's `S_DRAK_HUD` reproduced to the digit by the `manufacturer_colors` probe; the role order is read from the data, not yet checked against a screenshot. In the umbrella prelude.
+
+### Changed (breaking)
+
+- **`sc_manufacturers::Manufacturers::by_code` returns `&[Guid]`, every record with that code.** Codes are shared (`MIS`: MISC, MISC_ENV, MRAI, MRAI_2025; `RSI`: RSI, RSI_2025; `GAM`: GAMA, GAMA_2026), so the old `Option<&Manufacturer>` returned an arbitrary one; an empty code now matches nothing. Write `m.by_code(code).iter().filter_map(|g| m.get(g))` where `m.by_code(code)` was. To find one ship's manufacturer, follow its `Vehicle::manufacturer` GUID instead. `HOLOTABLE_COOK_VERSION` is 11: v10 snapshots no longer load.
+
 ## [v0.62.1] - 2026-11-30
 
 ### Fixed

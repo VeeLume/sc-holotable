@@ -5,6 +5,16 @@
 //! and code-keyed lookup. Moved out of `sc-extract` (it's domain data, not
 //! a generic DCB primitive); build it explicitly via [`Manufacturers::build`].
 //!
+//! # Codes are not unique
+//!
+//! `Code` is a label, not a key: on LIVE 4.10 `MIS` is shared by MISC,
+//! MISC_ENV, MRAI and MRAI_2025, `RSI` by RSI and RSI_2025, `GAM` by GAMA
+//! and GAMA_2026, and XIAN has no code at all. It also differs from the
+//! prefix of a ship's class name (`MRAI_Pulse` is made by `MIS`).
+//! [`Manufacturers::by_code`] therefore returns every match; to find the
+//! manufacturer of one item or ship, follow its typed manufacturer
+//! reference with [`RecordCollection::get`] instead.
+//!
 //! # Walk
 //!
 //! Typed pool surface (`scitemmanufacturer` feature): reads the typed
@@ -59,7 +69,7 @@ pub struct Manufacturer {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Manufacturers {
     by_guid: HashMap<Guid, Manufacturer>,
-    by_code: HashMap<String, Guid>,
+    by_code: HashMap<String, Vec<Guid>>,
 }
 
 impl Manufacturers {
@@ -84,20 +94,40 @@ impl Manufacturers {
 
     /// Insert or replace a manufacturer. Maintains both indices.
     pub fn insert(&mut self, manufacturer: Manufacturer) {
-        if let Some(existing) = self.by_guid.get(&manufacturer.guid)
-            && existing.code != manufacturer.code
+        let guid = manufacturer.guid;
+        if let Some(existing) = self.by_guid.get(&guid)
+            && let Some(guids) = self.by_code.get_mut(&existing.code)
         {
-            self.by_code.remove(&existing.code);
+            guids.retain(|g| *g != guid);
+            if guids.is_empty() {
+                self.by_code.remove(&existing.code);
+            }
         }
-        self.by_code
-            .insert(manufacturer.code.clone(), manufacturer.guid);
-        self.by_guid.insert(manufacturer.guid, manufacturer);
+        if !manufacturer.code.is_empty() {
+            let guids = self.by_code.entry(manufacturer.code.clone()).or_default();
+            guids.push(guid);
+            guids.sort_by_key(|g| g.to_string());
+        }
+        self.by_guid.insert(guid, manufacturer);
     }
 
-    /// Look up a manufacturer by its short code (case-sensitive).
-    pub fn by_code(&self, code: &str) -> Option<&Manufacturer> {
-        let guid = self.by_code.get(code)?;
-        self.by_guid.get(guid)
+    /// Every manufacturer whose short code is `code` (case-sensitive),
+    /// ordered by GUID. Codes are shared (see the crate docs), so expect
+    /// more than one; an empty code matches nothing.
+    ///
+    /// ```no_run
+    /// use sc_manufacturers::{Manufacturers, RecordCollection};
+    ///
+    /// # fn demo(store: &sc_extract::RecordStore) {
+    /// let manufacturers = Manufacturers::build(store);
+    /// for guid in manufacturers.by_code("RSI") {
+    ///     let m = manufacturers.get(guid).expect("indexed");
+    ///     println!("{} {:?}", m.code, m.ui_style);
+    /// }
+    /// # }
+    /// ```
+    pub fn by_code(&self, code: &str) -> &[Guid] {
+        self.by_code.get(code).map_or(&[], Vec::as_slice)
     }
 }
 
@@ -201,19 +231,40 @@ mod tests {
         reg.insert(make(g(1), "GATS"));
         reg.insert(make(g(2), "AEGS"));
         assert_eq!(reg.get(&g(1)).map(|m| m.code.as_str()), Some("GATS"));
-        assert_eq!(reg.by_code("AEGS").map(|m| m.guid), Some(g(2)));
-        assert!(reg.by_code("MISSING").is_none());
+        assert_eq!(reg.by_code("AEGS"), &[g(2)]);
+        assert!(reg.by_code("MISSING").is_empty());
         assert_eq!(reg.values().count(), 2);
+    }
+
+    #[test]
+    fn shared_code_returns_every_match() {
+        let mut reg = Manufacturers::new();
+        reg.insert(make(g(2), "RSI"));
+        reg.insert(make(g(1), "RSI"));
+        reg.insert(make(g(3), "MIS"));
+        assert_eq!(reg.by_code("RSI"), &[g(1), g(2)]);
+        assert_eq!(reg.by_code("MIS"), &[g(3)]);
+    }
+
+    #[test]
+    fn empty_code_is_not_indexed() {
+        let mut reg = Manufacturers::new();
+        reg.insert(make(g(1), ""));
+        assert!(reg.by_code("").is_empty());
+        assert_eq!(reg.len(), 1);
     }
 
     #[test]
     fn insert_replaces_and_updates_code_index() {
         let mut reg = Manufacturers::new();
         reg.insert(make(g(1), "OldCode"));
+        reg.insert(make(g(2), "OldCode"));
         reg.insert(make(g(1), "NewCode"));
-        assert_eq!(reg.len(), 1);
-        assert!(reg.by_code("OldCode").is_none());
-        assert!(reg.by_code("NewCode").is_some());
+        assert_eq!(reg.len(), 2);
+        assert_eq!(reg.by_code("OldCode"), &[g(2)]);
+        assert_eq!(reg.by_code("NewCode"), &[g(1)]);
+        reg.insert(make(g(1), "NewCode"));
+        assert_eq!(reg.by_code("NewCode"), &[g(1)]);
     }
 
     #[test]
@@ -222,6 +273,6 @@ mod tests {
         reg.insert(make(g(1), "GATS"));
         let json = serde_json::to_string(&reg).unwrap();
         let decoded: Manufacturers = serde_json::from_str(&json).unwrap();
-        assert_eq!(decoded.by_code("GATS").map(|m| m.guid), Some(g(1)));
+        assert_eq!(decoded.by_code("GATS"), &[g(1)]);
     }
 }

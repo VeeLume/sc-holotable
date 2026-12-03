@@ -81,7 +81,9 @@ pub fn build_foundations(datacore: &Datacore) -> Foundations {
 /// v9 (2026-11-16): added optional `jurisdictions: Jurisdictions` field.
 /// v10 (2026-11-17): `Resource::groups` and `Item::resource_container` (a v9
 /// snapshot would load with them empty).
-pub const HOLOTABLE_COOK_VERSION: u32 = 10;
+/// v11 (2026-12-03): `Manufacturers` indexes every record per code (a v10
+/// snapshot holds one GUID per code and would not load).
+pub const HOLOTABLE_COOK_VERSION: u32 = 11;
 
 /// A batteries-included bundle of cooked indices, serializable for fast load.
 ///

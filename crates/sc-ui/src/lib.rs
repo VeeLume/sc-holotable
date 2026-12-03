@@ -16,6 +16,8 @@
 //!   the folded binding ([`TextExpr`]) with its number format.
 //! - [`FontStyles`]: the font style records; resolve their alias to a face
 //!   with [`sc_extract::FontConfig`].
+//! - [`Styles`]: each style record's colours by [`ColorRole`]; a ship's
+//!   MFD colours are its manufacturer's brand style.
 //! - [`Canvases::hosted`]: the canvases a screen nests through canvas
 //!   widgets, each with the rect it is laid out in.
 //! - [`Surface`] and [`Camera`]: where a laid-out canvas lands on the
@@ -81,6 +83,7 @@
 //! # }
 //! ```
 
+mod color;
 mod font;
 mod layout;
 mod model;
@@ -96,6 +99,7 @@ use sc_extract::{DataPools, Guid, RecordStore};
 use serde::{Deserialize, Serialize};
 use tracing::debug;
 
+pub use color::{ColorRole, Rgba, Style, Styles, StylesBuilder};
 pub use font::{FontStyle, FontStyles, FontStylesBuilder};
 pub use model::{
     CanvasSizing, Dim, Edges, Flex, FlexAlign, FlexDirection, FlexWrap, Frame, Layout, Placement,

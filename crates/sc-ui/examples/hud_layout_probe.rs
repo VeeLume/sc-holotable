@@ -47,7 +47,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Building Blocks style (Drake for the Golem).
     let text_fields = TextFields::build(datacore.records());
     let manufacturers = Manufacturers::build(datacore.records());
-    let brand = manufacturers.by_code("DRAK").and_then(|m| m.ui_style);
+    let brand = manufacturers
+        .by_code("DRAK")
+        .iter()
+        .find_map(|g| manufacturers.get(g)?.ui_style);
     println!(
         "text field presets: {} brands; Drake's brand {:?} = {}",
         text_fields.brands().count(),

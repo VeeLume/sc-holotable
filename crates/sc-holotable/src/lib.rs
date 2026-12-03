@@ -336,7 +336,9 @@ pub mod prelude {
     };
     // `Placement` stays in `ui`: the prelude's is sc-locations'.
     #[cfg(feature = "ui")]
-    pub use sc_ui::{Canvas, Canvases, FontStyle, FontStyles, Widget};
+    pub use sc_ui::{
+        Canvas, Canvases, ColorRole, FontStyle, FontStyles, Rgba, Style, Styles, Widget,
+    };
     #[cfg(feature = "vehicles")]
     pub use sc_vehicles::{
         Defense, Flight, ItemportModifiers, Loadout, NetworkParams, PortContainers, PowerNetwork,
