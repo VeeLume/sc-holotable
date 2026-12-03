@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.63.0] - 2026-12-03
+
 ### Added
 
 - **Style colours (`sc-ui`)**: `Styles` (every `BuildingBlocks_Style` record, by GUID, with `StylesBuilder`) of `Style`, whose `color(ColorRole)` / `colors()` give the style's palette as `Rgba` (`hex()` → `#FF9E39`). `ColorRole` is `BB_ColorStyle` in the order a style lists its 17 colours (Base, Positive, … ContactParty, … MissionObjectives); shared colour records (`c_default_contact_party`, …) are followed. A ship's MFD and HUD colours are its manufacturer's brand style: `styles.get(manufacturer.ui_style.as_ref()?)`. Drake's `S_DRAK_HUD` reproduced to the digit by the `manufacturer_colors` probe; the role order is read from the data, not yet checked against a screenshot. In the umbrella prelude.
