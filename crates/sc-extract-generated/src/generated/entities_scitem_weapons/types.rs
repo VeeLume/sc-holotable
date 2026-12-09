@@ -85,56 +85,6 @@ impl<'a> Extract<'a> for SSensorMineProximityTrigger {
     }
 }
 
-/// DCB type: `SGalactapediaUnlockableComponentParams`
-/// Inherits from: `DataForgeComponentParams`
-pub struct SGalactapediaUnlockableComponentParams {
-    /// `unlockedByScan` (Boolean)
-    pub unlocked_by_scan: bool,
-    /// `unlockedByInteraction` (Boolean)
-    pub unlocked_by_interaction: bool,
-    /// `unlockedByPickingUp` (Boolean)
-    pub unlocked_by_picking_up: bool,
-    /// `entriesToUnlock` (Reference (array))
-    pub entries_to_unlock: Vec<CigGuid>,
-}
-
-impl Pooled for SGalactapediaUnlockableComponentParams {
-    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
-        &pools
-            .entities_scitem_weapons
-            .sgalactapedia_unlockable_component_params
-    }
-    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
-        &mut pools
-            .entities_scitem_weapons
-            .sgalactapedia_unlockable_component_params
-    }
-}
-
-impl<'a> Extract<'a> for SGalactapediaUnlockableComponentParams {
-    const TYPE_NAME: &'static str = "SGalactapediaUnlockableComponentParams";
-    fn extract(inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
-        Self {
-            unlocked_by_scan: inst.get_bool("unlockedByScan").unwrap_or_default(),
-            unlocked_by_interaction: inst.get_bool("unlockedByInteraction").unwrap_or_default(),
-            unlocked_by_picking_up: inst.get_bool("unlockedByPickingUp").unwrap_or_default(),
-            entries_to_unlock: inst
-                .get_array("entriesToUnlock")
-                .map(|arr| {
-                    arr.filter_map(|v| {
-                        if let Value::Reference(Some(r)) = v {
-                            Some(r.guid)
-                        } else {
-                            None
-                        }
-                    })
-                    .collect()
-                })
-                .unwrap_or_default(),
-        }
-    }
-}
-
 /// DCB type: `SChangeHoloEntityStateModifier`
 /// Inherits from: `SStateModifier`
 pub struct SChangeHoloEntityStateModifier {

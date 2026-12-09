@@ -21,7 +21,7 @@ use super::super::*;
 /// DCB type: `SOffsetPositionParams`
 /// Inherits from: `SHazardAreaPositionParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct SOffsetPositionParams {
     /// `offset` (Class)
     pub offset: Option<Handle<Vec3>>,
@@ -98,7 +98,7 @@ impl<'a> Extract<'a> for SpawnerPrerequisite_OR {
 /// DCB type: `SEntityItemportContext`
 /// Inherits from: `SEntityContextBase`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct SEntityItemportContext {
     /// `itemPorts` (WeakPointer (array))
     pub item_ports: Vec<Handle<SItemPortDef>>,
@@ -367,7 +367,7 @@ impl<'a> Extract<'a> for DeliveryLockerComponentParams {
 /// DCB type: `MissionBoardType_Career`
 /// Inherits from: `MissionBoardType_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct MissionBoardType_Career {
     /// `guildFactionReputation` (Reference)
     pub guild_faction_reputation: Option<CigGuid>,
@@ -416,7 +416,7 @@ impl<'a> Extract<'a> for MissionBoardType_Career {
 /// DCB type: `MissionBoardType_Notice`
 /// Inherits from: `MissionBoardType_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct MissionBoardType_Notice {}
 
 impl Pooled for MissionBoardType_Notice {
@@ -442,7 +442,7 @@ impl<'a> Extract<'a> for MissionBoardType_Notice {
 /// DCB type: `EntityComponentMissionBoardUIProvider`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct EntityComponentMissionBoardUIProvider {
     /// `boardType` (StrongPointer)
     pub board_type: Option<MissionBoardType_BasePtr>,

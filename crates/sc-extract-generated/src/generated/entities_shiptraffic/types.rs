@@ -21,7 +21,7 @@ use super::super::*;
 /// DCB type: `ShipTrafficComponentParams`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct ShipTrafficComponentParams {
     /// `Geometry` (Class)
     pub geometry: Option<Handle<GlobalResourceCGF>>,
@@ -29,6 +29,8 @@ pub struct ShipTrafficComponentParams {
     pub material: Option<Handle<GlobalResourceMaterial>>,
     /// `Contrail` (Class)
     pub contrail: Option<Handle<GlobalResourceParticle>>,
+    /// `VehicleSound` (Class)
+    pub vehicle_sound: Option<Handle<GlobalResourceAudio>>,
     /// `Weight` (Single)
     pub weight: f32,
     /// `Geometry2` (Class)
@@ -37,6 +39,8 @@ pub struct ShipTrafficComponentParams {
     pub material2: Option<Handle<GlobalResourceMaterial>>,
     /// `Contrail2` (Class)
     pub contrail2: Option<Handle<GlobalResourceParticle>>,
+    /// `VehicleSound2` (Class)
+    pub vehicle_sound2: Option<Handle<GlobalResourceAudio>>,
     /// `Weight2` (Single)
     pub weight2: f32,
     /// `Geometry3` (Class)
@@ -45,6 +49,8 @@ pub struct ShipTrafficComponentParams {
     pub material3: Option<Handle<GlobalResourceMaterial>>,
     /// `Contrail3` (Class)
     pub contrail3: Option<Handle<GlobalResourceParticle>>,
+    /// `VehicleSound3` (Class)
+    pub vehicle_sound3: Option<Handle<GlobalResourceAudio>>,
     /// `Weight3` (Single)
     pub weight3: f32,
     /// `Seed` (Int32)
@@ -55,6 +61,8 @@ pub struct ShipTrafficComponentParams {
     pub max_update_distance: f32,
     /// `ShipCount` (Int32)
     pub ship_count: i32,
+    /// `StartRing` (Int32)
+    pub start_ring: i32,
     /// `MaxLiveInstances` (Int32)
     pub max_live_instances: i32,
     /// `AltitudeMin` (Single)
@@ -67,6 +75,10 @@ pub struct ShipTrafficComponentParams {
     pub speed_max: f32,
     /// `KeepOutRadius` (Single)
     pub keep_out_radius: f32,
+    /// `FadeStrength` (Single)
+    pub fade_strength: f32,
+    /// `TravelOffWorldChance` (Single)
+    pub travel_off_world_chance: f32,
     /// `TargetFPS` (Single)
     pub target_fps: f32,
     /// `CastShadows` (Boolean)
@@ -113,6 +125,15 @@ impl<'a> Extract<'a> for ShipTrafficComponentParams {
                 }
                 _ => None,
             },
+            vehicle_sound: match inst.get("VehicleSound") {
+                Some(Value::Class { struct_index, data }) => {
+                    Some(b.alloc_nested::<GlobalResourceAudio>(
+                        Instance::from_inline_data(b.db, struct_index, data),
+                        false,
+                    ))
+                }
+                _ => None,
+            },
             weight: inst.get_f32("Weight").unwrap_or_default(),
             geometry2: match inst.get("Geometry2") {
                 Some(Value::Class { struct_index, data }) => {
@@ -135,6 +156,15 @@ impl<'a> Extract<'a> for ShipTrafficComponentParams {
             contrail2: match inst.get("Contrail2") {
                 Some(Value::Class { struct_index, data }) => {
                     Some(b.alloc_nested::<GlobalResourceParticle>(
+                        Instance::from_inline_data(b.db, struct_index, data),
+                        false,
+                    ))
+                }
+                _ => None,
+            },
+            vehicle_sound2: match inst.get("VehicleSound2") {
+                Some(Value::Class { struct_index, data }) => {
+                    Some(b.alloc_nested::<GlobalResourceAudio>(
                         Instance::from_inline_data(b.db, struct_index, data),
                         false,
                     ))
@@ -169,17 +199,29 @@ impl<'a> Extract<'a> for ShipTrafficComponentParams {
                 }
                 _ => None,
             },
+            vehicle_sound3: match inst.get("VehicleSound3") {
+                Some(Value::Class { struct_index, data }) => {
+                    Some(b.alloc_nested::<GlobalResourceAudio>(
+                        Instance::from_inline_data(b.db, struct_index, data),
+                        false,
+                    ))
+                }
+                _ => None,
+            },
             weight3: inst.get_f32("Weight3").unwrap_or_default(),
             seed: inst.get_i32("Seed").unwrap_or_default(),
             traffic_radius: inst.get_f32("TrafficRadius").unwrap_or_default(),
             max_update_distance: inst.get_f32("MaxUpdateDistance").unwrap_or_default(),
             ship_count: inst.get_i32("ShipCount").unwrap_or_default(),
+            start_ring: inst.get_i32("StartRing").unwrap_or_default(),
             max_live_instances: inst.get_i32("MaxLiveInstances").unwrap_or_default(),
             altitude_min: inst.get_f32("AltitudeMin").unwrap_or_default(),
             altitude_max: inst.get_f32("AltitudeMax").unwrap_or_default(),
             speed_min: inst.get_f32("SpeedMin").unwrap_or_default(),
             speed_max: inst.get_f32("SpeedMax").unwrap_or_default(),
             keep_out_radius: inst.get_f32("KeepOutRadius").unwrap_or_default(),
+            fade_strength: inst.get_f32("FadeStrength").unwrap_or_default(),
+            travel_off_world_chance: inst.get_f32("TravelOffWorldChance").unwrap_or_default(),
             target_fps: inst.get_f32("TargetFPS").unwrap_or_default(),
             cast_shadows: inst.get_bool("CastShadows").unwrap_or_default(),
         }

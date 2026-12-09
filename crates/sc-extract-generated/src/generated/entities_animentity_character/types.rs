@@ -22,9 +22,9 @@ use super::super::*;
 /// Inherits from: `SItemPortLoadoutBaseParams`
 pub struct SItemPortActorRecordParams {
     /// `WearRange` (StrongPointer)
-    pub wear_range: Option<Handle<Range>>,
+    pub wear_range: Option<RangePtr>,
     /// `DirtRange` (StrongPointer)
-    pub dirt_range: Option<Handle<Range>>,
+    pub dirt_range: Option<RangePtr>,
     /// `SkipInventoryItemsOnMissionEntities` (Boolean)
     pub skip_inventory_items_on_mission_entities: bool,
     /// `InventoryItems` (Class (array))
@@ -53,15 +53,15 @@ impl<'a> Extract<'a> for SItemPortActorRecordParams {
     fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
         Self {
             wear_range: match inst.get("WearRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             dirt_range: match inst.get("DirtRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             skip_inventory_items_on_mission_entities: inst

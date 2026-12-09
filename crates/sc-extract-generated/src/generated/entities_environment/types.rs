@@ -1129,10 +1129,63 @@ impl<'a> Extract<'a> for SolarSystemComponentParams {
     }
 }
 
+/// DCB type: `SEntityComponentBlendedRectangleSmoothingTerrainModifierParams`
+/// Inherits from: `DataForgeComponentParams`
+///
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+pub struct SEntityComponentBlendedRectangleSmoothingTerrainModifierParams {
+    /// `lengthX` (Single)
+    pub length_x: f32,
+    /// `lengthY` (Single)
+    pub length_y: f32,
+    /// `cornerRadius` (Single)
+    pub corner_radius: f32,
+    /// `falloffWidth` (Single)
+    pub falloff_width: f32,
+    /// `threshold` (Single)
+    pub threshold: f32,
+    /// `noiseAmount` (Single)
+    pub noise_amount: f32,
+    /// `noiseFrequency` (Single)
+    pub noise_frequency: f32,
+    /// `seed` (Int32)
+    pub seed: i32,
+}
+
+impl Pooled for SEntityComponentBlendedRectangleSmoothingTerrainModifierParams {
+    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
+        &pools
+            .entities_environment
+            .sentity_component_blended_rectangle_smoothing_terrain_modifier_params
+    }
+    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
+        &mut pools
+            .entities_environment
+            .sentity_component_blended_rectangle_smoothing_terrain_modifier_params
+    }
+}
+
+impl<'a> Extract<'a> for SEntityComponentBlendedRectangleSmoothingTerrainModifierParams {
+    const TYPE_NAME: &'static str =
+        "SEntityComponentBlendedRectangleSmoothingTerrainModifierParams";
+    fn extract(inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
+        Self {
+            length_x: inst.get_f32("lengthX").unwrap_or_default(),
+            length_y: inst.get_f32("lengthY").unwrap_or_default(),
+            corner_radius: inst.get_f32("cornerRadius").unwrap_or_default(),
+            falloff_width: inst.get_f32("falloffWidth").unwrap_or_default(),
+            threshold: inst.get_f32("threshold").unwrap_or_default(),
+            noise_amount: inst.get_f32("noiseAmount").unwrap_or_default(),
+            noise_frequency: inst.get_f32("noiseFrequency").unwrap_or_default(),
+            seed: inst.get_i32("seed").unwrap_or_default(),
+        }
+    }
+}
+
 /// DCB type: `SEntityComponentBlendedSmoothingTerrainModifierParams`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct SEntityComponentBlendedSmoothingTerrainModifierParams {
     /// `innerRadius` (Single)
     pub inner_radius: f32,
@@ -2242,7 +2295,7 @@ impl<'a> Extract<'a> for RadiationState {
 
 /// DCB type: `SEntityComponentManagedEntityRegionParams`
 /// Inherits from: `DataForgeComponentParams`
-#[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+#[deprecated(note = "absent from 5.0.0-ptu.13381898")]
 pub struct SEntityComponentManagedEntityRegionParams {}
 
 impl Pooled for SEntityComponentManagedEntityRegionParams {
@@ -2267,7 +2320,7 @@ impl<'a> Extract<'a> for SEntityComponentManagedEntityRegionParams {
 
 /// DCB type: `SEntityComponentManagedEntityZoneParams`
 /// Inherits from: `DataForgeComponentParams`
-#[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+#[deprecated(note = "absent from 5.0.0-ptu.13381898")]
 pub struct SEntityComponentManagedEntityZoneParams {}
 
 impl Pooled for SEntityComponentManagedEntityZoneParams {
