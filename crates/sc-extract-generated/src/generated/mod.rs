@@ -233,6 +233,8 @@ pub mod entities_scitem_carryables;
 pub mod entities_scitem_characters;
 #[cfg(feature = "entities-scitem-commsreceiver")]
 pub mod entities_scitem_commsreceiver;
+#[cfg(feature = "entities-scitem-controlpanels")]
+pub mod entities_scitem_controlpanels;
 #[cfg(feature = "entities-scitem-default_lensdisplay_pu")]
 pub mod entities_scitem_default_lensdisplay_pu;
 #[cfg(feature = "entities-scitem-deliveryitemportmanager")]
@@ -743,6 +745,8 @@ pub use entities_scitem_carryables::*;
 pub use entities_scitem_characters::*;
 #[cfg(feature = "entities-scitem-commsreceiver")]
 pub use entities_scitem_commsreceiver::*;
+#[cfg(feature = "entities-scitem-controlpanels")]
+pub use entities_scitem_controlpanels::*;
 #[cfg(feature = "entities-scitem-default_lensdisplay_pu")]
 pub use entities_scitem_default_lensdisplay_pu::*;
 #[cfg(feature = "entities-scitem-deliveryitemportmanager")]
@@ -1146,6 +1150,7 @@ pub use zerogtraversalgraph::*;
 // feature: entities-scitem-carryables
 // feature: entities-scitem-characters
 // feature: entities-scitem-commsreceiver
+// feature: entities-scitem-controlpanels
 // feature: entities-scitem-default_lensdisplay_pu
 // feature: entities-scitem-deliveryitemportmanager
 // feature: entities-scitem-doors

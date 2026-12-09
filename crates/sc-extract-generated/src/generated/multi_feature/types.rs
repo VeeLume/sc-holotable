@@ -5212,7 +5212,7 @@ pub struct SubsumptionComponentParams {
     pub mastergraph_state_overrides: Vec<Handle<SMastergraphStateOverride>>,
     /// `tokenRuleConfig` (Reference)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub token_rule_config: Option<CigGuid>,
 }
 
@@ -5388,7 +5388,7 @@ pub struct AttentionTargetComponentParams {
     pub attacker_score: f32,
     /// `recentTargetMemoryDuration` (Single)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub recent_target_memory_duration: f32,
 }
 
@@ -8029,6 +8029,7 @@ impl<'a> Extract<'a> for AISeatDashboardControllerComponentParams {
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "missiongiver",
     feature = "npcpool",
@@ -8065,6 +8066,7 @@ pub struct RangeEventDispatcherComponentParams {}
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "missiongiver",
     feature = "npcpool",
@@ -8108,6 +8110,7 @@ impl Pooled for RangeEventDispatcherComponentParams {
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "missiongiver",
     feature = "npcpool",
@@ -14251,7 +14254,7 @@ pub struct SActorAnimationComponentParams {
     pub consume_ikenabled: bool,
     /// `stateMachineMannequinTags` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub state_machine_mannequin_tags: Option<Handle<SStateMachineMannequinTags>>,
 }
 
@@ -14331,7 +14334,7 @@ impl<'a> Extract<'a> for SActorAnimationComponentParams {
 
 /// DCB type: `SStateMachineMannequinTags`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
@@ -14438,7 +14441,7 @@ impl<'a> Extract<'a> for SStateMachineMannequinTags {
 
 /// DCB type: `SStateMachineMannequinTagDef`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
@@ -52032,7 +52035,7 @@ pub struct AdditionalProjectilesParams {
     /// `spreadDegrees` (Single)
     pub spread_degrees: f32,
     /// `lifetimeRange` (StrongPointer)
-    pub lifetime_range: Option<Handle<Range>>,
+    pub lifetime_range: Option<RangePtr>,
 }
 
 #[cfg(any(
@@ -52279,9 +52282,9 @@ impl<'a> Extract<'a> for AdditionalProjectilesParams {
             amount: inst.get_i32("amount").unwrap_or_default(),
             spread_degrees: inst.get_f32("spreadDegrees").unwrap_or_default(),
             lifetime_range: match inst.get("lifetimeRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
         }
@@ -54846,7 +54849,7 @@ pub struct AmmoParams {
     pub whiz_sound_distance: f32,
     /// `impactAIStimulusDistance` (Single)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub impact_aistimulus_distance: f32,
     /// `ricochetSound` (Class)
     pub ricochet_sound: Option<Handle<GlobalResourceAudio>>,
@@ -56683,6 +56686,7 @@ impl<'a> Extract<'a> for AnimationVariable {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -56723,6 +56727,7 @@ pub struct AnimationFloatVariable {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -56761,6 +56766,7 @@ impl Pooled for AnimationFloatVariable {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -63777,6 +63783,7 @@ impl<'a> Extract<'a> for Announcer {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -63809,6 +63816,7 @@ pub struct SAtmosphericEffectsComponentParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -63843,6 +63851,7 @@ impl Pooled for SAtmosphericEffectsComponentParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -63895,6 +63904,7 @@ impl<'a> Extract<'a> for SAtmosphericEffectsComponentParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -63933,6 +63943,7 @@ pub struct SAtmosphericHeatingParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -63967,6 +63978,7 @@ impl Pooled for SAtmosphericHeatingParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -64018,6 +64030,7 @@ impl<'a> Extract<'a> for SAtmosphericHeatingParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -64054,6 +64067,7 @@ pub struct SAtmosphericEffectTestsParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -64088,6 +64102,7 @@ impl Pooled for SAtmosphericEffectTestsParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -65867,6 +65882,7 @@ impl<'a> Extract<'a> for AudioCommsSignalComponentParams {
     feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
     feature = "entities-scitem-simpleopenableobject_screenarticulated",
     feature = "entities-scitem-spawers",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-storage",
     feature = "entities-scitem-storagecage",
     feature = "entities-scitem-suit",
@@ -66078,6 +66094,7 @@ pub struct TagTrigger {
     feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
     feature = "entities-scitem-simpleopenableobject_screenarticulated",
     feature = "entities-scitem-spawers",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-storage",
     feature = "entities-scitem-storagecage",
     feature = "entities-scitem-suit",
@@ -66287,6 +66304,7 @@ impl Pooled for TagTrigger {
     feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
     feature = "entities-scitem-simpleopenableobject_screenarticulated",
     feature = "entities-scitem-spawers",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-storage",
     feature = "entities-scitem-storagecage",
     feature = "entities-scitem-suit",
@@ -66523,6 +66541,7 @@ impl<'a> Extract<'a> for TagTrigger {
     feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
     feature = "entities-scitem-simpleopenableobject_screenarticulated",
     feature = "entities-scitem-spawers",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-storage",
     feature = "entities-scitem-storagecage",
     feature = "entities-scitem-suit",
@@ -66744,6 +66763,7 @@ pub struct SEntityAudioControllerParams {
     feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
     feature = "entities-scitem-simpleopenableobject_screenarticulated",
     feature = "entities-scitem-spawers",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-storage",
     feature = "entities-scitem-storagecage",
     feature = "entities-scitem-suit",
@@ -66953,6 +66973,7 @@ impl Pooled for SEntityAudioControllerParams {
     feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
     feature = "entities-scitem-simpleopenableobject_screenarticulated",
     feature = "entities-scitem-spawers",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-storage",
     feature = "entities-scitem-storagecage",
     feature = "entities-scitem-suit",
@@ -68906,6 +68927,7 @@ impl<'a> Extract<'a> for BuildingBlocks_IntegerStringPair {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -68957,6 +68979,7 @@ pub struct BindingsOperations_IntegerStringCanvasPair {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -69014,6 +69037,7 @@ impl Pooled for BindingsOperations_IntegerStringCanvasPair {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -69038,6 +69062,7 @@ impl<'a> Extract<'a> for BindingsOperations_IntegerStringCanvasPair {
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -69054,6 +69079,7 @@ pub struct BindingsOperations_IntegerStringFontStylePair {
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -69076,6 +69102,7 @@ impl Pooled for BindingsOperations_IntegerStringFontStylePair {
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -70757,6 +70784,7 @@ impl<'a> Extract<'a> for BuildingBlocks_StringIntegerPair {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -70775,6 +70803,7 @@ pub struct BuildingBlocks_StringTagPair {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -70795,6 +70824,7 @@ impl Pooled for BuildingBlocks_StringTagPair {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -74135,6 +74165,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsBooleanFromIntegerSwitch {
 /// DCB type: `BuildingBlocks_BindingsBooleanFromTagSwitch`
 /// Inherits from: `BuildingBlocks_BindingsBooleanBase`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
     feature = "entities-scitem-controlpanels",
@@ -74146,6 +74177,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsBooleanFromIntegerSwitch {
     feature = "entities-scitem-ships",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "transitsystem",
     feature = "transportsystem",
     feature = "ui-buildingblocks",
@@ -74161,6 +74193,7 @@ pub struct BuildingBlocks_BindingsBooleanFromTagSwitch {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
     feature = "entities-scitem-controlpanels",
@@ -74172,6 +74205,7 @@ pub struct BuildingBlocks_BindingsBooleanFromTagSwitch {
     feature = "entities-scitem-ships",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "transitsystem",
     feature = "transportsystem",
     feature = "ui-buildingblocks",
@@ -74191,6 +74225,7 @@ impl Pooled for BuildingBlocks_BindingsBooleanFromTagSwitch {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
     feature = "entities-scitem-controlpanels",
@@ -74202,6 +74237,7 @@ impl Pooled for BuildingBlocks_BindingsBooleanFromTagSwitch {
     feature = "entities-scitem-ships",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "transitsystem",
     feature = "transportsystem",
     feature = "ui-buildingblocks",
@@ -78966,6 +79002,7 @@ impl<'a> Extract<'a> for BindingsOperation_BooleanFromStringIsEmpty {
     feature = "entities-scitem-suit",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -78988,6 +79025,7 @@ pub struct BindingsOperation_BooleanFromStringComparison {
     feature = "entities-scitem-suit",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -79012,6 +79050,7 @@ impl Pooled for BindingsOperation_BooleanFromStringComparison {
     feature = "entities-scitem-suit",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -79067,7 +79106,6 @@ impl<'a> Extract<'a> for BindingsOperation_BooleanFromStringComparison {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -79239,7 +79277,6 @@ pub struct BindingsOperations_AudioEvent {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -79407,7 +79444,6 @@ impl Pooled for BindingsOperations_AudioEvent {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -81618,6 +81654,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsIntegerBuiltInVariable {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-ships",
     feature = "entities-unattendedvehiclemarker",
+    feature = "loadoutkits",
     feature = "ui-armarkerconfiguration",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -81635,6 +81672,7 @@ pub struct BuildingBlocks_BindingsBooleanBuiltInVariable {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-ships",
     feature = "entities-unattendedvehiclemarker",
+    feature = "loadoutkits",
     feature = "ui-armarkerconfiguration",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -81660,6 +81698,7 @@ impl Pooled for BuildingBlocks_BindingsBooleanBuiltInVariable {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-ships",
     feature = "entities-unattendedvehiclemarker",
+    feature = "loadoutkits",
     feature = "ui-armarkerconfiguration",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -89565,6 +89604,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsNumberArithmatic {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -89597,6 +89637,7 @@ pub struct BuildingBlocks_BindingsNumberArithmeticMulti {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -89635,6 +89676,7 @@ impl Pooled for BuildingBlocks_BindingsNumberArithmeticMulti {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -90256,6 +90298,7 @@ impl<'a> Extract<'a> for BindingsOperations_WaveformShapeSawtooth {
 /// Inherits from: `BindingsOperations_WaveformShapeBase`
 #[cfg(any(
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-displayscreens",
     feature = "entities-entityspawners",
     feature = "entities-environment",
@@ -90281,6 +90324,7 @@ pub struct BindingsOperations_WaveformShapeRandom {
 
 #[cfg(any(
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-displayscreens",
     feature = "entities-entityspawners",
     feature = "entities-environment",
@@ -90308,6 +90352,7 @@ impl Pooled for BindingsOperations_WaveformShapeRandom {
 
 #[cfg(any(
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-displayscreens",
     feature = "entities-entityspawners",
     feature = "entities-environment",
@@ -91738,11 +91783,13 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsNumberClamp {
 /// DCB type: `BuildingBlocks_BindingsNumberCurve`
 /// Inherits from: `BuildingBlocks_BindingsNumberBase`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-others",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-ships",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -91754,11 +91801,13 @@ pub struct BuildingBlocks_BindingsNumberCurve {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-others",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-ships",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -91772,11 +91821,13 @@ impl Pooled for BuildingBlocks_BindingsNumberCurve {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-others",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-ships",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -92189,6 +92240,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsNumberEase {
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-ships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -92216,6 +92268,7 @@ pub struct BuildingBlocks_BindingsNumberInterpolate {
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-ships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -92241,6 +92294,7 @@ impl Pooled for BuildingBlocks_BindingsNumberInterpolate {
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-ships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -92668,6 +92722,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsNumberRound {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -92691,6 +92746,7 @@ pub struct BuildingBlocks_BindingsNumberAtan2 {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -92716,6 +92772,7 @@ impl Pooled for BuildingBlocks_BindingsNumberAtan2 {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -97836,6 +97893,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsStringFromBoolean {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -97868,6 +97926,7 @@ pub struct BuildingBlocks_BindingsStringFromBooleanCanvas {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -97900,6 +97959,7 @@ impl Pooled for BuildingBlocks_BindingsStringFromBooleanCanvas {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -97980,6 +98040,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsStringFromBooleanCanvas {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -98033,6 +98094,7 @@ pub struct BindingsOperations_StringFromIntegerSwitchCanvas {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -98090,6 +98152,7 @@ impl Pooled for BindingsOperations_StringFromIntegerSwitchCanvas {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -98141,6 +98204,7 @@ impl<'a> Extract<'a> for BindingsOperations_StringFromIntegerSwitchCanvas {
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -98159,6 +98223,7 @@ pub struct BindingsOperations_StringFromIntegerSwitchFontStyle {
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -98181,6 +98246,7 @@ impl Pooled for BindingsOperations_StringFromIntegerSwitchFontStyle {
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -100624,6 +100690,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsTagFromNumberCompare {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -100644,6 +100711,7 @@ pub struct BuildingBlocks_BindingsTagFromStringSwitch {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -100668,6 +100736,7 @@ impl Pooled for BuildingBlocks_BindingsTagFromStringSwitch {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -103711,6 +103780,8 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsLocalizedSIUnitFromNumber {
 /// DCB type: `BuildingBlocks_BindingsLocalizedCurrencyFromNumber`
 /// Inherits from: `BuildingBlocks_BindingsLocalizedBase`
 #[cfg(any(
+    feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -103747,6 +103818,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsLocalizedSIUnitFromNumber {
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
     feature = "ui-mobiglas"
@@ -103767,6 +103839,8 @@ pub struct BuildingBlocks_BindingsLocalizedCurrencyFromNumber {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -103803,6 +103877,7 @@ pub struct BuildingBlocks_BindingsLocalizedCurrencyFromNumber {
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
     feature = "ui-mobiglas"
@@ -103821,6 +103896,8 @@ impl Pooled for BuildingBlocks_BindingsLocalizedCurrencyFromNumber {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -103857,6 +103934,7 @@ impl Pooled for BuildingBlocks_BindingsLocalizedCurrencyFromNumber {
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
     feature = "ui-mobiglas"
@@ -111727,6 +111805,7 @@ impl<'a> Extract<'a> for BuildingBlocks_ColorFromBooleanToggle {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -111758,6 +111837,7 @@ pub struct BuildingBlocks_BindingsVectorField {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -111789,6 +111869,7 @@ impl Pooled for BuildingBlocks_BindingsVectorField {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -111833,6 +111914,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsVectorField {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -111867,6 +111949,7 @@ pub struct BuildingBlocks_BindingsVectorVariable {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -111897,6 +111980,7 @@ impl Pooled for BuildingBlocks_BindingsVectorVariable {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -111946,6 +112030,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsVectorVariable {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -111971,6 +112056,7 @@ pub struct BuildingBlocks_BindingsVectorFromNumber {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -112004,6 +112090,7 @@ impl Pooled for BuildingBlocks_BindingsVectorFromNumber {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -123632,8 +123719,10 @@ impl<'a> Extract<'a> for BuildingBlocks_GridPackContainer {
 /// DCB type: `BuildingBlocks_SpacerContainer`
 /// Inherits from: `BuildingBlocks_LayoutPolicyBase`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -123651,8 +123740,10 @@ pub struct BuildingBlocks_SpacerContainer {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -123666,8 +123757,10 @@ impl Pooled for BuildingBlocks_SpacerContainer {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -125360,6 +125453,7 @@ impl<'a> Extract<'a> for BuildingBlocks_FlexItem {
 /// Inherits from: `BuildingBlocks_DropTargetPolicyBase`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -125381,6 +125475,7 @@ pub struct BuildingBlocks_DropTarget {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -125404,6 +125499,7 @@ impl Pooled for BuildingBlocks_DropTarget {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -125443,6 +125539,7 @@ impl<'a> Extract<'a> for BuildingBlocks_DropTarget {
 /// Inherits from: `BuildingBlocks_DraggablePolicyBase`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -125486,6 +125583,7 @@ pub struct BuildingBlocks_DropTargetItem {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -125509,6 +125607,7 @@ impl Pooled for BuildingBlocks_DropTargetItem {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -132295,6 +132394,7 @@ impl<'a> Extract<'a> for BuildingBlocks_PreviewScreenBase {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -132321,6 +132421,7 @@ pub struct BuildingBlocks_PreviewScreenWorldRoot {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -132353,6 +132454,7 @@ impl Pooled for BuildingBlocks_PreviewScreenWorldRoot {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -134594,6 +134696,7 @@ impl<'a> Extract<'a> for BuildingBlocks_PreviewSceneEnhancedRealityRtt {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -134631,6 +134734,7 @@ pub struct BuildingBlocks_PreviewSceneRttWindow {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -134672,6 +134776,7 @@ impl Pooled for BuildingBlocks_PreviewSceneRttWindow {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -134794,6 +134899,7 @@ impl<'a> Extract<'a> for BuildingBlocks_PreviewSceneHoloVolume {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -134831,6 +134937,7 @@ pub struct BuildingBlocks_WindowCamera {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -134872,6 +134979,7 @@ impl Pooled for BuildingBlocks_WindowCamera {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -145577,6 +145685,7 @@ impl<'a> Extract<'a> for BuildingBlocks_FieldModifierEnumeratedTypeHeightBehavio
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -145599,6 +145708,7 @@ pub struct BuildingBlocks_FieldModifierEnumeratedTypeDepthBehavior {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -145629,6 +145739,7 @@ impl Pooled for BuildingBlocks_FieldModifierEnumeratedTypeDepthBehavior {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -146409,6 +146520,7 @@ impl<'a> Extract<'a> for BuildingBlocks_FieldModifierEnumeratedTypeMaxWidthBehav
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -146423,6 +146535,7 @@ pub struct BuildingBlocks_FieldModifierEnumeratedTypeBorderTopLeftRadiusBehavior
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -146445,6 +146558,7 @@ impl Pooled for BuildingBlocks_FieldModifierEnumeratedTypeBorderTopLeftRadiusBeh
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -146462,8 +146576,10 @@ impl<'a> Extract<'a> for BuildingBlocks_FieldModifierEnumeratedTypeBorderTopLeft
 /// DCB type: `BuildingBlocks_FieldModifierEnumeratedTypeBorderTopRightRadiusBehavior`
 /// Inherits from: `BuildingBlocks_FieldModifierEnumeratedTypeBase`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -146473,8 +146589,10 @@ pub struct BuildingBlocks_FieldModifierEnumeratedTypeBorderTopRightRadiusBehavio
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -146492,8 +146610,10 @@ impl Pooled for BuildingBlocks_FieldModifierEnumeratedTypeBorderTopRightRadiusBe
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -146510,8 +146630,10 @@ impl<'a> Extract<'a> for BuildingBlocks_FieldModifierEnumeratedTypeBorderTopRigh
 /// DCB type: `BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomRightRadiusBehavior`
 /// Inherits from: `BuildingBlocks_FieldModifierEnumeratedTypeBase`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -146521,8 +146643,10 @@ pub struct BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomRightRadiusBeha
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -146540,8 +146664,10 @@ impl Pooled for BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomRightRadiu
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -146558,8 +146684,10 @@ impl<'a> Extract<'a> for BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomR
 /// DCB type: `BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomLeftRadiusBehavior`
 /// Inherits from: `BuildingBlocks_FieldModifierEnumeratedTypeBase`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -146569,8 +146697,10 @@ pub struct BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomLeftRadiusBehav
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -146588,8 +146718,10 @@ impl Pooled for BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomLeftRadius
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -148389,6 +148521,7 @@ impl<'a> Extract<'a> for BuildingBlocks_EntityRendererPolicy {
 /// DCB type: `BuildingBlocks_PaintRendererPolicy`
 /// Inherits from: `BuildingBlocks_RendererPolicyBase`
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -148400,6 +148533,7 @@ pub struct BuildingBlocks_PaintRendererPolicy {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -148415,6 +148549,7 @@ impl Pooled for BuildingBlocks_PaintRendererPolicy {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -151215,6 +151350,7 @@ impl<'a> Extract<'a> for BuildingBlocks_FieldModifierEnumeratedTypeFlexItemAlign
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "scitemmanufacturer",
@@ -151253,6 +151389,7 @@ pub struct BuildingBlocks_FieldModifierEnumeratedTypeScrollBehavior {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "scitemmanufacturer",
@@ -151299,6 +151436,7 @@ impl Pooled for BuildingBlocks_FieldModifierEnumeratedTypeScrollBehavior {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "scitemmanufacturer",
@@ -159494,6 +159632,7 @@ impl<'a> Extract<'a> for BuildingBlocks_ComponentParameterInputNumber {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-charactercustomizer",
     feature = "entities-displayscreens",
@@ -159534,6 +159673,7 @@ pub struct BuildingBlocks_ComponentParameterInputString {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-charactercustomizer",
     feature = "entities-displayscreens",
@@ -159580,6 +159720,7 @@ impl Pooled for BuildingBlocks_ComponentParameterInputString {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-charactercustomizer",
     feature = "entities-displayscreens",
@@ -161257,6 +161398,7 @@ impl<'a> Extract<'a> for BuildingBlocks_TimingFunctionPreset {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-flair",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -161272,6 +161414,7 @@ pub struct BuildingBlocks_TimingFunctionCurveRecord {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-flair",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -161295,6 +161438,7 @@ impl Pooled for BuildingBlocks_TimingFunctionCurveRecord {
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-flair",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -161334,7 +161478,6 @@ impl<'a> Extract<'a> for BuildingBlocks_TimingFunctionCurveRecord {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -161446,7 +161589,6 @@ pub struct BuildingBlocks_TimingFunctionSteps {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -161560,7 +161702,6 @@ impl Pooled for BuildingBlocks_TimingFunctionSteps {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -180326,6 +180467,7 @@ impl<'a> Extract<'a> for BuildingBlocks_ActorEntityWidget {
 /// Inherits from: `BuildingBlocks_EntityWidgetBase`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
@@ -180341,6 +180483,7 @@ impl<'a> Extract<'a> for BuildingBlocks_ActorEntityWidget {
     feature = "entities-test",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -180495,6 +180638,7 @@ pub struct BuildingBlocks_GeneralEntityWidget {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
@@ -180510,6 +180654,7 @@ pub struct BuildingBlocks_GeneralEntityWidget {
     feature = "entities-test",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -180526,6 +180671,7 @@ impl Pooled for BuildingBlocks_GeneralEntityWidget {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
@@ -180541,6 +180687,7 @@ impl Pooled for BuildingBlocks_GeneralEntityWidget {
     feature = "entities-test",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -182592,6 +182739,7 @@ impl<'a> Extract<'a> for BuildingBlocks_GeometryEntityWidget {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -182768,6 +182916,7 @@ pub struct BuildingBlocks_VehicleEntityWidget {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -182806,6 +182955,7 @@ impl Pooled for BuildingBlocks_VehicleEntityWidget {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -183914,6 +184064,7 @@ impl<'a> Extract<'a> for BuildingBlocks_WidgetLight {
 /// DCB type: `BuildingBlocks_WidgetLightSetting`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -183925,6 +184076,7 @@ impl<'a> Extract<'a> for BuildingBlocks_WidgetLight {
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -183951,6 +184103,7 @@ pub struct BuildingBlocks_WidgetLightSetting {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -183962,6 +184115,7 @@ pub struct BuildingBlocks_WidgetLightSetting {
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -183978,6 +184132,7 @@ impl Pooled for BuildingBlocks_WidgetLightSetting {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -183989,6 +184144,7 @@ impl Pooled for BuildingBlocks_WidgetLightSetting {
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -184019,6 +184175,7 @@ impl<'a> Extract<'a> for BuildingBlocks_WidgetLightSetting {
 /// Inherits from: `BuildingBlocks_WidgetCanvas`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -184030,6 +184187,7 @@ impl<'a> Extract<'a> for BuildingBlocks_WidgetLightSetting {
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -184174,6 +184332,7 @@ pub struct BuildingBlocks_WidgetLighting {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -184185,6 +184344,7 @@ pub struct BuildingBlocks_WidgetLighting {
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -184201,6 +184361,7 @@ impl Pooled for BuildingBlocks_WidgetLighting {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -184212,6 +184373,7 @@ impl Pooled for BuildingBlocks_WidgetLighting {
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -185863,6 +186025,7 @@ impl<'a> Extract<'a> for BuildingBlocks_WidgetContainer {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -186030,6 +186193,7 @@ pub struct BuildingBlocks_WidgetWindow {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -186071,6 +186235,7 @@ impl Pooled for BuildingBlocks_WidgetWindow {
     feature = "entitlementpolicies",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -189475,8 +189640,10 @@ impl<'a> Extract<'a> for BuildingBlocks_WidgetSlice {
 /// DCB type: `BuildingBlocks_WidgetStrip`
 /// Inherits from: `BuildingBlocks_DisplayWidget`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -189622,8 +189789,10 @@ pub struct BuildingBlocks_WidgetStrip {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -189637,8 +189806,10 @@ impl Pooled for BuildingBlocks_WidgetStrip {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
 ))]
@@ -197923,6 +198094,7 @@ impl<'a> Extract<'a> for BuildingBlocks_WidgetSeparator {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -198081,6 +198253,7 @@ pub struct BuildingBlocks_WidgetLoadingIndicator {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -198117,6 +198290,7 @@ impl Pooled for BuildingBlocks_WidgetLoadingIndicator {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -208139,6 +208313,7 @@ impl<'a> Extract<'a> for BuildingBlocks_ComponentCustomListItem {
 /// DCB type: `BuildingBlocks_TabListBase`
 /// Inherits from: `BuildingBlocks_WidgetCanvas`
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -208290,6 +208465,7 @@ pub struct BuildingBlocks_TabListBase {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -208305,6 +208481,7 @@ impl Pooled for BuildingBlocks_TabListBase {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -216719,6 +216896,7 @@ impl<'a> Extract<'a> for BuildingBlocks_TriggerSubsumptionCallback {
 /// Inherits from: `BuildingBlocks_TriggerBase`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -216735,6 +216913,7 @@ pub struct BuildingBlocks_TriggerCloseContextMenu {}
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -216762,6 +216941,7 @@ impl Pooled for BuildingBlocks_TriggerCloseContextMenu {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -237999,6 +238179,7 @@ impl<'a> Extract<'a> for BuildingBlocks_StaticVariableNumber {
     feature = "genericmobiterminals",
     feature = "harvestable",
     feature = "journalentry",
+    feature = "loadoutkits",
     feature = "missiondata",
     feature = "player",
     feature = "transportsystem",
@@ -238036,6 +238217,7 @@ pub struct BuildingBlocks_StaticVariableString {
     feature = "genericmobiterminals",
     feature = "harvestable",
     feature = "journalentry",
+    feature = "loadoutkits",
     feature = "missiondata",
     feature = "player",
     feature = "transportsystem",
@@ -238075,6 +238257,7 @@ impl Pooled for BuildingBlocks_StaticVariableString {
     feature = "genericmobiterminals",
     feature = "harvestable",
     feature = "journalentry",
+    feature = "loadoutkits",
     feature = "missiondata",
     feature = "player",
     feature = "transportsystem",
@@ -241933,6 +242116,7 @@ impl<'a> Extract<'a> for BuildingBlocks_StaticArrayDataIntegerRange {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -241972,6 +242156,7 @@ pub struct BuildingBlocks_StaticArrayDataNumberRangeRandom {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -242003,6 +242188,7 @@ impl Pooled for BuildingBlocks_StaticArrayDataNumberRangeRandom {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -256347,7 +256533,6 @@ impl<'a> Extract<'a> for CameraSeatCockpitConfig {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -256473,7 +256658,6 @@ pub struct CameraRemoteTurretConfig {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -256589,7 +256773,6 @@ impl Pooled for CameraRemoteTurretConfig {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -260403,7 +260586,6 @@ impl<'a> Extract<'a> for EntityComponentCommLinkProviderParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -260535,7 +260717,6 @@ pub struct CommunicationConfig {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -260667,7 +260848,6 @@ impl Pooled for CommunicationConfig {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -260832,7 +261012,6 @@ impl<'a> Extract<'a> for CommunicationConfig {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -260974,7 +261153,6 @@ pub struct CommunicationEntry {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -261106,7 +261284,6 @@ impl Pooled for CommunicationEntry {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -261282,7 +261459,6 @@ impl<'a> Extract<'a> for CommunicationEntry {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -261428,7 +261604,6 @@ pub struct CommunicationVariation {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -261560,7 +261735,6 @@ impl Pooled for CommunicationVariation {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -261737,7 +261911,6 @@ impl<'a> Extract<'a> for CommunicationVariation {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -261879,7 +262052,6 @@ pub struct CommunicationVariationRules {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -262011,7 +262183,6 @@ impl Pooled for CommunicationVariationRules {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -262151,7 +262322,6 @@ impl<'a> Extract<'a> for CommunicationVariationRules {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -262281,7 +262451,6 @@ pub struct CommunicationVariationCondition {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -262413,7 +262582,6 @@ impl Pooled for CommunicationVariationCondition {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -262556,7 +262724,6 @@ impl<'a> Extract<'a> for CommunicationVariationCondition {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -262686,7 +262853,6 @@ pub struct CommunicationName {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -262820,7 +262986,6 @@ impl Pooled for CommunicationName {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -262955,7 +263120,6 @@ impl<'a> Extract<'a> for CommunicationName {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -263086,7 +263250,6 @@ pub struct CommunicationChannelName {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -263221,7 +263384,6 @@ impl Pooled for CommunicationChannelName {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -265765,6 +265927,7 @@ impl<'a> Extract<'a> for AudioAreaEntityComponentParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -265797,6 +265960,7 @@ pub struct AudioPassByRtpcParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -265831,6 +265995,7 @@ impl Pooled for AudioPassByRtpcParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -265886,6 +266051,7 @@ impl<'a> Extract<'a> for AudioPassByRtpcParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -265944,6 +266110,7 @@ pub struct AudioPassByComponentParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -265978,6 +266145,7 @@ impl Pooled for AudioPassByComponentParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -267883,6 +268051,7 @@ impl<'a> Extract<'a> for EntityAudioControllerRtpcSubscriberListDef {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -267926,6 +268095,7 @@ pub struct AudioEnvironmentFeedbackZoneProcess {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -267961,6 +268131,7 @@ impl Pooled for AudioEnvironmentFeedbackZoneProcess {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -268024,6 +268195,7 @@ impl<'a> Extract<'a> for AudioEnvironmentFeedbackZoneProcess {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -268055,6 +268227,7 @@ pub struct AudioEnvironmentFeedbackZoneSetup {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -268090,6 +268263,7 @@ impl Pooled for AudioEnvironmentFeedbackZoneSetup {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -274180,6 +274354,7 @@ impl<'a> Extract<'a> for WheeledVehicleAudioComponentParams {
     feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
     feature = "entities-scitem-simpleopenableobject_screenarticulated",
     feature = "entities-scitem-spawers",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-storage",
     feature = "entities-scitem-storagecage",
     feature = "entities-scitem-suit",
@@ -274426,6 +274601,7 @@ pub struct SAudioProxyParams {
     feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
     feature = "entities-scitem-simpleopenableobject_screenarticulated",
     feature = "entities-scitem-spawers",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-storage",
     feature = "entities-scitem-storagecage",
     feature = "entities-scitem-suit",
@@ -274676,6 +274852,7 @@ impl Pooled for SAudioProxyParams {
     feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
     feature = "entities-scitem-simpleopenableobject_screenarticulated",
     feature = "entities-scitem-spawers",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-storage",
     feature = "entities-scitem-storagecage",
     feature = "entities-scitem-suit",
@@ -275740,7 +275917,7 @@ pub struct SubHarvestableConfig {
     pub config_respawn_time_multiplier: f32,
     /// `lootThemes` (Reference (array))
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub loot_themes: Vec<CigGuid>,
     /// `subHarvestables` (Class (array))
     pub sub_harvestables: Vec<Handle<SubHarvestableSlot>>,
@@ -275907,7 +276084,7 @@ impl<'a> Extract<'a> for TaggedSubHarvestableConfig {
 pub struct SubHarvestableMultiConfig {
     /// `lootThemes` (Reference (array))
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub loot_themes: Vec<CigGuid>,
     /// `defaultConfig` (StrongPointer)
     pub default_config: Option<SubHarvestableConfigSingleBasePtr>,
@@ -276477,7 +276654,7 @@ impl<'a> Extract<'a> for HarvestConditionHealth {
 pub struct HarvestDespawnTimerParams {
     /// `useDespawnBehaviour` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub use_despawn_behaviour: bool,
     /// `despawnTimeSeconds` (Int32)
     pub despawn_time_seconds: i32,
@@ -278204,7 +278381,6 @@ impl<'a> Extract<'a> for ItemPowerSegmentThrottleParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -278314,7 +278490,6 @@ pub struct ItemPowerSimpleSegmentThrottleParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -278432,7 +278607,6 @@ impl Pooled for ItemPowerSimpleSegmentThrottleParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -279925,7 +280099,12 @@ impl<'a> Extract<'a> for ItemMiningModifierParams {
 
 /// DCB type: `ItemMineableRockModifierParams`
 /// Inherits from: `ItemMiningModifierParams`
-#[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons",
+    feature = "harvestable"
+))]
 pub struct ItemMineableRockModifierParams {
     /// `modifierLifetime` (StrongPointer)
     pub modifier_lifetime: Option<ItemModifierLifetimePtr>,
@@ -279933,7 +280112,12 @@ pub struct ItemMineableRockModifierParams {
     pub mining_laser_modifier: Option<Handle<MiningLaserModifiers>>,
 }
 
-#[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons",
+    feature = "harvestable"
+))]
 impl Pooled for ItemMineableRockModifierParams {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
         &pools.multi_feature.item_mineable_rock_modifier_params
@@ -279943,7 +280127,12 @@ impl Pooled for ItemMineableRockModifierParams {
     }
 }
 
-#[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons",
+    feature = "harvestable"
+))]
 impl<'a> Extract<'a> for ItemMineableRockModifierParams {
     const TYPE_NAME: &'static str = "ItemMineableRockModifierParams";
     fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
@@ -280617,7 +280806,12 @@ impl<'a> Extract<'a> for EntityComponentAttachableModifierParams {
 
 /// DCB type: `EntityComponentAttachableGadgetUIProviderParams`
 /// Inherits from: `DataForgeComponentParams`
-#[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons",
+    feature = "harvestable"
+))]
 pub struct EntityComponentAttachableGadgetUIProviderParams {
     /// `activationInteraction` (WeakPointer)
     pub activation_interaction: Option<Handle<SSharedInteractionParams>>,
@@ -280627,7 +280821,12 @@ pub struct EntityComponentAttachableGadgetUIProviderParams {
     pub minigame_start_interaction: Option<Handle<SSharedInteractionParams>>,
 }
 
-#[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons",
+    feature = "harvestable"
+))]
 impl Pooled for EntityComponentAttachableGadgetUIProviderParams {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
         &pools
@@ -280641,7 +280840,12 @@ impl Pooled for EntityComponentAttachableGadgetUIProviderParams {
     }
 }
 
-#[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons",
+    feature = "harvestable"
+))]
 impl<'a> Extract<'a> for EntityComponentAttachableGadgetUIProviderParams {
     const TYPE_NAME: &'static str = "EntityComponentAttachableGadgetUIProviderParams";
     fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
@@ -282746,7 +282950,7 @@ pub struct MiningGlobalParams {
     pub default_mass: f32,
     /// `compositionMassMultiplier` (Single)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub composition_mass_multiplier: f32,
     /// `fractureParticleEffect` (Class)
     pub fracture_particle_effect: Option<Handle<GlobalResourceParticle>>,
@@ -284137,7 +284341,6 @@ impl<'a> Extract<'a> for SEntityComponentMiningLaserParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -284253,7 +284456,6 @@ pub struct SMisfireStatCondition {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -284367,7 +284569,6 @@ impl Pooled for SMisfireStatCondition {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -284599,7 +284800,6 @@ impl<'a> Extract<'a> for SMisfireCriticalItemStateCondition {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -284713,7 +284913,6 @@ pub struct SMisfireEffect {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -284829,7 +285028,6 @@ impl Pooled for SMisfireEffect {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -285521,7 +285719,6 @@ impl<'a> Extract<'a> for SLegacyMisfireEventParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -285634,7 +285831,6 @@ pub struct SMisfireProbabilityParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -285749,7 +285945,6 @@ impl Pooled for SMisfireProbabilityParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -285877,7 +286072,6 @@ impl<'a> Extract<'a> for SMisfireProbabilityParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -285988,7 +286182,6 @@ pub struct SMisfireLevelParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -286103,7 +286296,6 @@ impl Pooled for SMisfireLevelParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -286238,7 +286430,6 @@ impl<'a> Extract<'a> for SMisfireLevelParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -286359,7 +286550,6 @@ pub struct EntityComponentMisfireParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -286474,7 +286664,6 @@ impl Pooled for EntityComponentMisfireParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -288725,11 +288914,11 @@ pub struct ProceduralPlanetAudioData {
     pub first_room_is_planet_room_rtpc: Option<Handle<AudioRtpc>>,
     /// `firstRoomIsPlanetRoomNotIncludingShipsRtpc` (Class)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub first_room_is_planet_room_not_including_ships_rtpc: Option<Handle<AudioRtpc>>,
     /// `firstRoomIsPlanetRoomOrVehicleRoomRtpc` (Class)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub first_room_is_planet_room_or_vehicle_room_rtpc: Option<Handle<AudioRtpc>>,
     /// `effectTagMovementRtpcs` (Class (array))
     pub effect_tag_movement_rtpcs: Vec<Handle<ProceduralPlanetAudioTagAndRtpc>>,
@@ -289982,7 +290171,7 @@ pub struct EntityComponentSpawnClosetRoomParams {
     pub default_doors_open: bool,
     /// `autoSpawnsRecords` (Reference (array))
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub auto_spawns_records: Vec<CigGuid>,
 }
 
@@ -290516,7 +290705,7 @@ pub struct SurfaceRaindropsComponentParams {
     /// `renderNodeLoadoutEntries` (WeakPointer (array))
     pub render_node_loadout_entries: Vec<Handle<SItemPortLoadoutEntryParams>>,
     /// `occluderSettings` (Class)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub occluder_settings: Option<Handle<SurfaceRaindrops_Occluder>>,
 }
 
@@ -291808,7 +291997,7 @@ pub struct SurfaceRaindrops_Override {
     /// `snowEnabled` (Boolean)
     pub snow_enabled: bool,
     /// `useFlatVisor` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub use_flat_visor: bool,
 }
 
@@ -310414,7 +310603,6 @@ impl<'a> Extract<'a> for Range {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -310533,7 +310721,6 @@ pub struct EntityReferenceDef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -310656,7 +310843,6 @@ impl Pooled for EntityReferenceDef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -312009,6 +312195,7 @@ impl<'a> Extract<'a> for BlueprintCategoryRecord {
 /// DCB type: `BlueprintCategoryAvailability_Whitelist`
 /// Inherits from: `BlueprintCategoryAvailability_Base_NonRef`
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312019,6 +312206,7 @@ pub struct BlueprintCategoryAvailability_Whitelist {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312037,6 +312225,7 @@ impl Pooled for BlueprintCategoryAvailability_Whitelist {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312187,6 +312376,7 @@ impl<'a> Extract<'a> for CraftingBlueprintRecord {
 /// DCB type: `CrafterDoorStateEvent`
 /// Inherits from: `EventDispatcher`
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312197,6 +312387,7 @@ pub struct CrafterDoorStateEvent {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312211,6 +312402,7 @@ impl Pooled for CrafterDoorStateEvent {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312229,8 +312421,9 @@ impl<'a> Extract<'a> for CrafterDoorStateEvent {
 /// DCB type: `CraftingModifierType_Time`
 /// Inherits from: `CraftingModifierType_Base_NonRef`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312241,6 +312434,7 @@ pub struct CraftingModifierType_Time {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312255,6 +312449,7 @@ impl Pooled for CraftingModifierType_Time {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312271,8 +312466,9 @@ impl<'a> Extract<'a> for CraftingModifierType_Time {
 /// DCB type: `CraftingModifierCondition_BlueprintCategory`
 /// Inherits from: `CraftingModifierCondition_Base_NonRef`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312283,6 +312479,7 @@ pub struct CraftingModifierCondition_BlueprintCategory {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312301,6 +312498,7 @@ impl Pooled for CraftingModifierCondition_BlueprintCategory {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312328,8 +312526,9 @@ impl<'a> Extract<'a> for CraftingModifierCondition_BlueprintCategory {
 
 /// DCB type: `CraftingModifierParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312342,6 +312541,7 @@ pub struct CraftingModifierParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312356,6 +312556,7 @@ impl Pooled for CraftingModifierParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312382,6 +312583,7 @@ impl<'a> Extract<'a> for CraftingModifierParams {
 
 /// DCB type: `CraftingQueueCoreParams`
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312400,6 +312602,7 @@ pub struct CraftingQueueCoreParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312414,6 +312617,7 @@ impl Pooled for CraftingQueueCoreParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312444,6 +312648,7 @@ impl<'a> Extract<'a> for CraftingQueueCoreParams {
 
 /// DCB type: `CrafterInteractionParams`
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312456,6 +312661,7 @@ pub struct CrafterInteractionParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312470,6 +312676,7 @@ impl Pooled for CrafterInteractionParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312503,6 +312710,7 @@ impl<'a> Extract<'a> for CrafterInteractionParams {
 /// DCB type: `CrafterComponentParams`
 /// Inherits from: `DataForgeComponentParams`
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312516,15 +312724,16 @@ pub struct CrafterComponentParams {
     pub interaction_params: Option<Handle<CrafterInteractionParams>>,
     /// `baseCraftingTime` (Single)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub base_crafting_time: f32,
     /// `modifiers` (Class (array))
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub modifiers: Vec<Handle<CraftingModifierParams>>,
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312539,6 +312748,7 @@ impl Pooled for CrafterComponentParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312602,6 +312812,7 @@ impl<'a> Extract<'a> for CrafterComponentParams {
 
 /// DCB type: `CrafterPagedUIListParams`
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312618,6 +312829,7 @@ pub struct CrafterPagedUIListParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312632,6 +312844,7 @@ impl Pooled for CrafterPagedUIListParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312659,6 +312872,7 @@ impl<'a> Extract<'a> for CrafterPagedUIListParams {
 /// DCB type: `CrafterUIProviderComponentParams`
 /// Inherits from: `DataForgeComponentParams`
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312666,7 +312880,7 @@ impl<'a> Extract<'a> for CrafterPagedUIListParams {
 pub struct CrafterUIProviderComponentParams {
     /// `description` (Locale)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub description: LocaleKey,
     /// `blueprintPagedListParams` (Class)
     pub blueprint_paged_list_params: Option<Handle<CrafterPagedUIListParams>>,
@@ -312675,6 +312889,7 @@ pub struct CrafterUIProviderComponentParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -312689,6 +312904,7 @@ impl Pooled for CrafterUIProviderComponentParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -315047,7 +315263,7 @@ pub struct CrewData {
     pub entity_class_definition: Option<CigGuid>,
     /// `npcArchetype` (Reference)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub npc_archetype: Option<CigGuid>,
     /// `outfitTags` (Reference (array))
     pub outfit_tags: Vec<CigGuid>,
@@ -323092,7 +323308,6 @@ impl<'a> Extract<'a> for DialogueBundle {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -323218,7 +323433,6 @@ pub struct SDialogueComponentParams {}
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -323351,7 +323565,6 @@ impl Pooled for SDialogueComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -323483,7 +323696,6 @@ impl<'a> Extract<'a> for SDialogueComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -323601,7 +323813,6 @@ pub struct DialogueExternalSource {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -323719,7 +323930,6 @@ impl Pooled for DialogueExternalSource {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -326116,6 +326326,45 @@ impl<'a> Extract<'a> for SEAGlobalSpecialLoadout {
     }
 }
 
+/// DCB type: `SEAGlobalEventLoadouts`
+#[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
+pub struct SEAGlobalEventLoadouts {
+    /// `loadouts` (Reference (array))
+    pub loadouts: Vec<CigGuid>,
+}
+
+#[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
+impl Pooled for SEAGlobalEventLoadouts {
+    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
+        &pools.multi_feature.seaglobal_event_loadouts
+    }
+    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
+        &mut pools.multi_feature.seaglobal_event_loadouts
+    }
+}
+
+#[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
+impl<'a> Extract<'a> for SEAGlobalEventLoadouts {
+    const TYPE_NAME: &'static str = "SEAGlobalEventLoadouts";
+    fn extract(inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
+        Self {
+            loadouts: inst
+                .get_array("loadouts")
+                .map(|arr| {
+                    arr.filter_map(|v| {
+                        if let Value::Reference(Some(r)) = v {
+                            Some(r.guid)
+                        } else {
+                            None
+                        }
+                    })
+                    .collect()
+                })
+                .unwrap_or_default(),
+        }
+    }
+}
+
 /// DCB type: `SEALoadoutSetup`
 #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
 pub struct SEALoadoutSetup {
@@ -326123,6 +326372,18 @@ pub struct SEALoadoutSetup {
     pub load_customization_snapshot: bool,
     /// `forcedLoadout` (Reference)
     pub forced_loadout: Option<CigGuid>,
+    /// `customLoadoutInPresetSelection` (EnumChoice)
+    ///
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    pub custom_loadout_in_preset_selection: EACustomLoadoutInPresetSelection,
+    /// `customLoadoutDisplayName` (Locale)
+    ///
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    pub custom_loadout_display_name: LocaleKey,
+    /// `customLoadoutIcon` (String)
+    ///
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    pub custom_loadout_icon: String,
 }
 
 #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
@@ -326147,6 +326408,17 @@ impl<'a> Extract<'a> for SEALoadoutSetup {
                 .get("forcedLoadout")
                 .and_then(|v| v.as_record_ref())
                 .map(|r| r.guid),
+            custom_loadout_in_preset_selection: EACustomLoadoutInPresetSelection::from_dcb_str(
+                inst.get_str("customLoadoutInPresetSelection").unwrap_or(""),
+            ),
+            custom_loadout_display_name: inst
+                .get_str("customLoadoutDisplayName")
+                .map(LocaleKey::from)
+                .unwrap_or_default(),
+            custom_loadout_icon: inst
+                .get_str("customLoadoutIcon")
+                .map(String::from)
+                .unwrap_or_default(),
         }
     }
 }
@@ -326357,6 +326629,18 @@ pub struct SEALoadoutFPSGunGameSetup {
     pub load_customization_snapshot: bool,
     /// `forcedLoadout` (Reference)
     pub forced_loadout: Option<CigGuid>,
+    /// `customLoadoutInPresetSelection` (EnumChoice)
+    ///
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    pub custom_loadout_in_preset_selection: EACustomLoadoutInPresetSelection,
+    /// `customLoadoutDisplayName` (Locale)
+    ///
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    pub custom_loadout_display_name: LocaleKey,
+    /// `customLoadoutIcon` (String)
+    ///
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    pub custom_loadout_icon: String,
     /// `defaultMelee` (Reference)
     pub default_melee: Option<CigGuid>,
     /// `weaponLists` (Class (array))
@@ -326407,6 +326691,17 @@ impl<'a> Extract<'a> for SEALoadoutFPSGunGameSetup {
                 .get("forcedLoadout")
                 .and_then(|v| v.as_record_ref())
                 .map(|r| r.guid),
+            custom_loadout_in_preset_selection: EACustomLoadoutInPresetSelection::from_dcb_str(
+                inst.get_str("customLoadoutInPresetSelection").unwrap_or(""),
+            ),
+            custom_loadout_display_name: inst
+                .get_str("customLoadoutDisplayName")
+                .map(LocaleKey::from)
+                .unwrap_or_default(),
+            custom_loadout_icon: inst
+                .get_str("customLoadoutIcon")
+                .map(String::from)
+                .unwrap_or_default(),
             default_melee: inst
                 .get("defaultMelee")
                 .and_then(|v| v.as_record_ref())
@@ -332416,6 +332711,7 @@ impl<'a> Extract<'a> for ThrusterMFXEntityParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -332457,6 +332753,7 @@ pub struct WakeMFXEntityParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -332492,6 +332789,7 @@ impl Pooled for WakeMFXEntityParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -335460,10 +335758,12 @@ impl<'a> Extract<'a> for EAPickupParams {
 /// DCB type: `SRootPositionParams`
 /// Inherits from: `SHazardAreaPositionParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335483,6 +335783,8 @@ pub struct SRootPositionParams {}
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335509,6 +335811,8 @@ impl Pooled for SRootPositionParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335535,6 +335839,8 @@ impl<'a> Extract<'a> for SRootPositionParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335550,7 +335856,7 @@ impl<'a> Extract<'a> for SRootPositionParams {
 pub struct SSphereHazardAreaShapeParams {
     /// `positionParams` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub position_params: Option<SHazardAreaPositionParamsPtr>,
     /// `radius` (Single)
     pub radius: f32,
@@ -335559,6 +335865,8 @@ pub struct SSphereHazardAreaShapeParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335583,6 +335891,8 @@ impl Pooled for SSphereHazardAreaShapeParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335622,7 +335932,7 @@ impl<'a> Extract<'a> for SSphereHazardAreaShapeParams {
 pub struct SBoxHazardAreaShapeParams {
     /// `positionParams` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub position_params: Option<SHazardAreaPositionParamsPtr>,
     /// `dimensions` (Class)
     pub dimensions: Option<Handle<Vec3>>,
@@ -335676,6 +335986,8 @@ impl<'a> Extract<'a> for SBoxHazardAreaShapeParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335711,6 +336023,8 @@ pub struct SHazardAreaForceReactionParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335738,6 +336052,8 @@ impl Pooled for SHazardAreaForceReactionParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335772,6 +336088,8 @@ impl<'a> Extract<'a> for SHazardAreaForceReactionParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335795,6 +336113,8 @@ pub struct HazardRadiationParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335822,6 +336142,8 @@ impl Pooled for HazardRadiationParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335851,6 +336173,8 @@ impl<'a> Extract<'a> for HazardRadiationParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335898,6 +336222,8 @@ pub struct HazardComponentParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -335925,6 +336251,8 @@ impl Pooled for HazardComponentParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-area",
     feature = "entities-environment",
     feature = "entities-hazardzones",
@@ -337475,7 +337803,6 @@ impl<'a> Extract<'a> for ShoppingProviderEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -337660,7 +337987,6 @@ pub struct BuildingBlocksView {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -337847,7 +338173,6 @@ impl Pooled for BuildingBlocksView {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -338044,7 +338369,6 @@ impl<'a> Extract<'a> for BuildingBlocksView {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -338233,7 +338557,6 @@ pub struct BuildingBlocksLayer {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -338420,7 +338743,6 @@ impl Pooled for BuildingBlocksLayer {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -338626,6 +338948,7 @@ impl<'a> Extract<'a> for BuildingBlocksLayer {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
     feature = "entities-displayscreens",
@@ -338714,6 +339037,7 @@ pub struct UIBindingsInteractionsComponentParams {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
     feature = "entities-displayscreens",
@@ -338806,6 +339130,7 @@ impl Pooled for UIBindingsInteractionsComponentParams {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
     feature = "entities-displayscreens",
@@ -338917,7 +339242,6 @@ impl<'a> Extract<'a> for UIBindingsInteractionsComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -339081,7 +339405,7 @@ pub struct UIBuildingBlocksEntityComponentParams {
     pub enable_full_screen_mouse: bool,
     /// `forceApplyDefaultStyle` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub force_apply_default_style: bool,
     /// `defaultStyle` (Reference)
     pub default_style: Option<CigGuid>,
@@ -339110,7 +339434,6 @@ pub struct UIBuildingBlocksEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -339301,7 +339624,6 @@ impl Pooled for UIBuildingBlocksEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -339885,7 +340207,6 @@ impl<'a> Extract<'a> for UICanvasDecalDescriptorEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -340116,7 +340437,6 @@ pub struct UIOwnerEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -340317,7 +340637,6 @@ impl Pooled for UIOwnerEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -342409,7 +342728,6 @@ impl<'a> Extract<'a> for UIAudioComponentEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -342552,7 +342870,6 @@ pub struct UISimpleRenderNodeEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -342689,7 +343006,6 @@ impl Pooled for UISimpleRenderNodeEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -342836,7 +343152,6 @@ impl<'a> Extract<'a> for UISimpleRenderNodeEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -342961,7 +343276,6 @@ pub struct UIEntityServiceEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -343088,7 +343402,6 @@ impl Pooled for UIEntityServiceEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -344546,6 +344859,7 @@ impl<'a> Extract<'a> for BoolUserVariableSetValueTask {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -344640,6 +344954,7 @@ pub struct FloatUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -344734,6 +345049,7 @@ impl Pooled for FloatUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -344842,6 +345158,7 @@ impl<'a> Extract<'a> for FloatUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -344936,6 +345253,7 @@ pub struct IntUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -345030,6 +345348,7 @@ impl Pooled for IntUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -345138,6 +345457,7 @@ impl<'a> Extract<'a> for IntUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -345232,6 +345552,7 @@ pub struct BoolUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -345326,6 +345647,7 @@ impl Pooled for BoolUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -345487,6 +345809,7 @@ impl<'a> Extract<'a> for RecordRefUserVariableTypeCanvasRecord {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -345583,6 +345906,7 @@ pub struct StringUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -345677,6 +346001,7 @@ impl Pooled for StringUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -345794,6 +346119,7 @@ impl<'a> Extract<'a> for StringUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -345886,6 +346212,7 @@ pub struct LocStringUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -345980,6 +346307,7 @@ impl Pooled for LocStringUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -346080,6 +346408,7 @@ impl<'a> Extract<'a> for LocStringUserVariable {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -346180,6 +346509,7 @@ pub struct UserVariablesComponentParams {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -346274,6 +346604,7 @@ impl Pooled for UserVariablesComponentParams {
     feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-audio",
     feature = "entities-basebuilding",
     feature = "entities-buildingblocksscreens",
@@ -346590,6 +346921,7 @@ impl<'a> Extract<'a> for LiteralStringProviderComponentParams {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-displayscreens",
     feature = "entities-entityspawners",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -346625,6 +346957,7 @@ pub struct UserArrayElement {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-displayscreens",
     feature = "entities-entityspawners",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -346656,6 +346989,7 @@ impl Pooled for UserArrayElement {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-displayscreens",
     feature = "entities-entityspawners",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -346717,6 +347051,7 @@ impl<'a> Extract<'a> for UserArrayElement {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-displayscreens",
     feature = "entities-entityspawners",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -346750,6 +347085,7 @@ pub struct UserArraysComponentParams {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-displayscreens",
     feature = "entities-entityspawners",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -346781,6 +347117,7 @@ impl Pooled for UserArraysComponentParams {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-displayscreens",
     feature = "entities-entityspawners",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -346865,7 +347202,6 @@ impl<'a> Extract<'a> for UserArraysComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -347064,7 +347400,6 @@ pub struct UIRenderToTextureTarget {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -347265,7 +347600,6 @@ impl Pooled for UIRenderToTextureTarget {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -347469,7 +347803,6 @@ impl<'a> Extract<'a> for UIRenderToTextureTarget {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -347700,7 +348033,6 @@ pub struct UIRenderToTextureEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -347905,7 +348237,6 @@ impl Pooled for UIRenderToTextureEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -349512,7 +349843,7 @@ pub struct SCommentEntityParams {
     pub color: Option<Handle<SRGB8>>,
     /// `framed` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub framed: bool,
 }
 
@@ -352744,6 +353075,7 @@ impl<'a> Extract<'a> for SEntityComponentAttachmentClusterParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -352771,6 +353103,7 @@ pub struct VehicleHUDMessagingParams {}
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -352805,6 +353138,7 @@ impl Pooled for VehicleHUDMessagingParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -353032,7 +353366,7 @@ pub struct SCEntranceItem {
     pub joint_name: String,
     /// `optionalItemPortName` (String)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub optional_item_port_name: String,
     /// `positionOffset` (Class)
     pub position_offset: Option<Handle<Vec3>>,
@@ -354079,6 +354413,7 @@ impl<'a> Extract<'a> for EntranceDisplayComponentParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -354106,6 +354441,7 @@ pub struct AtmosphericFlightDataParams {}
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -354140,6 +354476,7 @@ impl Pooled for AtmosphericFlightDataParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -354215,6 +354552,7 @@ impl<'a> Extract<'a> for SEntityComponentATCSpawnableParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "missiongiver",
     feature = "npcpool",
@@ -354250,6 +354588,7 @@ pub struct AutopilotParams {}
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "missiongiver",
     feature = "npcpool",
@@ -354292,6 +354631,7 @@ impl Pooled for AutopilotParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "globalcommsnotificationparams",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "missiongiver",
     feature = "npcpool",
@@ -354352,7 +354692,6 @@ impl<'a> Extract<'a> for BiomeAccumulationParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -354513,7 +354852,6 @@ pub struct SThrowMode {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -354674,7 +355012,6 @@ impl Pooled for SThrowMode {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -354850,7 +355187,6 @@ impl<'a> Extract<'a> for SThrowMode {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -355029,7 +355365,6 @@ pub struct SThrowableParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -355190,7 +355525,6 @@ impl Pooled for SThrowableParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -355402,7 +355736,6 @@ impl<'a> Extract<'a> for SThrowableParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -355559,7 +355892,6 @@ pub struct SCEquipableParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -355720,7 +356052,6 @@ impl Pooled for SCEquipableParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -355885,7 +356216,6 @@ impl<'a> Extract<'a> for SCEquipableParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -356060,7 +356390,6 @@ pub struct SCarryableStatesParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -356221,7 +356550,6 @@ impl Pooled for SCarryableStatesParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -357522,7 +357850,6 @@ impl<'a> Extract<'a> for SSequencerSetInteractionStateCarryableTaskParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -357683,7 +358010,6 @@ pub struct SCarryParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -357844,7 +358170,6 @@ impl Pooled for SCarryParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -358008,7 +358333,6 @@ impl<'a> Extract<'a> for SCarryParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -358179,7 +358503,6 @@ pub struct SCarryableGrip {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -358340,7 +358663,6 @@ impl Pooled for SCarryableGrip {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -358539,7 +358861,6 @@ impl<'a> Extract<'a> for SCarryableGrip {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -358700,7 +359021,6 @@ pub struct SCarryableInteractionPointOffsets {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -358861,7 +359181,6 @@ impl Pooled for SCarryableInteractionPointOffsets {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -359196,7 +359515,6 @@ impl<'a> Extract<'a> for SCarryableIKInteraction {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -359357,7 +359675,6 @@ pub struct SCarryableSequenceRef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -359518,7 +359835,6 @@ impl Pooled for SCarryableSequenceRef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -359854,7 +360170,6 @@ impl<'a> Extract<'a> for SCarryableIKInteractionList {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -360012,7 +360327,6 @@ pub struct CarryableInteractionsMetadataDef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -360174,7 +360488,6 @@ impl Pooled for CarryableInteractionsMetadataDef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -360339,7 +360652,6 @@ impl<'a> Extract<'a> for CarryableInteractionsMetadataDef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -360497,7 +360809,6 @@ pub struct CarryableInteractionsMetadataConfigDef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -360663,7 +360974,6 @@ impl Pooled for CarryableInteractionsMetadataConfigDef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -360841,7 +361151,6 @@ impl<'a> Extract<'a> for CarryableInteractionsMetadataConfigDef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -361050,7 +361359,6 @@ pub struct SEntityComponentCarryableParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -361211,7 +361519,6 @@ impl Pooled for SEntityComponentCarryableParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -361597,7 +361904,6 @@ impl<'a> Extract<'a> for SEntityComponentCarryableParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -361756,7 +362062,6 @@ pub struct SCarryAnimationParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -361917,7 +362222,6 @@ impl Pooled for SCarryAnimationParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -362086,7 +362390,6 @@ impl<'a> Extract<'a> for SCarryAnimationParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -362245,7 +362548,6 @@ pub struct SGripContainer {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -362406,7 +362708,6 @@ impl Pooled for SGripContainer {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -362587,7 +362888,6 @@ impl<'a> Extract<'a> for SGripContainer {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -362752,7 +363052,6 @@ pub struct SThrowAudioParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -362913,7 +363212,6 @@ impl Pooled for SThrowAudioParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -365820,9 +366118,9 @@ impl<'a> Extract<'a> for SItemPortLoadoutEntryParams {
 ))]
 pub struct SItemPortLoadoutBaseParams {
     /// `WearRange` (StrongPointer)
-    pub wear_range: Option<Handle<Range>>,
+    pub wear_range: Option<RangePtr>,
     /// `DirtRange` (StrongPointer)
-    pub dirt_range: Option<Handle<Range>>,
+    pub dirt_range: Option<RangePtr>,
     /// `SkipInventoryItemsOnMissionEntities` (Boolean)
     pub skip_inventory_items_on_mission_entities: bool,
     /// `InventoryItems` (Class (array))
@@ -366201,15 +366499,15 @@ impl<'a> Extract<'a> for SItemPortLoadoutBaseParams {
     fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
         Self {
             wear_range: match inst.get("WearRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             dirt_range: match inst.get("DirtRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             skip_inventory_items_on_mission_entities: inst
@@ -366410,9 +366708,9 @@ impl<'a> Extract<'a> for SItemPortLoadoutBaseParams {
 ))]
 pub struct SItemPortLoadoutManualParams {
     /// `WearRange` (StrongPointer)
-    pub wear_range: Option<Handle<Range>>,
+    pub wear_range: Option<RangePtr>,
     /// `DirtRange` (StrongPointer)
-    pub dirt_range: Option<Handle<Range>>,
+    pub dirt_range: Option<RangePtr>,
     /// `SkipInventoryItemsOnMissionEntities` (Boolean)
     pub skip_inventory_items_on_mission_entities: bool,
     /// `InventoryItems` (Class (array))
@@ -366771,15 +367069,15 @@ impl<'a> Extract<'a> for SItemPortLoadoutManualParams {
     fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
         Self {
             wear_range: match inst.get("WearRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             dirt_range: match inst.get("DirtRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             skip_inventory_items_on_mission_entities: inst
@@ -366896,9 +367194,9 @@ impl<'a> Extract<'a> for SItemPortLoadoutManualParams {
 ))]
 pub struct SItemPortLoadoutXMLParams {
     /// `WearRange` (StrongPointer)
-    pub wear_range: Option<Handle<Range>>,
+    pub wear_range: Option<RangePtr>,
     /// `DirtRange` (StrongPointer)
-    pub dirt_range: Option<Handle<Range>>,
+    pub dirt_range: Option<RangePtr>,
     /// `SkipInventoryItemsOnMissionEntities` (Boolean)
     pub skip_inventory_items_on_mission_entities: bool,
     /// `InventoryItems` (Class (array))
@@ -367051,15 +367349,15 @@ impl<'a> Extract<'a> for SItemPortLoadoutXMLParams {
     fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
         Self {
             wear_range: match inst.get("WearRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             dirt_range: match inst.get("DirtRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             skip_inventory_items_on_mission_entities: inst
@@ -367097,9 +367395,9 @@ impl<'a> Extract<'a> for SItemPortLoadoutXMLParams {
 #[cfg(any(feature = "actor-actors", feature = "loadoutkits"))]
 pub struct SItemPortLoadoutRecordParams {
     /// `WearRange` (StrongPointer)
-    pub wear_range: Option<Handle<Range>>,
+    pub wear_range: Option<RangePtr>,
     /// `DirtRange` (StrongPointer)
-    pub dirt_range: Option<Handle<Range>>,
+    pub dirt_range: Option<RangePtr>,
     /// `SkipInventoryItemsOnMissionEntities` (Boolean)
     pub skip_inventory_items_on_mission_entities: bool,
     /// `InventoryItems` (Class (array))
@@ -367124,15 +367422,15 @@ impl<'a> Extract<'a> for SItemPortLoadoutRecordParams {
     fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
         Self {
             wear_range: match inst.get("WearRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             dirt_range: match inst.get("DirtRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             skip_inventory_items_on_mission_entities: inst
@@ -367427,9 +367725,9 @@ impl<'a> Extract<'a> for SItemPortLoadoutOutfitTagParams {
 ))]
 pub struct SItemPortLoadoutOutfitParams {
     /// `WearRange` (StrongPointer)
-    pub wear_range: Option<Handle<Range>>,
+    pub wear_range: Option<RangePtr>,
     /// `DirtRange` (StrongPointer)
-    pub dirt_range: Option<Handle<Range>>,
+    pub dirt_range: Option<RangePtr>,
     /// `SkipInventoryItemsOnMissionEntities` (Boolean)
     pub skip_inventory_items_on_mission_entities: bool,
     /// `InventoryItems` (Class (array))
@@ -367558,15 +367856,15 @@ impl<'a> Extract<'a> for SItemPortLoadoutOutfitParams {
     fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
         Self {
             wear_range: match inst.get("WearRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             dirt_range: match inst.get("DirtRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             skip_inventory_items_on_mission_entities: inst
@@ -368012,9 +368310,9 @@ impl<'a> Extract<'a> for SLoadoutAssortment {
 ))]
 pub struct SItemPortLoadoutRandomGeneratedParams {
     /// `WearRange` (StrongPointer)
-    pub wear_range: Option<Handle<Range>>,
+    pub wear_range: Option<RangePtr>,
     /// `DirtRange` (StrongPointer)
-    pub dirt_range: Option<Handle<Range>>,
+    pub dirt_range: Option<RangePtr>,
     /// `SkipInventoryItemsOnMissionEntities` (Boolean)
     pub skip_inventory_items_on_mission_entities: bool,
     /// `InventoryItems` (Class (array))
@@ -368069,15 +368367,15 @@ impl<'a> Extract<'a> for SItemPortLoadoutRandomGeneratedParams {
     fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
         Self {
             wear_range: match inst.get("WearRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             dirt_range: match inst.get("DirtRange") {
-                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => Some(
-                    b.alloc_nested::<Range>(b.db.instance(r.struct_index, r.instance_index), true),
-                ),
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(RangePtr::from_ref(b, r))
+                }
                 _ => None,
             },
             skip_inventory_items_on_mission_entities: inst
@@ -378733,13 +379031,13 @@ pub struct KioskInteractionEntityComponentParams {
     pub auto_close_radius_in_non_foucse_mode: f32,
     /// `disallowLookAway` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub disallow_look_away: bool,
     /// `supportWalkToAlign` (Boolean)
     pub support_walk_to_align: bool,
     /// `supportWalkToAlignInVR` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub support_walk_to_align_in_vr: bool,
     /// `openInteraction` (WeakPointer)
     pub open_interaction: Option<Handle<SSharedInteractionParams>>,
@@ -378758,7 +379056,7 @@ pub struct KioskInteractionEntityComponentParams {
     /// `preventForceReactions` (Boolean)
     pub prevent_force_reactions: bool,
     /// `blockLookInputs` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub block_look_inputs: bool,
 }
 
@@ -379015,10 +379313,10 @@ impl<'a> Extract<'a> for KioskInteractionEntityComponentParams {
 pub struct LocationComponentParams {
     /// `locationClass` (EnumChoice)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub location_class: LocationClass,
     /// `shapeLinkName` (String)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub shape_link_name: String,
 }
 
@@ -379683,10 +379981,10 @@ pub struct SNavPointObjectMetadataParams {
     /// `showInRouteOnly` (Boolean)
     pub show_in_route_only: bool,
     /// `allowHierarchyDuplicates` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub allow_hierarchy_duplicates: bool,
     /// `saveToLocalPlayerObjectDataBank` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub save_to_local_player_object_data_bank: bool,
 }
 
@@ -380389,7 +380687,7 @@ impl<'a> Extract<'a> for SEntityComponentObjectMetadataParams {
 /// DCB type: `SEntityComponentMissionLocationMetadataParams`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "entities-missionlocationtemplate",
     feature = "entities-objectcontainers"
@@ -380427,7 +380725,7 @@ impl<'a> Extract<'a> for SEntityComponentMissionLocationMetadataParams {
 /// DCB type: `SEntityComponentNavPointMetadataParams`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "entities-actionarealocationtemplate",
     feature = "entities-baselocationtemplate",
@@ -383607,7 +383905,6 @@ impl<'a> Extract<'a> for SReplicatedSequencerDefSequenceParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -383791,7 +384088,6 @@ pub struct SEntityComponentSequencerParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -383977,7 +384273,6 @@ impl Pooled for SEntityComponentSequencerParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -384178,6 +384473,7 @@ impl<'a> Extract<'a> for SEntityComponentSequencerParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384217,6 +384513,7 @@ pub struct ShipWideAudioObject {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384250,6 +384547,7 @@ impl Pooled for ShipWideAudioObject {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384320,6 +384618,7 @@ impl<'a> Extract<'a> for ShipWideAudioObject {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384357,6 +384656,7 @@ pub struct ShipLandingGearAudio {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384390,6 +384690,7 @@ impl Pooled for ShipLandingGearAudio {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384459,6 +384760,7 @@ impl<'a> Extract<'a> for ShipLandingGearAudio {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384496,6 +384798,7 @@ pub struct IFCSOutputToRtpcList {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384529,6 +384832,7 @@ impl Pooled for IFCSOutputToRtpcList {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384589,6 +384893,7 @@ impl<'a> Extract<'a> for IFCSOutputToRtpcList {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384640,6 +384945,7 @@ pub struct ShipAudioThrusterParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384673,6 +384979,7 @@ impl Pooled for ShipAudioThrusterParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384804,6 +385111,7 @@ impl<'a> Extract<'a> for ShipAudioThrusterParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384837,6 +385145,7 @@ pub struct ShipAudioThrusterFire {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384870,6 +385179,7 @@ impl Pooled for ShipAudioThrusterFire {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384916,6 +385226,7 @@ impl<'a> Extract<'a> for ShipAudioThrusterFire {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -384981,6 +385292,7 @@ pub struct ShipAudioPlayerParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -385014,6 +385326,7 @@ impl Pooled for ShipAudioPlayerParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -385152,6 +385465,7 @@ impl<'a> Extract<'a> for ShipAudioPlayerParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -385207,6 +385521,7 @@ pub struct ShipAudioNlpcParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -385240,6 +385555,7 @@ impl Pooled for ShipAudioNlpcParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -385365,6 +385681,7 @@ impl<'a> Extract<'a> for ShipAudioNlpcParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -385402,6 +385719,7 @@ pub struct ShipAudioTrackviewParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -385435,6 +385753,7 @@ impl Pooled for ShipAudioTrackviewParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -385508,6 +385827,7 @@ impl<'a> Extract<'a> for ShipAudioTrackviewParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -385641,6 +385961,7 @@ pub struct ShipAudioComponentParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -385674,6 +385995,7 @@ impl Pooled for ShipAudioComponentParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -398360,6 +398682,7 @@ impl<'a> Extract<'a> for SEntityEffectSystem_MinMaxModifier {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-entityspawners",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-doors",
@@ -398387,6 +398710,7 @@ pub struct SEntityEffectSystem_MultiplierModifier {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-entityspawners",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-doors",
@@ -398422,6 +398746,7 @@ impl Pooled for SEntityEffectSystem_MultiplierModifier {
     feature = "actor-actors",
     feature = "aiwavecollection",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-entityspawners",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-doors",
@@ -417240,7 +417565,6 @@ impl<'a> Extract<'a> for SetTriggerableDeviceActiveEvent {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -417352,7 +417676,6 @@ pub struct SendItemResourceNetworkedStateEvent {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -417468,7 +417791,6 @@ impl Pooled for SendItemResourceNetworkedStateEvent {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -417586,7 +417908,6 @@ impl<'a> Extract<'a> for SendItemResourceNetworkedStateEvent {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -417702,7 +418023,6 @@ pub struct FireHazardIgniteEvent {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -417816,7 +418136,6 @@ impl Pooled for FireHazardIgniteEvent {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -419947,7 +420266,6 @@ impl<'a> Extract<'a> for EntityPhysicalAudioParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -420069,7 +420387,6 @@ pub struct SEntityTraversingNodeTypeItemPort {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -420195,7 +420512,6 @@ impl Pooled for SEntityTraversingNodeTypeItemPort {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -425026,7 +425342,7 @@ impl<'a> Extract<'a> for Faction {
 
 /// DCB type: `EncounterPresetWeight`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -425090,7 +425406,7 @@ impl<'a> Extract<'a> for EncounterPresetWeight {
 
 /// DCB type: `FactionIdentity`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -425243,11 +425559,11 @@ pub struct FactionReputation {
     pub display_name: LocaleKey,
     /// `description` (Locale)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub description: LocaleKey,
     /// `background` (String)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub background: String,
     /// `GEID` (UInt64)
     pub geid: u64,
@@ -425255,11 +425571,11 @@ pub struct FactionReputation {
     pub logo: String,
     /// `missionBoardLogo` (String)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub mission_board_logo: String,
     /// `guildBanner` (String)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub guild_banner: String,
     /// `hideInDelpihApp` (Boolean)
     pub hide_in_delpih_app: bool,
@@ -426015,7 +426331,6 @@ impl<'a> Extract<'a> for Faction_LEGACY {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -426128,7 +426443,6 @@ pub struct FireVoxelSelectionShape_Sphere {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -426243,7 +426557,6 @@ impl Pooled for FireVoxelSelectionShape_Sphere {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -426361,7 +426674,6 @@ impl<'a> Extract<'a> for FireVoxelSelectionShape_Sphere {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -426476,7 +426788,6 @@ pub struct EntityComponentFireIgniter {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -426591,7 +426902,6 @@ impl Pooled for EntityComponentFireIgniter {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -428048,6 +428358,7 @@ impl<'a> Extract<'a> for AudioFootstepSurfaceMapping {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "reputation",
     feature = "ui-buildingblocks",
@@ -428095,6 +428406,7 @@ pub struct UserRTPC {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "reputation",
     feature = "ui-buildingblocks",
@@ -428142,6 +428454,7 @@ impl Pooled for UserRTPC {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "reputation",
     feature = "ui-buildingblocks",
@@ -428713,6 +429026,71 @@ impl<'a> Extract<'a> for PlayerFormationParams {
                 .get_bool("abandonFormationAtBreakRadius")
                 .unwrap_or_default(),
             target_velocity_tolerance: inst.get_f32("targetVelocityTolerance").unwrap_or_default(),
+        }
+    }
+}
+
+/// DCB type: `SGalactapediaUnlockableComponentParams`
+/// Inherits from: `DataForgeComponentParams`
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons"
+))]
+pub struct SGalactapediaUnlockableComponentParams {
+    /// `unlockedByScan` (Boolean)
+    pub unlocked_by_scan: bool,
+    /// `unlockedByInteraction` (Boolean)
+    pub unlocked_by_interaction: bool,
+    /// `unlockedByPickingUp` (Boolean)
+    pub unlocked_by_picking_up: bool,
+    /// `entriesToUnlock` (Reference (array))
+    pub entries_to_unlock: Vec<CigGuid>,
+}
+
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons"
+))]
+impl Pooled for SGalactapediaUnlockableComponentParams {
+    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
+        &pools
+            .multi_feature
+            .sgalactapedia_unlockable_component_params
+    }
+    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
+        &mut pools
+            .multi_feature
+            .sgalactapedia_unlockable_component_params
+    }
+}
+
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons"
+))]
+impl<'a> Extract<'a> for SGalactapediaUnlockableComponentParams {
+    const TYPE_NAME: &'static str = "SGalactapediaUnlockableComponentParams";
+    fn extract(inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
+        Self {
+            unlocked_by_scan: inst.get_bool("unlockedByScan").unwrap_or_default(),
+            unlocked_by_interaction: inst.get_bool("unlockedByInteraction").unwrap_or_default(),
+            unlocked_by_picking_up: inst.get_bool("unlockedByPickingUp").unwrap_or_default(),
+            entries_to_unlock: inst
+                .get_array("entriesToUnlock")
+                .map(|arr| {
+                    arr.filter_map(|v| {
+                        if let Value::Reference(Some(r)) = v {
+                            Some(r.guid)
+                        } else {
+                            None
+                        }
+                    })
+                    .collect()
+                })
+                .unwrap_or_default(),
         }
     }
 }
@@ -429838,6 +430216,7 @@ impl<'a> Extract<'a> for AudioSwitch {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -429871,6 +430250,7 @@ pub struct SSmoothingWithLerp {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -429906,6 +430286,7 @@ impl Pooled for SSmoothingWithLerp {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -429944,6 +430325,7 @@ impl<'a> Extract<'a> for SSmoothingWithLerp {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -429979,6 +430361,7 @@ pub struct SSmoothingTimeBased {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -430014,6 +430397,7 @@ impl Pooled for SSmoothingTimeBased {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -430053,6 +430437,7 @@ impl<'a> Extract<'a> for SSmoothingTimeBased {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -430085,6 +430470,7 @@ pub struct SAverageValue {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -430121,6 +430507,7 @@ impl Pooled for SAverageValue {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -430157,6 +430544,7 @@ impl<'a> Extract<'a> for SAverageValue {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -430194,6 +430582,7 @@ pub struct SAudioCapacitor {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -430227,6 +430616,7 @@ impl Pooled for SAudioCapacitor {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -430272,6 +430662,7 @@ impl<'a> Extract<'a> for SAudioCapacitor {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -430306,6 +430697,7 @@ pub struct AudioRtpcWithBehaviour {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -430342,6 +430734,7 @@ impl Pooled for AudioRtpcWithBehaviour {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "transitsystem",
@@ -435548,7 +435941,7 @@ pub struct RadarOptionParams {
     pub allow_emissions_hud: bool,
     /// `allowFPSPingWave` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub allow_fpsping_wave: bool,
 }
 
@@ -446559,7 +446952,6 @@ impl<'a> Extract<'a> for SGreenZoneObedienceComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -446725,7 +447117,6 @@ pub struct SGrip {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -446889,7 +447280,6 @@ impl Pooled for SGrip {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -447074,7 +447464,6 @@ impl<'a> Extract<'a> for SGrip {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -447238,7 +447627,6 @@ pub struct SGripShapeParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -447402,7 +447790,6 @@ impl Pooled for SGripShapeParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -459729,7 +460116,6 @@ impl<'a> Extract<'a> for SHardPointHighlightNode {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -459841,7 +460227,6 @@ pub struct SRootEntityHighlightNode {}
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -459960,7 +460345,6 @@ impl Pooled for SRootEntityHighlightNode {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -462416,7 +462800,6 @@ impl<'a> Extract<'a> for SAngleConstraint {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -462567,7 +462950,6 @@ pub struct SInteractionPointSpherePrimitiveParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -462724,7 +463106,6 @@ impl Pooled for SInteractionPointSpherePrimitiveParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -479629,7 +480010,6 @@ impl<'a> Extract<'a> for InteractionConditionAccountBadge {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -479766,7 +480146,6 @@ pub struct InteractionConditionSeatUserRegistered {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -479911,7 +480290,6 @@ impl Pooled for InteractionConditionSeatUserRegistered {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -480222,7 +480600,6 @@ impl<'a> Extract<'a> for InteractionConditionOR {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -480366,7 +480743,6 @@ pub struct InteractionConditionAND {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -480510,7 +480886,6 @@ impl Pooled for InteractionConditionAND {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -480791,7 +481166,6 @@ impl<'a> Extract<'a> for InteractionConditionNAND {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -480937,7 +481311,6 @@ pub struct InteractionConditionNOT {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -481085,7 +481458,6 @@ impl Pooled for InteractionConditionNOT {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -482626,13 +482998,23 @@ impl<'a> Extract<'a> for InteractionConditionActorWearingUndersuit {
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-basebuilding",
+    feature = "entities-entityspawners",
     feature = "entities-groundvehicles",
+    feature = "entities-haulingentityclass",
+    feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-default_lensdisplay",
+    feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
+    feature = "entities-scitem-gameplayinteractables",
+    feature = "entities-scitem-human",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
@@ -482640,12 +483022,15 @@ impl<'a> Extract<'a> for InteractionConditionActorWearingUndersuit {
     feature = "entitlementpolicies",
     feature = "factions",
     feature = "gamemode",
+    feature = "globalshopparams",
     feature = "harvestable",
     feature = "interactionconditions",
     feature = "journalentry",
     feature = "level",
     feature = "loadoutkits",
+    feature = "lootgeneration",
     feature = "megamap",
+    feature = "missionbroker",
     feature = "npcpool",
     feature = "player",
     feature = "reputation",
@@ -482665,13 +483050,23 @@ pub struct InteractionConditionCanAttachItem {
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-basebuilding",
+    feature = "entities-entityspawners",
     feature = "entities-groundvehicles",
+    feature = "entities-haulingentityclass",
+    feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-default_lensdisplay",
+    feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
+    feature = "entities-scitem-gameplayinteractables",
+    feature = "entities-scitem-human",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
@@ -482679,12 +483074,15 @@ pub struct InteractionConditionCanAttachItem {
     feature = "entitlementpolicies",
     feature = "factions",
     feature = "gamemode",
+    feature = "globalshopparams",
     feature = "harvestable",
     feature = "interactionconditions",
     feature = "journalentry",
     feature = "level",
     feature = "loadoutkits",
+    feature = "lootgeneration",
     feature = "megamap",
+    feature = "missionbroker",
     feature = "npcpool",
     feature = "player",
     feature = "reputation",
@@ -482708,13 +483106,23 @@ impl Pooled for InteractionConditionCanAttachItem {
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-basebuilding",
+    feature = "entities-entityspawners",
     feature = "entities-groundvehicles",
+    feature = "entities-haulingentityclass",
+    feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-default_lensdisplay",
+    feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
+    feature = "entities-scitem-gameplayinteractables",
+    feature = "entities-scitem-human",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
+    feature = "entities-scitem-starmarine",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
@@ -482722,12 +483130,15 @@ impl Pooled for InteractionConditionCanAttachItem {
     feature = "entitlementpolicies",
     feature = "factions",
     feature = "gamemode",
+    feature = "globalshopparams",
     feature = "harvestable",
     feature = "interactionconditions",
     feature = "journalentry",
     feature = "level",
     feature = "loadoutkits",
+    feature = "lootgeneration",
     feature = "megamap",
+    feature = "missionbroker",
     feature = "npcpool",
     feature = "player",
     feature = "reputation",
@@ -482774,7 +483185,6 @@ impl<'a> Extract<'a> for InteractionConditionCanAttachItem {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -482915,7 +483325,6 @@ pub struct InteractionConditionCanStoreInPersonalInventory {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -483064,7 +483473,6 @@ impl Pooled for InteractionConditionCanStoreInPersonalInventory {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -484157,7 +484565,6 @@ impl<'a> Extract<'a> for InteractionConditionEntityIsHeldByInteractor {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -484294,7 +484701,6 @@ pub struct InteractionConditionEntityIsAttachedToOtherActor {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -484439,7 +484845,6 @@ impl Pooled for InteractionConditionEntityIsAttachedToOtherActor {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -484590,7 +484995,6 @@ impl<'a> Extract<'a> for InteractionConditionEntityIsAttachedToOtherActor {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -484727,7 +485131,6 @@ pub struct InteractionConditionEntityIsHeldByOtherActor {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -484872,7 +485275,6 @@ impl Pooled for InteractionConditionEntityIsHeldByOtherActor {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -485105,7 +485507,6 @@ impl<'a> Extract<'a> for InteractionConditionInteractableEntityOwnerHasArmorAtta
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -485248,7 +485649,6 @@ pub struct InteractionConditionLootableNotBeingViewedByAnyOtherInventory {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -485399,7 +485799,6 @@ impl Pooled for InteractionConditionLootableNotBeingViewedByAnyOtherInventory {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -485805,7 +486204,6 @@ impl<'a> Extract<'a> for InteractionConditionHasProhibitedItems {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -485955,7 +486353,6 @@ pub struct InteractionConditionEntityTags {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -486105,7 +486502,6 @@ impl Pooled for InteractionConditionEntityTags {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -486273,7 +486669,6 @@ impl<'a> Extract<'a> for InteractionConditionEntityTags {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -486418,7 +486813,6 @@ pub struct InteractionConditionIsAttachedToItemPort {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -486567,7 +486961,6 @@ impl Pooled for InteractionConditionIsAttachedToItemPort {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -497418,7 +497811,6 @@ impl<'a> Extract<'a> for SEntityTraversalNodeReferenceContext {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -497533,7 +497925,6 @@ pub struct SEntityTraversalTargetPathContext {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -497652,7 +498043,6 @@ impl Pooled for SEntityTraversalTargetPathContext {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -498322,7 +498712,7 @@ pub struct SLinkedInteractionStateChangedStateModifier {
     pub on_change_state_tag_states: Vec<Handle<SLinkedInteractionStateTags>>,
     /// `elseState` (WeakPointer)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub else_state: Option<Handle<SInteractionState>>,
     /// `nullEntityState` (WeakPointer)
     pub null_entity_state: Option<Handle<SInteractionState>>,
@@ -498669,7 +499059,6 @@ impl<'a> Extract<'a> for SLinkedInteractionStateChangedStateModifier {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -498790,7 +499179,6 @@ pub struct SAttachableStateModifier {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -498911,7 +499299,6 @@ impl Pooled for SAttachableStateModifier {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -499035,6 +499422,9 @@ impl<'a> Extract<'a> for SAttachableStateModifier {
 /// DCB type: `SEntityAttachStateModifier`
 /// Inherits from: `SStateModifier`
 #[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-controlpanels",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-weapons",
     feature = "harvestable"
@@ -499047,6 +499437,9 @@ pub struct SEntityAttachStateModifier {
 }
 
 #[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-controlpanels",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-weapons",
     feature = "harvestable"
@@ -499061,6 +499454,9 @@ impl Pooled for SEntityAttachStateModifier {
 }
 
 #[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-controlpanels",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-weapons",
     feature = "harvestable"
@@ -499114,7 +499510,6 @@ impl<'a> Extract<'a> for SEntityAttachStateModifier {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -499245,7 +499640,6 @@ pub struct SItemPortStateModifier {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -499370,7 +499764,6 @@ impl Pooled for SItemPortStateModifier {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -500813,6 +501206,7 @@ impl<'a> Extract<'a> for SItemExpiryStateModifier {
 /// DCB type: `CrafterStateModifier`
 /// Inherits from: `SStateModifier`
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -500829,6 +501223,7 @@ pub struct CrafterStateModifier {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -500843,6 +501238,7 @@ impl Pooled for CrafterStateModifier {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-basebuilding",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
@@ -503751,6 +504147,7 @@ impl<'a> Extract<'a> for AttachableStateModifierContext_Immediate_Parent {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -503787,6 +504184,7 @@ pub struct DoorOpenStates {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -503821,6 +504219,7 @@ impl Pooled for DoorOpenStates {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -503891,6 +504290,7 @@ impl<'a> Extract<'a> for DoorOpenStates {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -503923,6 +504323,7 @@ pub struct DoorLockStates {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -503957,6 +504358,7 @@ impl Pooled for DoorLockStates {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -504010,6 +504412,7 @@ impl<'a> Extract<'a> for DoorLockStates {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -504042,6 +504445,7 @@ pub struct DoorStateModifier {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -504076,6 +504480,7 @@ impl Pooled for DoorStateModifier {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -506967,7 +507372,6 @@ impl<'a> Extract<'a> for SStandardCargoUnit {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -507098,7 +507502,6 @@ pub struct SCentiCargoUnit {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -507233,7 +507636,6 @@ impl Pooled for SCentiCargoUnit {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -519368,7 +519770,7 @@ pub struct SItemPortDef {
     pub detach_direction: Option<Handle<Vec3>>,
     /// `attachAxesToAlign` (EnumChoice)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub attach_axes_to_align: EItemPortAttachRotationLimitAxis,
 }
 
@@ -521881,10 +522283,20 @@ impl<'a> Extract<'a> for SInternalHardpointLink {
 
 /// DCB type: `PlacementValidatorPlacingOnMineable`
 /// Inherits from: `PlacementValidator`
-#[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons",
+    feature = "harvestable"
+))]
 pub struct PlacementValidatorPlacingOnMineable {}
 
-#[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons",
+    feature = "harvestable"
+))]
 impl Pooled for PlacementValidatorPlacingOnMineable {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
         &pools.multi_feature.placement_validator_placing_on_mineable
@@ -521894,7 +522306,12 @@ impl Pooled for PlacementValidatorPlacingOnMineable {
     }
 }
 
-#[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "entities-scitem-weapons",
+    feature = "harvestable"
+))]
 impl<'a> Extract<'a> for PlacementValidatorPlacingOnMineable {
     const TYPE_NAME: &'static str = "PlacementValidatorPlacingOnMineable";
     fn extract(_inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
@@ -531578,7 +531995,6 @@ impl<'a> Extract<'a> for SMicroResourceUnit {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -531688,7 +532104,6 @@ pub struct SPowerSegmentResourceUnit {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -531802,7 +532217,6 @@ impl Pooled for SPowerSegmentResourceUnit {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -533344,7 +533758,6 @@ impl<'a> Extract<'a> for ItemResourceDeltaStorage {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -533470,7 +533883,6 @@ pub struct ItemResourceDeltaConversion {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -533584,7 +533996,6 @@ impl Pooled for ItemResourceDeltaConversion {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -540722,6 +541133,7 @@ impl<'a> Extract<'a> for ItemResourceDynamicAmountQuantumTravelFuel {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -540749,6 +541161,7 @@ pub struct ItemResourceDynamicAmountJumpTravelFuel {}
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -540787,6 +541200,7 @@ impl Pooled for ItemResourceDynamicAmountJumpTravelFuel {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -540871,7 +541285,6 @@ impl<'a> Extract<'a> for ItemResourceDynamicAmountFuelNozzleFuel {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -540978,7 +541391,6 @@ pub struct ItemResourceDynamicAmountCoolant {}
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -541092,7 +541504,6 @@ impl Pooled for ItemResourceDynamicAmountCoolant {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -543703,6 +544114,7 @@ impl<'a> Extract<'a> for SJumpPointPushAreaParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -543745,6 +544157,7 @@ pub struct SJumpDriveFlightRotationParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -543779,6 +544192,7 @@ impl Pooled for SJumpDriveFlightRotationParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -543842,6 +544256,7 @@ impl<'a> Extract<'a> for SJumpDriveFlightRotationParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -543886,6 +544301,7 @@ pub struct SJumpDriveFlightLinearParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -543920,6 +544336,7 @@ impl Pooled for SJumpDriveFlightLinearParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -543976,6 +544393,7 @@ impl<'a> Extract<'a> for SJumpDriveFlightLinearParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544016,6 +544434,7 @@ pub struct SJumpDriveFlightSteeringParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544050,6 +544469,7 @@ impl Pooled for SJumpDriveFlightSteeringParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544102,6 +544522,7 @@ impl<'a> Extract<'a> for SJumpDriveFlightSteeringParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544138,6 +544559,7 @@ pub struct SJumpDriveFlightTurbulenceNoiseParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544176,6 +544598,7 @@ impl Pooled for SJumpDriveFlightTurbulenceNoiseParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544220,6 +544643,7 @@ impl<'a> Extract<'a> for SJumpDriveFlightTurbulenceNoiseParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544266,6 +544690,7 @@ pub struct SJumpDriveFlightTurbulenceParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544300,6 +544725,7 @@ impl Pooled for SJumpDriveFlightTurbulenceParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544385,6 +544811,7 @@ impl<'a> Extract<'a> for SJumpDriveFlightTurbulenceParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544427,6 +544854,7 @@ pub struct JumpDriveFlightParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544461,6 +544889,7 @@ impl Pooled for JumpDriveFlightParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544542,6 +544971,7 @@ impl<'a> Extract<'a> for JumpDriveFlightParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544588,6 +545018,7 @@ pub struct JumpTunnelForcesParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544622,6 +545053,7 @@ impl Pooled for JumpTunnelForcesParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544676,6 +545108,7 @@ impl<'a> Extract<'a> for JumpTunnelForcesParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544706,6 +545139,7 @@ pub struct Behavior_JumpDriveEffectsPreset {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544740,6 +545174,7 @@ impl Pooled for Behavior_JumpDriveEffectsPreset {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544783,6 +545218,7 @@ impl<'a> Extract<'a> for Behavior_JumpDriveEffectsPreset {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544813,6 +545249,7 @@ pub struct JumpDriveWakeParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544847,6 +545284,7 @@ impl Pooled for JumpDriveWakeParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544882,6 +545320,7 @@ impl<'a> Extract<'a> for JumpDriveWakeParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544912,6 +545351,7 @@ pub struct JumpDriveOpeningParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544946,6 +545386,7 @@ impl Pooled for JumpDriveOpeningParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -544981,6 +545422,7 @@ impl<'a> Extract<'a> for JumpDriveOpeningParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -545015,6 +545457,7 @@ pub struct JumpDriveTravelParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -545049,6 +545492,7 @@ impl Pooled for JumpDriveTravelParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -545097,6 +545541,7 @@ impl<'a> Extract<'a> for JumpDriveTravelParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -545129,6 +545574,7 @@ pub struct JumpDriveExitParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -545163,6 +545609,7 @@ impl Pooled for JumpDriveExitParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -545205,6 +545652,7 @@ impl<'a> Extract<'a> for JumpDriveExitParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -545247,6 +545695,7 @@ pub struct JumpDriveEffectParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -545281,6 +545730,7 @@ impl Pooled for JumpDriveEffectParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -545379,6 +545829,7 @@ impl<'a> Extract<'a> for JumpDriveEffectParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -545427,6 +545878,7 @@ pub struct SCItemJumpDriveParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -545461,6 +545913,7 @@ impl Pooled for SCItemJumpDriveParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -560318,7 +560771,7 @@ impl<'a> Extract<'a> for AdvancedLootConstraints {
 pub struct LootConstraints {
     /// `themes` (Reference (array))
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub themes: Vec<CigGuid>,
     /// `poolFilter` (Reference)
     pub pool_filter: Option<CigGuid>,
@@ -561204,10 +561657,14 @@ impl<'a> Extract<'a> for LootTableV3 {
 /// DCB type: `LootArchetypeV3Record`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561219,10 +561676,14 @@ pub struct LootArchetypeV3Record {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561238,10 +561699,14 @@ impl Pooled for LootArchetypeV3Record {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561264,10 +561729,14 @@ impl<'a> Extract<'a> for LootArchetypeV3Record {
 /// Inherits from: `LootArchetypeV3_Base`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561279,10 +561748,14 @@ pub struct LootArchetypeV3_RecordRef {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561298,10 +561771,14 @@ impl Pooled for LootArchetypeV3_RecordRef {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561322,10 +561799,14 @@ impl<'a> Extract<'a> for LootArchetypeV3_RecordRef {
 /// Inherits from: `LootArchetypeV3Selector_NoRef`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561337,10 +561818,14 @@ pub struct LootArchetypeV3Selector_Tags {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561356,10 +561841,14 @@ impl Pooled for LootArchetypeV3Selector_Tags {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561713,10 +562202,17 @@ impl<'a> Extract<'a> for SpawnWithV3Selector_Tags {
 /// Inherits from: `ArchetypeOptionalDataV3_NoRef`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "commsnotifications",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 pub struct ArchetypeOptionalDataV3_StackSize {
     /// `stackSize` (StrongPointer)
@@ -561725,10 +562221,17 @@ pub struct ArchetypeOptionalDataV3_StackSize {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "commsnotifications",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 impl Pooled for ArchetypeOptionalDataV3_StackSize {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
@@ -561741,10 +562244,17 @@ impl Pooled for ArchetypeOptionalDataV3_StackSize {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "commsnotifications",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 impl<'a> Extract<'a> for ArchetypeOptionalDataV3_StackSize {
     const TYPE_NAME: &'static str = "ArchetypeOptionalDataV3_StackSize";
@@ -561764,8 +562274,15 @@ impl<'a> Extract<'a> for ArchetypeOptionalDataV3_StackSize {
 /// Inherits from: `LootTableOptionalDataV3_NoRef`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 pub struct LootTableOptionalDataV3_PriorityChoice {
     /// `priorityCount` (Int32)
@@ -561774,8 +562291,15 @@ pub struct LootTableOptionalDataV3_PriorityChoice {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 impl Pooled for LootTableOptionalDataV3_PriorityChoice {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
@@ -561792,8 +562316,15 @@ impl Pooled for LootTableOptionalDataV3_PriorityChoice {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 impl<'a> Extract<'a> for LootTableOptionalDataV3_PriorityChoice {
     const TYPE_NAME: &'static str = "LootTableOptionalDataV3_PriorityChoice";
@@ -561854,9 +562385,13 @@ impl<'a> Extract<'a> for LootTableOptionalDataV3_ChoiceLimit {
 /// Inherits from: `LootTableOptionalDataV3_NoRef`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561868,9 +562403,13 @@ pub struct LootTableOptionalDataV3_DupeLimit {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561886,9 +562425,13 @@ impl Pooled for LootTableOptionalDataV3_DupeLimit {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -561906,8 +562449,15 @@ impl<'a> Extract<'a> for LootTableOptionalDataV3_DupeLimit {
 /// Inherits from: `LootTableOptionalDataV3_NoRef`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 pub struct LootTableOptionalDataV3_ChanceToExist {
     /// `chanceToExist` (Single)
@@ -561916,8 +562466,15 @@ pub struct LootTableOptionalDataV3_ChanceToExist {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 impl Pooled for LootTableOptionalDataV3_ChanceToExist {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
@@ -561934,8 +562491,15 @@ impl Pooled for LootTableOptionalDataV3_ChanceToExist {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 impl<'a> Extract<'a> for LootTableOptionalDataV3_ChanceToExist {
     const TYPE_NAME: &'static str = "LootTableOptionalDataV3_ChanceToExist";
@@ -561970,7 +562534,7 @@ pub struct LootV3SecondaryChoiceEntry {
     pub selector: Option<LootV3SecondaryChoiceEntrySelector_BasePtr>,
     /// `subThemeModifier` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub sub_theme_modifier: Option<LootSubThemeModifier_BasePtr>,
 }
 
@@ -562152,7 +562716,7 @@ impl<'a> Extract<'a> for LootV3SecondaryChoicesRecordRef_SingleLayer {
 
 /// DCB type: `LootV3SecondaryChoicesRecordRef_MultiLayer`
 /// Inherits from: `LootV3SecondaryChoicesRecordRef_Base`
-#[deprecated(note = "no record in 5.0.0-ptu.13273298 uses this type")]
+#[deprecated(note = "no record in 5.0.0-ptu.13381898 uses this type")]
 #[cfg(any(feature = "actor-actors", feature = "harvestable"))]
 pub struct LootV3SecondaryChoicesRecordRef_MultiLayer {
     /// `multiLayerRecord` (Reference)
@@ -562189,7 +562753,7 @@ impl<'a> Extract<'a> for LootV3SecondaryChoicesRecordRef_MultiLayer {
 /// DCB type: `LootV3SecondaryChoicesLayer`
 /// Inherits from: `LootV3SecondaryChoiceLayer_NoRef`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
@@ -562354,10 +562918,17 @@ impl<'a> Extract<'a> for LootV3SecondaryChoiceEntrySelector_Tags {
 /// Inherits from: `QuantityRange_NoRef`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "commsnotifications",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 pub struct QuantityRange_Linear {
     /// `min` (Int32)
@@ -562368,10 +562939,17 @@ pub struct QuantityRange_Linear {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "commsnotifications",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 impl Pooled for QuantityRange_Linear {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
@@ -562384,10 +562962,17 @@ impl Pooled for QuantityRange_Linear {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "commsnotifications",
+    feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
-    feature = "lootgeneration"
+    feature = "lootgeneration",
+    feature = "npcpool"
 ))]
 impl<'a> Extract<'a> for QuantityRange_Linear {
     const TYPE_NAME: &'static str = "QuantityRange_Linear";
@@ -562401,7 +562986,7 @@ impl<'a> Extract<'a> for QuantityRange_Linear {
 
 /// DCB type: `LootThemeRecord`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
@@ -562472,7 +563057,7 @@ impl<'a> Extract<'a> for LootThemeRecord {
 /// DCB type: `LootTheme_Manual`
 /// Inherits from: `LootTheme_NoRef`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
@@ -562569,7 +563154,7 @@ impl<'a> Extract<'a> for LootTheme_Manual {
 /// DCB type: `LootThemeSelector_Tags`
 /// Inherits from: `LootThemeSelector_NoRef`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "harvestable",
     feature = "hcdgrouppreset",
@@ -562617,7 +563202,7 @@ impl<'a> Extract<'a> for LootThemeSelector_Tags {
 /// DCB type: `LootSubThemeModifier_Ignore`
 /// Inherits from: `LootSubThemeModifier_NoRef`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "harvestable",
     feature = "hcdgrouppreset",
@@ -565283,8 +565868,10 @@ impl<'a> Extract<'a> for MarkerTrackingDisplayParameters {
 
 /// DCB type: `MarkerTrackingBoxoutParameters`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 pub struct MarkerTrackingBoxoutParameters {
     /// `maxLifetime` (Single)
@@ -565310,8 +565897,10 @@ pub struct MarkerTrackingBoxoutParameters {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 impl Pooled for MarkerTrackingBoxoutParameters {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
@@ -565323,8 +565912,10 @@ impl Pooled for MarkerTrackingBoxoutParameters {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 impl<'a> Extract<'a> for MarkerTrackingBoxoutParameters {
     const TYPE_NAME: &'static str = "MarkerTrackingBoxoutParameters";
@@ -565350,8 +565941,10 @@ impl<'a> Extract<'a> for MarkerTrackingBoxoutParameters {
 /// DCB type: `ARMarkerTrackingParams`
 /// Inherits from: `DataForgeComponentParams`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 pub struct ARMarkerTrackingParams {
     /// `namespace` (String)
@@ -565379,8 +565972,10 @@ pub struct ARMarkerTrackingParams {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 impl Pooled for ARMarkerTrackingParams {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
@@ -565392,8 +565987,10 @@ impl Pooled for ARMarkerTrackingParams {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 impl<'a> Extract<'a> for ARMarkerTrackingParams {
     const TYPE_NAME: &'static str = "ARMarkerTrackingParams";
@@ -565467,6 +566064,7 @@ impl<'a> Extract<'a> for ARMarkerTrackingParams {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-armarkerconfiguration",
     feature = "ui-buildingblocks",
@@ -565505,6 +566103,7 @@ pub struct MarkerDeclutteringCullingOrder {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-armarkerconfiguration",
     feature = "ui-buildingblocks",
@@ -565533,6 +566132,7 @@ impl Pooled for MarkerDeclutteringCullingOrder {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-armarkerconfiguration",
     feature = "ui-buildingblocks",
@@ -575319,11 +575919,13 @@ impl<'a> Extract<'a> for MedicalItemTierConfig {
     feature = "actor-actormeleecombat",
     feature = "actor-actors",
     feature = "actor-heavyhipmeleecombat",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-mission_entities",
@@ -575352,11 +575954,13 @@ pub struct MeleeFragInfo {
     feature = "actor-actormeleecombat",
     feature = "actor-actors",
     feature = "actor-heavyhipmeleecombat",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-mission_entities",
@@ -575387,11 +575991,13 @@ impl Pooled for MeleeFragInfo {
     feature = "actor-actormeleecombat",
     feature = "actor-actors",
     feature = "actor-heavyhipmeleecombat",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-mission_entities",
@@ -575850,11 +576456,13 @@ impl<'a> Extract<'a> for MeleeAttackCategoryInfo {
     feature = "actor-actormeleecombat",
     feature = "actor-actors",
     feature = "actor-heavyhipmeleecombat",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-mission_entities",
@@ -575881,11 +576489,13 @@ pub struct MeleeAttackInfo {
     feature = "actor-actormeleecombat",
     feature = "actor-actors",
     feature = "actor-heavyhipmeleecombat",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-mission_entities",
@@ -575916,11 +576526,13 @@ impl Pooled for MeleeAttackInfo {
     feature = "actor-actormeleecombat",
     feature = "actor-actors",
     feature = "actor-heavyhipmeleecombat",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-mission_entities",
@@ -575970,11 +576582,13 @@ impl<'a> Extract<'a> for MeleeAttackInfo {
     feature = "actor-actormeleecombat",
     feature = "actor-actors",
     feature = "actor-heavyhipmeleecombat",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-mission_entities",
@@ -576011,11 +576625,13 @@ pub struct MeleeCombatConfig {
     feature = "actor-actormeleecombat",
     feature = "actor-actors",
     feature = "actor-heavyhipmeleecombat",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-mission_entities",
@@ -576046,11 +576662,13 @@ impl Pooled for MeleeCombatConfig {
     feature = "actor-actormeleecombat",
     feature = "actor-actors",
     feature = "actor-heavyhipmeleecombat",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-mission_entities",
@@ -576870,7 +577488,7 @@ impl<'a> Extract<'a> for AIMeleeCombatConfig {
 
 /// DCB type: `NPCClassPoolEntry`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -576929,7 +577547,7 @@ impl<'a> Extract<'a> for NPCClassPoolEntry {
 
 /// DCB type: `NPCClassPool`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -577000,7 +577618,7 @@ impl<'a> Extract<'a> for NPCClassPool {
 
 /// DCB type: `NPCIdentityToArchetype`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -577071,7 +577689,7 @@ impl<'a> Extract<'a> for NPCIdentityToArchetype {
 
 /// DCB type: `NPCArchetype`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -577142,7 +577760,7 @@ impl<'a> Extract<'a> for NPCArchetype {
 
 /// DCB type: `NPCArchetypeWeight`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct NPCArchetypeWeight {
     /// `weight` (Single)
@@ -577178,7 +577796,7 @@ impl<'a> Extract<'a> for NPCArchetypeWeight {
 /// DCB type: `AutoSpawnArchetype`
 /// Inherits from: `AutoSpawnClass`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct AutoSpawnArchetype {
     /// `archetype` (Class (array))
@@ -577225,7 +577843,7 @@ impl<'a> Extract<'a> for AutoSpawnArchetype {
 
 /// DCB type: `OnSpawnAssignment`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct OnSpawnAssignment {
     /// `areaPositiveTags` (Class)
@@ -577269,7 +577887,7 @@ impl<'a> Extract<'a> for OnSpawnAssignment {
 
 /// DCB type: `AutoSpawnData`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct AutoSpawnData {
     /// `class` (StrongPointer)
@@ -577371,7 +577989,7 @@ impl<'a> Extract<'a> for AutoSpawnData {
 
 /// DCB type: `AutoSpawn`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct AutoSpawn {
     /// `autoSpawnData` (Class)
@@ -577407,7 +578025,7 @@ impl<'a> Extract<'a> for AutoSpawn {
 /// DCB type: `AutoSpawnsDataRef`
 /// Inherits from: `AutoSpawnsData`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct AutoSpawnsDataRef {
     /// `record` (Reference)
@@ -577439,7 +578057,7 @@ impl<'a> Extract<'a> for AutoSpawnsDataRef {
 
 /// DCB type: `AutoSpawns`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct AutoSpawns {
     /// `autoSpawnData` (StrongPointer (array))
@@ -577722,10 +578340,10 @@ pub struct LocationMissionLimit {
     /// `maxMissionInstances` (Int32)
     pub max_mission_instances: i32,
     /// `dependentParentTags` (Class)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub dependent_parent_tags: Option<Handle<TagList>>,
     /// `dependentChildTags` (Class)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub dependent_child_tags: Option<Handle<TagList>>,
 }
 
@@ -577885,15 +578503,15 @@ impl<'a> Extract<'a> for SMissionLocationModule {
 pub struct MissionLocationData {
     /// `locationClass` (Reference)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub location_class: Option<CigGuid>,
     /// `locationSize` (Reference)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub location_size: Option<CigGuid>,
     /// `locationFunction` (Reference)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub location_function: Option<CigGuid>,
     /// `generalTags` (Class)
     pub general_tags: Option<Handle<MissionLocationTags>>,
@@ -578328,7 +578946,7 @@ impl<'a> Extract<'a> for MissionOrganization {
 
 /// DCB type: `MissionLocationClass`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "missiondata"))]
 pub struct MissionLocationClass {
     /// `scopesVisibleTo` (EnumChoice (array))
@@ -578363,7 +578981,7 @@ impl<'a> Extract<'a> for MissionLocationClass {
 
 /// DCB type: `MissionLocationSize`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "missiondata"))]
 pub struct MissionLocationSize {}
 
@@ -578387,7 +579005,7 @@ impl<'a> Extract<'a> for MissionLocationSize {
 
 /// DCB type: `MissionLocationFunction`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "missiondata"))]
 pub struct MissionLocationFunction {}
 
@@ -578533,7 +579151,7 @@ pub struct ContractAvailability {
     pub hide_in_mobi_glas: bool,
     /// `missionBoardAvailability` (EnumChoice)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub mission_board_availability: MissionBoardAvailability,
 }
 
@@ -578662,7 +579280,7 @@ impl<'a> Extract<'a> for ContractLifeTime {
 
 /// DCB type: `LocalContractGeneratorParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "servicebeacon"))]
 pub struct LocalContractGeneratorParams {
     /// `scope` (EnumChoice)
@@ -578724,7 +579342,7 @@ pub struct ContractGeneratorHandlerBase {
     pub debug_name: String,
     /// `localGeneratorParams` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub local_generator_params: Option<Handle<LocalContractGeneratorParams>>,
     /// `required_active_scenarios` (Reference (array))
     pub required_active_scenarios: Vec<CigGuid>,
@@ -580015,11 +580633,11 @@ impl<'a> Extract<'a> for BlueprintReward {
 pub struct BlueprintPoolRecord {
     /// `blueprintPoolDisplayName` (Locale)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub blueprint_pool_display_name: LocaleKey,
     /// `useFirstElementAsDisplayName` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub use_first_element_as_display_name: bool,
     /// `blueprintRewards` (Class (array))
     pub blueprint_rewards: Vec<Handle<BlueprintReward>>,
@@ -582534,7 +583152,7 @@ pub struct MissionPropertyValue_Location {
     /// `resourceTags` (Reference (array))
     pub resource_tags: Vec<CigGuid>,
     /// `logErrorOnSearchFail` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub log_error_on_search_fail: bool,
 }
 
@@ -582896,7 +583514,7 @@ pub struct SpawnDescription_Ship {
     pub concurrent_amount: i32,
     /// `crewInheritsLocationFaction` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub crew_inherits_location_faction: bool,
     /// `includeLocationAISpawnTags` (Boolean)
     pub include_location_aispawn_tags: bool,
@@ -583946,10 +584564,10 @@ pub struct LocationResourceSlot {
     pub auto_consume_if_player_at_location: bool,
     /// `numberOfResourceSlotsPerEntity` (Int32)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub number_of_resource_slots_per_entity: i32,
     /// `resourceSlotTag` (Reference)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub resource_slot_tag: Option<CigGuid>,
 }
 
@@ -584185,7 +584803,7 @@ impl<'a> Extract<'a> for LocationEntityDeclaration {
 /// DCB type: `ModuleLocationEntitiesAcquiringStrategy_ExactCount`
 /// Inherits from: `ModuleLocationEntitiesAcquiringStrategy_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "missiondata"))]
 pub struct ModuleLocationEntitiesAcquiringStrategy_ExactCount {
     /// `count` (Int32)
@@ -584219,7 +584837,7 @@ impl<'a> Extract<'a> for ModuleLocationEntitiesAcquiringStrategy_ExactCount {
 /// DCB type: `ModuleLocationEntitiesAcquiringStrategy_AllSuitable`
 /// Inherits from: `ModuleLocationEntitiesAcquiringStrategy_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "missiondata"))]
 pub struct ModuleLocationEntitiesAcquiringStrategy_AllSuitable {
     /// `minCount` (Int32)
@@ -584268,7 +584886,7 @@ pub struct ModuleLocationEntities {
     pub optional: bool,
     /// `acquiringStrategy` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub acquiring_strategy: Option<ModuleLocationEntitiesAcquiringStrategy_BasePtr>,
 }
 
@@ -584323,7 +584941,7 @@ pub struct ModuleLocationEntities_Static {
     pub optional: bool,
     /// `acquiringStrategy` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub acquiring_strategy: Option<ModuleLocationEntitiesAcquiringStrategy_BasePtr>,
     /// `entityDeclarations` (Reference (array))
     pub entity_declarations: Vec<CigGuid>,
@@ -584638,7 +585256,7 @@ pub struct ModuleDeclaration {
     pub spawned_entities: Vec<ModuleSpawnedEntitiesPtr>,
     /// `declaredObjectives` (Class (array))
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub declared_objectives: Vec<Handle<MissionObjectiveTreeNode>>,
     /// `declaredVariables` (StrongPointer (array))
     pub declared_variables: Vec<VariableDeclaration_BasePtr>,
@@ -589137,7 +589755,7 @@ impl<'a> Extract<'a> for AbstractMissionInitParam {
 
 /// DCB type: `MissionObjectiveTreeNode`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "contracts",
     feature = "missiondata",
@@ -602813,7 +603431,6 @@ impl<'a> Extract<'a> for CoolingEqualizationMultiplier {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -602925,7 +603542,6 @@ pub struct CoolingEqualizationRateAtTemperatureDifference {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -603043,7 +603659,6 @@ impl Pooled for CoolingEqualizationRateAtTemperatureDifference {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -651192,6 +651807,7 @@ impl<'a> Extract<'a> for VehicleModelScanProcedureParams {
     feature = "gamemode",
     feature = "harvestable",
     feature = "level",
+    feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
     feature = "player",
@@ -651256,6 +651872,7 @@ pub struct VehicleOwnershipStatusScanProcedureParams {
     feature = "gamemode",
     feature = "harvestable",
     feature = "level",
+    feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
     feature = "player",
@@ -651306,6 +651923,7 @@ impl Pooled for VehicleOwnershipStatusScanProcedureParams {
     feature = "gamemode",
     feature = "harvestable",
     feature = "level",
+    feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
     feature = "player",
@@ -652514,7 +653132,7 @@ pub struct SReputationStandingParams {
     pub icon: String,
     /// `missionBoardIcon` (String)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub mission_board_icon: String,
     /// `minReputation` (Int64)
     pub min_reputation: i64,
@@ -657811,7 +658429,6 @@ impl<'a> Extract<'a> for GlobalResourceMaterial {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -657933,7 +658550,6 @@ pub struct GlobalResourceTexture {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -658059,7 +658675,6 @@ impl Pooled for GlobalResourceTexture {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -658473,6 +659088,7 @@ impl<'a> Extract<'a> for GlobalResourceTexture {
     feature = "entities-shipselectorkiosk_test",
     feature = "entities-shipselectorkiosk_v001",
     feature = "entities-shipselectorkiosk_v002",
+    feature = "entities-shiptraffic",
     feature = "entities-shopkiosk",
     feature = "entities-shoppingkiosk",
     feature = "entities-slotspawnpoint",
@@ -658877,6 +659493,7 @@ pub struct GlobalResourceAudio {
     feature = "entities-shipselectorkiosk_test",
     feature = "entities-shipselectorkiosk_v001",
     feature = "entities-shipselectorkiosk_v002",
+    feature = "entities-shiptraffic",
     feature = "entities-shopkiosk",
     feature = "entities-shoppingkiosk",
     feature = "entities-slotspawnpoint",
@@ -659285,6 +659902,7 @@ impl Pooled for GlobalResourceAudio {
     feature = "entities-shipselectorkiosk_test",
     feature = "entities-shipselectorkiosk_v001",
     feature = "entities-shipselectorkiosk_v002",
+    feature = "entities-shiptraffic",
     feature = "entities-shopkiosk",
     feature = "entities-shoppingkiosk",
     feature = "entities-slotspawnpoint",
@@ -659501,6 +660119,7 @@ impl<'a> Extract<'a> for GlobalResourceObjectContainer {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -659632,6 +660251,7 @@ pub struct ResourceTypeProperties {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -659767,6 +660387,7 @@ impl Pooled for ResourceTypeProperties {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -660084,6 +660705,7 @@ impl<'a> Extract<'a> for ResourceTypeVolatility {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -660233,6 +660855,7 @@ pub struct SResourceTypeDefaultCargoContainers {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -660368,6 +660991,7 @@ impl Pooled for SResourceTypeDefaultCargoContainers {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -660544,6 +661168,7 @@ impl<'a> Extract<'a> for SResourceTypeDefaultCargoContainers {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -660675,6 +661300,7 @@ pub struct GramsPerCubicCentimeter {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -660810,6 +661436,7 @@ impl Pooled for GramsPerCubicCentimeter {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -660947,6 +661574,7 @@ impl<'a> Extract<'a> for GramsPerCubicCentimeter {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -661078,6 +661706,7 @@ pub struct ResourceTypeDensity {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -661213,6 +661842,7 @@ impl Pooled for ResourceTypeDensity {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -661354,6 +661984,7 @@ impl<'a> Extract<'a> for ResourceTypeDensity {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -661503,6 +662134,7 @@ pub struct ResourceType {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -661638,6 +662270,7 @@ impl Pooled for ResourceType {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -662273,6 +662906,7 @@ impl<'a> Extract<'a> for ResourceTypeGroup {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -662405,6 +663039,7 @@ pub struct ResourceContainerDefaultCompositionEntry {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -662543,6 +663178,7 @@ impl Pooled for ResourceContainerDefaultCompositionEntry {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -662683,6 +663319,7 @@ impl<'a> Extract<'a> for ResourceContainerDefaultCompositionEntry {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -662833,6 +663470,7 @@ pub struct ResourceContainer {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -662967,6 +663605,7 @@ impl Pooled for ResourceContainer {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -663684,7 +664323,7 @@ pub struct SEntityComponentRoomConnectorParams {
     pub bounds_offset: Option<Handle<Vec3>>,
     /// `rotation` (Class)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub rotation: Option<Handle<Ang3>>,
     /// `orientationMode` (EnumChoice)
     pub orientation_mode: RoomConnectorOrientationMode,
@@ -670688,6 +671327,7 @@ impl<'a> Extract<'a> for SDestroyAttachedItemGameplayTrigger {
     feature = "entities-irradiatedhazardzone",
     feature = "entities-salvagable",
     feature = "entities-scitem-carryables",
+    feature = "entities-scitem-characters",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-cuttables",
     feature = "entities-scitem-doors",
@@ -670737,6 +671377,7 @@ pub struct SDestroySelfGameplayTrigger {}
     feature = "entities-irradiatedhazardzone",
     feature = "entities-salvagable",
     feature = "entities-scitem-carryables",
+    feature = "entities-scitem-characters",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-cuttables",
     feature = "entities-scitem-doors",
@@ -670793,6 +671434,7 @@ impl Pooled for SDestroySelfGameplayTrigger {
     feature = "entities-irradiatedhazardzone",
     feature = "entities-salvagable",
     feature = "entities-scitem-carryables",
+    feature = "entities-scitem-characters",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-cuttables",
     feature = "entities-scitem-doors",
@@ -676589,7 +677231,7 @@ pub struct SDetachItemGameplayTrigger {
     pub impulse_strength: f32,
     /// `impulseStrengthVariance` (Single)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub impulse_strength_variance: f32,
 }
 
@@ -676839,7 +677481,7 @@ impl<'a> Extract<'a> for SResetKeypadInputGameplayTrigger {
 /// DCB type: `RegenerateKeypadCodeGameplayTrigger`
 /// Inherits from: `SBaseInteractionGameplayTrigger`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "entities-scitem-controlpanels",
     feature = "entities-scitem-doors",
@@ -678281,6 +678923,7 @@ impl<'a> Extract<'a> for SModifyUservariableGameplayTrigger {
 /// DCB type: `GameplayTrigger_SpawnRequestType_Itemport`
 /// Inherits from: `GameplayTrigger_SpawnRequestType_Base`
 #[cfg(any(
+    feature = "entities-entityspawners",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-salvageablerepairable"
@@ -678293,6 +678936,7 @@ pub struct GameplayTrigger_SpawnRequestType_Itemport {
 }
 
 #[cfg(any(
+    feature = "entities-entityspawners",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-salvageablerepairable"
@@ -678311,6 +678955,7 @@ impl Pooled for GameplayTrigger_SpawnRequestType_Itemport {
 }
 
 #[cfg(any(
+    feature = "entities-entityspawners",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-salvageablerepairable"
@@ -678338,6 +678983,7 @@ impl<'a> Extract<'a> for GameplayTrigger_SpawnRequestType_Itemport {
 /// DCB type: `SpawnerRequestGameplayTrigger`
 /// Inherits from: `SBaseInteractionGameplayTrigger`
 #[cfg(any(
+    feature = "entities-entityspawners",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-salvageablerepairable"
@@ -678352,6 +678998,7 @@ pub struct SpawnerRequestGameplayTrigger {
 }
 
 #[cfg(any(
+    feature = "entities-entityspawners",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-salvageablerepairable"
@@ -678366,6 +679013,7 @@ impl Pooled for SpawnerRequestGameplayTrigger {
 }
 
 #[cfg(any(
+    feature = "entities-entityspawners",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-salvageablerepairable"
@@ -683961,7 +684609,7 @@ pub struct SItemDefinition {
     pub ignored_attach_axis: EItemPortAttachRotationLimitAxis,
     /// `attachAxesToAlign` (EnumChoice)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub attach_axes_to_align: EItemPortAttachRotationLimitAxis,
     /// `attachCheckCenterOfMass` (Boolean)
     pub attach_check_center_of_mass: bool,
@@ -687261,6 +687909,7 @@ impl<'a> Extract<'a> for SCItemClothingMeshChunkParams {
 /// Inherits from: `ClothingType`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
@@ -687282,6 +687931,7 @@ impl<'a> Extract<'a> for SCItemClothingMeshChunkParams {
     feature = "level",
     feature = "loadoutkits",
     feature = "megamap",
+    feature = "npcpool",
     feature = "player",
     feature = "reputation",
     feature = "ui-buildingblocks",
@@ -687296,6 +687946,7 @@ pub struct ClothingTypeHeadWear {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
@@ -687317,6 +687968,7 @@ pub struct ClothingTypeHeadWear {
     feature = "level",
     feature = "loadoutkits",
     feature = "megamap",
+    feature = "npcpool",
     feature = "player",
     feature = "reputation",
     feature = "ui-buildingblocks",
@@ -687333,6 +687985,7 @@ impl Pooled for ClothingTypeHeadWear {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
@@ -687354,6 +688007,7 @@ impl Pooled for ClothingTypeHeadWear {
     feature = "level",
     feature = "loadoutkits",
     feature = "megamap",
+    feature = "npcpool",
     feature = "player",
     feature = "reputation",
     feature = "ui-buildingblocks",
@@ -687946,8 +688600,10 @@ impl<'a> Extract<'a> for SCItemCoolerControllerParams {
 /// DCB type: `SCItemLensDisplayParams`
 /// Inherits from: `DataForgeComponentParams`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 pub struct SCItemLensDisplayParams {
     /// `minimapAspectRatioOnLens` (Single)
@@ -687973,8 +688629,10 @@ pub struct SCItemLensDisplayParams {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 impl Pooled for SCItemLensDisplayParams {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
@@ -687986,8 +688644,10 @@ impl Pooled for SCItemLensDisplayParams {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 impl<'a> Extract<'a> for SCItemLensDisplayParams {
     const TYPE_NAME: &'static str = "SCItemLensDisplayParams";
@@ -688051,8 +688711,10 @@ impl<'a> Extract<'a> for SCItemLensDisplayParams {
 
 /// DCB type: `SCLensAnimationParams`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 pub struct SCLensAnimationParams {
     /// `wakeUpDelayTime` (Single)
@@ -688074,8 +688736,10 @@ pub struct SCLensAnimationParams {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 impl Pooled for SCLensAnimationParams {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
@@ -688087,8 +688751,10 @@ impl Pooled for SCLensAnimationParams {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
-    feature = "entities-scitem-default_lensdisplay_pu"
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits"
 ))]
 impl<'a> Extract<'a> for SCLensAnimationParams {
     const TYPE_NAME: &'static str = "SCLensAnimationParams";
@@ -693231,6 +693897,8 @@ impl<'a> Extract<'a> for SCItemSuitArmorParams {
 /// DCB type: `SPrimeableAnimationState`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-entityspawners",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-fps_devices",
@@ -693252,6 +693920,8 @@ pub struct SPrimeableAnimationState {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-entityspawners",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-fps_devices",
@@ -693273,6 +693943,8 @@ impl Pooled for SPrimeableAnimationState {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-entityspawners",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-fps_devices",
@@ -693312,6 +693984,8 @@ impl<'a> Extract<'a> for SPrimeableAnimationState {
 /// Inherits from: `DataForgeComponentParams`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-entityspawners",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-fps_devices",
@@ -693353,6 +694027,8 @@ pub struct SPrimeableComponentParams {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-entityspawners",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-fps_devices",
@@ -693374,6 +694050,8 @@ impl Pooled for SPrimeableComponentParams {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "contracts",
+    feature = "crafting",
     feature = "entities-entityspawners",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-fps_devices",
@@ -695058,7 +695736,6 @@ impl<'a> Extract<'a> for SCItemAttachableObjectContainerParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -695202,7 +695879,6 @@ pub struct SOutfitPlacingRule {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -695344,7 +696020,6 @@ impl Pooled for SOutfitPlacingRule {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -695506,7 +696181,6 @@ impl<'a> Extract<'a> for SOutfitPlacingRule {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -695648,7 +696322,6 @@ pub struct SOutfitHangerGroup {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -695790,7 +696463,6 @@ impl Pooled for SOutfitHangerGroup {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -695965,7 +696637,6 @@ impl<'a> Extract<'a> for SOutfitHangerGroup {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -696105,7 +696776,6 @@ pub struct SCoreInventoryItem {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -696247,7 +696917,6 @@ impl Pooled for SCoreInventoryItem {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -696394,7 +697063,6 @@ impl<'a> Extract<'a> for SCoreInventoryItem {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -696534,7 +697202,6 @@ pub struct SLootableMainInteractionsTarget {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -696676,7 +697343,6 @@ impl Pooled for SLootableMainInteractionsTarget {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -696829,7 +697495,6 @@ impl<'a> Extract<'a> for SLootableMainInteractionsTarget {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -696971,7 +697636,6 @@ pub struct SLootableInventoryParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -697113,7 +697777,6 @@ impl Pooled for SLootableInventoryParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -697278,7 +697941,6 @@ impl<'a> Extract<'a> for SLootableInventoryParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -697470,7 +698132,6 @@ pub struct SEntityLootableContainerParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -697612,7 +698273,6 @@ impl Pooled for SEntityLootableContainerParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -697978,7 +698638,6 @@ impl<'a> Extract<'a> for SEntityLootableContainerParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -698124,7 +698783,6 @@ pub struct SLootableItemPortRuleParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -698266,7 +698924,6 @@ impl Pooled for SLootableItemPortRuleParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -698444,7 +699101,6 @@ impl<'a> Extract<'a> for SLootableItemPortRuleParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -698584,7 +699240,6 @@ pub struct SInteractionStateDef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -698726,7 +699381,6 @@ impl Pooled for SInteractionStateDef {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -701127,9 +701781,12 @@ impl<'a> Extract<'a> for ConsumableEffectModifyActorStatus {
 /// DCB type: `ConsumableHelpers`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701138,6 +701795,7 @@ impl<'a> Extract<'a> for ConsumableEffectModifyActorStatus {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701166,9 +701824,12 @@ pub struct ConsumableHelpers {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701177,6 +701838,7 @@ pub struct ConsumableHelpers {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701205,9 +701867,12 @@ impl Pooled for ConsumableHelpers {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701216,6 +701881,7 @@ impl Pooled for ConsumableHelpers {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701253,9 +701919,12 @@ impl<'a> Extract<'a> for ConsumableHelpers {
 /// DCB type: `ConsumableAttachment`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701264,6 +701933,7 @@ impl<'a> Extract<'a> for ConsumableHelpers {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701292,9 +701962,12 @@ pub struct ConsumableAttachment {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701303,6 +701976,7 @@ pub struct ConsumableAttachment {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701331,9 +702005,12 @@ impl Pooled for ConsumableAttachment {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701342,6 +702019,7 @@ impl Pooled for ConsumableAttachment {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701393,9 +702071,12 @@ impl<'a> Extract<'a> for ConsumableAttachment {
 /// Inherits from: `ConsumableAttachment`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701404,6 +702085,7 @@ impl<'a> Extract<'a> for ConsumableAttachment {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701434,9 +702116,12 @@ pub struct ConsumableFoodAttachment {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701445,6 +702130,7 @@ pub struct ConsumableFoodAttachment {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701473,9 +702159,12 @@ impl Pooled for ConsumableFoodAttachment {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701484,6 +702173,7 @@ impl Pooled for ConsumableFoodAttachment {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701535,9 +702225,12 @@ impl<'a> Extract<'a> for ConsumableFoodAttachment {
 /// DCB type: `ConsumableContent`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701546,6 +702239,7 @@ impl<'a> Extract<'a> for ConsumableFoodAttachment {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701572,9 +702266,12 @@ pub struct ConsumableContent {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701583,6 +702280,7 @@ pub struct ConsumableContent {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701611,9 +702309,12 @@ impl Pooled for ConsumableContent {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701622,6 +702323,7 @@ impl Pooled for ConsumableContent {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701656,9 +702358,12 @@ impl<'a> Extract<'a> for ConsumableContent {
 /// Inherits from: `DataForgeComponentParams`
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701667,6 +702372,7 @@ impl<'a> Extract<'a> for ConsumableContent {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701735,9 +702441,12 @@ pub struct SCItemConsumableParams {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701746,6 +702455,7 @@ pub struct SCItemConsumableParams {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -701774,9 +702484,12 @@ impl Pooled for SCItemConsumableParams {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
+    feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
@@ -701785,6 +702498,7 @@ impl Pooled for SCItemConsumableParams {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-prop",
     feature = "entities-scitem-usables",
+    feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "gamemode",
     feature = "globallogoutparams",
@@ -703517,7 +704231,6 @@ impl<'a> Extract<'a> for SMeleeWeaponComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -703635,7 +704348,6 @@ pub struct ShipComputerDefinition {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -703751,7 +704463,6 @@ impl Pooled for ShipComputerDefinition {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -703881,7 +704592,6 @@ impl<'a> Extract<'a> for ShipComputerDefinition {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -703992,7 +704702,6 @@ pub struct SCItemShipComputerParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -704107,7 +704816,6 @@ impl Pooled for SCItemShipComputerParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -705428,7 +706136,6 @@ impl<'a> Extract<'a> for SCItemJumpThrusterPackParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -705553,7 +706260,6 @@ pub struct SCItemDisplayScreenStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -705670,7 +706376,6 @@ impl Pooled for SCItemDisplayScreenStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -705813,7 +706518,6 @@ impl<'a> Extract<'a> for SCItemDisplayScreenStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -705934,7 +706638,6 @@ pub struct SCItemDisplayScreenUISourceParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -706051,7 +706754,6 @@ impl Pooled for SCItemDisplayScreenUISourceParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -706194,7 +706896,6 @@ impl<'a> Extract<'a> for SCItemDisplayScreenUISourceParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -706307,7 +707008,6 @@ pub struct SCItemDisplayScreenPowerParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -706424,7 +707124,6 @@ impl Pooled for SCItemDisplayScreenPowerParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -706542,7 +707241,6 @@ impl<'a> Extract<'a> for SCItemDisplayScreenPowerParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -706671,7 +707369,6 @@ pub struct SCItemDisplayScreenGlobalLightParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -706792,7 +707489,6 @@ impl Pooled for SCItemDisplayScreenGlobalLightParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -706935,7 +707631,6 @@ impl<'a> Extract<'a> for SCItemDisplayScreenGlobalLightParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -707056,7 +707751,6 @@ pub struct SCItemDisplayScreenStateLightParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -707173,7 +707867,6 @@ impl Pooled for SCItemDisplayScreenStateLightParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -707302,7 +707995,6 @@ impl<'a> Extract<'a> for SCItemDisplayScreenStateLightParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -707421,7 +708113,6 @@ pub struct SCItemDisplayScreenComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -707538,7 +708229,6 @@ impl Pooled for SCItemDisplayScreenComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -708545,6 +709235,7 @@ impl<'a> Extract<'a> for DockingHUDMessagesParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -708583,6 +709274,7 @@ pub struct SCItemDoorUserAnimationParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -708621,6 +709313,7 @@ impl Pooled for SCItemDoorUserAnimationParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -708668,6 +709361,7 @@ impl<'a> Extract<'a> for SCItemDoorUserAnimationParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -708706,6 +709400,7 @@ pub struct SCItemDoorAnimationParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -708744,6 +709439,7 @@ impl Pooled for SCItemDoorAnimationParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -708793,6 +709489,7 @@ impl<'a> Extract<'a> for SCItemDoorAnimationParams {
     feature = "entities-scitem-vehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "transitsystem",
     feature = "ui-buildingblocks"
 ))]
@@ -708828,6 +709525,7 @@ pub struct SCItemDoorSimpleOpenCloseParams {
     feature = "entities-scitem-vehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "transitsystem",
     feature = "ui-buildingblocks"
 ))]
@@ -708859,6 +709557,7 @@ impl Pooled for SCItemDoorSimpleOpenCloseParams {
     feature = "entities-scitem-vehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
+    feature = "missiondata",
     feature = "transitsystem",
     feature = "ui-buildingblocks"
 ))]
@@ -709034,6 +709733,7 @@ impl<'a> Extract<'a> for SCItemDoorSingleProceduralParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -709065,6 +709765,7 @@ pub struct SDoorCollisionReactionNoneParams {}
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -709103,6 +709804,7 @@ impl Pooled for SDoorCollisionReactionNoneParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -709185,6 +709887,7 @@ impl<'a> Extract<'a> for SDoorCollisionReactionRetractParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -709219,6 +709922,7 @@ pub struct SCItemDoorConnectVisAreas {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -709257,6 +709961,7 @@ impl Pooled for SCItemDoorConnectVisAreas {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -709303,6 +710008,7 @@ impl<'a> Extract<'a> for SCItemDoorConnectVisAreas {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -709336,6 +710042,7 @@ pub struct SCItemDoorPortalModeAutomaticParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -709373,6 +710080,7 @@ impl Pooled for SCItemDoorPortalModeAutomaticParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -709471,6 +710179,7 @@ impl<'a> Extract<'a> for SCItemDoorPortalModeManualParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -709531,6 +710240,7 @@ pub struct SCItemDoorEffectParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -709569,6 +710279,7 @@ impl Pooled for SCItemDoorEffectParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -709726,6 +710437,7 @@ impl<'a> Extract<'a> for SSequencerMoveToAnimateItemDoorTaskParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -709846,6 +710558,7 @@ pub struct SCItemDoorParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -709884,6 +710597,7 @@ impl Pooled for SCItemDoorParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "missiondata",
     feature = "player",
     feature = "transitsystem",
     feature = "ui-buildingblocks",
@@ -713701,6 +714415,7 @@ impl<'a> Extract<'a> for SCItemLandingDockControllerParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -713748,6 +714463,7 @@ pub struct VehicleLandingGearSpring {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -713783,6 +714499,7 @@ impl Pooled for VehicleLandingGearSpring {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -716854,7 +717571,6 @@ impl<'a> Extract<'a> for VehicleSalvageGlobalParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -716969,7 +717685,6 @@ pub struct SCSeatActorAttachmentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -717084,7 +717799,6 @@ impl Pooled for SCSeatActorAttachmentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -728594,7 +729308,6 @@ impl<'a> Extract<'a> for SCItemSeatDashboardParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -728704,7 +729417,6 @@ pub struct ItemDashboardScreenPhysicalParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -728818,7 +729530,6 @@ impl Pooled for ItemDashboardScreenPhysicalParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -729222,7 +729933,6 @@ impl<'a> Extract<'a> for ItemDashboardScreenMFDParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -729333,7 +730043,6 @@ pub struct SCSeatItemPort {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -729448,7 +730157,6 @@ impl Pooled for SCSeatItemPort {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -729567,7 +730275,6 @@ impl<'a> Extract<'a> for SCSeatItemPort {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -729680,7 +730387,6 @@ pub struct SCSeatConnectionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -729795,7 +730501,6 @@ impl Pooled for SCSeatConnectionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -729923,7 +730628,6 @@ impl<'a> Extract<'a> for SCSeatConnectionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -730034,7 +730738,6 @@ pub struct SCDashboardConnectionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -730149,7 +730852,6 @@ impl Pooled for SCDashboardConnectionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -730268,7 +730970,6 @@ impl<'a> Extract<'a> for SCDashboardConnectionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -730385,7 +731086,6 @@ pub struct SCTurretSeatRotationParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -730500,7 +731200,6 @@ impl Pooled for SCTurretSeatRotationParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -730619,7 +731318,6 @@ impl<'a> Extract<'a> for SCTurretSeatRotationParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -730742,7 +731440,6 @@ pub struct SCSeatAccessInteractionConditionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -730861,7 +731558,6 @@ impl Pooled for SCSeatAccessInteractionConditionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -730990,7 +731686,6 @@ impl<'a> Extract<'a> for SCSeatAccessInteractionConditionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -731103,7 +731798,6 @@ pub struct SCSeatAccessGatewayInteractionStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -731222,7 +731916,6 @@ impl Pooled for SCSeatAccessGatewayInteractionStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -731351,7 +732044,6 @@ impl<'a> Extract<'a> for SCSeatAccessGatewayInteractionStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -731472,7 +732164,6 @@ pub struct SCSeatAccessGatewayInteractionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -731587,7 +732278,6 @@ impl Pooled for SCSeatAccessGatewayInteractionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -731736,7 +732426,6 @@ impl<'a> Extract<'a> for SCSeatAccessGatewayInteractionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -731857,7 +732546,6 @@ pub struct SCSeatAccessEntranceInteractionStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -731976,7 +732664,6 @@ impl Pooled for SCSeatAccessEntranceInteractionStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -732119,7 +732806,6 @@ impl<'a> Extract<'a> for SCSeatAccessEntranceInteractionStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -732234,7 +732920,6 @@ pub struct SCSeatAccessLinkedGatewaySequenceParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -732353,7 +733038,6 @@ impl Pooled for SCSeatAccessLinkedGatewaySequenceParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -732473,7 +733157,6 @@ impl<'a> Extract<'a> for SCSeatAccessLinkedGatewaySequenceParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -732596,7 +733279,6 @@ pub struct SCSeatAccessLinkedGatewayParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -732711,7 +733393,6 @@ impl Pooled for SCSeatAccessLinkedGatewayParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -732858,7 +733539,6 @@ impl<'a> Extract<'a> for SCSeatAccessLinkedGatewayParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -732983,7 +733663,6 @@ pub struct SCSeatAccessEntranceInteractionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -733102,7 +733781,6 @@ impl Pooled for SCSeatAccessEntranceInteractionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -733294,7 +733972,6 @@ impl<'a> Extract<'a> for SCSeatAccessEntranceInteractionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -733413,7 +734090,6 @@ pub struct SCSeatAccessPassageInteractionStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -733532,7 +734208,6 @@ impl Pooled for SCSeatAccessPassageInteractionStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -733674,7 +734349,6 @@ impl<'a> Extract<'a> for SCSeatAccessPassageInteractionStateParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -733795,7 +734469,6 @@ pub struct SCSeatAccessPassageInteractionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -733910,7 +734583,6 @@ impl Pooled for SCSeatAccessPassageInteractionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -734079,7 +734751,6 @@ impl<'a> Extract<'a> for SCSeatAccessPassageInteractionParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -734196,7 +734867,6 @@ pub struct SCItemSeatAccessParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -734311,7 +734981,6 @@ impl Pooled for SCItemSeatAccessParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -738624,7 +739293,6 @@ impl<'a> Extract<'a> for SCItemTurretStandardAngleLimitParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -738739,7 +739407,6 @@ pub struct SCItemTurretCustomAngleLimit {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -738854,7 +739521,6 @@ impl Pooled for SCItemTurretCustomAngleLimit {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -738972,7 +739638,6 @@ impl<'a> Extract<'a> for SCItemTurretCustomAngleLimit {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -739085,7 +739750,6 @@ pub struct SCItemTurretCustomAngleLimitTagOverwriteParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -739204,7 +739868,6 @@ impl Pooled for SCItemTurretCustomAngleLimitTagOverwriteParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -739343,7 +740006,6 @@ impl<'a> Extract<'a> for SCItemTurretCustomAngleLimitTagOverwriteParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -739458,7 +740120,6 @@ pub struct SCItemTurretCustomAngleLimitParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -739573,7 +740234,6 @@ impl Pooled for SCItemTurretCustomAngleLimitParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -741099,6 +741759,10 @@ pub struct SCItemTurretRemoteParams {
     pub interaction: Option<Handle<SSharedInteractionParams>>,
     /// `turretOnlyUsableInRemoteCamera` (Boolean)
     pub turret_only_usable_in_remote_camera: bool,
+    /// `allowVehiclePilot` (Boolean)
+    ///
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    pub allow_vehicle_pilot: bool,
 }
 
 #[cfg(any(
@@ -741354,6 +742018,7 @@ impl<'a> Extract<'a> for SCItemTurretRemoteParams {
             turret_only_usable_in_remote_camera: inst
                 .get_bool("turretOnlyUsableInRemoteCamera")
                 .unwrap_or_default(),
+            allow_vehicle_pilot: inst.get_bool("allowVehiclePilot").unwrap_or_default(),
         }
     }
 }
@@ -761554,7 +762219,6 @@ impl<'a> Extract<'a> for SWeaponActionFireBeamNLPCAudioTriggers {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
-    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -761568,8 +762232,7 @@ impl<'a> Extract<'a> for SWeaponActionFireBeamNLPCAudioTriggers {
     feature = "harvestable",
     feature = "loadoutkits",
     feature = "lootgeneration",
-    feature = "missionbroker",
-    feature = "npcpool"
+    feature = "missionbroker"
 ))]
 pub struct SHealingBeamConsumableType {
     /// `consumableSubtype` (Reference)
@@ -761581,7 +762244,6 @@ pub struct SHealingBeamConsumableType {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
-    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -761595,8 +762257,7 @@ pub struct SHealingBeamConsumableType {
     feature = "harvestable",
     feature = "loadoutkits",
     feature = "lootgeneration",
-    feature = "missionbroker",
-    feature = "npcpool"
+    feature = "missionbroker"
 ))]
 impl Pooled for SHealingBeamConsumableType {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
@@ -761610,7 +762271,6 @@ impl Pooled for SHealingBeamConsumableType {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
-    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -761624,8 +762284,7 @@ impl Pooled for SHealingBeamConsumableType {
     feature = "harvestable",
     feature = "loadoutkits",
     feature = "lootgeneration",
-    feature = "missionbroker",
-    feature = "npcpool"
+    feature = "missionbroker"
 ))]
 impl<'a> Extract<'a> for SHealingBeamConsumableType {
     const TYPE_NAME: &'static str = "SHealingBeamConsumableType";
@@ -761645,7 +762304,6 @@ impl<'a> Extract<'a> for SHealingBeamConsumableType {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
-    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -761659,8 +762317,7 @@ impl<'a> Extract<'a> for SHealingBeamConsumableType {
     feature = "harvestable",
     feature = "loadoutkits",
     feature = "lootgeneration",
-    feature = "missionbroker",
-    feature = "npcpool"
+    feature = "missionbroker"
 ))]
 pub struct SWeaponActionFireHealingBeamParams {
     /// `name` (String)
@@ -761754,7 +762411,6 @@ pub struct SWeaponActionFireHealingBeamParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
-    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -761768,8 +762424,7 @@ pub struct SWeaponActionFireHealingBeamParams {
     feature = "harvestable",
     feature = "loadoutkits",
     feature = "lootgeneration",
-    feature = "missionbroker",
-    feature = "npcpool"
+    feature = "missionbroker"
 ))]
 impl Pooled for SWeaponActionFireHealingBeamParams {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
@@ -761783,7 +762438,6 @@ impl Pooled for SWeaponActionFireHealingBeamParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
-    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -761797,8 +762451,7 @@ impl Pooled for SWeaponActionFireHealingBeamParams {
     feature = "harvestable",
     feature = "loadoutkits",
     feature = "lootgeneration",
-    feature = "missionbroker",
-    feature = "npcpool"
+    feature = "missionbroker"
 ))]
 impl<'a> Extract<'a> for SWeaponActionFireHealingBeamParams {
     const TYPE_NAME: &'static str = "SWeaponActionFireHealingBeamParams";
@@ -769852,7 +770505,6 @@ impl<'a> Extract<'a> for SWeaponActionParallelParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
-    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-entityspawners",
@@ -769868,8 +770520,7 @@ impl<'a> Extract<'a> for SWeaponActionParallelParams {
     feature = "harvestable",
     feature = "loadoutkits",
     feature = "lootgeneration",
-    feature = "missionbroker",
-    feature = "npcpool"
+    feature = "missionbroker"
 ))]
 pub struct SWeaponActionMiningParams {
     /// `name` (String)
@@ -769899,7 +770550,6 @@ pub struct SWeaponActionMiningParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
-    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-entityspawners",
@@ -769915,8 +770565,7 @@ pub struct SWeaponActionMiningParams {
     feature = "harvestable",
     feature = "loadoutkits",
     feature = "lootgeneration",
-    feature = "missionbroker",
-    feature = "npcpool"
+    feature = "missionbroker"
 ))]
 impl Pooled for SWeaponActionMiningParams {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
@@ -769930,7 +770579,6 @@ impl Pooled for SWeaponActionMiningParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
-    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-entityspawners",
@@ -769946,8 +770594,7 @@ impl Pooled for SWeaponActionMiningParams {
     feature = "harvestable",
     feature = "loadoutkits",
     feature = "lootgeneration",
-    feature = "missionbroker",
-    feature = "npcpool"
+    feature = "missionbroker"
 ))]
 impl<'a> Extract<'a> for SWeaponActionMiningParams {
     const TYPE_NAME: &'static str = "SWeaponActionMiningParams";
@@ -770011,6 +770658,7 @@ impl<'a> Extract<'a> for SWeaponActionMiningParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-scitem-weapons",
     feature = "entitlementpolicies",
     feature = "gamemode",
@@ -770027,6 +770675,7 @@ pub struct SAuxiliaryWeaponActionFlashlightParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-scitem-weapons",
     feature = "entitlementpolicies",
     feature = "gamemode",
@@ -770049,6 +770698,7 @@ impl Pooled for SAuxiliaryWeaponActionFlashlightParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-scitem-weapons",
     feature = "entitlementpolicies",
     feature = "gamemode",
@@ -770070,6 +770720,7 @@ impl<'a> Extract<'a> for SAuxiliaryWeaponActionFlashlightParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-usables",
     feature = "entities-scitem-weapons",
@@ -770091,6 +770742,7 @@ pub struct SAuxiliaryWeaponActionBeamParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-usables",
     feature = "entities-scitem-weapons",
@@ -770112,6 +770764,7 @@ impl Pooled for SAuxiliaryWeaponActionBeamParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "contracts",
+    feature = "crafting",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-usables",
     feature = "entities-scitem-weapons",
@@ -770814,6 +771467,7 @@ impl<'a> Extract<'a> for SWeaponReticleParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -770830,6 +771484,7 @@ impl<'a> Extract<'a> for SWeaponReticleParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -770848,6 +771503,7 @@ pub struct SWeaponZeroingParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -770864,6 +771520,7 @@ pub struct SWeaponZeroingParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -770880,6 +771537,7 @@ impl Pooled for SWeaponZeroingParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -770896,6 +771554,7 @@ impl Pooled for SWeaponZeroingParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -773135,6 +773794,7 @@ impl<'a> Extract<'a> for SCItemWeaponComponentParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -773151,6 +773811,7 @@ impl<'a> Extract<'a> for SCItemWeaponComponentParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -773167,6 +773828,7 @@ pub struct SWeaponModifierBeamEffectParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -773183,6 +773845,7 @@ pub struct SWeaponModifierBeamEffectParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -773199,6 +773862,7 @@ impl Pooled for SWeaponModifierBeamEffectParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -773215,6 +773879,7 @@ impl Pooled for SWeaponModifierBeamEffectParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -773245,6 +773910,7 @@ impl<'a> Extract<'a> for SWeaponModifierBeamEffectParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -773261,6 +773927,7 @@ impl<'a> Extract<'a> for SWeaponModifierBeamEffectParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -773279,6 +773946,7 @@ pub struct SScopeAttachmentParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -773295,6 +773963,7 @@ pub struct SScopeAttachmentParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -773311,6 +773980,7 @@ impl Pooled for SScopeAttachmentParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -773327,6 +773997,7 @@ impl Pooled for SScopeAttachmentParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -773364,6 +774035,7 @@ impl<'a> Extract<'a> for SScopeAttachmentParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -773380,6 +774052,7 @@ impl<'a> Extract<'a> for SScopeAttachmentParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -773424,6 +774097,7 @@ pub struct SWeaponModifierComponentParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -773440,6 +774114,7 @@ pub struct SWeaponModifierComponentParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -773456,6 +774131,7 @@ impl Pooled for SWeaponModifierComponentParams {
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
+    feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "entities-scitem-carryables",
@@ -773472,6 +774148,7 @@ impl Pooled for SWeaponModifierComponentParams {
     feature = "loadoutkits",
     feature = "megamap",
     feature = "missionbroker",
+    feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs"
@@ -782745,7 +783422,7 @@ pub struct SSCRadarContactProperites {
     pub death_params: Option<Handle<SCSignatureDeathParams>>,
     /// `taggedEmissionModifierParams` (Class (array))
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub tagged_emission_modifier_params: Vec<Handle<SCSignatureTaggedEmissionModifier>>,
     /// `scanBounds` (StrongPointer)
     pub scan_bounds: Option<Handle<SSCSignatureSystemScanBounds>>,
@@ -784760,7 +785437,7 @@ impl<'a> Extract<'a> for SCSignatureDeathParams {
 
 /// DCB type: `SCSignatureTaggedEmissionModifier`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "actorstatuscomponent",
@@ -793683,7 +794360,7 @@ pub struct StarMapAmenityTypeEntry {
     pub icon: String,
     /// `requiredEntity` (Reference)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub required_entity: Option<CigGuid>,
 }
 
@@ -794685,7 +795362,7 @@ pub struct StarMapObject {
     pub override_permanent: StarmapBoolOverride,
     /// `skipCollisionCheckIfInArrivalRadius` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub skip_collision_check_if_in_arrival_radius: bool,
     /// `minimumDisplaySize` (Single)
     pub minimum_display_size: f32,
@@ -795479,7 +796156,7 @@ impl<'a> Extract<'a> for StarMapQuantumTravelDataParams {
 
 /// DCB type: `StarMapPresetVisibilitySettings`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "starmap", feature = "starmappreset"))]
 pub struct StarMapPresetVisibilitySettings {
     /// `hideInStarmap` (Boolean)
@@ -795524,7 +796201,7 @@ impl<'a> Extract<'a> for StarMapPresetVisibilitySettings {
 
 /// DCB type: `StarMapPresetDisplaySettings`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "starmap", feature = "starmappreset"))]
 pub struct StarMapPresetDisplaySettings {
     /// `description` (Locale)
@@ -795603,7 +796280,7 @@ impl<'a> Extract<'a> for StarMapPresetDisplaySettings {
 
 /// DCB type: `StarMapPresetRadarSettings`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "starmap", feature = "starmappreset"))]
 pub struct StarMapPresetRadarSettings {
     /// `isScannable` (Boolean)
@@ -795643,7 +796320,7 @@ impl<'a> Extract<'a> for StarMapPresetRadarSettings {
 
 /// DCB type: `StarMapPreset`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "starmap", feature = "starmappreset"))]
 pub struct StarMapPreset {
     /// `type` (Reference)
@@ -798986,7 +799663,6 @@ impl<'a> Extract<'a> for TagsDNFTerm {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -799169,7 +799845,6 @@ pub struct TagsDNF {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -799356,7 +800031,6 @@ impl Pooled for TagsDNF {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -801323,6 +801997,55 @@ impl<'a> Extract<'a> for STargetingParams {
             signal_resilience_max: inst.get_f32("signalResilienceMax").unwrap_or_default(),
             allow_dumb_firing: inst.get_bool("allowDumbFiring").unwrap_or_default(),
             max_times_can_miss: inst.get_i32("maxTimesCanMiss").unwrap_or_default(),
+        }
+    }
+}
+
+/// DCB type: `TimeValue_LongSeconds`
+/// Inherits from: `TimeValue_Base`
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "densityclasses",
+    feature = "entities-scitem-characters",
+    feature = "entities-scitem-shopdisplays",
+    feature = "entities-scitem-weapons"
+))]
+pub struct TimeValue_LongSeconds {
+    /// `seconds` (Double)
+    pub seconds: f64,
+}
+
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "densityclasses",
+    feature = "entities-scitem-characters",
+    feature = "entities-scitem-shopdisplays",
+    feature = "entities-scitem-weapons"
+))]
+impl Pooled for TimeValue_LongSeconds {
+    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
+        &pools.multi_feature.time_value_long_seconds
+    }
+    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
+        &mut pools.multi_feature.time_value_long_seconds
+    }
+}
+
+#[cfg(any(
+    feature = "contracts",
+    feature = "crafting",
+    feature = "densityclasses",
+    feature = "entities-scitem-characters",
+    feature = "entities-scitem-shopdisplays",
+    feature = "entities-scitem-weapons"
+))]
+impl<'a> Extract<'a> for TimeValue_LongSeconds {
+    const TYPE_NAME: &'static str = "TimeValue_LongSeconds";
+    fn extract(inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
+        Self {
+            seconds: inst.get_f64("seconds").unwrap_or_default(),
         }
     }
 }
@@ -805296,9 +806019,11 @@ impl<'a> Extract<'a> for TintPaletteRef {
 
 /// DCB type: `TransformationInterpolatorParams`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs",
     feature = "ui-transformationinterpolatorrecords"
 ))]
@@ -805324,9 +806049,11 @@ pub struct TransformationInterpolatorParams {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs",
     feature = "ui-transformationinterpolatorrecords"
 ))]
@@ -805340,9 +806067,11 @@ impl Pooled for TransformationInterpolatorParams {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs",
     feature = "ui-transformationinterpolatorrecords"
 ))]
@@ -805403,9 +806132,11 @@ impl<'a> Extract<'a> for TransformationInterpolatorParams {
 
 /// DCB type: `MovieClipTransformationInterpolatorParams`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs",
     feature = "ui-transformationinterpolatorrecords"
 ))]
@@ -805417,9 +806148,11 @@ pub struct MovieClipTransformationInterpolatorParams {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs",
     feature = "ui-transformationinterpolatorrecords"
 ))]
@@ -805437,9 +806170,11 @@ impl Pooled for MovieClipTransformationInterpolatorParams {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs",
     feature = "ui-transformationinterpolatorrecords"
 ))]
@@ -805466,9 +806201,11 @@ impl<'a> Extract<'a> for MovieClipTransformationInterpolatorParams {
 
 /// DCB type: `MovieClipTransformationInterpolator`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs",
     feature = "ui-transformationinterpolatorrecords"
 ))]
@@ -805481,9 +806218,11 @@ pub struct MovieClipTransformationInterpolator {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs",
     feature = "ui-transformationinterpolatorrecords"
 ))]
@@ -805497,9 +806236,11 @@ impl Pooled for MovieClipTransformationInterpolator {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs",
     feature = "ui-transformationinterpolatorrecords"
 ))]
@@ -807465,7 +808206,6 @@ impl<'a> Extract<'a> for RttPreviewManagerEntityComponentParams {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -807685,7 +808425,6 @@ pub struct UIElement {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -807885,7 +808624,6 @@ impl Pooled for UIElement {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -812649,17 +813387,21 @@ impl<'a> Extract<'a> for UIGraph_MouseControlComponent {
 /// DCB type: `UIGraph_ChatComponent`
 /// Inherits from: `CtxGraph_Component`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 pub struct UIGraph_ChatComponent {}
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 impl Pooled for UIGraph_ChatComponent {
@@ -812672,9 +813414,11 @@ impl Pooled for UIGraph_ChatComponent {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 impl<'a> Extract<'a> for UIGraph_ChatComponent {
@@ -812687,15 +813431,19 @@ impl<'a> Extract<'a> for UIGraph_ChatComponent {
 /// DCB type: `UIGraph_MarkerARDockComponent`
 /// Inherits from: `CtxGraph_Component`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 pub struct UIGraph_MarkerARDockComponent {}
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 impl Pooled for UIGraph_MarkerARDockComponent {
@@ -812708,8 +813456,10 @@ impl Pooled for UIGraph_MarkerARDockComponent {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 impl<'a> Extract<'a> for UIGraph_MarkerARDockComponent {
@@ -812722,15 +813472,19 @@ impl<'a> Extract<'a> for UIGraph_MarkerARDockComponent {
 /// DCB type: `UIGraph_MarkerARProviderComponent`
 /// Inherits from: `CtxGraph_Component`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 pub struct UIGraph_MarkerARProviderComponent {}
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 impl Pooled for UIGraph_MarkerARProviderComponent {
@@ -812743,8 +813497,10 @@ impl Pooled for UIGraph_MarkerARProviderComponent {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 impl<'a> Extract<'a> for UIGraph_MarkerARProviderComponent {
@@ -812794,9 +813550,11 @@ impl<'a> Extract<'a> for UIGraph_BindingsArrayDockComponent {
 /// DCB type: `UIGraph_MovieClipTransformationInterpolatorComponent`
 /// Inherits from: `CtxGraph_Component`
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 pub struct UIGraph_MovieClipTransformationInterpolatorComponent {
@@ -812805,9 +813563,11 @@ pub struct UIGraph_MovieClipTransformationInterpolatorComponent {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 impl Pooled for UIGraph_MovieClipTransformationInterpolatorComponent {
@@ -812824,9 +813584,11 @@ impl Pooled for UIGraph_MovieClipTransformationInterpolatorComponent {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs"
 ))]
 impl<'a> Extract<'a> for UIGraph_MovieClipTransformationInterpolatorComponent {
@@ -814084,7 +814846,6 @@ impl<'a> Extract<'a> for UIGraph_KioskBackgroundComponent {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -814272,7 +815033,6 @@ pub struct UIGraph_BuildingBlocksContextComponent {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -814464,7 +815224,6 @@ impl Pooled for UIGraph_BuildingBlocksContextComponent {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -822310,6 +823069,7 @@ impl<'a> Extract<'a> for UsableSlottingReferenceItemPort {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -822350,6 +823110,7 @@ pub struct UsableSlottingAlignmentSlot {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -822394,6 +823155,7 @@ impl Pooled for UsableSlottingAlignmentSlot {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-buildingblocks",
     feature = "ui-graphs",
@@ -823153,7 +823915,7 @@ pub struct SUsableEnterTransitionParams {
     pub holster_weapon: bool,
     /// `holsterAll` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub holster_all: bool,
     /// `enterInteraction` (WeakPointer)
     pub enter_interaction: Option<Handle<SSharedInteractionParams>>,
@@ -827964,6 +828726,7 @@ impl<'a> Extract<'a> for VehicleComponentParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -827999,6 +828762,7 @@ pub struct VehicleCommandModuleParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -828034,6 +828798,7 @@ impl Pooled for VehicleCommandModuleParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -828081,6 +828846,7 @@ impl<'a> Extract<'a> for VehicleCommandModuleParams {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -828124,6 +828890,7 @@ pub struct VehicleLandingGear {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -828159,6 +828926,7 @@ impl Pooled for VehicleLandingGear {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -828223,6 +828991,7 @@ impl<'a> Extract<'a> for VehicleLandingGear {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -828268,6 +829037,7 @@ pub struct VehicleLandingGearSystem {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -828303,6 +829073,7 @@ impl Pooled for VehicleLandingGearSystem {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -830036,6 +830807,7 @@ impl<'a> Extract<'a> for SVehiclePhysicsGridParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -830063,6 +830835,7 @@ pub struct ShipStateMonitorComponentParams {}
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -830097,6 +830870,7 @@ impl Pooled for ShipStateMonitorComponentParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -832360,6 +833134,7 @@ impl<'a> Extract<'a> for EntityComponentRttAspectMFDTargetStatusParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -832424,6 +833199,7 @@ pub struct SVehicleAfterburnerParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -832458,6 +833234,7 @@ impl Pooled for SVehicleAfterburnerParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -844026,7 +844803,7 @@ pub struct WeatherEffects_Atmosphere_PropertyValue {
     /// `interpolationRange` (Class)
     pub interpolation_range: Option<Handle<Range>>,
     /// `causesPuddles` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub causes_puddles: bool,
 }
 
@@ -844983,7 +845760,7 @@ impl<'a> Extract<'a> for SSCShipStatusAppParams {
 }
 
 /// DCB type: `SurfaceRaindrops_Occluder`
-#[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+#[deprecated(note = "absent from 5.0.0-ptu.13381898")]
 #[cfg(any(
     feature = "actor-actors",
     feature = "actorstatuscomponent",
@@ -845361,48 +846138,8 @@ impl<'a> Extract<'a> for SurfaceRaindrops_Occluder {
     }
 }
 
-/// DCB type: `SEAGlobalEventLoadouts`
-#[deprecated(note = "absent from 5.0.0-ptu.13273298")]
-#[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
-pub struct SEAGlobalEventLoadouts {
-    /// `loadouts` (Reference (array))
-    pub loadouts: Vec<CigGuid>,
-}
-
-#[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
-impl Pooled for SEAGlobalEventLoadouts {
-    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
-        &pools.multi_feature.seaglobal_event_loadouts
-    }
-    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
-        &mut pools.multi_feature.seaglobal_event_loadouts
-    }
-}
-
-#[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
-impl<'a> Extract<'a> for SEAGlobalEventLoadouts {
-    const TYPE_NAME: &'static str = "SEAGlobalEventLoadouts";
-    fn extract(inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
-        Self {
-            loadouts: inst
-                .get_array("loadouts")
-                .map(|arr| {
-                    arr.filter_map(|v| {
-                        if let Value::Reference(Some(r)) = v {
-                            Some(r.guid)
-                        } else {
-                            None
-                        }
-                    })
-                    .collect()
-                })
-                .unwrap_or_default(),
-        }
-    }
-}
-
 /// DCB type: `LootV3SecondaryChoicesMultiLayerRecord`
-#[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+#[deprecated(note = "absent from 5.0.0-ptu.13381898")]
 #[cfg(any(
     feature = "actor-actors",
     feature = "harvestable",

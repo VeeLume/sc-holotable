@@ -6362,6 +6362,7 @@ pub enum AnimationVariablePtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -6733,6 +6734,7 @@ impl AnimationVariablePtr {
                 feature = "entities-test",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -6903,6 +6905,7 @@ pub enum AnimationScalarVariablePtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -7064,6 +7067,7 @@ impl AnimationScalarVariablePtr {
                 feature = "entities-test",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -9615,6 +9619,7 @@ pub enum BuildingBlocks_NodePtr {
         Handle<BuildingBlocks_BindingsBooleanFromStringSwitch>,
     ),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "aiwavecollection",
         feature = "contracts",
         feature = "entities-scitem-controlpanels",
@@ -9626,6 +9631,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-scitem-ships",
         feature = "entities-spaceships",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "transitsystem",
         feature = "transportsystem",
         feature = "ui-buildingblocks",
@@ -11123,6 +11129,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-scitem-suit",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -11151,7 +11158,6 @@ pub enum BuildingBlocks_NodePtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -11929,6 +11935,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-ships",
         feature = "entities-unattendedvehiclemarker",
+        feature = "loadoutkits",
         feature = "ui-armarkerconfiguration",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -14190,6 +14197,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -14622,11 +14630,13 @@ pub enum BuildingBlocks_NodePtr {
     ))]
     BuildingBlocks_BindingsNumberClamp(Handle<BuildingBlocks_BindingsNumberClamp>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-others",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-ships",
+        feature = "loadoutkits",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
     ))]
@@ -14753,6 +14763,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-scitem-gameplayinteractables",
         feature = "entities-scitem-ships",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -14885,6 +14896,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -16421,6 +16433,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -16468,6 +16481,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -16481,6 +16495,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -17153,6 +17168,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-doors",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -18068,6 +18084,8 @@ pub enum BuildingBlocks_NodePtr {
         Handle<BuildingBlocks_BindingsLocalizedSIUnitFromNumber>,
     ),
     #[cfg(any(
+        feature = "actor-actors",
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
@@ -18104,6 +18122,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
         feature = "entities-spaceships",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
         feature = "ui-mobiglas"
@@ -20243,6 +20262,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-ui",
         feature = "entitlementpolicies",
         feature = "globalcommsnotificationparams",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -20265,6 +20285,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-ui",
         feature = "entitlementpolicies",
         feature = "globalcommsnotificationparams",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -20286,6 +20307,7 @@ pub enum BuildingBlocks_NodePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -21554,6 +21576,7 @@ impl BuildingBlocks_NodePtr {
                 )
             }
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "aiwavecollection",
                 feature = "contracts",
                 feature = "entities-scitem-controlpanels",
@@ -21565,6 +21588,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-scitem-ships",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "transitsystem",
                 feature = "transportsystem",
                 feature = "ui-buildingblocks",
@@ -23096,6 +23120,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-scitem-suit",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -23126,7 +23151,6 @@ impl BuildingBlocks_NodePtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -23922,6 +23946,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-ships",
                 feature = "entities-unattendedvehiclemarker",
+                feature = "loadoutkits",
                 feature = "ui-armarkerconfiguration",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -26243,6 +26268,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -26687,11 +26713,13 @@ impl BuildingBlocks_NodePtr {
                 b.alloc_nested::<BuildingBlocks_BindingsNumberClamp>(inst, true),
             ),
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-others",
                 feature = "entities-scitem-carryables",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-ships",
+                feature = "loadoutkits",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
             ))]
@@ -26822,6 +26850,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-scitem-gameplayinteractables",
                 feature = "entities-scitem-ships",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -26960,6 +26989,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -28550,6 +28580,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -28599,6 +28630,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -28614,6 +28646,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -29308,6 +29341,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-doors",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -30253,6 +30287,8 @@ impl BuildingBlocks_NodePtr {
                 )
             }
             #[cfg(any(
+                feature = "actor-actors",
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
@@ -30289,6 +30325,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
                 feature = "ui-mobiglas"
@@ -32502,6 +32539,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
                 feature = "globalcommsnotificationparams",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -32526,6 +32564,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
                 feature = "globalcommsnotificationparams",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -32551,6 +32590,7 @@ impl BuildingBlocks_NodePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -33787,6 +33827,7 @@ pub enum BuildingBlocks_BindingsBooleanBasePtr {
         Handle<BuildingBlocks_BindingsBooleanFromStringSwitch>,
     ),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "aiwavecollection",
         feature = "contracts",
         feature = "entities-scitem-controlpanels",
@@ -33798,6 +33839,7 @@ pub enum BuildingBlocks_BindingsBooleanBasePtr {
         feature = "entities-scitem-ships",
         feature = "entities-spaceships",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "transitsystem",
         feature = "transportsystem",
         feature = "ui-buildingblocks",
@@ -35295,6 +35337,7 @@ pub enum BuildingBlocks_BindingsBooleanBasePtr {
         feature = "entities-scitem-suit",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -35310,6 +35353,7 @@ pub enum BuildingBlocks_BindingsBooleanBasePtr {
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-ships",
         feature = "entities-unattendedvehiclemarker",
+        feature = "loadoutkits",
         feature = "ui-armarkerconfiguration",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -35957,6 +36001,7 @@ impl BuildingBlocks_BindingsBooleanBasePtr {
                 )
             }
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "aiwavecollection",
                 feature = "contracts",
                 feature = "entities-scitem-controlpanels",
@@ -35968,6 +36013,7 @@ impl BuildingBlocks_BindingsBooleanBasePtr {
                 feature = "entities-scitem-ships",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "transitsystem",
                 feature = "transportsystem",
                 feature = "ui-buildingblocks",
@@ -37499,6 +37545,7 @@ impl BuildingBlocks_BindingsBooleanBasePtr {
                 feature = "entities-scitem-suit",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -37516,6 +37563,7 @@ impl BuildingBlocks_BindingsBooleanBasePtr {
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-ships",
                 feature = "entities-unattendedvehiclemarker",
+                feature = "loadoutkits",
                 feature = "ui-armarkerconfiguration",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -41972,6 +42020,7 @@ pub enum BuildingBlocks_BindingsNumberBasePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -42404,11 +42453,13 @@ pub enum BuildingBlocks_BindingsNumberBasePtr {
     ))]
     BuildingBlocks_BindingsNumberClamp(Handle<BuildingBlocks_BindingsNumberClamp>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-others",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-ships",
+        feature = "loadoutkits",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
     ))]
@@ -42535,6 +42586,7 @@ pub enum BuildingBlocks_BindingsNumberBasePtr {
         feature = "entities-scitem-gameplayinteractables",
         feature = "entities-scitem-ships",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -42667,6 +42719,7 @@ pub enum BuildingBlocks_BindingsNumberBasePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -44057,6 +44110,7 @@ impl BuildingBlocks_BindingsNumberBasePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -44501,11 +44555,13 @@ impl BuildingBlocks_BindingsNumberBasePtr {
                 b.alloc_nested::<BuildingBlocks_BindingsNumberClamp>(inst, true),
             ),
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-others",
                 feature = "entities-scitem-carryables",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-ships",
+                feature = "loadoutkits",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
             ))]
@@ -44636,6 +44692,7 @@ impl BuildingBlocks_BindingsNumberBasePtr {
                 feature = "entities-scitem-gameplayinteractables",
                 feature = "entities-scitem-ships",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -44774,6 +44831,7 @@ impl BuildingBlocks_BindingsNumberBasePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -45815,6 +45873,7 @@ pub enum BindingsOperations_WaveformShapeBasePtr {
     BindingsOperations_WaveformShapeSawtooth(Handle<BindingsOperations_WaveformShapeSawtooth>),
     #[cfg(any(
         feature = "contracts",
+        feature = "crafting",
         feature = "entities-displayscreens",
         feature = "entities-entityspawners",
         feature = "entities-environment",
@@ -46041,6 +46100,7 @@ impl BindingsOperations_WaveformShapeBasePtr {
             }
             #[cfg(any(
                 feature = "contracts",
+                feature = "crafting",
                 feature = "entities-displayscreens",
                 feature = "entities-entityspawners",
                 feature = "entities-environment",
@@ -46591,6 +46651,7 @@ pub enum BuildingBlocks_BindingsStringBasePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -46638,6 +46699,7 @@ pub enum BuildingBlocks_BindingsStringBasePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -46651,6 +46713,7 @@ pub enum BuildingBlocks_BindingsStringBasePtr {
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -47323,6 +47386,7 @@ pub enum BuildingBlocks_BindingsStringBasePtr {
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-doors",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -47892,6 +47956,7 @@ impl BuildingBlocks_BindingsStringBasePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -47941,6 +48006,7 @@ impl BuildingBlocks_BindingsStringBasePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -47956,6 +48022,7 @@ impl BuildingBlocks_BindingsStringBasePtr {
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -48650,6 +48717,7 @@ impl BuildingBlocks_BindingsStringBasePtr {
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-doors",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -49381,6 +49449,8 @@ pub enum BuildingBlocks_BindingsLocalizedBasePtr {
         Handle<BuildingBlocks_BindingsLocalizedSIUnitFromNumber>,
     ),
     #[cfg(any(
+        feature = "actor-actors",
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
@@ -49417,6 +49487,7 @@ pub enum BuildingBlocks_BindingsLocalizedBasePtr {
         feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
         feature = "entities-spaceships",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
         feature = "ui-mobiglas"
@@ -51397,6 +51468,8 @@ impl BuildingBlocks_BindingsLocalizedBasePtr {
                 )
             }
             #[cfg(any(
+                feature = "actor-actors",
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
@@ -51433,6 +51506,7 @@ impl BuildingBlocks_BindingsLocalizedBasePtr {
                 feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
                 feature = "ui-mobiglas"
@@ -54147,6 +54221,7 @@ pub enum BuildingBlocks_BindingsVectorBasePtr {
         feature = "entities-ui",
         feature = "entitlementpolicies",
         feature = "globalcommsnotificationparams",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -54168,6 +54243,7 @@ pub enum BuildingBlocks_BindingsVectorBasePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -54207,6 +54283,7 @@ impl BuildingBlocks_BindingsVectorBasePtr {
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
                 feature = "globalcommsnotificationparams",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -54232,6 +54309,7 @@ impl BuildingBlocks_BindingsVectorBasePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -55140,8 +55218,10 @@ pub enum BuildingBlocks_LayoutPolicyBasePtr {
     ))]
     BuildingBlocks_GridPackContainer(Handle<BuildingBlocks_GridPackContainer>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
     ))]
@@ -55534,8 +55614,10 @@ impl BuildingBlocks_LayoutPolicyBasePtr {
                 b.alloc_nested::<BuildingBlocks_GridPackContainer>(inst, true),
             ),
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
+                feature = "loadoutkits",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
             ))]
@@ -56632,6 +56714,7 @@ pub enum BuildingBlocks_DropTargetPolicyBasePtr {
     BuildingBlocks_DropTargetPolicyBase(Handle<BuildingBlocks_DropTargetPolicyBase>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-scitem-itembanks",
         feature = "entities-scitem-mission_entities",
@@ -56891,6 +56974,7 @@ impl BuildingBlocks_DropTargetPolicyBasePtr {
             }
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-scitem-itembanks",
                 feature = "entities-scitem-mission_entities",
@@ -57151,6 +57235,7 @@ pub enum BuildingBlocks_DraggablePolicyBasePtr {
     BuildingBlocks_DraggablePolicyBase(Handle<BuildingBlocks_DraggablePolicyBase>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-scitem-itembanks",
         feature = "entities-scitem-mission_entities",
@@ -57408,6 +57493,7 @@ impl BuildingBlocks_DraggablePolicyBasePtr {
             ),
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-scitem-itembanks",
                 feature = "entities-scitem-mission_entities",
@@ -57681,6 +57767,7 @@ pub enum BuildingBlocks_PreviewScreenBasePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -58413,6 +58500,7 @@ pub enum BuildingBlocks_PreviewScreenBasePtr {
         feature = "entitlementpolicies",
         feature = "genericmobiterminals",
         feature = "harvestable",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -58698,6 +58786,7 @@ impl BuildingBlocks_PreviewScreenBasePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -59448,6 +59537,7 @@ impl BuildingBlocks_PreviewScreenBasePtr {
                 feature = "entitlementpolicies",
                 feature = "genericmobiterminals",
                 feature = "harvestable",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -61739,6 +61829,7 @@ pub enum BuildingBlocks_WidgetBasePtr {
     BuildingBlocks_ActorEntityWidget(Handle<BuildingBlocks_ActorEntityWidget>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "contracts",
         feature = "entities-audio",
         feature = "entities-basebuilding",
         feature = "entities-scitem-default_lensdisplay",
@@ -61754,6 +61845,7 @@ pub enum BuildingBlocks_WidgetBasePtr {
         feature = "entities-test",
         feature = "entitlementpolicies",
         feature = "globalcommsnotificationparams",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -61954,6 +62046,7 @@ pub enum BuildingBlocks_WidgetBasePtr {
         feature = "entitlementpolicies",
         feature = "genericmobiterminals",
         feature = "harvestable",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -61984,6 +62077,7 @@ pub enum BuildingBlocks_WidgetBasePtr {
     BuildingBlocks_WidgetEnvironmentProbe(Handle<BuildingBlocks_WidgetEnvironmentProbe>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
@@ -61995,6 +62089,7 @@ pub enum BuildingBlocks_WidgetBasePtr {
         feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
         feature = "entities-spaceships",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -62071,6 +62166,7 @@ pub enum BuildingBlocks_WidgetBasePtr {
         feature = "entitlementpolicies",
         feature = "genericmobiterminals",
         feature = "harvestable",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -62405,8 +62501,10 @@ pub enum BuildingBlocks_WidgetBasePtr {
     ))]
     BuildingBlocks_WidgetSlice(Handle<BuildingBlocks_WidgetSlice>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
     ))]
@@ -63270,6 +63368,7 @@ pub enum BuildingBlocks_WidgetBasePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -63951,6 +64050,7 @@ pub enum BuildingBlocks_WidgetBasePtr {
     ))]
     BuildingBlocks_ComponentCustomListItem(Handle<BuildingBlocks_ComponentCustomListItem>),
     #[cfg(any(
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-spaceships",
         feature = "entitlementpolicies",
@@ -66689,6 +66789,7 @@ impl BuildingBlocks_WidgetBasePtr {
             ),
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "contracts",
                 feature = "entities-audio",
                 feature = "entities-basebuilding",
                 feature = "entities-scitem-default_lensdisplay",
@@ -66704,6 +66805,7 @@ impl BuildingBlocks_WidgetBasePtr {
                 feature = "entities-test",
                 feature = "entitlementpolicies",
                 feature = "globalcommsnotificationparams",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -66910,6 +67012,7 @@ impl BuildingBlocks_WidgetBasePtr {
                 feature = "entitlementpolicies",
                 feature = "genericmobiterminals",
                 feature = "harvestable",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -66948,6 +67051,7 @@ impl BuildingBlocks_WidgetBasePtr {
             }
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
@@ -66959,6 +67063,7 @@ impl BuildingBlocks_WidgetBasePtr {
                 feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -67043,6 +67148,7 @@ impl BuildingBlocks_WidgetBasePtr {
                 feature = "entitlementpolicies",
                 feature = "genericmobiterminals",
                 feature = "harvestable",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -67397,8 +67503,10 @@ impl BuildingBlocks_WidgetBasePtr {
                 b.alloc_nested::<BuildingBlocks_WidgetSlice>(inst, true),
             ),
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
+                feature = "loadoutkits",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
             ))]
@@ -68304,6 +68412,7 @@ impl BuildingBlocks_WidgetBasePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -69049,6 +69158,7 @@ impl BuildingBlocks_WidgetBasePtr {
                 )
             }
             #[cfg(any(
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies",
@@ -71506,6 +71616,7 @@ pub enum BuildingBlocks_DisplayWidgetPtr {
     BuildingBlocks_WidgetEditBox(Handle<BuildingBlocks_WidgetEditBox>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
@@ -71517,6 +71628,7 @@ pub enum BuildingBlocks_DisplayWidgetPtr {
         feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
         feature = "entities-spaceships",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -71593,6 +71705,7 @@ pub enum BuildingBlocks_DisplayWidgetPtr {
         feature = "entitlementpolicies",
         feature = "genericmobiterminals",
         feature = "harvestable",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -71921,8 +72034,10 @@ pub enum BuildingBlocks_DisplayWidgetPtr {
     ))]
     BuildingBlocks_WidgetSlice(Handle<BuildingBlocks_WidgetSlice>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
     ))]
@@ -72786,6 +72901,7 @@ pub enum BuildingBlocks_DisplayWidgetPtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -73467,6 +73583,7 @@ pub enum BuildingBlocks_DisplayWidgetPtr {
     ))]
     BuildingBlocks_ComponentCustomListItem(Handle<BuildingBlocks_ComponentCustomListItem>),
     #[cfg(any(
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-spaceships",
         feature = "entitlementpolicies",
@@ -75921,6 +76038,7 @@ impl BuildingBlocks_DisplayWidgetPtr {
             ),
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
@@ -75932,6 +76050,7 @@ impl BuildingBlocks_DisplayWidgetPtr {
                 feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -76016,6 +76135,7 @@ impl BuildingBlocks_DisplayWidgetPtr {
                 feature = "entitlementpolicies",
                 feature = "genericmobiterminals",
                 feature = "harvestable",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -76358,8 +76478,10 @@ impl BuildingBlocks_DisplayWidgetPtr {
                 b.alloc_nested::<BuildingBlocks_WidgetSlice>(inst, true),
             ),
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
+                feature = "loadoutkits",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
             ))]
@@ -77265,6 +77387,7 @@ impl BuildingBlocks_DisplayWidgetPtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -78010,6 +78133,7 @@ impl BuildingBlocks_DisplayWidgetPtr {
                 )
             }
             #[cfg(any(
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies",
@@ -81916,6 +82040,7 @@ pub enum BuildingBlocks_FieldModifierEnumeratedTypeBasePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -82176,6 +82301,7 @@ pub enum BuildingBlocks_FieldModifierEnumeratedTypeBasePtr {
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -82184,8 +82310,10 @@ pub enum BuildingBlocks_FieldModifierEnumeratedTypeBasePtr {
         Handle<BuildingBlocks_FieldModifierEnumeratedTypeBorderTopLeftRadiusBehavior>,
     ),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
     ))]
@@ -82193,8 +82321,10 @@ pub enum BuildingBlocks_FieldModifierEnumeratedTypeBasePtr {
         Handle<BuildingBlocks_FieldModifierEnumeratedTypeBorderTopRightRadiusBehavior>,
     ),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
     ))]
@@ -82202,8 +82332,10 @@ pub enum BuildingBlocks_FieldModifierEnumeratedTypeBasePtr {
         Handle<BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomRightRadiusBehavior>,
     ),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
     ))]
@@ -83120,6 +83252,7 @@ pub enum BuildingBlocks_FieldModifierEnumeratedTypeBasePtr {
         feature = "entities-ui",
         feature = "entitlementpolicies",
         feature = "harvestable",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "scitemmanufacturer",
@@ -84183,15 +84316,15 @@ impl BuildingBlocks_FieldModifierEnumeratedTypeBasePtr {
             Some("BuildingBlocks_FieldModifierEnumeratedTypeBase") => Self::BuildingBlocks_FieldModifierEnumeratedTypeBase(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeBase>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeWidthBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeWidthBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeWidthBehavior>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-charactercustomizer", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeHeightBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeHeightBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeHeightBehavior>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeDepthBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeDepthBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeDepthBehavior>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "loadoutkits", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeDepthBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeDepthBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeDepthBehavior>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeMinWidthBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeMinWidthBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeMinWidthBehavior>(inst, true)),
             #[cfg(feature = "dormant")] Some("BuildingBlocks_FieldModifierEnumeratedTypeMinHeightBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeMinHeightBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeMinHeightBehavior>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeMaxWidthBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeMaxWidthBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeMaxWidthBehavior>(inst, true)),
             #[cfg(feature = "ui-buildingblocks")] Some("BuildingBlocks_FieldModifierEnumeratedTypeMaxHeightBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeMaxHeightBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeMaxHeightBehavior>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entitlementpolicies", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeBorderTopLeftRadiusBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeBorderTopLeftRadiusBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeBorderTopLeftRadiusBehavior>(inst, true)),
-            #[cfg(any(feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeBorderTopRightRadiusBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeBorderTopRightRadiusBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeBorderTopRightRadiusBehavior>(inst, true)),
-            #[cfg(any(feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomRightRadiusBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomRightRadiusBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomRightRadiusBehavior>(inst, true)),
-            #[cfg(any(feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomLeftRadiusBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomLeftRadiusBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomLeftRadiusBehavior>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entitlementpolicies", feature = "loadoutkits", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeBorderTopLeftRadiusBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeBorderTopLeftRadiusBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeBorderTopLeftRadiusBehavior>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "loadoutkits", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeBorderTopRightRadiusBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeBorderTopRightRadiusBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeBorderTopRightRadiusBehavior>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "loadoutkits", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomRightRadiusBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomRightRadiusBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomRightRadiusBehavior>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "loadoutkits", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomLeftRadiusBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomLeftRadiusBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeBorderBottomLeftRadiusBehavior>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeLayoutPolicy") => Self::BuildingBlocks_FieldModifierEnumeratedTypeLayoutPolicy(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeLayoutPolicy>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeScrollPolicy") => Self::BuildingBlocks_FieldModifierEnumeratedTypeScrollPolicy(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeScrollPolicy>(inst, true)),
             #[cfg(feature = "dormant")] Some("BuildingBlocks_FieldModifierEnumeratedTypeDropTargetPolicy") => Self::BuildingBlocks_FieldModifierEnumeratedTypeDropTargetPolicy(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeDropTargetPolicy>(inst, true)),
@@ -84202,7 +84335,7 @@ impl BuildingBlocks_FieldModifierEnumeratedTypeBasePtr {
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "scitemmanufacturer", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeFlexCrossAxisJustification") => Self::BuildingBlocks_FieldModifierEnumeratedTypeFlexCrossAxisJustification(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeFlexCrossAxisJustification>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "scitemmanufacturer", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeFlexItemAlignment") => Self::BuildingBlocks_FieldModifierEnumeratedTypeFlexItemAlignment(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeFlexItemAlignment>(inst, true)),
             #[cfg(feature = "dormant")] Some("BuildingBlocks_FieldModifierEnumeratedTypeGridPackDirection") => Self::BuildingBlocks_FieldModifierEnumeratedTypeGridPackDirection(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeGridPackDirection>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-salvagable", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-decals", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-suit", feature = "entities-scitem-vehicles", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "harvestable", feature = "missionbroker", feature = "player", feature = "scitemmanufacturer", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeScrollBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeScrollBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeScrollBehavior>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-salvagable", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-decals", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-suit", feature = "entities-scitem-vehicles", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "harvestable", feature = "loadoutkits", feature = "missionbroker", feature = "player", feature = "scitemmanufacturer", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("BuildingBlocks_FieldModifierEnumeratedTypeScrollBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeScrollBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeScrollBehavior>(inst, true)),
             #[cfg(feature = "dormant")] Some("BuildingBlocks_FieldModifierEnumeratedTypeUnidirectionalScrollDirection") => Self::BuildingBlocks_FieldModifierEnumeratedTypeUnidirectionalScrollDirection(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeUnidirectionalScrollDirection>(inst, true)),
             #[cfg(feature = "dormant")] Some("BuildingBlocks_FieldModifierEnumeratedTypeUnidirectionalAutoScrollBehavior") => Self::BuildingBlocks_FieldModifierEnumeratedTypeUnidirectionalAutoScrollBehavior(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeUnidirectionalAutoScrollBehavior>(inst, true)),
             #[cfg(feature = "dormant")] Some("BuildingBlocks_FieldModifierEnumeratedTypeScrollEasingType") => Self::BuildingBlocks_FieldModifierEnumeratedTypeScrollEasingType(b.alloc_nested::<BuildingBlocks_FieldModifierEnumeratedTypeScrollEasingType>(inst, true)),
@@ -84810,6 +84943,7 @@ pub enum BuildingBlocks_RendererPolicyBasePtr {
     ))]
     BuildingBlocks_EntityRendererPolicy(Handle<BuildingBlocks_EntityRendererPolicy>),
     #[cfg(any(
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-spaceships",
         feature = "entitlementpolicies",
@@ -85410,6 +85544,7 @@ impl BuildingBlocks_RendererPolicyBasePtr {
                 )
             }
             #[cfg(any(
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies",
@@ -86505,6 +86640,7 @@ pub enum BuildingBlocks_ComponentParameterInputBasePtr {
         feature = "aiwavecollection",
         feature = "autospawn",
         feature = "contracts",
+        feature = "crafting",
         feature = "entities-basebuilding",
         feature = "entities-charactercustomizer",
         feature = "entities-displayscreens",
@@ -87608,6 +87744,7 @@ impl BuildingBlocks_ComponentParameterInputBasePtr {
                 feature = "aiwavecollection",
                 feature = "autospawn",
                 feature = "contracts",
+                feature = "crafting",
                 feature = "entities-basebuilding",
                 feature = "entities-charactercustomizer",
                 feature = "entities-displayscreens",
@@ -88189,6 +88326,7 @@ pub enum BuildingBlocks_TimingFunctionBasePtr {
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-flair",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -88217,7 +88355,6 @@ pub enum BuildingBlocks_TimingFunctionBasePtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -88534,6 +88671,7 @@ impl BuildingBlocks_TimingFunctionBasePtr {
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-flair",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -88570,7 +88708,6 @@ impl BuildingBlocks_TimingFunctionBasePtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -91114,6 +91251,7 @@ pub enum BuildingBlocks_TriggerBasePtr {
     BuildingBlocks_TriggerSubsumptionCallback(Handle<BuildingBlocks_TriggerSubsumptionCallback>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-scitem-itembanks",
         feature = "entities-scitem-mission_entities",
@@ -91508,6 +91646,7 @@ impl BuildingBlocks_TriggerBasePtr {
             }
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-scitem-itembanks",
                 feature = "entities-scitem-mission_entities",
@@ -97486,6 +97625,7 @@ pub enum BuildingBlocks_StaticVariableBasePtr {
         feature = "genericmobiterminals",
         feature = "harvestable",
         feature = "journalentry",
+        feature = "loadoutkits",
         feature = "missiondata",
         feature = "player",
         feature = "transportsystem",
@@ -98573,6 +98713,7 @@ impl BuildingBlocks_StaticVariableBasePtr {
                 feature = "genericmobiterminals",
                 feature = "harvestable",
                 feature = "journalentry",
+                feature = "loadoutkits",
                 feature = "missiondata",
                 feature = "player",
                 feature = "transportsystem",
@@ -99939,6 +100080,7 @@ pub enum BuildingBlocks_StaticArrayDataBasePtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -100979,6 +101121,7 @@ impl BuildingBlocks_StaticArrayDataBasePtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -102742,7 +102885,6 @@ pub enum CameraBaseConfigPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -103276,7 +103418,6 @@ impl CameraBaseConfigPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -105114,7 +105255,6 @@ pub enum ItemThrottleParamsBasePtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -105373,7 +105513,6 @@ impl ItemThrottleParamsBasePtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -105742,7 +105881,12 @@ pub enum BaseItemModifierParamsPtr {
         feature = "entities-scitem-ships"
     ))]
     ItemMiningModifierParams(Handle<ItemMiningModifierParams>),
-    #[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+    #[cfg(any(
+        feature = "contracts",
+        feature = "crafting",
+        feature = "entities-scitem-weapons",
+        feature = "harvestable"
+    ))]
     ItemMineableRockModifierParams(Handle<ItemMineableRockModifierParams>),
     #[cfg(feature = "entities-scitem-ships")]
     ItemMiningBoosterParams(Handle<ItemMiningBoosterParams>),
@@ -105855,7 +105999,12 @@ impl BaseItemModifierParamsPtr {
             Some("ItemMiningModifierParams") => Self::ItemMiningModifierParams(
                 b.alloc_nested::<ItemMiningModifierParams>(inst, true),
             ),
-            #[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+            #[cfg(any(
+                feature = "contracts",
+                feature = "crafting",
+                feature = "entities-scitem-weapons",
+                feature = "harvestable"
+            ))]
             Some("ItemMineableRockModifierParams") => Self::ItemMineableRockModifierParams(
                 b.alloc_nested::<ItemMineableRockModifierParams>(inst, true),
             ),
@@ -106036,7 +106185,6 @@ pub enum SMisfireConditionPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -106187,7 +106335,6 @@ impl SMisfireConditionPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -106346,7 +106493,6 @@ pub enum SMisfireEffectPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -106548,7 +106694,6 @@ impl SMisfireEffectPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -107606,23 +107751,29 @@ pub enum CtxGraph_NodePtr {
     #[cfg(feature = "dormant")]
     UIGraph_ContactWidgetComponent(Handle<UIGraph_ContactWidgetComponent>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-suit",
+        feature = "loadoutkits",
         feature = "ui-graphs"
     ))]
     UIGraph_ChatComponent(Handle<UIGraph_ChatComponent>),
     #[cfg(feature = "dormant")]
     UIGraph_FastContactListComponent(Handle<UIGraph_FastContactListComponent>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits",
         feature = "ui-graphs"
     ))]
     UIGraph_MarkerARDockComponent(Handle<UIGraph_MarkerARDockComponent>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits",
         feature = "ui-graphs"
     ))]
     UIGraph_MarkerARProviderComponent(Handle<UIGraph_MarkerARProviderComponent>),
@@ -107631,9 +107782,11 @@ pub enum CtxGraph_NodePtr {
     #[cfg(feature = "ui-graphs")]
     UIGraph_BlockingMessagePopUpComponent(Handle<UIGraph_BlockingMessagePopUpComponent>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-suit",
+        feature = "loadoutkits",
         feature = "ui-graphs"
     ))]
     UIGraph_MovieClipTransformationInterpolatorComponent(
@@ -107751,7 +107904,6 @@ pub enum CtxGraph_NodePtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -108283,9 +108435,11 @@ impl CtxGraph_NodePtr {
                 b.alloc_nested::<UIGraph_ContactWidgetComponent>(inst, true),
             ),
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-suit",
+                feature = "loadoutkits",
                 feature = "ui-graphs"
             ))]
             Some("UIGraph_ChatComponent") => {
@@ -108296,16 +108450,20 @@ impl CtxGraph_NodePtr {
                 b.alloc_nested::<UIGraph_FastContactListComponent>(inst, true),
             ),
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
+                feature = "loadoutkits",
                 feature = "ui-graphs"
             ))]
             Some("UIGraph_MarkerARDockComponent") => Self::UIGraph_MarkerARDockComponent(
                 b.alloc_nested::<UIGraph_MarkerARDockComponent>(inst, true),
             ),
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
+                feature = "loadoutkits",
                 feature = "ui-graphs"
             ))]
             Some("UIGraph_MarkerARProviderComponent") => Self::UIGraph_MarkerARProviderComponent(
@@ -108322,9 +108480,11 @@ impl CtxGraph_NodePtr {
                 )
             }
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-suit",
+                feature = "loadoutkits",
                 feature = "ui-graphs"
             ))]
             Some("UIGraph_MovieClipTransformationInterpolatorComponent") => {
@@ -108496,7 +108656,6 @@ impl CtxGraph_NodePtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -109282,23 +109441,29 @@ pub enum CtxGraph_ComponentPtr {
     #[cfg(feature = "dormant")]
     UIGraph_ContactWidgetComponent(Handle<UIGraph_ContactWidgetComponent>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-suit",
+        feature = "loadoutkits",
         feature = "ui-graphs"
     ))]
     UIGraph_ChatComponent(Handle<UIGraph_ChatComponent>),
     #[cfg(feature = "dormant")]
     UIGraph_FastContactListComponent(Handle<UIGraph_FastContactListComponent>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits",
         feature = "ui-graphs"
     ))]
     UIGraph_MarkerARDockComponent(Handle<UIGraph_MarkerARDockComponent>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits",
         feature = "ui-graphs"
     ))]
     UIGraph_MarkerARProviderComponent(Handle<UIGraph_MarkerARProviderComponent>),
@@ -109307,9 +109472,11 @@ pub enum CtxGraph_ComponentPtr {
     #[cfg(feature = "ui-graphs")]
     UIGraph_BlockingMessagePopUpComponent(Handle<UIGraph_BlockingMessagePopUpComponent>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-suit",
+        feature = "loadoutkits",
         feature = "ui-graphs"
     ))]
     UIGraph_MovieClipTransformationInterpolatorComponent(
@@ -109427,7 +109594,6 @@ pub enum CtxGraph_ComponentPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -109742,9 +109908,11 @@ impl CtxGraph_ComponentPtr {
                 b.alloc_nested::<UIGraph_ContactWidgetComponent>(inst, true),
             ),
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-suit",
+                feature = "loadoutkits",
                 feature = "ui-graphs"
             ))]
             Some("UIGraph_ChatComponent") => {
@@ -109755,16 +109923,20 @@ impl CtxGraph_ComponentPtr {
                 b.alloc_nested::<UIGraph_FastContactListComponent>(inst, true),
             ),
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
+                feature = "loadoutkits",
                 feature = "ui-graphs"
             ))]
             Some("UIGraph_MarkerARDockComponent") => Self::UIGraph_MarkerARDockComponent(
                 b.alloc_nested::<UIGraph_MarkerARDockComponent>(inst, true),
             ),
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
+                feature = "loadoutkits",
                 feature = "ui-graphs"
             ))]
             Some("UIGraph_MarkerARProviderComponent") => Self::UIGraph_MarkerARProviderComponent(
@@ -109781,9 +109953,11 @@ impl CtxGraph_ComponentPtr {
                 )
             }
             #[cfg(any(
+                feature = "actor-actors",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-suit",
+                feature = "loadoutkits",
                 feature = "ui-graphs"
             ))]
             Some("UIGraph_MovieClipTransformationInterpolatorComponent") => {
@@ -109955,7 +110129,6 @@ impl CtxGraph_ComponentPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -110956,6 +111129,739 @@ impl ConversationNode_BasePtr {
             ))]
             Some("ConversationNode_Wait") => {
                 Self::ConversationNode_Wait(b.alloc_nested::<ConversationNode_Wait>(inst, true))
+            }
+            _ => Self::Unknown {
+                struct_index: r.struct_index,
+                instance_index: r.instance_index,
+            },
+        }
+    }
+}
+
+/// Polymorphic pointer to `Range`.
+///
+/// StrongPointer/WeakPointer fields declared with this base may
+/// store any emitted subclass at runtime. Variants for types in
+/// optional features are `#[cfg]`-gated; when their feature is
+/// disabled at compile time, runtime dispatch falls through to
+/// `Unknown { struct_index, instance_index }`.
+#[derive(Debug, Clone)]
+pub enum RangePtr {
+    #[cfg(any(
+        feature = "actor-actorblockhelper",
+        feature = "actor-actors",
+        feature = "actor-externalforceresponse",
+        feature = "actorstatuscomponent",
+        feature = "actorstatuscomponent-globalactorstatusparams",
+        feature = "actorstatuscomponent-medicaltieritemconfig",
+        feature = "actorstatuscomponent-playerstatus",
+        feature = "actorstatuscomponent-playerstatus_aiboss",
+        feature = "actorstatuscomponent-playerstatus_aibosselite",
+        feature = "actorstatuscomponent-playerstatus_aibosssuper",
+        feature = "actorstatuscomponent-playerstatusai",
+        feature = "actorstatuscomponent-playerstatusai_110",
+        feature = "actorstatuscomponent-playerstatusai_120",
+        feature = "actorstatuscomponent-playerstatusai_130",
+        feature = "actorstatuscomponent-playerstatusai_140",
+        feature = "actorstatuscomponent-playerstatusai_150",
+        feature = "actorstatuscomponent-playerstatusai_160",
+        feature = "actorstatuscomponent-playerstatusai_170",
+        feature = "actorstatuscomponent-playerstatusai_180",
+        feature = "actorstatuscomponent-playerstatusai_190",
+        feature = "actorstatuscomponent-playerstatusai_captain",
+        feature = "actorstatuscomponent-playerstatusai_elite",
+        feature = "actorstatuscomponent-playerstatusai_juggernaut",
+        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
+        feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
+        feature = "actorstatuscomponent-playerstatusai_vanduul",
+        feature = "actorstatuscomponent-playerstatusai_vlk_adult",
+        feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated",
+        feature = "actorstatuscomponent-playerstatusai_vlk_juvi",
+        feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated",
+        feature = "actorstatuscomponent-playerstatusai_vlkapex",
+        feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated",
+        feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker",
+        feature = "actorstatuscomponent-playerstatusai_yormandi",
+        feature = "actorstatuscomponent-playerstatuscorpse",
+        feature = "actorstatuscomponent-playerstatuscreature",
+        feature = "actorstatuscomponent-playerstatusea",
+        feature = "actorstatuscomponent-playerstatuspu",
+        feature = "actorstatuscomponent-powersuitstatus",
+        feature = "actorstatuscomponent-powersuitstatus_combat",
+        feature = "actorstatuscomponent-transportstatus",
+        feature = "aiwavecollection",
+        feature = "ammobox",
+        feature = "ammoparams",
+        feature = "areaservices",
+        feature = "autospawn",
+        feature = "cargomanifest",
+        feature = "character",
+        feature = "commsnotifications",
+        feature = "commsnotificationstages",
+        feature = "communicationsystem",
+        feature = "contracts",
+        feature = "crafting",
+        feature = "creatures",
+        feature = "crewmanifest",
+        feature = "entities-aft",
+        feature = "entities-animatedcharacterstatue_aloprat",
+        feature = "entities-animatedcharacterstatue_kopion",
+        feature = "entities-animatedcharacterstatue_marok",
+        feature = "entities-animatedcharacterstatue_quasigrazer",
+        feature = "entities-animatedcharacterstatue_template",
+        feature = "entities-animatedcharacterstatue_valakkar",
+        feature = "entities-animentity",
+        feature = "entities-animentity_attachable",
+        feature = "entities-animentity_attachable_espr_prowler_glass",
+        feature = "entities-animentity_attachable_espr_prowler_glass_copilot",
+        feature = "entities-animentity_attachable_espr_talon_glass",
+        feature = "entities-animentity_character",
+        feature = "entities-animentity_floatinghead_01",
+        feature = "entities-animentity_floatinghead_charactercustomizer",
+        feature = "entities-animentity_floatinghead_charactercustomizer_dnalib",
+        feature = "entities-animentity_floatinghead_charactercustomizer_featurelib",
+        feature = "entities-animentity_human",
+        feature = "entities-animentity_human_female",
+        feature = "entities-animentity_toggleable",
+        feature = "entities-area",
+        feature = "entities-asd",
+        feature = "entities-attachableobjectcontainerspawner",
+        feature = "entities-audio",
+        feature = "entities-basebuilding",
+        feature = "entities-booth_table_centered_seats",
+        feature = "entities-breakablerock",
+        feature = "entities-carryable_damage_sensitive_canister",
+        feature = "entities-charactercustomizer",
+        feature = "entities-cinematiclabelwithvehicle",
+        feature = "entities-commodities",
+        feature = "entities-debris_1_floor_a",
+        feature = "entities-debris_1_floor_b",
+        feature = "entities-debris_1_floor_c",
+        feature = "entities-debris_1_floor_d",
+        feature = "entities-debris_1_floor_e",
+        feature = "entities-debris_1_floor_f",
+        feature = "entities-decorations",
+        feature = "entities-destruction",
+        feature = "entities-dev",
+        feature = "entities-displayscreens",
+        feature = "entities-energysource",
+        feature = "entities-entityspawners",
+        feature = "entities-environment",
+        feature = "entities-environmentscreen",
+        feature = "entities-fakesmokegrenade_oneshot",
+        feature = "entities-fan_prisonbroken",
+        feature = "entities-geomentity",
+        feature = "entities-geomentity_areatrigger",
+        feature = "entities-geomentity_dynamicobstacle",
+        feature = "entities-geomentity_interactablelinked",
+        feature = "entities-geomentity_repairable",
+        feature = "entities-groundvehicles",
+        feature = "entities-hackable",
+        feature = "entities-haulingentityclass",
+        feature = "entities-ht_table_bar_1_a",
+        feature = "entities-invisibleitemport",
+        feature = "entities-invisibleitemport_rockcracker_powercellslot",
+        feature = "entities-jumppoints",
+        feature = "entities-mineable",
+        feature = "entities-navpoint_dynamic_spawnedbarge",
+        feature = "entities-objectcontainers",
+        feature = "entities-oscillationsimple",
+        feature = "entities-physicalizedjobboard",
+        feature = "entities-physics",
+        feature = "entities-radarscanning",
+        feature = "entities-rastar",
+        feature = "entities-roomsystem",
+        feature = "entities-rotationsimple",
+        feature = "entities-salvagable",
+        feature = "entities-scitem-access",
+        feature = "entities-scitem-actormovables",
+        feature = "entities-scitem-aimodule_atc",
+        feature = "entities-scitem-aimodule_atc_grimhex",
+        feature = "entities-scitem-aimodule_atc_levskiatc01",
+        feature = "entities-scitem-aimodule_atc_lorvilleatc01",
+        feature = "entities-scitem-aimodule_atc_newbabbage",
+        feature = "entities-scitem-aimodule_atc_newbabbageatc01",
+        feature = "entities-scitem-aimodule_atc_orisonatc01",
+        feature = "entities-scitem-aimodule_atc_systematc01",
+        feature = "entities-scitem-aimodule_cargo",
+        feature = "entities-scitem-aimodule_collector",
+        feature = "entities-scitem-aimodule_genatc02",
+        feature = "entities-scitem-aimodule_pyro",
+        feature = "entities-scitem-aimodule_silent_atc",
+        feature = "entities-scitem-airlocks",
+        feature = "entities-scitem-ammocrates",
+        feature = "entities-scitem-atc",
+        feature = "entities-scitem-atc_operatoraimodule",
+        feature = "entities-scitem-audiolog",
+        feature = "entities-scitem-bar_mmhc_glass_coke_empty",
+        feature = "entities-scitem-beer_can",
+        feature = "entities-scitem-bottle_liquor",
+        feature = "entities-scitem-cargo",
+        feature = "entities-scitem-carryables",
+        feature = "entities-scitem-characters",
+        feature = "entities-scitem-chipsets",
+        feature = "entities-scitem-consumables",
+        feature = "entities-scitem-controlpanels",
+        feature = "entities-scitem-counter_shop_2m_casaba_b",
+        feature = "entities-scitem-counter_shop_2m_casaba_c",
+        feature = "entities-scitem-counter_shop_2m_casaba_d",
+        feature = "entities-scitem-cuttables",
+        feature = "entities-scitem-default_lensdisplay",
+        feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "entities-scitem-doors",
+        feature = "entities-scitem-energy",
+        feature = "entities-scitem-environments",
+        feature = "entities-scitem-externalinventory",
+        feature = "entities-scitem-fauna",
+        feature = "entities-scitem-flair",
+        feature = "entities-scitem-fps_devices",
+        feature = "entities-scitem-freightelevators",
+        feature = "entities-scitem-gameplayinteractables",
+        feature = "entities-scitem-glass_alcohol",
+        feature = "entities-scitem-glass_tumbler_1_a",
+        feature = "entities-scitem-glass_tumbler_2_a",
+        feature = "entities-scitem-harvestables",
+        feature = "entities-scitem-human",
+        feature = "entities-scitem-innerthought_dummies",
+        feature = "entities-scitem-itembanks",
+        feature = "entities-scitem-janitormob",
+        feature = "entities-scitem-lerpmoveentity",
+        feature = "entities-scitem-locations",
+        feature = "entities-scitem-lootables",
+        feature = "entities-scitem-mission_entities",
+        feature = "entities-scitem-missionstorage",
+        feature = "entities-scitem-morrowtour",
+        feature = "entities-scitem-movable_bridge",
+        feature = "entities-scitem-movable_bridge_plank",
+        feature = "entities-scitem-movable_plank_pallet_0250x0125x00125",
+        feature = "entities-scitem-movable_plank_pallet_0350x0125x00125",
+        feature = "entities-scitem-movable_plank_pallet_0450x0125x00125",
+        feature = "entities-scitem-navigationlinks",
+        feature = "entities-scitem-nonusables",
+        feature = "entities-scitem-openableobject",
+        feature = "entities-scitem-orbgn",
+        feature = "entities-scitem-placeholder",
+        feature = "entities-scitem-prop",
+        feature = "entities-scitem-prototypeentities",
+        feature = "entities-scitem-rotationsimple",
+        feature = "entities-scitem-salvageablerepairable",
+        feature = "entities-scitem-satellite_power_plant_test",
+        feature = "entities-scitem-scitem_debris",
+        feature = "entities-scitem-scitemdisplayscreen",
+        feature = "entities-scitem-shelve_invisible_4x4",
+        feature = "entities-scitem-ship_weapon_ammo_racks",
+        feature = "entities-scitem-ships",
+        feature = "entities-scitem-shopdisplays",
+        feature = "entities-scitem-simpleanimators",
+        feature = "entities-scitem-simpleopenableobject_ammo_box_generic",
+        feature = "entities-scitem-simpleopenableobject_bathroom_shower",
+        feature = "entities-scitem-simpleopenableobject_bathroom_sink",
+        feature = "entities-scitem-simpleopenableobject_bathroom_storage",
+        feature = "entities-scitem-simpleopenableobject_bathroom_toilet",
+        feature = "entities-scitem-simpleopenableobject_cnou_mustang_cargobox_door",
+        feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_cupboard_doors_a",
+        feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_cupboard_drawers_a",
+        feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_oven_a",
+        feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_oven_a_lid_a",
+        feature = "entities-scitem-simpleopenableobject_col_a_shutters_a",
+        feature = "entities-scitem-simpleopenableobject_col_a_shutters_b",
+        feature = "entities-scitem-simpleopenableobject_col_a_shutters_c",
+        feature = "entities-scitem-simpleopenableobject_col_a_shutters_d",
+        feature = "entities-scitem-simpleopenableobject_habmodule_foldingtable",
+        feature = "entities-scitem-simpleopenableobject_habmodule_kitchendoor",
+        feature = "entities-scitem-simpleopenableobject_habmodule_storagedoor",
+        feature = "entities-scitem-simpleopenableobject_habmodule_storagetray",
+        feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
+        feature = "entities-scitem-simpleopenableobject_screenarticulated",
+        feature = "entities-scitem-simpleopenableobject_template",
+        feature = "entities-scitem-simplestool",
+        feature = "entities-scitem-simpletoilet",
+        feature = "entities-scitem-spawers",
+        feature = "entities-scitem-starmarine",
+        feature = "entities-scitem-stool_template",
+        feature = "entities-scitem-storage",
+        feature = "entities-scitem-storagecage",
+        feature = "entities-scitem-suit",
+        feature = "entities-scitem-tablet",
+        feature = "entities-scitem-tablet_small",
+        feature = "entities-scitem-template",
+        feature = "entities-scitem-template_cuttableinteractable",
+        feature = "entities-scitem-template_cuttableinteractable_surfacerelay",
+        feature = "entities-scitem-test_gadget",
+        feature = "entities-scitem-test_mug",
+        feature = "entities-scitem-test_mug_carryable",
+        feature = "entities-scitem-test_ruto_projector",
+        feature = "entities-scitem-test_shelf",
+        feature = "entities-scitem-test_shelf_missionblackboxdropoff",
+        feature = "entities-scitem-test_station_power_plant",
+        feature = "entities-scitem-testinteractionstatemachine",
+        feature = "entities-scitem-toggleableentities",
+        feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim",
+        feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim_small",
+        feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_bottom",
+        feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_top",
+        feature = "entities-scitem-ui_environmentscreen_phoenix_interactionpanel",
+        feature = "entities-scitem-ui_flash_screen",
+        feature = "entities-scitem-usables",
+        feature = "entities-scitem-vehicles",
+        feature = "entities-scitem-weaponmounts",
+        feature = "entities-scitem-weapons",
+        feature = "entities-screen_9x16_1_a",
+        feature = "entities-screenattachment",
+        feature = "entities-shipselectorkiosk",
+        feature = "entities-shipselectorkiosk_genatc02",
+        feature = "entities-shipselectorkiosk_grimhex",
+        feature = "entities-shipselectorkiosk_groundvehiclesonly",
+        feature = "entities-shipselectorkiosk_hangar_hightech_1_a",
+        feature = "entities-shipselectorkiosk_hangar_lowtech_1_a",
+        feature = "entities-shipselectorkiosk_hangar_lowtech_1_b",
+        feature = "entities-shipselectorkiosk_hangar_lowtech_2_a",
+        feature = "entities-shipselectorkiosk_hangar_lowtech_2_b",
+        feature = "entities-shipselectorkiosk_levski",
+        feature = "entities-shipselectorkiosk_levskiground",
+        feature = "entities-shipselectorkiosk_levskiships",
+        feature = "entities-shipselectorkiosk_lorville",
+        feature = "entities-shipselectorkiosk_lorvilleground",
+        feature = "entities-shipselectorkiosk_newbab",
+        feature = "entities-shipselectorkiosk_outpostground",
+        feature = "entities-shipselectorkiosk_pyro",
+        feature = "entities-shipselectorkiosk_shipsonly",
+        feature = "entities-shipselectorkiosk_shipsonly_area18",
+        feature = "entities-shipselectorkiosk_shipsonly_orison",
+        feature = "entities-shipselectorkiosk_shipsonly_reststop",
+        feature = "entities-shipselectorkiosk_test",
+        feature = "entities-shipselectorkiosk_v001",
+        feature = "entities-shipselectorkiosk_v002",
+        feature = "entities-shopkiosk",
+        feature = "entities-shoppingkiosk",
+        feature = "entities-slotspawnpoint",
+        feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
+        feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
+        feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
+        feature = "entities-spaceships",
+        feature = "entities-stormbreaker_pylon_hatch",
+        feature = "entities-table_booth_circularbar_direct_8_seat",
+        feature = "entities-table_booth_utilitarian_4_seat",
+        feature = "entities-terminal_boarding_1_a",
+        feature = "entities-test",
+        feature = "entities-ui",
+        feature = "entities-vehicleobjectcontainer",
+        feature = "entities-vfx",
+        feature = "entitlementpolicies",
+        feature = "factions",
+        feature = "fuelparams",
+        feature = "gamemode",
+        feature = "globalcommsnotificationparams",
+        feature = "globallogoutparams",
+        feature = "globalshopparams",
+        feature = "harvestable",
+        feature = "instancedinterior",
+        feature = "inventorycontainers",
+        feature = "item",
+        feature = "itemresourcenetwork",
+        feature = "journalentry",
+        feature = "jumppoints",
+        feature = "lawsystem",
+        feature = "level",
+        feature = "loadoutkits",
+        feature = "lootgeneration",
+        feature = "megamap",
+        feature = "mining",
+        feature = "missionbroker",
+        feature = "missiondata",
+        feature = "missiongiver",
+        feature = "missionscenarios",
+        feature = "npcpool",
+        feature = "player",
+        feature = "playerchoicemenuitems",
+        feature = "playerchoicemenutypes",
+        feature = "proceduralaimrigrecord",
+        feature = "prop",
+        feature = "reputation",
+        feature = "resourcetypedatabase",
+        feature = "roomsystem",
+        feature = "sglobalsalvagerepairbeamparams",
+        feature = "sloadoutassortment",
+        feature = "ssolarsystem",
+        feature = "starmap",
+        feature = "transitsystem",
+        feature = "transportsystem",
+        feature = "ui-areamap",
+        feature = "ui-buildingblocks",
+        feature = "ui-frontend",
+        feature = "ui-graphs",
+        feature = "ui-mobiglas",
+        feature = "vendingmachine_2",
+        feature = "vfx"
+    ))]
+    Range(Handle<Range>),
+    #[cfg(feature = "dormant")]
+    LoadoutUnifiedRange(Handle<LoadoutUnifiedRange>),
+    /// Runtime pointer to a subclass whose feature was disabled at
+    /// compile time, or a type the generator doesn't know about.
+    /// Use `Datacore::db()` + the two indices to walk the raw instance.
+    Unknown {
+        struct_index: u32,
+        instance_index: u32,
+    },
+}
+
+impl RangePtr {
+    #[allow(dead_code)]
+    pub(crate) fn from_ref<'a>(b: &mut Builder<'a>, r: svarog_datacore::InstanceRef) -> Self {
+        let inst = b.db.instance(r.struct_index, r.instance_index);
+        match inst.type_name() {
+            #[cfg(any(
+                feature = "actor-actorblockhelper",
+                feature = "actor-actors",
+                feature = "actor-externalforceresponse",
+                feature = "actorstatuscomponent",
+                feature = "actorstatuscomponent-globalactorstatusparams",
+                feature = "actorstatuscomponent-medicaltieritemconfig",
+                feature = "actorstatuscomponent-playerstatus",
+                feature = "actorstatuscomponent-playerstatus_aiboss",
+                feature = "actorstatuscomponent-playerstatus_aibosselite",
+                feature = "actorstatuscomponent-playerstatus_aibosssuper",
+                feature = "actorstatuscomponent-playerstatusai",
+                feature = "actorstatuscomponent-playerstatusai_110",
+                feature = "actorstatuscomponent-playerstatusai_120",
+                feature = "actorstatuscomponent-playerstatusai_130",
+                feature = "actorstatuscomponent-playerstatusai_140",
+                feature = "actorstatuscomponent-playerstatusai_150",
+                feature = "actorstatuscomponent-playerstatusai_160",
+                feature = "actorstatuscomponent-playerstatusai_170",
+                feature = "actorstatuscomponent-playerstatusai_180",
+                feature = "actorstatuscomponent-playerstatusai_190",
+                feature = "actorstatuscomponent-playerstatusai_captain",
+                feature = "actorstatuscomponent-playerstatusai_elite",
+                feature = "actorstatuscomponent-playerstatusai_juggernaut",
+                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
+                feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
+                feature = "actorstatuscomponent-playerstatusai_vanduul",
+                feature = "actorstatuscomponent-playerstatusai_vlk_adult",
+                feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated",
+                feature = "actorstatuscomponent-playerstatusai_vlk_juvi",
+                feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated",
+                feature = "actorstatuscomponent-playerstatusai_vlkapex",
+                feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated",
+                feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker",
+                feature = "actorstatuscomponent-playerstatusai_yormandi",
+                feature = "actorstatuscomponent-playerstatuscorpse",
+                feature = "actorstatuscomponent-playerstatuscreature",
+                feature = "actorstatuscomponent-playerstatusea",
+                feature = "actorstatuscomponent-playerstatuspu",
+                feature = "actorstatuscomponent-powersuitstatus",
+                feature = "actorstatuscomponent-powersuitstatus_combat",
+                feature = "actorstatuscomponent-transportstatus",
+                feature = "aiwavecollection",
+                feature = "ammobox",
+                feature = "ammoparams",
+                feature = "areaservices",
+                feature = "autospawn",
+                feature = "cargomanifest",
+                feature = "character",
+                feature = "commsnotifications",
+                feature = "commsnotificationstages",
+                feature = "communicationsystem",
+                feature = "contracts",
+                feature = "crafting",
+                feature = "creatures",
+                feature = "crewmanifest",
+                feature = "entities-aft",
+                feature = "entities-animatedcharacterstatue_aloprat",
+                feature = "entities-animatedcharacterstatue_kopion",
+                feature = "entities-animatedcharacterstatue_marok",
+                feature = "entities-animatedcharacterstatue_quasigrazer",
+                feature = "entities-animatedcharacterstatue_template",
+                feature = "entities-animatedcharacterstatue_valakkar",
+                feature = "entities-animentity",
+                feature = "entities-animentity_attachable",
+                feature = "entities-animentity_attachable_espr_prowler_glass",
+                feature = "entities-animentity_attachable_espr_prowler_glass_copilot",
+                feature = "entities-animentity_attachable_espr_talon_glass",
+                feature = "entities-animentity_character",
+                feature = "entities-animentity_floatinghead_01",
+                feature = "entities-animentity_floatinghead_charactercustomizer",
+                feature = "entities-animentity_floatinghead_charactercustomizer_dnalib",
+                feature = "entities-animentity_floatinghead_charactercustomizer_featurelib",
+                feature = "entities-animentity_human",
+                feature = "entities-animentity_human_female",
+                feature = "entities-animentity_toggleable",
+                feature = "entities-area",
+                feature = "entities-asd",
+                feature = "entities-attachableobjectcontainerspawner",
+                feature = "entities-audio",
+                feature = "entities-basebuilding",
+                feature = "entities-booth_table_centered_seats",
+                feature = "entities-breakablerock",
+                feature = "entities-carryable_damage_sensitive_canister",
+                feature = "entities-charactercustomizer",
+                feature = "entities-cinematiclabelwithvehicle",
+                feature = "entities-commodities",
+                feature = "entities-debris_1_floor_a",
+                feature = "entities-debris_1_floor_b",
+                feature = "entities-debris_1_floor_c",
+                feature = "entities-debris_1_floor_d",
+                feature = "entities-debris_1_floor_e",
+                feature = "entities-debris_1_floor_f",
+                feature = "entities-decorations",
+                feature = "entities-destruction",
+                feature = "entities-dev",
+                feature = "entities-displayscreens",
+                feature = "entities-energysource",
+                feature = "entities-entityspawners",
+                feature = "entities-environment",
+                feature = "entities-environmentscreen",
+                feature = "entities-fakesmokegrenade_oneshot",
+                feature = "entities-fan_prisonbroken",
+                feature = "entities-geomentity",
+                feature = "entities-geomentity_areatrigger",
+                feature = "entities-geomentity_dynamicobstacle",
+                feature = "entities-geomentity_interactablelinked",
+                feature = "entities-geomentity_repairable",
+                feature = "entities-groundvehicles",
+                feature = "entities-hackable",
+                feature = "entities-haulingentityclass",
+                feature = "entities-ht_table_bar_1_a",
+                feature = "entities-invisibleitemport",
+                feature = "entities-invisibleitemport_rockcracker_powercellslot",
+                feature = "entities-jumppoints",
+                feature = "entities-mineable",
+                feature = "entities-navpoint_dynamic_spawnedbarge",
+                feature = "entities-objectcontainers",
+                feature = "entities-oscillationsimple",
+                feature = "entities-physicalizedjobboard",
+                feature = "entities-physics",
+                feature = "entities-radarscanning",
+                feature = "entities-rastar",
+                feature = "entities-roomsystem",
+                feature = "entities-rotationsimple",
+                feature = "entities-salvagable",
+                feature = "entities-scitem-access",
+                feature = "entities-scitem-actormovables",
+                feature = "entities-scitem-aimodule_atc",
+                feature = "entities-scitem-aimodule_atc_grimhex",
+                feature = "entities-scitem-aimodule_atc_levskiatc01",
+                feature = "entities-scitem-aimodule_atc_lorvilleatc01",
+                feature = "entities-scitem-aimodule_atc_newbabbage",
+                feature = "entities-scitem-aimodule_atc_newbabbageatc01",
+                feature = "entities-scitem-aimodule_atc_orisonatc01",
+                feature = "entities-scitem-aimodule_atc_systematc01",
+                feature = "entities-scitem-aimodule_cargo",
+                feature = "entities-scitem-aimodule_collector",
+                feature = "entities-scitem-aimodule_genatc02",
+                feature = "entities-scitem-aimodule_pyro",
+                feature = "entities-scitem-aimodule_silent_atc",
+                feature = "entities-scitem-airlocks",
+                feature = "entities-scitem-ammocrates",
+                feature = "entities-scitem-atc",
+                feature = "entities-scitem-atc_operatoraimodule",
+                feature = "entities-scitem-audiolog",
+                feature = "entities-scitem-bar_mmhc_glass_coke_empty",
+                feature = "entities-scitem-beer_can",
+                feature = "entities-scitem-bottle_liquor",
+                feature = "entities-scitem-cargo",
+                feature = "entities-scitem-carryables",
+                feature = "entities-scitem-characters",
+                feature = "entities-scitem-chipsets",
+                feature = "entities-scitem-consumables",
+                feature = "entities-scitem-controlpanels",
+                feature = "entities-scitem-counter_shop_2m_casaba_b",
+                feature = "entities-scitem-counter_shop_2m_casaba_c",
+                feature = "entities-scitem-counter_shop_2m_casaba_d",
+                feature = "entities-scitem-cuttables",
+                feature = "entities-scitem-default_lensdisplay",
+                feature = "entities-scitem-default_lensdisplay_pu",
+                feature = "entities-scitem-doors",
+                feature = "entities-scitem-energy",
+                feature = "entities-scitem-environments",
+                feature = "entities-scitem-externalinventory",
+                feature = "entities-scitem-fauna",
+                feature = "entities-scitem-flair",
+                feature = "entities-scitem-fps_devices",
+                feature = "entities-scitem-freightelevators",
+                feature = "entities-scitem-gameplayinteractables",
+                feature = "entities-scitem-glass_alcohol",
+                feature = "entities-scitem-glass_tumbler_1_a",
+                feature = "entities-scitem-glass_tumbler_2_a",
+                feature = "entities-scitem-harvestables",
+                feature = "entities-scitem-human",
+                feature = "entities-scitem-innerthought_dummies",
+                feature = "entities-scitem-itembanks",
+                feature = "entities-scitem-janitormob",
+                feature = "entities-scitem-lerpmoveentity",
+                feature = "entities-scitem-locations",
+                feature = "entities-scitem-lootables",
+                feature = "entities-scitem-mission_entities",
+                feature = "entities-scitem-missionstorage",
+                feature = "entities-scitem-morrowtour",
+                feature = "entities-scitem-movable_bridge",
+                feature = "entities-scitem-movable_bridge_plank",
+                feature = "entities-scitem-movable_plank_pallet_0250x0125x00125",
+                feature = "entities-scitem-movable_plank_pallet_0350x0125x00125",
+                feature = "entities-scitem-movable_plank_pallet_0450x0125x00125",
+                feature = "entities-scitem-navigationlinks",
+                feature = "entities-scitem-nonusables",
+                feature = "entities-scitem-openableobject",
+                feature = "entities-scitem-orbgn",
+                feature = "entities-scitem-placeholder",
+                feature = "entities-scitem-prop",
+                feature = "entities-scitem-prototypeentities",
+                feature = "entities-scitem-rotationsimple",
+                feature = "entities-scitem-salvageablerepairable",
+                feature = "entities-scitem-satellite_power_plant_test",
+                feature = "entities-scitem-scitem_debris",
+                feature = "entities-scitem-scitemdisplayscreen",
+                feature = "entities-scitem-shelve_invisible_4x4",
+                feature = "entities-scitem-ship_weapon_ammo_racks",
+                feature = "entities-scitem-ships",
+                feature = "entities-scitem-shopdisplays",
+                feature = "entities-scitem-simpleanimators",
+                feature = "entities-scitem-simpleopenableobject_ammo_box_generic",
+                feature = "entities-scitem-simpleopenableobject_bathroom_shower",
+                feature = "entities-scitem-simpleopenableobject_bathroom_sink",
+                feature = "entities-scitem-simpleopenableobject_bathroom_storage",
+                feature = "entities-scitem-simpleopenableobject_bathroom_toilet",
+                feature = "entities-scitem-simpleopenableobject_cnou_mustang_cargobox_door",
+                feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_cupboard_doors_a",
+                feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_cupboard_drawers_a",
+                feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_oven_a",
+                feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_oven_a_lid_a",
+                feature = "entities-scitem-simpleopenableobject_col_a_shutters_a",
+                feature = "entities-scitem-simpleopenableobject_col_a_shutters_b",
+                feature = "entities-scitem-simpleopenableobject_col_a_shutters_c",
+                feature = "entities-scitem-simpleopenableobject_col_a_shutters_d",
+                feature = "entities-scitem-simpleopenableobject_habmodule_foldingtable",
+                feature = "entities-scitem-simpleopenableobject_habmodule_kitchendoor",
+                feature = "entities-scitem-simpleopenableobject_habmodule_storagedoor",
+                feature = "entities-scitem-simpleopenableobject_habmodule_storagetray",
+                feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
+                feature = "entities-scitem-simpleopenableobject_screenarticulated",
+                feature = "entities-scitem-simpleopenableobject_template",
+                feature = "entities-scitem-simplestool",
+                feature = "entities-scitem-simpletoilet",
+                feature = "entities-scitem-spawers",
+                feature = "entities-scitem-starmarine",
+                feature = "entities-scitem-stool_template",
+                feature = "entities-scitem-storage",
+                feature = "entities-scitem-storagecage",
+                feature = "entities-scitem-suit",
+                feature = "entities-scitem-tablet",
+                feature = "entities-scitem-tablet_small",
+                feature = "entities-scitem-template",
+                feature = "entities-scitem-template_cuttableinteractable",
+                feature = "entities-scitem-template_cuttableinteractable_surfacerelay",
+                feature = "entities-scitem-test_gadget",
+                feature = "entities-scitem-test_mug",
+                feature = "entities-scitem-test_mug_carryable",
+                feature = "entities-scitem-test_ruto_projector",
+                feature = "entities-scitem-test_shelf",
+                feature = "entities-scitem-test_shelf_missionblackboxdropoff",
+                feature = "entities-scitem-test_station_power_plant",
+                feature = "entities-scitem-testinteractionstatemachine",
+                feature = "entities-scitem-toggleableentities",
+                feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim",
+                feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim_small",
+                feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_bottom",
+                feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_top",
+                feature = "entities-scitem-ui_environmentscreen_phoenix_interactionpanel",
+                feature = "entities-scitem-ui_flash_screen",
+                feature = "entities-scitem-usables",
+                feature = "entities-scitem-vehicles",
+                feature = "entities-scitem-weaponmounts",
+                feature = "entities-scitem-weapons",
+                feature = "entities-screen_9x16_1_a",
+                feature = "entities-screenattachment",
+                feature = "entities-shipselectorkiosk",
+                feature = "entities-shipselectorkiosk_genatc02",
+                feature = "entities-shipselectorkiosk_grimhex",
+                feature = "entities-shipselectorkiosk_groundvehiclesonly",
+                feature = "entities-shipselectorkiosk_hangar_hightech_1_a",
+                feature = "entities-shipselectorkiosk_hangar_lowtech_1_a",
+                feature = "entities-shipselectorkiosk_hangar_lowtech_1_b",
+                feature = "entities-shipselectorkiosk_hangar_lowtech_2_a",
+                feature = "entities-shipselectorkiosk_hangar_lowtech_2_b",
+                feature = "entities-shipselectorkiosk_levski",
+                feature = "entities-shipselectorkiosk_levskiground",
+                feature = "entities-shipselectorkiosk_levskiships",
+                feature = "entities-shipselectorkiosk_lorville",
+                feature = "entities-shipselectorkiosk_lorvilleground",
+                feature = "entities-shipselectorkiosk_newbab",
+                feature = "entities-shipselectorkiosk_outpostground",
+                feature = "entities-shipselectorkiosk_pyro",
+                feature = "entities-shipselectorkiosk_shipsonly",
+                feature = "entities-shipselectorkiosk_shipsonly_area18",
+                feature = "entities-shipselectorkiosk_shipsonly_orison",
+                feature = "entities-shipselectorkiosk_shipsonly_reststop",
+                feature = "entities-shipselectorkiosk_test",
+                feature = "entities-shipselectorkiosk_v001",
+                feature = "entities-shipselectorkiosk_v002",
+                feature = "entities-shopkiosk",
+                feature = "entities-shoppingkiosk",
+                feature = "entities-slotspawnpoint",
+                feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
+                feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
+                feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
+                feature = "entities-spaceships",
+                feature = "entities-stormbreaker_pylon_hatch",
+                feature = "entities-table_booth_circularbar_direct_8_seat",
+                feature = "entities-table_booth_utilitarian_4_seat",
+                feature = "entities-terminal_boarding_1_a",
+                feature = "entities-test",
+                feature = "entities-ui",
+                feature = "entities-vehicleobjectcontainer",
+                feature = "entities-vfx",
+                feature = "entitlementpolicies",
+                feature = "factions",
+                feature = "fuelparams",
+                feature = "gamemode",
+                feature = "globalcommsnotificationparams",
+                feature = "globallogoutparams",
+                feature = "globalshopparams",
+                feature = "harvestable",
+                feature = "instancedinterior",
+                feature = "inventorycontainers",
+                feature = "item",
+                feature = "itemresourcenetwork",
+                feature = "journalentry",
+                feature = "jumppoints",
+                feature = "lawsystem",
+                feature = "level",
+                feature = "loadoutkits",
+                feature = "lootgeneration",
+                feature = "megamap",
+                feature = "mining",
+                feature = "missionbroker",
+                feature = "missiondata",
+                feature = "missiongiver",
+                feature = "missionscenarios",
+                feature = "npcpool",
+                feature = "player",
+                feature = "playerchoicemenuitems",
+                feature = "playerchoicemenutypes",
+                feature = "proceduralaimrigrecord",
+                feature = "prop",
+                feature = "reputation",
+                feature = "resourcetypedatabase",
+                feature = "roomsystem",
+                feature = "sglobalsalvagerepairbeamparams",
+                feature = "sloadoutassortment",
+                feature = "ssolarsystem",
+                feature = "starmap",
+                feature = "transitsystem",
+                feature = "transportsystem",
+                feature = "ui-areamap",
+                feature = "ui-buildingblocks",
+                feature = "ui-frontend",
+                feature = "ui-graphs",
+                feature = "ui-mobiglas",
+                feature = "vendingmachine_2",
+                feature = "vfx"
+            ))]
+            Some("Range") => Self::Range(b.alloc_nested::<Range>(inst, true)),
+            #[cfg(feature = "dormant")]
+            Some("LoadoutUnifiedRange") => {
+                Self::LoadoutUnifiedRange(b.alloc_nested::<LoadoutUnifiedRange>(inst, true))
             }
             _ => Self::Unknown {
                 struct_index: r.struct_index,
@@ -112014,6 +112920,7 @@ pub enum BlueprintCategoryAvailability_BasePtr {
     #[cfg(feature = "dormant")]
     BlueprintCategoryAvailability_Base_NonRef(Handle<BlueprintCategoryAvailability_Base_NonRef>),
     #[cfg(any(
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-spaceships",
         feature = "entitlementpolicies"
@@ -112045,6 +112952,7 @@ impl BlueprintCategoryAvailability_BasePtr {
                 )
             }
             #[cfg(any(
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies"
@@ -112295,6 +113203,7 @@ pub enum CraftingModifierType_BasePtr {
     #[cfg(feature = "dormant")]
     CraftingModifierType_Base_NonRef(Handle<CraftingModifierType_Base_NonRef>),
     #[cfg(any(
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-spaceships",
         feature = "entitlementpolicies"
@@ -112322,6 +113231,7 @@ impl CraftingModifierType_BasePtr {
                 b.alloc_nested::<CraftingModifierType_Base_NonRef>(inst, true),
             ),
             #[cfg(any(
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies"
@@ -112352,6 +113262,7 @@ pub enum CraftingModifierCondition_BasePtr {
     #[cfg(feature = "dormant")]
     CraftingModifierCondition_ProcessTypes(Handle<CraftingModifierCondition_ProcessTypes>),
     #[cfg(any(
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-spaceships",
         feature = "entitlementpolicies"
@@ -112393,6 +113304,7 @@ impl CraftingModifierCondition_BasePtr {
                 )
             }
             #[cfg(any(
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies"
@@ -117103,6 +118015,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entitlementpolicies",
         feature = "globalcommsnotificationparams",
         feature = "harvestable",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "missiongiver",
         feature = "npcpool",
@@ -117817,6 +118730,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -117980,6 +118894,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
         feature = "entities-scitem-simpleopenableobject_screenarticulated",
         feature = "entities-scitem-spawers",
+        feature = "entities-scitem-starmarine",
         feature = "entities-scitem-storage",
         feature = "entities-scitem-storagecage",
         feature = "entities-scitem-suit",
@@ -118493,6 +119408,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "transitsystem",
@@ -119275,6 +120191,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor",
         feature = "entities-scitem-simpleopenableobject_screenarticulated",
         feature = "entities-scitem-spawers",
+        feature = "entities-scitem-starmarine",
         feature = "entities-scitem-storage",
         feature = "entities-scitem-storagecage",
         feature = "entities-scitem-suit",
@@ -119797,7 +120714,12 @@ pub enum DataForgeComponentParamsPtr {
         feature = "ui-graphs"
     ))]
     EntityComponentAttachableModifierParams(Handle<EntityComponentAttachableModifierParams>),
-    #[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+    #[cfg(any(
+        feature = "contracts",
+        feature = "crafting",
+        feature = "entities-scitem-weapons",
+        feature = "harvestable"
+    ))]
     EntityComponentAttachableGadgetUIProviderParams(
         Handle<EntityComponentAttachableGadgetUIProviderParams>,
     ),
@@ -119917,7 +120839,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -120512,6 +121433,7 @@ pub enum DataForgeComponentParamsPtr {
     ))]
     SCItemShipCoursePredictionParams(Handle<SCItemShipCoursePredictionParams>),
     #[cfg(any(
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-spaceships",
         feature = "entitlementpolicies"
@@ -120520,6 +121442,7 @@ pub enum DataForgeComponentParamsPtr {
     #[cfg(feature = "dormant")]
     CraftedItemComponentParams(Handle<CraftedItemComponentParams>),
     #[cfg(any(
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-spaceships",
         feature = "entitlementpolicies"
@@ -120716,7 +121639,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -121373,6 +122295,8 @@ pub enum DataForgeComponentParamsPtr {
     #[cfg(any(
         feature = "actor-actors",
         feature = "ammoparams",
+        feature = "contracts",
+        feature = "crafting",
         feature = "entities-area",
         feature = "entities-environment",
         feature = "entities-hazardzones",
@@ -121574,6 +122498,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actor-actors",
         feature = "aiwavecollection",
         feature = "contracts",
+        feature = "crafting",
         feature = "entities-basebuilding",
         feature = "entities-buildingblocksscreens",
         feature = "entities-displayscreens",
@@ -121675,7 +122600,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -121968,7 +122892,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -122321,7 +123244,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -122448,7 +123370,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -122927,6 +123848,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "aiwavecollection",
         feature = "autospawn",
         feature = "contracts",
+        feature = "crafting",
         feature = "entities-audio",
         feature = "entities-basebuilding",
         feature = "entities-buildingblocksscreens",
@@ -123022,6 +123944,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actor-actors",
         feature = "aiwavecollection",
         feature = "contracts",
+        feature = "crafting",
         feature = "entities-displayscreens",
         feature = "entities-entityspawners",
         feature = "entities-scitem-default_lensdisplay_pu",
@@ -123066,7 +123989,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -123982,6 +124904,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -124144,6 +125067,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -124188,6 +125112,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-ui",
         feature = "entitlementpolicies",
         feature = "globalcommsnotificationparams",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "missiongiver",
         feature = "npcpool",
@@ -124201,7 +125126,7 @@ pub enum DataForgeComponentParamsPtr {
     BaseBuildingParams(Handle<BaseBuildingParams>),
     #[cfg(any(feature = "actor-actors", feature = "entitlementpolicies"))]
     BiomeAccumulationParams(Handle<BiomeAccumulationParams>),
-    #[cfg(feature = "dormant")]
+    #[cfg(feature = "entities-environment")]
     SEntityComponentBlendedRectangleSmoothingTerrainModifierParams(
         Handle<SEntityComponentBlendedRectangleSmoothingTerrainModifierParams>,
     ),
@@ -124234,7 +125159,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -125925,7 +126849,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -126100,6 +127023,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -126850,7 +127774,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -126956,7 +127879,11 @@ pub enum DataForgeComponentParamsPtr {
     FrontendControllerProviderParams(Handle<FrontendControllerProviderParams>),
     #[cfg(feature = "dormant")]
     FrontendControllerProviderSQ42Params(Handle<FrontendControllerProviderSQ42Params>),
-    #[cfg(feature = "entities-scitem-weapons")]
+    #[cfg(any(
+        feature = "contracts",
+        feature = "crafting",
+        feature = "entities-scitem-weapons"
+    ))]
     SGalactapediaUnlockableComponentParams(Handle<SGalactapediaUnlockableComponentParams>),
     SIPickupModule(Handle<SIPickupModule>),
     #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
@@ -129432,6 +130359,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -129678,8 +130606,10 @@ pub enum DataForgeComponentParamsPtr {
     #[cfg(feature = "entities-ui")]
     UIInteriorMapLabelParams(Handle<UIInteriorMapLabelParams>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
-        feature = "entities-scitem-default_lensdisplay_pu"
+        feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits"
     ))]
     ARMarkerTrackingParams(Handle<ARMarkerTrackingParams>),
     #[cfg(any(
@@ -130718,6 +131648,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-scitem-cargo",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-characters",
+        feature = "entities-scitem-consumables",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-doors",
@@ -131666,8 +132597,10 @@ pub enum DataForgeComponentParamsPtr {
     ))]
     SCItemCoolerControllerParams(Handle<SCItemCoolerControllerParams>),
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
-        feature = "entities-scitem-default_lensdisplay_pu"
+        feature = "entities-scitem-default_lensdisplay_pu",
+        feature = "loadoutkits"
     ))]
     SCItemLensDisplayParams(Handle<SCItemLensDisplayParams>),
     #[cfg(any(
@@ -132008,6 +132941,8 @@ pub enum DataForgeComponentParamsPtr {
     SCItemSuitArmorParams(Handle<SCItemSuitArmorParams>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "contracts",
+        feature = "crafting",
         feature = "entities-entityspawners",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-fps_devices",
@@ -132199,7 +133134,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -132343,9 +133277,12 @@ pub enum DataForgeComponentParamsPtr {
     SCItemGasTankParams(Handle<SCItemGasTankParams>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "aiwavecollection",
         feature = "autospawn",
         feature = "contracts",
+        feature = "crewmanifest",
         feature = "entities-entityspawners",
+        feature = "entities-groundvehicles",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-consumables",
         feature = "entities-scitem-gameplayinteractables",
@@ -132354,6 +133291,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-scitem-mission_entities",
         feature = "entities-scitem-prop",
         feature = "entities-scitem-usables",
+        feature = "entities-spaceships",
         feature = "entitlementpolicies",
         feature = "gamemode",
         feature = "globallogoutparams",
@@ -132596,7 +133534,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -132789,7 +133726,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -132935,6 +133871,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-ui",
         feature = "entitlementpolicies",
         feature = "harvestable",
+        feature = "missiondata",
         feature = "player",
         feature = "transitsystem",
         feature = "ui-buildingblocks",
@@ -133386,7 +134323,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -133508,7 +134444,6 @@ pub enum DataForgeComponentParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -134166,6 +135101,7 @@ pub enum DataForgeComponentParamsPtr {
     #[cfg(any(
         feature = "actor-actors",
         feature = "aiwavecollection",
+        feature = "autospawn",
         feature = "contracts",
         feature = "crafting",
         feature = "entities-scitem-carryables",
@@ -134182,6 +135118,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "loadoutkits",
         feature = "megamap",
         feature = "missionbroker",
+        feature = "npcpool",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -134944,6 +135881,7 @@ pub enum DataForgeComponentParamsPtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -135685,10 +136623,10 @@ pub enum DataForgeComponentParamsPtr {
     PlanetSpawnedEntityParams(Handle<PlanetSpawnedEntityParams>),
     #[cfg(feature = "dormant")]
     CraterModifierComponentParams(Handle<CraterModifierComponentParams>),
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     #[cfg(feature = "entities-environment")]
     SEntityComponentManagedEntityRegionParams(Handle<SEntityComponentManagedEntityRegionParams>),
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     #[cfg(feature = "entities-environment")]
     SEntityComponentManagedEntityZoneParams(Handle<SEntityComponentManagedEntityZoneParams>),
     /// Runtime pointer to a subclass whose feature was disabled at
@@ -135725,7 +136663,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "missionbroker", feature = "missiongiver", feature = "npcpool", feature = "ui-buildingblocks"))] Some("AISeatWeaponControllerComponentParams") => Self::AISeatWeaponControllerComponentParams(b.alloc_nested::<AISeatWeaponControllerComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "missionbroker", feature = "missiongiver", feature = "npcpool", feature = "ui-buildingblocks"))] Some("AISeatShieldControllerComponentParams") => Self::AISeatShieldControllerComponentParams(b.alloc_nested::<AISeatShieldControllerComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "missionbroker", feature = "missiongiver", feature = "npcpool", feature = "ui-buildingblocks"))] Some("AISeatDashboardControllerComponentParams") => Self::AISeatDashboardControllerComponentParams(b.alloc_nested::<AISeatDashboardControllerComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "harvestable", feature = "missionbroker", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("RangeEventDispatcherComponentParams") => Self::RangeEventDispatcherComponentParams(b.alloc_nested::<RangeEventDispatcherComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "harvestable", feature = "loadoutkits", feature = "missionbroker", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("RangeEventDispatcherComponentParams") => Self::RangeEventDispatcherComponentParams(b.alloc_nested::<RangeEventDispatcherComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-spaceships", feature = "entities-test", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "missionbroker", feature = "missiongiver", feature = "npcpool", feature = "ui-buildingblocks"))] Some("AISeatQuantumDriveControllerComponentParams") => Self::AISeatQuantumDriveControllerComponentParams(b.alloc_nested::<AISeatQuantumDriveControllerComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-geomentity_dynamicobstacle", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-actormovables", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entities-vehicleobjectcontainer", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("AINavigationDynamicTriggerComponent") => Self::AINavigationDynamicTriggerComponent(b.alloc_nested::<AINavigationDynamicTriggerComponent>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-spaceships", feature = "entities-test", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "missionbroker", feature = "missiongiver", feature = "npcpool", feature = "ui-buildingblocks"))] Some("AIAimingComponentParams") => Self::AIAimingComponentParams(b.alloc_nested::<AIAimingComponentParams>(inst, true)),
@@ -135768,11 +136706,11 @@ impl DataForgeComponentParamsPtr {
             #[cfg(feature = "entities-environment")] Some("SAsteroidRingComponentParams") => Self::SAsteroidRingComponentParams(b.alloc_nested::<SAsteroidRingComponentParams>(inst, true)),
             #[cfg(feature = "entities-environment")] Some("SAsteroidGasCloudComponentParams") => Self::SAsteroidGasCloudComponentParams(b.alloc_nested::<SAsteroidGasCloudComponentParams>(inst, true)),
             #[cfg(feature = "entities-environment")] Some("SAsteroidShapeComponentParams") => Self::SAsteroidShapeComponentParams(b.alloc_nested::<SAsteroidShapeComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SAtmosphericEffectsComponentParams") => Self::SAtmosphericEffectsComponentParams(b.alloc_nested::<SAtmosphericEffectsComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "loadoutkits", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SAtmosphericEffectsComponentParams") => Self::SAtmosphericEffectsComponentParams(b.alloc_nested::<SAtmosphericEffectsComponentParams>(inst, true)),
             #[cfg(feature = "entities-attachableobjectcontainerspawner")] Some("SAttachableObjectContainerSpawnerParams") => Self::SAttachableObjectContainerSpawnerParams(b.alloc_nested::<SAttachableObjectContainerSpawnerParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "entitlementpolicies"))] Some("BreathingComponentParams") => Self::BreathingComponentParams(b.alloc_nested::<BreathingComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "commsnotifications", feature = "entities-audio", feature = "globalcommsnotificationparams", feature = "journalentry", feature = "missionscenarios"))] Some("AudioCommsSignalComponentParams") => Self::AudioCommsSignalComponentParams(b.alloc_nested::<AudioCommsSignalComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "audio", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "commsnotificationstages", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "creatures", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-asd", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-charactercustomizer", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-defaultwithaudio", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-explosion_triggerable_mortar_soo", feature = "entities-fan_prisonbroken", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-hazardzones", feature = "entities-instancebarrier", feature = "entities-jumppoints", feature = "entities-mastercontrollerentities", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-roomsystem", feature = "entities-scitem-access", feature = "entities-scitem-actormovables", feature = "entities-scitem-aimodule_atc", feature = "entities-scitem-aimodule_atc_grimhex", feature = "entities-scitem-aimodule_atc_levskiatc01", feature = "entities-scitem-aimodule_atc_lorvilleatc01", feature = "entities-scitem-aimodule_atc_newbabbage", feature = "entities-scitem-aimodule_atc_newbabbageatc01", feature = "entities-scitem-aimodule_atc_orisonatc01", feature = "entities-scitem-aimodule_atc_systematc01", feature = "entities-scitem-aimodule_cargo", feature = "entities-scitem-aimodule_collector", feature = "entities-scitem-aimodule_genatc02", feature = "entities-scitem-aimodule_pyro", feature = "entities-scitem-aimodule_silent_atc", feature = "entities-scitem-airlocks", feature = "entities-scitem-ammocrates", feature = "entities-scitem-atc", feature = "entities-scitem-atc_operatoraimodule", feature = "entities-scitem-audiolog", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-chipsets", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-environments", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-openableobject", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-rotationsimple", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-satellite_power_plant_test", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-simpleopenableobject_bathroom_shower", feature = "entities-scitem-simpleopenableobject_bathroom_sink", feature = "entities-scitem-simpleopenableobject_bathroom_storage", feature = "entities-scitem-simpleopenableobject_habmodule_foldingtable", feature = "entities-scitem-simpleopenableobject_habmodule_kitchendoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagedoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagetray", feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor", feature = "entities-scitem-simpleopenableobject_screenarticulated", feature = "entities-scitem-spawers", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-template_cuttableinteractable_surfacerelay", feature = "entities-scitem-test_station_power_plant", feature = "entities-scitem-testinteractionstatemachine", feature = "entities-scitem-toggleableentities", feature = "entities-scitem-usables", feature = "entities-scitem-weaponmounts", feature = "entities-scitem-weapons", feature = "entities-slotspawnpoint", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-spawnprotectionbarrier", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SEntityAudioControllerParams") => Self::SEntityAudioControllerParams(b.alloc_nested::<SEntityAudioControllerParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "audio", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "commsnotificationstages", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "creatures", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-asd", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-charactercustomizer", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-defaultwithaudio", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-explosion_triggerable_mortar_soo", feature = "entities-fan_prisonbroken", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-hazardzones", feature = "entities-instancebarrier", feature = "entities-jumppoints", feature = "entities-mastercontrollerentities", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-roomsystem", feature = "entities-scitem-access", feature = "entities-scitem-actormovables", feature = "entities-scitem-aimodule_atc", feature = "entities-scitem-aimodule_atc_grimhex", feature = "entities-scitem-aimodule_atc_levskiatc01", feature = "entities-scitem-aimodule_atc_lorvilleatc01", feature = "entities-scitem-aimodule_atc_newbabbage", feature = "entities-scitem-aimodule_atc_newbabbageatc01", feature = "entities-scitem-aimodule_atc_orisonatc01", feature = "entities-scitem-aimodule_atc_systematc01", feature = "entities-scitem-aimodule_cargo", feature = "entities-scitem-aimodule_collector", feature = "entities-scitem-aimodule_genatc02", feature = "entities-scitem-aimodule_pyro", feature = "entities-scitem-aimodule_silent_atc", feature = "entities-scitem-airlocks", feature = "entities-scitem-ammocrates", feature = "entities-scitem-atc", feature = "entities-scitem-atc_operatoraimodule", feature = "entities-scitem-audiolog", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-chipsets", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-environments", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-openableobject", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-rotationsimple", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-satellite_power_plant_test", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-simpleopenableobject_bathroom_shower", feature = "entities-scitem-simpleopenableobject_bathroom_sink", feature = "entities-scitem-simpleopenableobject_bathroom_storage", feature = "entities-scitem-simpleopenableobject_habmodule_foldingtable", feature = "entities-scitem-simpleopenableobject_habmodule_kitchendoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagedoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagetray", feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor", feature = "entities-scitem-simpleopenableobject_screenarticulated", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-template_cuttableinteractable_surfacerelay", feature = "entities-scitem-test_station_power_plant", feature = "entities-scitem-testinteractionstatemachine", feature = "entities-scitem-toggleableentities", feature = "entities-scitem-usables", feature = "entities-scitem-weaponmounts", feature = "entities-scitem-weapons", feature = "entities-slotspawnpoint", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-spawnprotectionbarrier", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SEntityAudioControllerParams") => Self::SEntityAudioControllerParams(b.alloc_nested::<SEntityAudioControllerParams>(inst, true)),
             #[cfg(feature = "entities-audio")] Some("SAudioGroupControllerComponentParams") => Self::SAudioGroupControllerComponentParams(b.alloc_nested::<SAudioGroupControllerComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-aimodule_atc", feature = "entities-scitem-aimodule_atc_grimhex", feature = "entities-scitem-aimodule_atc_levskiatc01", feature = "entities-scitem-aimodule_atc_lorvilleatc01", feature = "entities-scitem-aimodule_atc_newbabbage", feature = "entities-scitem-aimodule_atc_newbabbageatc01", feature = "entities-scitem-aimodule_atc_orisonatc01", feature = "entities-scitem-aimodule_atc_systematc01", feature = "entities-scitem-aimodule_cargo", feature = "entities-scitem-aimodule_collector", feature = "entities-scitem-aimodule_genatc02", feature = "entities-scitem-aimodule_pyro", feature = "entities-scitem-aimodule_silent_atc", feature = "entities-scitem-atc", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-test", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "journalentry", feature = "missionbroker", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "ui-buildingblocks"))] Some("AudioListenerParams") => Self::AudioListenerParams(b.alloc_nested::<AudioListenerParams>(inst, true)),
             #[cfg(feature = "entities-scitem-actormovables")] Some("BuildModeKioskProviderComponentParams") => Self::BuildModeKioskProviderComponentParams(b.alloc_nested::<BuildModeKioskProviderComponentParams>(inst, true)),
@@ -135795,7 +136733,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-spaceships", feature = "entities-test", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "harvestable", feature = "missionbroker", feature = "missiongiver", feature = "npcpool", feature = "ui-buildingblocks"))] Some("AudioAllegianceParams") => Self::AudioAllegianceParams(b.alloc_nested::<AudioAllegianceParams>(inst, true)),
             #[cfg(feature = "entities-audio")] Some("AudioAreaAmbienceComponentParams") => Self::AudioAreaAmbienceComponentParams(b.alloc_nested::<AudioAreaAmbienceComponentParams>(inst, true)),
             #[cfg(any(feature = "entities-audio", feature = "entities-scitem-carryables"))] Some("AudioAreaEntityComponentParams") => Self::AudioAreaEntityComponentParams(b.alloc_nested::<AudioAreaEntityComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "missionbroker", feature = "player", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("AudioPassByComponentParams") => Self::AudioPassByComponentParams(b.alloc_nested::<AudioPassByComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "loadoutkits", feature = "missionbroker", feature = "player", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("AudioPassByComponentParams") => Self::AudioPassByComponentParams(b.alloc_nested::<AudioPassByComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-lights", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-rastar", feature = "entities-roomsystem", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("AudioPropagationParams") => Self::AudioPropagationParams(b.alloc_nested::<AudioPropagationParams>(inst, true)),
             #[cfg(feature = "entities-audio")] Some("AudioTriggerSpotParams") => Self::AudioTriggerSpotParams(b.alloc_nested::<AudioTriggerSpotParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "ammoparams", feature = "contracts", feature = "crafting", feature = "entities-breakablerock", feature = "entities-carryable_damage_sensitive_canister", feature = "entities-destruction", feature = "entities-entityspawners", feature = "entities-mineable", feature = "entities-scitem-carryables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entitlementpolicies", feature = "harvestable", feature = "journalentry", feature = "lootgeneration", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("BreakableComponentParams") => Self::BreakableComponentParams(b.alloc_nested::<BreakableComponentParams>(inst, true)),
@@ -135820,7 +136758,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("WheeledVehicleAudioComponentParams") => Self::WheeledVehicleAudioComponentParams(b.alloc_nested::<WheeledVehicleAudioComponentParams>(inst, true)),
             #[cfg(feature = "entities-groundvehicles")] Some("TrackWheeledVehicleAudioComponentParams") => Self::TrackWheeledVehicleAudioComponentParams(b.alloc_nested::<TrackWheeledVehicleAudioComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SEntityObjectCharacterComponentParams") => Self::SEntityObjectCharacterComponentParams(b.alloc_nested::<SEntityObjectCharacterComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "commsnotificationstages", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "creatures", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity", feature = "entities-animentity_attachable", feature = "entities-animentity_attachable_espr_prowler_glass", feature = "entities-animentity_attachable_espr_prowler_glass_copilot", feature = "entities-animentity_attachable_espr_talon_glass", feature = "entities-animentity_character", feature = "entities-animentity_floatinghead_01", feature = "entities-animentity_floatinghead_charactercustomizer", feature = "entities-animentity_human", feature = "entities-animentity_human_female", feature = "entities-animentity_toggleable", feature = "entities-area", feature = "entities-asd", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-charactercustomizer", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-defaultwithaudio", feature = "entities-destruction", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-explosion_triggerable_mortar_soo", feature = "entities-fan_prisonbroken", feature = "entities-geomentity_rttuiwithaudio", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-hazardzones", feature = "entities-instancebarrier", feature = "entities-jumppoints", feature = "entities-lights", feature = "entities-mastercontrollerentities", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-access", feature = "entities-scitem-aimodule_atc", feature = "entities-scitem-aimodule_atc_grimhex", feature = "entities-scitem-aimodule_atc_levskiatc01", feature = "entities-scitem-aimodule_atc_lorvilleatc01", feature = "entities-scitem-aimodule_atc_newbabbage", feature = "entities-scitem-aimodule_atc_newbabbageatc01", feature = "entities-scitem-aimodule_atc_orisonatc01", feature = "entities-scitem-aimodule_atc_systematc01", feature = "entities-scitem-aimodule_cargo", feature = "entities-scitem-aimodule_collector", feature = "entities-scitem-aimodule_genatc02", feature = "entities-scitem-aimodule_pyro", feature = "entities-scitem-aimodule_silent_atc", feature = "entities-scitem-airlocks", feature = "entities-scitem-ammocrates", feature = "entities-scitem-atc", feature = "entities-scitem-atc_operatoraimodule", feature = "entities-scitem-audiolog", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-cuttables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-environments", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-locations", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-openableobject", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-rotationsimple", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-satellite_power_plant_test", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-simpleopenableobject_bathroom_shower", feature = "entities-scitem-simpleopenableobject_bathroom_sink", feature = "entities-scitem-simpleopenableobject_bathroom_storage", feature = "entities-scitem-simpleopenableobject_habmodule_foldingtable", feature = "entities-scitem-simpleopenableobject_habmodule_kitchendoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagedoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagetray", feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor", feature = "entities-scitem-simpleopenableobject_screenarticulated", feature = "entities-scitem-spawers", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-template_cuttableinteractable_surfacerelay", feature = "entities-scitem-test_station_power_plant", feature = "entities-scitem-testinteractionstatemachine", feature = "entities-scitem-toggleableentities", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weaponmounts", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-shopkiosk", feature = "entities-shoppingkiosk", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-spawnprotectionbarrier", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SAudioProxyParams") => Self::SAudioProxyParams(b.alloc_nested::<SAudioProxyParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "commsnotificationstages", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "creatures", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity", feature = "entities-animentity_attachable", feature = "entities-animentity_attachable_espr_prowler_glass", feature = "entities-animentity_attachable_espr_prowler_glass_copilot", feature = "entities-animentity_attachable_espr_talon_glass", feature = "entities-animentity_character", feature = "entities-animentity_floatinghead_01", feature = "entities-animentity_floatinghead_charactercustomizer", feature = "entities-animentity_human", feature = "entities-animentity_human_female", feature = "entities-animentity_toggleable", feature = "entities-area", feature = "entities-asd", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-charactercustomizer", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-defaultwithaudio", feature = "entities-destruction", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-explosion_triggerable_mortar_soo", feature = "entities-fan_prisonbroken", feature = "entities-geomentity_rttuiwithaudio", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-hazardzones", feature = "entities-instancebarrier", feature = "entities-jumppoints", feature = "entities-lights", feature = "entities-mastercontrollerentities", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-access", feature = "entities-scitem-aimodule_atc", feature = "entities-scitem-aimodule_atc_grimhex", feature = "entities-scitem-aimodule_atc_levskiatc01", feature = "entities-scitem-aimodule_atc_lorvilleatc01", feature = "entities-scitem-aimodule_atc_newbabbage", feature = "entities-scitem-aimodule_atc_newbabbageatc01", feature = "entities-scitem-aimodule_atc_orisonatc01", feature = "entities-scitem-aimodule_atc_systematc01", feature = "entities-scitem-aimodule_cargo", feature = "entities-scitem-aimodule_collector", feature = "entities-scitem-aimodule_genatc02", feature = "entities-scitem-aimodule_pyro", feature = "entities-scitem-aimodule_silent_atc", feature = "entities-scitem-airlocks", feature = "entities-scitem-ammocrates", feature = "entities-scitem-atc", feature = "entities-scitem-atc_operatoraimodule", feature = "entities-scitem-audiolog", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-cuttables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-environments", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-locations", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-openableobject", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-rotationsimple", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-satellite_power_plant_test", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-simpleopenableobject_bathroom_shower", feature = "entities-scitem-simpleopenableobject_bathroom_sink", feature = "entities-scitem-simpleopenableobject_bathroom_storage", feature = "entities-scitem-simpleopenableobject_habmodule_foldingtable", feature = "entities-scitem-simpleopenableobject_habmodule_kitchendoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagedoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagetray", feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor", feature = "entities-scitem-simpleopenableobject_screenarticulated", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-template_cuttableinteractable_surfacerelay", feature = "entities-scitem-test_station_power_plant", feature = "entities-scitem-testinteractionstatemachine", feature = "entities-scitem-toggleableentities", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weaponmounts", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-shopkiosk", feature = "entities-shoppingkiosk", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-spawnprotectionbarrier", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SAudioProxyParams") => Self::SAudioProxyParams(b.alloc_nested::<SAudioProxyParams>(inst, true)),
             #[cfg(any(feature = "entities-others", feature = "entities-rastar", feature = "entities-watervolume"))] Some("SRenderProxyParams") => Self::SRenderProxyParams(b.alloc_nested::<SRenderProxyParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "commsnotifications", feature = "commsnotificationstages", feature = "contracts", feature = "entities-actionarealocationtemplate", feature = "entities-area", feature = "entities-baselocationtemplate", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-missionlocationtemplate", feature = "entities-restricted_areas", feature = "entities-roomsystem", feature = "entities-scarmorymanager", feature = "entities-scitem-airlocks", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-spawnedactionarea", feature = "entities-ui", feature = "entitlementpolicies", feature = "player", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SAreaComponentParams") => Self::SAreaComponentParams(b.alloc_nested::<SAreaComponentParams>(inst, true)),
             #[cfg(any(feature = "entities-others", feature = "entities-scitem-lerpmoveentity", feature = "entities-scitem-usables"))] Some("SFlowGraphProxyParams") => Self::SFlowGraphProxyParams(b.alloc_nested::<SFlowGraphProxyParams>(inst, true)),
@@ -135852,7 +136790,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-aimodule_atc", feature = "entities-scitem-aimodule_atc_grimhex", feature = "entities-scitem-aimodule_atc_levskiatc01", feature = "entities-scitem-aimodule_atc_lorvilleatc01", feature = "entities-scitem-aimodule_atc_newbabbage", feature = "entities-scitem-aimodule_atc_newbabbageatc01", feature = "entities-scitem-aimodule_atc_orisonatc01", feature = "entities-scitem-aimodule_atc_systematc01", feature = "entities-scitem-aimodule_cargo", feature = "entities-scitem-aimodule_collector", feature = "entities-scitem-aimodule_genatc02", feature = "entities-scitem-aimodule_pyro", feature = "entities-scitem-aimodule_silent_atc", feature = "entities-scitem-atc", feature = "entities-scitem-atc_operatoraimodule", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-holoui", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-remoteconnectionreceiver", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weaponmounts", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("ItemControllerComponentParams") => Self::ItemControllerComponentParams(b.alloc_nested::<ItemControllerComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "commsnotificationstages", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-lights", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-roomsystem", feature = "entities-scitem-access", feature = "entities-scitem-actormovables", feature = "entities-scitem-aimodule_atc", feature = "entities-scitem-aimodule_atc_grimhex", feature = "entities-scitem-aimodule_atc_levskiatc01", feature = "entities-scitem-aimodule_atc_lorvilleatc01", feature = "entities-scitem-aimodule_atc_newbabbage", feature = "entities-scitem-aimodule_atc_newbabbageatc01", feature = "entities-scitem-aimodule_atc_orisonatc01", feature = "entities-scitem-aimodule_atc_systematc01", feature = "entities-scitem-aimodule_cargo", feature = "entities-scitem-aimodule_collector", feature = "entities-scitem-aimodule_genatc02", feature = "entities-scitem-aimodule_pyro", feature = "entities-scitem-aimodule_silent_atc", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-atc_operatoraimodule", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-chipsets", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-environments", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-holoui", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lightgroupitem", feature = "entities-scitem-lightgrouppowereditem", feature = "entities-scitem-locations", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-remoteconnectionreceiver", feature = "entities-scitem-satellite_power_plant_test", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-test_station_power_plant", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weaponmounts", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transponder", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("ItemControlComponentParams") => Self::ItemControlComponentParams(b.alloc_nested::<ItemControlComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "harvestable", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("EntityComponentAttachableModifierParams") => Self::EntityComponentAttachableModifierParams(b.alloc_nested::<EntityComponentAttachableModifierParams>(inst, true)),
-            #[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))] Some("EntityComponentAttachableGadgetUIProviderParams") => Self::EntityComponentAttachableGadgetUIProviderParams(b.alloc_nested::<EntityComponentAttachableGadgetUIProviderParams>(inst, true)),
+            #[cfg(any(feature = "contracts", feature = "crafting", feature = "entities-scitem-weapons", feature = "harvestable"))] Some("EntityComponentAttachableGadgetUIProviderParams") => Self::EntityComponentAttachableGadgetUIProviderParams(b.alloc_nested::<EntityComponentAttachableGadgetUIProviderParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SJumpTunnelMeshParams") => Self::SJumpTunnelMeshParams(b.alloc_nested::<SJumpTunnelMeshParams>(inst, true)),
             #[cfg(feature = "entities-ladder")] Some("LadderComponentParams") => Self::LadderComponentParams(b.alloc_nested::<LadderComponentParams>(inst, true)),
             #[cfg(any(feature = "entities-entityspawners", feature = "entities-ledgeobject", feature = "entities-ledgeobjectusable", feature = "entities-scitem-actormovables", feature = "entities-scitem-carryables"))] Some("LedgeObjectComponentParams") => Self::LedgeObjectComponentParams(b.alloc_nested::<LedgeObjectComponentParams>(inst, true)),
@@ -135866,7 +136804,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(feature = "entities-others")] Some("LoudspeakerComponentParams") => Self::LoudspeakerComponentParams(b.alloc_nested::<LoudspeakerComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "ammoparams", feature = "entities-destruction", feature = "entities-entityspawners", feature = "entities-mineable", feature = "entities-scitem-harvestables", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entitlementpolicies", feature = "harvestable", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("MineableParams") => Self::MineableParams(b.alloc_nested::<MineableParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crafting", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "gamemode", feature = "harvestable", feature = "loadoutkits", feature = "lootgeneration", feature = "missionbroker", feature = "npcpool"))] Some("SEntityComponentMiningLaserParams") => Self::SEntityComponentMiningLaserParams(b.alloc_nested::<SEntityComponentMiningLaserParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("EntityComponentMisfireParams") => Self::EntityComponentMisfireParams(b.alloc_nested::<EntityComponentMisfireParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("EntityComponentMisfireParams") => Self::EntityComponentMisfireParams(b.alloc_nested::<EntityComponentMisfireParams>(inst, true)),
             #[cfg(any(feature = "entities-others", feature = "entities-scitem-mission_entities", feature = "entities-scitem-toggleableentities", feature = "entities-vfx"))] Some("ParticleEffectParams") => Self::ParticleEffectParams(b.alloc_nested::<ParticleEffectParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-scitem_debris", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entities-vfx", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("RParticleFieldNodeComponentParams") => Self::RParticleFieldNodeComponentParams(b.alloc_nested::<RParticleFieldNodeComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("PlacedSurfaceEffectsComponentParams") => Self::PlacedSurfaceEffectsComponentParams(b.alloc_nested::<PlacedSurfaceEffectsComponentParams>(inst, true)),
@@ -135901,9 +136839,9 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-atc_operatoraimodule", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weaponmounts", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SSCItemControllableManagerParams") => Self::SSCItemControllableManagerParams(b.alloc_nested::<SSCItemControllableManagerParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SCStickyFilterComponentParams") => Self::SCStickyFilterComponentParams(b.alloc_nested::<SCStickyFilterComponentParams>(inst, true)),
             #[cfg(any(feature = "aiwavecollection", feature = "contracts", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entitlementpolicies"))] Some("SCItemShipCoursePredictionParams") => Self::SCItemShipCoursePredictionParams(b.alloc_nested::<SCItemShipCoursePredictionParams>(inst, true)),
-            #[cfg(any(feature = "entities-basebuilding", feature = "entities-spaceships", feature = "entitlementpolicies"))] Some("CrafterComponentParams") => Self::CrafterComponentParams(b.alloc_nested::<CrafterComponentParams>(inst, true)),
+            #[cfg(any(feature = "contracts", feature = "entities-basebuilding", feature = "entities-spaceships", feature = "entitlementpolicies"))] Some("CrafterComponentParams") => Self::CrafterComponentParams(b.alloc_nested::<CrafterComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("CraftedItemComponentParams") => Self::CraftedItemComponentParams(b.alloc_nested::<CraftedItemComponentParams>(inst, true)),
-            #[cfg(any(feature = "entities-basebuilding", feature = "entities-spaceships", feature = "entitlementpolicies"))] Some("CrafterUIProviderComponentParams") => Self::CrafterUIProviderComponentParams(b.alloc_nested::<CrafterUIProviderComponentParams>(inst, true)),
+            #[cfg(any(feature = "contracts", feature = "entities-basebuilding", feature = "entities-spaceships", feature = "entitlementpolicies"))] Some("CrafterUIProviderComponentParams") => Self::CrafterUIProviderComponentParams(b.alloc_nested::<CrafterUIProviderComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SEntityComponentCrewManifestParams") => Self::SEntityComponentCrewManifestParams(b.alloc_nested::<SEntityComponentCrewManifestParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("CameraComponentOverrideControllerSpawnNotifierComponentParams") => Self::CameraComponentOverrideControllerSpawnNotifierComponentParams(b.alloc_nested::<CameraComponentOverrideControllerSpawnNotifierComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("GameTokenContainerParams") => Self::GameTokenContainerParams(b.alloc_nested::<GameTokenContainerParams>(inst, true)),
@@ -135911,7 +136849,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "cargomanifest", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "entities-commodities", feature = "entities-destruction", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-loadingplatformmanager", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-navpoint_subpoint", feature = "entities-navpoint_subpoint_routeonly", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-watervolume", feature = "entitlementpolicies", feature = "gamemode", feature = "globalquantumdriveparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "journalentry", feature = "level", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missionscenarios", feature = "player", feature = "resourcetypedatabase", feature = "ssolarsystem", feature = "starmap"))] Some("SerializedComponentParams") => Self::SerializedComponentParams(b.alloc_nested::<SerializedComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("EntityComponentNetworkParams") => Self::EntityComponentNetworkParams(b.alloc_nested::<EntityComponentNetworkParams>(inst, true)),
             #[cfg(any(feature = "entities-cuttableshape", feature = "entities-scitem-environments"))] Some("SCuttableComponentParams") => Self::SCuttableComponentParams(b.alloc_nested::<SCuttableComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-charactercustomizer", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-defaultwithaudio", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-aimodule_atc", feature = "entities-scitem-aimodule_atc_grimhex", feature = "entities-scitem-aimodule_atc_levskiatc01", feature = "entities-scitem-aimodule_atc_lorvilleatc01", feature = "entities-scitem-aimodule_atc_newbabbageatc01", feature = "entities-scitem-aimodule_atc_orisonatc01", feature = "entities-scitem-aimodule_atc_systematc01", feature = "entities-scitem-aimodule_cargo", feature = "entities-scitem-aimodule_collector", feature = "entities-scitem-aimodule_genatc02", feature = "entities-scitem-aimodule_pyro", feature = "entities-scitem-aimodule_silent_atc", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SDialogueComponentParams") => Self::SDialogueComponentParams(b.alloc_nested::<SDialogueComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-charactercustomizer", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-defaultwithaudio", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-aimodule_atc", feature = "entities-scitem-aimodule_atc_grimhex", feature = "entities-scitem-aimodule_atc_levskiatc01", feature = "entities-scitem-aimodule_atc_lorvilleatc01", feature = "entities-scitem-aimodule_atc_newbabbageatc01", feature = "entities-scitem-aimodule_atc_orisonatc01", feature = "entities-scitem-aimodule_atc_systematc01", feature = "entities-scitem-aimodule_cargo", feature = "entities-scitem-aimodule_collector", feature = "entities-scitem-aimodule_genatc02", feature = "entities-scitem-aimodule_pyro", feature = "entities-scitem-aimodule_silent_atc", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SDialogueComponentParams") => Self::SDialogueComponentParams(b.alloc_nested::<SDialogueComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "contracts", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-scitem-mission_entities", feature = "entities-scitem-scitemdisplayscreen", feature = "harvestable"))] Some("DigitalSignageComponentParams") => Self::DigitalSignageComponentParams(b.alloc_nested::<DigitalSignageComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SEAUIMessageComponentParams") => Self::SEAUIMessageComponentParams(b.alloc_nested::<SEAUIMessageComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "entitlementpolicies", feature = "player"))] Some("SEAGameFeedParams") => Self::SEAGameFeedParams(b.alloc_nested::<SEAGameFeedParams>(inst, true)),
@@ -135944,7 +136882,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(feature = "entities-spawnprotectionbarrier")] Some("SSpawnProtectionBarrierParams") => Self::SSpawnProtectionBarrierParams(b.alloc_nested::<SSpawnProtectionBarrierParams>(inst, true)),
             #[cfg(any(feature = "entities-ea", feature = "gamemode", feature = "level", feature = "megamap"))] Some("EAPickupParams") => Self::EAPickupParams(b.alloc_nested::<EAPickupParams>(inst, true)),
             #[cfg(feature = "entities-refuelatmospheres")] Some("SRefuelAtmosphereComponentParams") => Self::SRefuelAtmosphereComponentParams(b.alloc_nested::<SRefuelAtmosphereComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "ammoparams", feature = "entities-area", feature = "entities-environment", feature = "entities-hazardzones", feature = "entities-irradiatedhazardzone", feature = "entities-scitem-carryables", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-weapons", feature = "entities-vfx", feature = "gamemode", feature = "level", feature = "loadoutkits", feature = "megamap"))] Some("HazardComponentParams") => Self::HazardComponentParams(b.alloc_nested::<HazardComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "ammoparams", feature = "contracts", feature = "crafting", feature = "entities-area", feature = "entities-environment", feature = "entities-hazardzones", feature = "entities-irradiatedhazardzone", feature = "entities-scitem-carryables", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-weapons", feature = "entities-vfx", feature = "gamemode", feature = "level", feature = "loadoutkits", feature = "megamap"))] Some("HazardComponentParams") => Self::HazardComponentParams(b.alloc_nested::<HazardComponentParams>(inst, true)),
             #[cfg(feature = "entities-scitem-toggleableentities")] Some("ShakeComponentParams") => Self::ShakeComponentParams(b.alloc_nested::<ShakeComponentParams>(inst, true)),
             #[cfg(feature = "entities-analyticshadow")] Some("SAnalyticShadowComponentParams") => Self::SAnalyticShadowComponentParams(b.alloc_nested::<SAnalyticShadowComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SkylineComponentParams") => Self::SkylineComponentParams(b.alloc_nested::<SkylineComponentParams>(inst, true)),
@@ -135974,23 +136912,23 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entitlementpolicies"))] Some("AuxiliaryVehicleScreenEntityComponentParams") => Self::AuxiliaryVehicleScreenEntityComponentParams(b.alloc_nested::<AuxiliaryVehicleScreenEntityComponentParams>(inst, true)),
             #[cfg(any(feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-suit", feature = "entities-shopkiosk", feature = "entities-shoppingkiosk"))] Some("ShoppingProviderEntityComponentParams") => Self::ShoppingProviderEntityComponentParams(b.alloc_nested::<ShoppingProviderEntityComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("InventoryProviderEntityComponentParams") => Self::InventoryProviderEntityComponentParams(b.alloc_nested::<InventoryProviderEntityComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mastercontrollerentities", feature = "entities-rastar", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-carryables", feature = "entities-scitem-chipsets", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-environments", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-storage", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-trackview", feature = "entities-ui", feature = "entitlementpolicies", feature = "genericmobiterminals", feature = "harvestable", feature = "missionbroker", feature = "missiondata", feature = "player", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("UIBindingsInteractionsComponentParams") => Self::UIBindingsInteractionsComponentParams(b.alloc_nested::<UIBindingsInteractionsComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-canvasgeoment", feature = "entities-canvasgeoment_vars", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-cinematictitling_base", feature = "entities-cinematictitling_standard", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-fronthud_center", feature = "entities-fronthud_displaymanager", feature = "entities-fronthud_left", feature = "entities-fronthud_right", feature = "entities-fronthud_top", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-kiosk_mercury_anniversary_slides_16x9", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-others", feature = "entities-prop_digitalclock", feature = "entities-rastar", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-environments", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UIBuildingBlocksEntityComponentParams") => Self::UIBuildingBlocksEntityComponentParams(b.alloc_nested::<UIBuildingBlocksEntityComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mastercontrollerentities", feature = "entities-rastar", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-carryables", feature = "entities-scitem-chipsets", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-environments", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-storage", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-trackview", feature = "entities-ui", feature = "entitlementpolicies", feature = "genericmobiterminals", feature = "harvestable", feature = "missionbroker", feature = "missiondata", feature = "player", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("UIBindingsInteractionsComponentParams") => Self::UIBindingsInteractionsComponentParams(b.alloc_nested::<UIBindingsInteractionsComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-canvasgeoment", feature = "entities-canvasgeoment_vars", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-cinematictitling_base", feature = "entities-cinematictitling_standard", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-fronthud_center", feature = "entities-fronthud_displaymanager", feature = "entities-fronthud_left", feature = "entities-fronthud_right", feature = "entities-fronthud_top", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-kiosk_mercury_anniversary_slides_16x9", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-others", feature = "entities-prop_digitalclock", feature = "entities-rastar", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-environments", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UIBuildingBlocksEntityComponentParams") => Self::UIBuildingBlocksEntityComponentParams(b.alloc_nested::<UIBuildingBlocksEntityComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UICanvasDecalDescriptorEntityComponentParams") => Self::UICanvasDecalDescriptorEntityComponentParams(b.alloc_nested::<UICanvasDecalDescriptorEntityComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-canvasgeoment", feature = "entities-canvasgeoment_vars", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-cinematictitling_base", feature = "entities-cinematictitling_standard", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-fronthud_center", feature = "entities-fronthud_displaymanager", feature = "entities-fronthud_left", feature = "entities-fronthud_right", feature = "entities-fronthud_top", feature = "entities-geomentity_rttui", feature = "entities-geomentity_rttuiwithaudio", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-kiosk_mercury_anniversary_slides_16x9", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-prop_digitalclock", feature = "entities-rastar", feature = "entities-scitem-access", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-arenacommander", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-environments", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-simpleopenableobject_screenarticulated", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim", feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim_small", feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_bottom", feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_top", feature = "entities-scitem-ui_environmentscreen_phoenix_interactionpanel", feature = "entities-scitem-ui_flash_screen", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-shopkiosk", feature = "entities-shoppingkiosk", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UIOwnerEntityComponentParams") => Self::UIOwnerEntityComponentParams(b.alloc_nested::<UIOwnerEntityComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-canvasgeoment", feature = "entities-canvasgeoment_vars", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-cinematictitling_base", feature = "entities-cinematictitling_standard", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-fronthud_center", feature = "entities-fronthud_displaymanager", feature = "entities-fronthud_left", feature = "entities-fronthud_right", feature = "entities-fronthud_top", feature = "entities-geomentity_rttui", feature = "entities-geomentity_rttuiwithaudio", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-kiosk_mercury_anniversary_slides_16x9", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-prop_digitalclock", feature = "entities-rastar", feature = "entities-scitem-access", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-arenacommander", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-environments", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-simpleopenableobject_screenarticulated", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim", feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim_small", feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_bottom", feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_top", feature = "entities-scitem-ui_environmentscreen_phoenix_interactionpanel", feature = "entities-scitem-ui_flash_screen", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-shopkiosk", feature = "entities-shoppingkiosk", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UIOwnerEntityComponentParams") => Self::UIOwnerEntityComponentParams(b.alloc_nested::<UIOwnerEntityComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-charactercustomizer", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-geomentity_rttuiwithaudio", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-shopkiosk", feature = "entities-shoppingkiosk", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UIAudioComponentEntityComponentParams") => Self::UIAudioComponentEntityComponentParams(b.alloc_nested::<UIAudioComponentEntityComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-others", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-environments", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-prop", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UISimpleRenderNodeEntityComponentParams") => Self::UISimpleRenderNodeEntityComponentParams(b.alloc_nested::<UISimpleRenderNodeEntityComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-others", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-environments", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-prop", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UISimpleRenderNodeEntityComponentParams") => Self::UISimpleRenderNodeEntityComponentParams(b.alloc_nested::<UISimpleRenderNodeEntityComponentParams>(inst, true)),
             #[cfg(feature = "entities-test")] Some("UIPaintRenderNodeEntityComponentParams") => Self::UIPaintRenderNodeEntityComponentParams(b.alloc_nested::<UIPaintRenderNodeEntityComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-others", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-prop", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UIEntityServiceEntityComponentParams") => Self::UIEntityServiceEntityComponentParams(b.alloc_nested::<UIEntityServiceEntityComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-others", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-prop", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UIEntityServiceEntityComponentParams") => Self::UIEntityServiceEntityComponentParams(b.alloc_nested::<UIEntityServiceEntityComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-canvasgeoment_vars", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-cinematictitling_base", feature = "entities-cinematictitling_standard", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-fronthud_center", feature = "entities-fronthud_displaymanager", feature = "entities-fronthud_left", feature = "entities-fronthud_right", feature = "entities-fronthud_top", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-kiosk_mercury_anniversary_slides_16x9", feature = "entities-mastercontrollerentities", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-others", feature = "entities-physicalizedjobboard", feature = "entities-playerscoresmanager", feature = "entities-pointofinterestprovider", feature = "entities-prop_digitalclock", feature = "entities-rastar", feature = "entities-refinery", feature = "entities-scarmorymanager", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-chipsets", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-environments", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-scshop", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-shopkiosk", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-trackview", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UIBindingsVendorEntityComponentParams") => Self::UIBindingsVendorEntityComponentParams(b.alloc_nested::<UIBindingsVendorEntityComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-canvasgeoment", feature = "entities-canvasgeoment_vars", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-cinematictitling_base", feature = "entities-cinematictitling_standard", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-fronthud_center", feature = "entities-fronthud_displaymanager", feature = "entities-fronthud_left", feature = "entities-fronthud_right", feature = "entities-fronthud_top", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-kiosk_mercury_anniversary_slides_16x9", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-others", feature = "entities-physicalizedjobboard", feature = "entities-prop_digitalclock", feature = "entities-rastar", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-environments", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-shopkiosk", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UIBindingsConsumerEntityComponentParams") => Self::UIBindingsConsumerEntityComponentParams(b.alloc_nested::<UIBindingsConsumerEntityComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("UIBindingsSubsumptionComponentParams") => Self::UIBindingsSubsumptionComponentParams(b.alloc_nested::<UIBindingsSubsumptionComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-canvasgeoment_vars", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-cinematictitling_base", feature = "entities-cinematictitling_standard", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mastercontrollerentities", feature = "entities-rastar", feature = "entities-scitem-carryables", feature = "entities-scitem-chipsets", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-environments", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-lerpmoveentity", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-orbgn", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "harvestable", feature = "level", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "player", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("UserVariablesComponentParams") => Self::UserVariablesComponentParams(b.alloc_nested::<UserVariablesComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crafting", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-canvasgeoment_vars", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-cinematictitling_base", feature = "entities-cinematictitling_standard", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mastercontrollerentities", feature = "entities-rastar", feature = "entities-scitem-carryables", feature = "entities-scitem-chipsets", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-environments", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-lerpmoveentity", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-orbgn", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "harvestable", feature = "level", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "player", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("UserVariablesComponentParams") => Self::UserVariablesComponentParams(b.alloc_nested::<UserVariablesComponentParams>(inst, true)),
             #[cfg(any(feature = "entities-displayscreens", feature = "entities-rastar", feature = "entities-scitem-controlpanels", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-prototypeentities", feature = "entities-test", feature = "entities-ui"))] Some("LiteralStringProviderComponentParams") => Self::LiteralStringProviderComponentParams(b.alloc_nested::<LiteralStringProviderComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "harvestable", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("UserArraysComponentParams") => Self::UserArraysComponentParams(b.alloc_nested::<UserArraysComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "harvestable", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("UserArraysComponentParams") => Self::UserArraysComponentParams(b.alloc_nested::<UserArraysComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("DummyTestArraysComponentParams") => Self::DummyTestArraysComponentParams(b.alloc_nested::<DummyTestArraysComponentParams>(inst, true)),
             #[cfg(feature = "entities-scitem-suit")] Some("LegacyMobiGlasParams") => Self::LegacyMobiGlasParams(b.alloc_nested::<LegacyMobiGlasParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-canvasgeoment", feature = "entities-canvasgeoment_vars", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-cinematictitling_base", feature = "entities-cinematictitling_standard", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-fronthud_center", feature = "entities-fronthud_displaymanager", feature = "entities-fronthud_left", feature = "entities-fronthud_right", feature = "entities-fronthud_top", feature = "entities-geomentity_rttui", feature = "entities-geomentity_rttuiwithaudio", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-kiosk_mercury_anniversary_slides_16x9", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-prop_digitalclock", feature = "entities-rastar", feature = "entities-scitem-access", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-arenacommander", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-environments", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-simpleopenableobject_screenarticulated", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim", feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim_small", feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_bottom", feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_top", feature = "entities-scitem-ui_environmentscreen_phoenix_interactionpanel", feature = "entities-scitem-ui_flash_screen", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-shopkiosk", feature = "entities-shoppingkiosk", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UIRenderToTextureEntityComponentParams") => Self::UIRenderToTextureEntityComponentParams(b.alloc_nested::<UIRenderToTextureEntityComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-buildingblocksscreens", feature = "entities-canvasgeoment", feature = "entities-canvasgeoment_vars", feature = "entities-charactercustomizer", feature = "entities-cinematiclabel", feature = "entities-cinematiclabelwithvehicle", feature = "entities-cinematictitling_base", feature = "entities-cinematictitling_standard", feature = "entities-commodities", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-fronthud_center", feature = "entities-fronthud_displaymanager", feature = "entities-fronthud_left", feature = "entities-fronthud_right", feature = "entities-fronthud_top", feature = "entities-geomentity_rttui", feature = "entities-geomentity_rttuiwithaudio", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-kiosk_mercury_anniversary_slides_16x9", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-prop_digitalclock", feature = "entities-rastar", feature = "entities-scitem-access", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-arenacommander", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-commsreceiver", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-environments", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-simpleopenableobject_screenarticulated", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-suit", feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim", feature = "entities-scitem-ui_environmentscreen_phoenix_attractanim_small", feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_bottom", feature = "entities-scitem-ui_environmentscreen_phoenix_elevatorpanel_top", feature = "entities-scitem-ui_environmentscreen_phoenix_interactionpanel", feature = "entities-scitem-ui_flash_screen", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-shipselectorkiosk", feature = "entities-shipselectorkiosk_genatc02", feature = "entities-shipselectorkiosk_grimhex", feature = "entities-shipselectorkiosk_groundvehiclesonly", feature = "entities-shipselectorkiosk_hangar_hightech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_a", feature = "entities-shipselectorkiosk_hangar_lowtech_1_b", feature = "entities-shipselectorkiosk_hangar_lowtech_2_a", feature = "entities-shipselectorkiosk_hangar_lowtech_2_b", feature = "entities-shipselectorkiosk_levski", feature = "entities-shipselectorkiosk_levskiground", feature = "entities-shipselectorkiosk_levskiships", feature = "entities-shipselectorkiosk_lorville", feature = "entities-shipselectorkiosk_lorvilleground", feature = "entities-shipselectorkiosk_newbab", feature = "entities-shipselectorkiosk_outpostground", feature = "entities-shipselectorkiosk_pyro", feature = "entities-shipselectorkiosk_shipsonly", feature = "entities-shipselectorkiosk_shipsonly_area18", feature = "entities-shipselectorkiosk_shipsonly_orison", feature = "entities-shipselectorkiosk_shipsonly_reststop", feature = "entities-shipselectorkiosk_test", feature = "entities-shipselectorkiosk_v001", feature = "entities-shipselectorkiosk_v002", feature = "entities-shopkiosk", feature = "entities-shoppingkiosk", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "genericmobiterminals", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "transportsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("UIRenderToTextureEntityComponentParams") => Self::UIRenderToTextureEntityComponentParams(b.alloc_nested::<UIRenderToTextureEntityComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "entitlementpolicies", feature = "player"))] Some("PlayerDockingHubControllerParams") => Self::PlayerDockingHubControllerParams(b.alloc_nested::<PlayerDockingHubControllerParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("FoIPConfigurationProviderParams") => Self::FoIPConfigurationProviderParams(b.alloc_nested::<FoIPConfigurationProviderParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "commsnotificationstages", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteriorMapEntityVisiblityEntityComponentParams") => Self::InteriorMapEntityVisiblityEntityComponentParams(b.alloc_nested::<InteriorMapEntityVisiblityEntityComponentParams>(inst, true)),
@@ -136065,25 +137003,25 @@ impl DataForgeComponentParamsPtr {
             #[cfg(feature = "dormant")] Some("LandingSplineVisualARParams") => Self::LandingSplineVisualARParams(b.alloc_nested::<LandingSplineVisualARParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("QuadGeometryEntityComponentParams") => Self::QuadGeometryEntityComponentParams(b.alloc_nested::<QuadGeometryEntityComponentParams>(inst, true)),
             #[cfg(feature = "entities-ui")] Some("SpawnNotifierEntityComponentParams") => Self::SpawnNotifierEntityComponentParams(b.alloc_nested::<SpawnNotifierEntityComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("VehicleHUDMessagingParams") => Self::VehicleHUDMessagingParams(b.alloc_nested::<VehicleHUDMessagingParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "loadoutkits", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("VehicleHUDMessagingParams") => Self::VehicleHUDMessagingParams(b.alloc_nested::<VehicleHUDMessagingParams>(inst, true)),
             #[cfg(any(feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-spaceships", feature = "entitlementpolicies"))] Some("MiningTransactionParams") => Self::MiningTransactionParams(b.alloc_nested::<MiningTransactionParams>(inst, true)),
             #[cfg(any(feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entitlementpolicies"))] Some("ResourceHealthHandlerParams") => Self::ResourceHealthHandlerParams(b.alloc_nested::<ResourceHealthHandlerParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("EntranceDisplayComponentParams") => Self::EntranceDisplayComponentParams(b.alloc_nested::<EntranceDisplayComponentParams>(inst, true)),
             #[cfg(feature = "entities-proximityassistmodifier")] Some("ProximityAssistModifierParams") => Self::ProximityAssistModifierParams(b.alloc_nested::<ProximityAssistModifierParams>(inst, true)),
             #[cfg(feature = "entities-scitem-suit")] Some("EntityComponentDockingHubParams") => Self::EntityComponentDockingHubParams(b.alloc_nested::<EntityComponentDockingHubParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("AtmosphericFlightDataParams") => Self::AtmosphericFlightDataParams(b.alloc_nested::<AtmosphericFlightDataParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "loadoutkits", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("AtmosphericFlightDataParams") => Self::AtmosphericFlightDataParams(b.alloc_nested::<AtmosphericFlightDataParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("RearmRefuelTerminalParams") => Self::RearmRefuelTerminalParams(b.alloc_nested::<RearmRefuelTerminalParams>(inst, true)),
             #[cfg(feature = "entities-aigroupentity")] Some("AIGroupEntityParams") => Self::AIGroupEntityParams(b.alloc_nested::<AIGroupEntityParams>(inst, true)),
             #[cfg(feature = "actor-actors")] Some("TerrainTrashCleanupComponentParams") => Self::TerrainTrashCleanupComponentParams(b.alloc_nested::<TerrainTrashCleanupComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "contracts", feature = "harvestable"))] Some("SEntityComponentATCSpawnableParams") => Self::SEntityComponentATCSpawnableParams(b.alloc_nested::<SEntityComponentATCSpawnableParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "missionbroker", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("AutopilotParams") => Self::AutopilotParams(b.alloc_nested::<AutopilotParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "loadoutkits", feature = "missionbroker", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("AutopilotParams") => Self::AutopilotParams(b.alloc_nested::<AutopilotParams>(inst, true)),
             #[cfg(feature = "entities-rastar")] Some("BaseBuildingParams") => Self::BaseBuildingParams(b.alloc_nested::<BaseBuildingParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "entitlementpolicies"))] Some("BiomeAccumulationParams") => Self::BiomeAccumulationParams(b.alloc_nested::<BiomeAccumulationParams>(inst, true)),
-            #[cfg(feature = "dormant")] Some("SEntityComponentBlendedRectangleSmoothingTerrainModifierParams") => Self::SEntityComponentBlendedRectangleSmoothingTerrainModifierParams(b.alloc_nested::<SEntityComponentBlendedRectangleSmoothingTerrainModifierParams>(inst, true)),
+            #[cfg(feature = "entities-environment")] Some("SEntityComponentBlendedRectangleSmoothingTerrainModifierParams") => Self::SEntityComponentBlendedRectangleSmoothingTerrainModifierParams(b.alloc_nested::<SEntityComponentBlendedRectangleSmoothingTerrainModifierParams>(inst, true)),
             #[cfg(feature = "entities-environment")] Some("SEntityComponentBlendedSmoothingTerrainModifierParams") => Self::SEntityComponentBlendedSmoothingTerrainModifierParams(b.alloc_nested::<SEntityComponentBlendedSmoothingTerrainModifierParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SEntityComponentCIGTestAParams") => Self::SEntityComponentCIGTestAParams(b.alloc_nested::<SEntityComponentCIGTestAParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SEntityComponentCIGTestBParams") => Self::SEntityComponentCIGTestBParams(b.alloc_nested::<SEntityComponentCIGTestBParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammobox", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-carryable_damage_sensitive_canister", feature = "entities-carryabletemplate", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-energysource", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-bar_mmhc_glass_coke_empty", feature = "entities-scitem-beer_can", feature = "entities-scitem-bottle_liquor", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-glass_alcohol", feature = "entities-scitem-glass_tumbler_1_a", feature = "entities-scitem-glass_tumbler_2_a", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-janitormob", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-tablet", feature = "entities-scitem-tablet_small", feature = "entities-scitem-template", feature = "entities-scitem-test_gadget", feature = "entities-scitem-test_mug", feature = "entities-scitem-test_mug_carryable", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SEntityComponentCarryableParams") => Self::SEntityComponentCarryableParams(b.alloc_nested::<SEntityComponentCarryableParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammobox", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-carryable_damage_sensitive_canister", feature = "entities-carryabletemplate", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-energysource", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-bar_mmhc_glass_coke_empty", feature = "entities-scitem-beer_can", feature = "entities-scitem-bottle_liquor", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-glass_alcohol", feature = "entities-scitem-glass_tumbler_1_a", feature = "entities-scitem-glass_tumbler_2_a", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-janitormob", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-tablet", feature = "entities-scitem-tablet_small", feature = "entities-scitem-template", feature = "entities-scitem-test_gadget", feature = "entities-scitem-test_mug", feature = "entities-scitem-test_mug_carryable", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SEntityComponentCarryableParams") => Self::SEntityComponentCarryableParams(b.alloc_nested::<SEntityComponentCarryableParams>(inst, true)),
             #[cfg(any(feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-ui"))] Some("EntityComponentChatProviderParams") => Self::EntityComponentChatProviderParams(b.alloc_nested::<EntityComponentChatProviderParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("EntityComponentCommsChannelParams") => Self::EntityComponentCommsChannelParams(b.alloc_nested::<EntityComponentCommsChannelParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("EntityComponentShipCommsChannelParams") => Self::EntityComponentShipCommsChannelParams(b.alloc_nested::<EntityComponentShipCommsChannelParams>(inst, true)),
@@ -136134,8 +137072,8 @@ impl DataForgeComponentParamsPtr {
             #[cfg(feature = "entities-rastar")] Some("RastarUIParams") => Self::RastarUIParams(b.alloc_nested::<RastarUIParams>(inst, true)),
             #[cfg(feature = "entities-environment")] Some("SEntityComponentRectangleModificationObjectParams") => Self::SEntityComponentRectangleModificationObjectParams(b.alloc_nested::<SEntityComponentRectangleModificationObjectParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("RestrictedAreaHandlerParams") => Self::RestrictedAreaHandlerParams(b.alloc_nested::<RestrictedAreaHandlerParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "commsnotificationstages", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_attachable", feature = "entities-animentity_attachable_espr_prowler_glass", feature = "entities-animentity_attachable_espr_prowler_glass_copilot", feature = "entities-animentity_attachable_espr_talon_glass", feature = "entities-animentity_character", feature = "entities-animentity_toggleable", feature = "entities-area", feature = "entities-asd", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-fan_prisonbroken", feature = "entities-groundvehicles", feature = "entities-hackable", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-salvagable", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-chipsets", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-environments", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lerpmoveentity", feature = "entities-scitem-locations", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-openableobject", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-ships", feature = "entities-scitem-simpleanimators", feature = "entities-scitem-simpleopenableobject_ammo_box_generic", feature = "entities-scitem-simpleopenableobject_bathroom_shower", feature = "entities-scitem-simpleopenableobject_bathroom_sink", feature = "entities-scitem-simpleopenableobject_bathroom_storage", feature = "entities-scitem-simpleopenableobject_bathroom_toilet", feature = "entities-scitem-simpleopenableobject_cnou_mustang_cargobox_door", feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_cupboard_doors_a", feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_cupboard_drawers_a", feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_oven_a", feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_oven_a_lid_a", feature = "entities-scitem-simpleopenableobject_col_a_shutters_a", feature = "entities-scitem-simpleopenableobject_col_a_shutters_b", feature = "entities-scitem-simpleopenableobject_col_a_shutters_c", feature = "entities-scitem-simpleopenableobject_col_a_shutters_d", feature = "entities-scitem-simpleopenableobject_habmodule_foldingtable", feature = "entities-scitem-simpleopenableobject_habmodule_kitchendoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagedoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagetray", feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor", feature = "entities-scitem-simpleopenableobject_screenarticulated", feature = "entities-scitem-simpleopenableobject_template", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-template_cuttableinteractable", feature = "entities-scitem-template_cuttableinteractable_surfacerelay", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weaponmounts", feature = "entities-scitem-weapons", feature = "entities-slotspawnpoint", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-trackview", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SEntityComponentSequencerParams") => Self::SEntityComponentSequencerParams(b.alloc_nested::<SEntityComponentSequencerParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("ShipAudioComponentParams") => Self::ShipAudioComponentParams(b.alloc_nested::<ShipAudioComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "commsnotificationstages", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_attachable", feature = "entities-animentity_attachable_espr_prowler_glass", feature = "entities-animentity_attachable_espr_prowler_glass_copilot", feature = "entities-animentity_attachable_espr_talon_glass", feature = "entities-animentity_character", feature = "entities-animentity_toggleable", feature = "entities-area", feature = "entities-asd", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-displayscreens", feature = "entities-entityspawners", feature = "entities-fan_prisonbroken", feature = "entities-groundvehicles", feature = "entities-hackable", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-salvagable", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-chipsets", feature = "entities-scitem-consumables", feature = "entities-scitem-controlpanels", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-environments", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lerpmoveentity", feature = "entities-scitem-locations", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-nonusables", feature = "entities-scitem-openableobject", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-prototypeentities", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-ships", feature = "entities-scitem-simpleanimators", feature = "entities-scitem-simpleopenableobject_ammo_box_generic", feature = "entities-scitem-simpleopenableobject_bathroom_shower", feature = "entities-scitem-simpleopenableobject_bathroom_sink", feature = "entities-scitem-simpleopenableobject_bathroom_storage", feature = "entities-scitem-simpleopenableobject_bathroom_toilet", feature = "entities-scitem-simpleopenableobject_cnou_mustang_cargobox_door", feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_cupboard_doors_a", feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_cupboard_drawers_a", feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_oven_a", feature = "entities-scitem-simpleopenableobject_col_a_radial_kitchen_counter_set_a_oven_a_lid_a", feature = "entities-scitem-simpleopenableobject_col_a_shutters_a", feature = "entities-scitem-simpleopenableobject_col_a_shutters_b", feature = "entities-scitem-simpleopenableobject_col_a_shutters_c", feature = "entities-scitem-simpleopenableobject_col_a_shutters_d", feature = "entities-scitem-simpleopenableobject_habmodule_foldingtable", feature = "entities-scitem-simpleopenableobject_habmodule_kitchendoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagedoor", feature = "entities-scitem-simpleopenableobject_habmodule_storagetray", feature = "entities-scitem-simpleopenableobject_habmodule_toiletdoor", feature = "entities-scitem-simpleopenableobject_screenarticulated", feature = "entities-scitem-simpleopenableobject_template", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-template_cuttableinteractable", feature = "entities-scitem-template_cuttableinteractable_surfacerelay", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weaponmounts", feature = "entities-scitem-weapons", feature = "entities-slotspawnpoint", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-terminal_boarding_1_a", feature = "entities-test", feature = "entities-trackview", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SEntityComponentSequencerParams") => Self::SEntityComponentSequencerParams(b.alloc_nested::<SEntityComponentSequencerParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "loadoutkits", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("ShipAudioComponentParams") => Self::ShipAudioComponentParams(b.alloc_nested::<ShipAudioComponentParams>(inst, true)),
             #[cfg(feature = "entities-environment")] Some("SEntityComponentSmoothingModificationObjectParams") => Self::SEntityComponentSmoothingModificationObjectParams(b.alloc_nested::<SEntityComponentSmoothingModificationObjectParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "commsnotifications", feature = "entities-entityspawners", feature = "entities-scitem-carryables", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-lootables", feature = "entities-scitem-missionstorage", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-usables", feature = "harvestable"))] Some("SSpawnerParams") => Self::SSpawnerParams(b.alloc_nested::<SSpawnerParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SSpawner_SpawnedEntityParams") => Self::SSpawner_SpawnedEntityParams(b.alloc_nested::<SSpawner_SpawnedEntityParams>(inst, true)),
@@ -136165,7 +137103,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(feature = "dormant")] Some("RTTNameTagParams") => Self::RTTNameTagParams(b.alloc_nested::<RTTNameTagParams>(inst, true)),
             #[cfg(any(feature = "character", feature = "entities-charactercustomizer", feature = "ui-frontend"))] Some("FacialTrackingParams") => Self::FacialTrackingParams(b.alloc_nested::<FacialTrackingParams>(inst, true)),
             #[cfg(feature = "entities-roomsystem")] Some("EntityComponentFireArea") => Self::EntityComponentFireArea(b.alloc_nested::<EntityComponentFireArea>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-roomsystem", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("EntityComponentFireIgniter") => Self::EntityComponentFireIgniter(b.alloc_nested::<EntityComponentFireIgniter>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-roomsystem", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("EntityComponentFireIgniter") => Self::EntityComponentFireIgniter(b.alloc_nested::<EntityComponentFireIgniter>(inst, true)),
             #[cfg(feature = "entities-roomsystem")] Some("EntityComponentFireFilter") => Self::EntityComponentFireFilter(b.alloc_nested::<EntityComponentFireFilter>(inst, true)),
             #[cfg(feature = "entities-roomsystem")] Some("EntityComponentExtinguisher") => Self::EntityComponentExtinguisher(b.alloc_nested::<EntityComponentExtinguisher>(inst, true)),
             #[cfg(feature = "entities-roomsystem")] Some("EntityComponentFireRepairer") => Self::EntityComponentFireRepairer(b.alloc_nested::<EntityComponentFireRepairer>(inst, true)),
@@ -136175,7 +137113,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(feature = "entities-ui")] Some("EntityComponentFrontendUIProviderParams") => Self::EntityComponentFrontendUIProviderParams(b.alloc_nested::<EntityComponentFrontendUIProviderParams>(inst, true)),
             #[cfg(feature = "entities-ui")] Some("FrontendControllerProviderParams") => Self::FrontendControllerProviderParams(b.alloc_nested::<FrontendControllerProviderParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("FrontendControllerProviderSQ42Params") => Self::FrontendControllerProviderSQ42Params(b.alloc_nested::<FrontendControllerProviderSQ42Params>(inst, true)),
-            #[cfg(feature = "entities-scitem-weapons")] Some("SGalactapediaUnlockableComponentParams") => Self::SGalactapediaUnlockableComponentParams(b.alloc_nested::<SGalactapediaUnlockableComponentParams>(inst, true)),
+            #[cfg(any(feature = "contracts", feature = "crafting", feature = "entities-scitem-weapons"))] Some("SGalactapediaUnlockableComponentParams") => Self::SGalactapediaUnlockableComponentParams(b.alloc_nested::<SGalactapediaUnlockableComponentParams>(inst, true)),
             Some("SIPickupModule") => Self::SIPickupModule(b.alloc_nested::<SIPickupModule>(inst, true)),
             #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))] Some("EAPickupModule") => Self::EAPickupModule(b.alloc_nested::<EAPickupModule>(inst, true)),
             Some("SIDamageHandlingModule") => Self::SIDamageHandlingModule(b.alloc_nested::<SIDamageHandlingModule>(inst, true)),
@@ -136302,7 +137240,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(feature = "entities-jumppoints")] Some("SJumpPointATCParams") => Self::SJumpPointATCParams(b.alloc_nested::<SJumpPointATCParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SJumpPointAccessParams") => Self::SJumpPointAccessParams(b.alloc_nested::<SJumpPointAccessParams>(inst, true)),
             #[cfg(feature = "entities-jumppoints")] Some("SJumpTunnelHostParams") => Self::SJumpTunnelHostParams(b.alloc_nested::<SJumpTunnelHostParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemJumpDriveParams") => Self::SCItemJumpDriveParams(b.alloc_nested::<SCItemJumpDriveParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "loadoutkits", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemJumpDriveParams") => Self::SCItemJumpDriveParams(b.alloc_nested::<SCItemJumpDriveParams>(inst, true)),
             #[cfg(feature = "entities-area")] Some("LandingAreaComponentParams") => Self::LandingAreaComponentParams(b.alloc_nested::<LandingAreaComponentParams>(inst, true)),
             #[cfg(feature = "entities-area")] Some("LandingAreaParamOverrideParams") => Self::LandingAreaParamOverrideParams(b.alloc_nested::<LandingAreaParamOverrideParams>(inst, true)),
             #[cfg(any(feature = "aiwavecollection", feature = "contracts", feature = "entities-area", feature = "entities-scitem-atc", feature = "entities-spaceships", feature = "entitlementpolicies"))] Some("ShipServicesProviderParams") => Self::ShipServicesProviderParams(b.alloc_nested::<ShipServicesProviderParams>(inst, true)),
@@ -136331,7 +137269,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(feature = "dormant")] Some("SMagRecoveryParams") => Self::SMagRecoveryParams(b.alloc_nested::<SMagRecoveryParams>(inst, true)),
             #[cfg(feature = "entities-ui")] Some("UIInteriorMapSectionParams") => Self::UIInteriorMapSectionParams(b.alloc_nested::<UIInteriorMapSectionParams>(inst, true)),
             #[cfg(feature = "entities-ui")] Some("UIInteriorMapLabelParams") => Self::UIInteriorMapLabelParams(b.alloc_nested::<UIInteriorMapLabelParams>(inst, true)),
-            #[cfg(any(feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu"))] Some("ARMarkerTrackingParams") => Self::ARMarkerTrackingParams(b.alloc_nested::<ARMarkerTrackingParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "loadoutkits"))] Some("ARMarkerTrackingParams") => Self::ARMarkerTrackingParams(b.alloc_nested::<ARMarkerTrackingParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "autospawn", feature = "entitlementpolicies"))] Some("SMeleeComponentParams") => Self::SMeleeComponentParams(b.alloc_nested::<SMeleeComponentParams>(inst, true)),
             #[cfg(feature = "entities-scitem-suit")] Some("SMissionBrokerInterfaceComponentParams") => Self::SMissionBrokerInterfaceComponentParams(b.alloc_nested::<SMissionBrokerInterfaceComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "commsnotifications", feature = "contracts", feature = "missionbroker", feature = "missiongiver"))] Some("SMissionProviderComponentParams") => Self::SMissionProviderComponentParams(b.alloc_nested::<SMissionProviderComponentParams>(inst, true)),
@@ -136392,7 +137330,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(feature = "entities-refinery")] Some("EntityComponentRefineryParams") => Self::EntityComponentRefineryParams(b.alloc_nested::<EntityComponentRefineryParams>(inst, true)),
             #[cfg(any(feature = "entities-scitem-human", feature = "entities-scitem-mission_entities"))] Some("EntityComponentRefineryUIProviderParams") => Self::EntityComponentRefineryUIProviderParams(b.alloc_nested::<EntityComponentRefineryUIProviderParams>(inst, true)),
             #[cfg(feature = "entities-scitem-suit")] Some("ReputationProviderParams") => Self::ReputationProviderParams(b.alloc_nested::<ReputationProviderParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-locations", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("ResourceContainer") => Self::ResourceContainer(b.alloc_nested::<ResourceContainer>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-locations", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("ResourceContainer") => Self::ResourceContainer(b.alloc_nested::<ResourceContainer>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "entitlementpolicies"))] Some("CargoInterfaceParams") => Self::CargoInterfaceParams(b.alloc_nested::<CargoInterfaceParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "entitlementpolicies"))] Some("CargoDebugHelperParams") => Self::CargoDebugHelperParams(b.alloc_nested::<CargoDebugHelperParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SCItemRestraintParams") => Self::SCItemRestraintParams(b.alloc_nested::<SCItemRestraintParams>(inst, true)),
@@ -136431,7 +137369,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-basebuilding", feature = "entities-decorations", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-scarmorymanager", feature = "entities-scitem-actormovables", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-doors", feature = "entities-scitem-externalinventory", feature = "entities-scitem-freightelevators", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-storage", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-slotspawnpoint", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "gamemode", feature = "harvestable", feature = "inventorycontainers", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "megamap", feature = "missiondata", feature = "npcpool", feature = "player", feature = "reputation", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemInventoryContainerComponentParams") => Self::SCItemInventoryContainerComponentParams(b.alloc_nested::<SCItemInventoryContainerComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SCItemCoolerParams") => Self::SCItemCoolerParams(b.alloc_nested::<SCItemCoolerParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemCoolerControllerParams") => Self::SCItemCoolerControllerParams(b.alloc_nested::<SCItemCoolerControllerParams>(inst, true)),
-            #[cfg(any(feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu"))] Some("SCItemLensDisplayParams") => Self::SCItemLensDisplayParams(b.alloc_nested::<SCItemLensDisplayParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "loadoutkits"))] Some("SCItemLensDisplayParams") => Self::SCItemLensDisplayParams(b.alloc_nested::<SCItemLensDisplayParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "contracts", feature = "crafting", feature = "entities-basebuilding", feature = "entities-scitem-characters", feature = "entities-scitem-doors", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-usables", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "factions", feature = "gamemode", feature = "harvestable", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "megamap", feature = "player", feature = "reputation", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemVisorDisplayParams") => Self::SCItemVisorDisplayParams(b.alloc_nested::<SCItemVisorDisplayParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-locations", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemPurchasableParams") => Self::SCItemPurchasableParams(b.alloc_nested::<SCItemPurchasableParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "contracts", feature = "crafting", feature = "entities-scitem-characters", feature = "entities-scitem-doors", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "factions", feature = "gamemode", feature = "harvestable", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "megamap", feature = "reputation"))] Some("SCItemSuitThrusterPackParams") => Self::SCItemSuitThrusterPackParams(b.alloc_nested::<SCItemSuitThrusterPackParams>(inst, true)),
@@ -136446,7 +137384,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "entities-decorations", feature = "entities-scitem-doors", feature = "entities-scitem-environments", feature = "entities-scitem-proximityvolumes"))] Some("SCItemProximitySensorParams") => Self::SCItemProximitySensorParams(b.alloc_nested::<SCItemProximitySensorParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemVehicleArmorParams") => Self::SCItemVehicleArmorParams(b.alloc_nested::<SCItemVehicleArmorParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "contracts", feature = "crafting", feature = "entities-basebuilding", feature = "entities-scitem-characters", feature = "entities-scitem-doors", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "factions", feature = "gamemode", feature = "harvestable", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "megamap", feature = "player", feature = "reputation", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemSuitArmorParams") => Self::SCItemSuitArmorParams(b.alloc_nested::<SCItemSuitArmorParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "entities-entityspawners", feature = "entities-scitem-carryables", feature = "entities-scitem-fps_devices", feature = "entities-scitem-weapons", feature = "gamemode", feature = "harvestable", feature = "level", feature = "loadoutkits", feature = "megamap"))] Some("SPrimeableComponentParams") => Self::SPrimeableComponentParams(b.alloc_nested::<SPrimeableComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "contracts", feature = "crafting", feature = "entities-entityspawners", feature = "entities-scitem-carryables", feature = "entities-scitem-fps_devices", feature = "entities-scitem-weapons", feature = "gamemode", feature = "harvestable", feature = "level", feature = "loadoutkits", feature = "megamap"))] Some("SPrimeableComponentParams") => Self::SPrimeableComponentParams(b.alloc_nested::<SPrimeableComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SPowerSourceComponentParams") => Self::SPowerSourceComponentParams(b.alloc_nested::<SPowerSourceComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SCItemExplosiveParams") => Self::SCItemExplosiveParams(b.alloc_nested::<SCItemExplosiveParams>(inst, true)),
             #[cfg(feature = "entities-scitem-test_gadget")] Some("SCItemDeployableShieldParams") => Self::SCItemDeployableShieldParams(b.alloc_nested::<SCItemDeployableShieldParams>(inst, true)),
@@ -136454,9 +137392,9 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammobox", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-carryable_damage_sensitive_canister", feature = "entities-carryabletemplate", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-janitormob", feature = "entities-scitem-locations", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-tablet", feature = "entities-scitem-tablet_small", feature = "entities-scitem-template", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemInspectableParams") => Self::SCItemInspectableParams(b.alloc_nested::<SCItemInspectableParams>(inst, true)),
             #[cfg(any(feature = "entities-scitem-environments", feature = "entities-scitem-starmarine"))] Some("SCItemControlTerminalParamsDef") => Self::SCItemControlTerminalParamsDef(b.alloc_nested::<SCItemControlTerminalParamsDef>(inst, true)),
             #[cfg(any(feature = "entities-scitem-doors", feature = "entities-scitem-flair"))] Some("SCItemAttachableObjectContainerParams") => Self::SCItemAttachableObjectContainerParams(b.alloc_nested::<SCItemAttachableObjectContainerParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-booth_table_centered_seats", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-ht_table_bar_1_a", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-actormovables", feature = "entities-scitem-ammocrates", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-counter_shop_2m_casaba_b", feature = "entities-scitem-counter_shop_2m_casaba_c", feature = "entities-scitem-counter_shop_2m_casaba_d", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-shelve_invisible_4x4", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-test_shelf", feature = "entities-scitem-test_shelf_missionblackboxdropoff", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-table_booth_circularbar_direct_8_seat", feature = "entities-table_booth_utilitarian_4_seat", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SEntityLootableContainerParams") => Self::SEntityLootableContainerParams(b.alloc_nested::<SEntityLootableContainerParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-booth_table_centered_seats", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-ht_table_bar_1_a", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-actormovables", feature = "entities-scitem-ammocrates", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-counter_shop_2m_casaba_b", feature = "entities-scitem-counter_shop_2m_casaba_c", feature = "entities-scitem-counter_shop_2m_casaba_d", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-energy", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-salvageablerepairable", feature = "entities-scitem-shelve_invisible_4x4", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-test_shelf", feature = "entities-scitem-test_shelf_missionblackboxdropoff", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-stormbreaker_pylon_hatch", feature = "entities-table_booth_circularbar_direct_8_seat", feature = "entities-table_booth_utilitarian_4_seat", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SEntityLootableContainerParams") => Self::SEntityLootableContainerParams(b.alloc_nested::<SEntityLootableContainerParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "contracts", feature = "crafting", feature = "entities-basebuilding", feature = "entities-scitem-characters", feature = "entities-scitem-doors", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-usables", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "factions", feature = "gamemode", feature = "harvestable", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "megamap", feature = "player", feature = "reputation", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemGasTankParams") => Self::SCItemGasTankParams(b.alloc_nested::<SCItemGasTankParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "autospawn", feature = "contracts", feature = "entities-entityspawners", feature = "entities-scitem-carryables", feature = "entities-scitem-consumables", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-prop", feature = "entities-scitem-usables", feature = "entitlementpolicies", feature = "gamemode", feature = "globallogoutparams", feature = "harvestable", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemConsumableParams") => Self::SCItemConsumableParams(b.alloc_nested::<SCItemConsumableParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crewmanifest", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-carryables", feature = "entities-scitem-consumables", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-prop", feature = "entities-scitem-usables", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "gamemode", feature = "globallogoutparams", feature = "harvestable", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemConsumableParams") => Self::SCItemConsumableParams(b.alloc_nested::<SCItemConsumableParams>(inst, true)),
             #[cfg(any(feature = "entities-lights", feature = "entities-scitem-access", feature = "entities-scitem-lightgroupitem", feature = "entities-scitem-lightgrouppowereditem"))] Some("SCItemLightGroupParams") => Self::SCItemLightGroupParams(b.alloc_nested::<SCItemLightGroupParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemLightGroupControllerParams") => Self::SCItemLightGroupControllerParams(b.alloc_nested::<SCItemLightGroupControllerParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemDoorControllerParams") => Self::SCItemDoorControllerParams(b.alloc_nested::<SCItemDoorControllerParams>(inst, true)),
@@ -136472,7 +137410,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(feature = "dormant")] Some("SCMeleeWeaponParams") => Self::SCMeleeWeaponParams(b.alloc_nested::<SCMeleeWeaponParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-carryables", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-starmarine", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "factions", feature = "gamemode", feature = "harvestable", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "npcpool", feature = "player", feature = "reputation", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SMeleeWeaponComponentParams") => Self::SMeleeWeaponComponentParams(b.alloc_nested::<SMeleeWeaponComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("AnimationComponentParams") => Self::AnimationComponentParams(b.alloc_nested::<AnimationComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemShipComputerParams") => Self::SCItemShipComputerParams(b.alloc_nested::<SCItemShipComputerParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemShipComputerParams") => Self::SCItemShipComputerParams(b.alloc_nested::<SCItemShipComputerParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SSCItemSelfDestructComponentParams") => Self::SSCItemSelfDestructComponentParams(b.alloc_nested::<SSCItemSelfDestructComponentParams>(inst, true)),
             #[cfg(feature = "entities-scitem-flair")] Some("SCJukeboxParams") => Self::SCJukeboxParams(b.alloc_nested::<SCJukeboxParams>(inst, true)),
             #[cfg(any(feature = "entities-entityspawners", feature = "entities-scitem-actormovables", feature = "entities-scitem-usables"))] Some("SCEntityActorMovableParams") => Self::SCEntityActorMovableParams(b.alloc_nested::<SCEntityActorMovableParams>(inst, true)),
@@ -136482,11 +137420,11 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "aiwavecollection", feature = "contracts", feature = "entities-groundvehicles", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "ui-buildingblocks"))] Some("SCItemRadarDisplayHoloVolumeParams") => Self::SCItemRadarDisplayHoloVolumeParams(b.alloc_nested::<SCItemRadarDisplayHoloVolumeParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-scitem-vehicles", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemRadarDisplayScreenParams") => Self::SCItemRadarDisplayScreenParams(b.alloc_nested::<SCItemRadarDisplayScreenParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "contracts", feature = "entities-scitem-storage"))] Some("SCItemJumpThrusterPackParams") => Self::SCItemJumpThrusterPackParams(b.alloc_nested::<SCItemJumpThrusterPackParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemDisplayScreenComponentParams") => Self::SCItemDisplayScreenComponentParams(b.alloc_nested::<SCItemDisplayScreenComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-environment", feature = "entities-environmentscreen", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-scitemdisplayscreen", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemDisplayScreenComponentParams") => Self::SCItemDisplayScreenComponentParams(b.alloc_nested::<SCItemDisplayScreenComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-entityspawners", feature = "entities-scitem-atc", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemDockingTubeParams") => Self::SCItemDockingTubeParams(b.alloc_nested::<SCItemDockingTubeParams>(inst, true)),
             #[cfg(any(feature = "aiwavecollection", feature = "contracts", feature = "entities-scitem-doors", feature = "entities-spaceships", feature = "entitlementpolicies"))] Some("DockingDoorAnimatorComponentParams") => Self::DockingDoorAnimatorComponentParams(b.alloc_nested::<DockingDoorAnimatorComponentParams>(inst, true)),
             #[cfg(any(feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entitlementpolicies"))] Some("DockingAnimatorComponentParams") => Self::DockingAnimatorComponentParams(b.alloc_nested::<DockingAnimatorComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "commsnotifications", feature = "commsnotificationstages", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-access", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-carryables", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-storage", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "harvestable", feature = "player", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemDoorParams") => Self::SCItemDoorParams(b.alloc_nested::<SCItemDoorParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "commsnotifications", feature = "commsnotificationstages", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-access", feature = "entities-scitem-actormovables", feature = "entities-scitem-airlocks", feature = "entities-scitem-carryables", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-storage", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "harvestable", feature = "missiondata", feature = "player", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemDoorParams") => Self::SCItemDoorParams(b.alloc_nested::<SCItemDoorParams>(inst, true)),
             #[cfg(feature = "entities-scitem-doors")] Some("SCItemDoorHazardLightsParams") => Self::SCItemDoorHazardLightsParams(b.alloc_nested::<SCItemDoorHazardLightsParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("SCItemDoorStatusLightsParams") => Self::SCItemDoorStatusLightsParams(b.alloc_nested::<SCItemDoorStatusLightsParams>(inst, true)),
             #[cfg(feature = "entities-scitem-ships")] Some("SCItemEMPParams") => Self::SCItemEMPParams(b.alloc_nested::<SCItemEMPParams>(inst, true)),
@@ -136516,9 +137454,9 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "harvestable", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemSalvageControllerParams") => Self::SCItemSalvageControllerParams(b.alloc_nested::<SCItemSalvageControllerParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-atc", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-scitem-vehicles", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "harvestable", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemSeatParams") => Self::SCItemSeatParams(b.alloc_nested::<SCItemSeatParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemSeatDashboardParams") => Self::SCItemSeatDashboardParams(b.alloc_nested::<SCItemSeatDashboardParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("ItemDashboardScreenPhysicalParams") => Self::ItemDashboardScreenPhysicalParams(b.alloc_nested::<ItemDashboardScreenPhysicalParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("ItemDashboardScreenPhysicalParams") => Self::ItemDashboardScreenPhysicalParams(b.alloc_nested::<ItemDashboardScreenPhysicalParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("ItemDashboardScreenMFDParams") => Self::ItemDashboardScreenMFDParams(b.alloc_nested::<ItemDashboardScreenMFDParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemSeatAccessParams") => Self::SCItemSeatAccessParams(b.alloc_nested::<SCItemSeatAccessParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemSeatAccessParams") => Self::SCItemSeatAccessParams(b.alloc_nested::<SCItemSeatAccessParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemUIViewOwnerParams") => Self::SCItemUIViewOwnerParams(b.alloc_nested::<SCItemUIViewOwnerParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemShieldEmitterParams") => Self::SCItemShieldEmitterParams(b.alloc_nested::<SCItemShieldEmitterParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "harvestable", feature = "journalentry", feature = "loadoutkits", feature = "missiondata", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemShieldGeneratorParams") => Self::SCItemShieldGeneratorParams(b.alloc_nested::<SCItemShieldGeneratorParams>(inst, true)),
@@ -136532,7 +137470,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-scitem-carryables", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "gamemode", feature = "harvestable", feature = "level", feature = "megamap", feature = "missionbroker"))] Some("SAuxiliaryWeaponActionComponentParams") => Self::SAuxiliaryWeaponActionComponentParams(b.alloc_nested::<SAuxiliaryWeaponActionComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("IWeaponComponentParams") => Self::IWeaponComponentParams(b.alloc_nested::<IWeaponComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("SCItemWeaponComponentParams") => Self::SCItemWeaponComponentParams(b.alloc_nested::<SCItemWeaponComponentParams>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-scitem-carryables", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "gamemode", feature = "harvestable", feature = "level", feature = "loadoutkits", feature = "megamap", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SWeaponModifierComponentParams") => Self::SWeaponModifierComponentParams(b.alloc_nested::<SWeaponModifierComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crafting", feature = "entities-scitem-carryables", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "gamemode", feature = "harvestable", feature = "level", feature = "loadoutkits", feature = "megamap", feature = "missionbroker", feature = "npcpool", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SWeaponModifierComponentParams") => Self::SWeaponModifierComponentParams(b.alloc_nested::<SWeaponModifierComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "harvestable", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemWeaponControllerParams") => Self::SCItemWeaponControllerParams(b.alloc_nested::<SCItemWeaponControllerParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "entitlementpolicies", feature = "player"))] Some("SSCLocalPlayerAimControlComponentParams") => Self::SSCLocalPlayerAimControlComponentParams(b.alloc_nested::<SSCLocalPlayerAimControlComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "entitlementpolicies", feature = "player"))] Some("SSCLocalPlayerAudioComponentParams") => Self::SSCLocalPlayerAudioComponentParams(b.alloc_nested::<SSCLocalPlayerAudioComponentParams>(inst, true)),
@@ -136603,7 +137541,7 @@ impl DataForgeComponentParamsPtr {
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-salvagable", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("VehicleComponentParams") => Self::VehicleComponentParams(b.alloc_nested::<VehicleComponentParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-entityspawners", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("SCItemVehicleLandingGearSystemParams") => Self::SCItemVehicleLandingGearSystemParams(b.alloc_nested::<SCItemVehicleLandingGearSystemParams>(inst, true)),
             #[cfg(feature = "entities-vehicleobjectcontainer")] Some("VehicleInteriorObjectContainer") => Self::VehicleInteriorObjectContainer(b.alloc_nested::<VehicleInteriorObjectContainer>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("ShipStateMonitorComponentParams") => Self::ShipStateMonitorComponentParams(b.alloc_nested::<ShipStateMonitorComponentParams>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "entities-cinematiclabelwithvehicle", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "loadoutkits", feature = "missionbroker", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("ShipStateMonitorComponentParams") => Self::ShipStateMonitorComponentParams(b.alloc_nested::<ShipStateMonitorComponentParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("EntityComponentRttAspectFocusVehicleParams") => Self::EntityComponentRttAspectFocusVehicleParams(b.alloc_nested::<EntityComponentRttAspectFocusVehicleParams>(inst, true)),
             #[cfg(feature = "dormant")] Some("EntityComponentRttAspectOwnVehicleParams") => Self::EntityComponentRttAspectOwnVehicleParams(b.alloc_nested::<EntityComponentRttAspectOwnVehicleParams>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatus_aibosssuper", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("EntityComponentRttAspectMFDDiagnosticsParams") => Self::EntityComponentRttAspectMFDDiagnosticsParams(b.alloc_nested::<EntityComponentRttAspectMFDDiagnosticsParams>(inst, true)),
@@ -137408,6 +138346,7 @@ pub enum EntityClassStaticDataParamsPtr {
         feature = "entities-ui",
         feature = "entitlementpolicies",
         feature = "harvestable",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -138666,6 +139605,7 @@ impl EntityClassStaticDataParamsPtr {
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
                 feature = "harvestable",
+                feature = "loadoutkits",
                 feature = "missionbroker",
                 feature = "player",
                 feature = "ui-buildingblocks",
@@ -139473,6 +140413,8 @@ pub enum SHazardAreaPositionParamsPtr {
     #[cfg(any(
         feature = "actor-actors",
         feature = "ammoparams",
+        feature = "contracts",
+        feature = "crafting",
         feature = "entities-area",
         feature = "entities-environment",
         feature = "entities-hazardzones",
@@ -139512,6 +140454,8 @@ impl SHazardAreaPositionParamsPtr {
             #[cfg(any(
                 feature = "actor-actors",
                 feature = "ammoparams",
+                feature = "contracts",
+                feature = "crafting",
                 feature = "entities-area",
                 feature = "entities-environment",
                 feature = "entities-hazardzones",
@@ -139558,6 +140502,8 @@ pub enum SHazardAreaShapeParamsPtr {
     #[cfg(any(
         feature = "actor-actors",
         feature = "ammoparams",
+        feature = "contracts",
+        feature = "crafting",
         feature = "entities-area",
         feature = "entities-environment",
         feature = "entities-hazardzones",
@@ -139599,6 +140545,8 @@ impl SHazardAreaShapeParamsPtr {
             #[cfg(any(
                 feature = "actor-actors",
                 feature = "ammoparams",
+                feature = "contracts",
+                feature = "crafting",
                 feature = "entities-area",
                 feature = "entities-environment",
                 feature = "entities-hazardzones",
@@ -145179,7 +146127,6 @@ pub enum SSequencerDefTaskParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -145286,7 +146233,6 @@ pub enum SSequencerDefTaskParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -145393,7 +146339,6 @@ pub enum SSequencerDefTaskParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -147521,7 +148466,6 @@ impl SSequencerDefTaskParamsPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -147632,7 +148576,6 @@ impl SSequencerDefTaskParamsPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -147743,7 +148686,6 @@ impl SSequencerDefTaskParamsPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -151276,6 +152218,7 @@ pub enum SEntityEffectSystem_PropertyModifierPtr {
         feature = "actor-actors",
         feature = "aiwavecollection",
         feature = "contracts",
+        feature = "crafting",
         feature = "entities-entityspawners",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-doors",
@@ -151781,6 +152724,7 @@ impl SEntityEffectSystem_PropertyModifierPtr {
                 feature = "actor-actors",
                 feature = "aiwavecollection",
                 feature = "contracts",
+                feature = "crafting",
                 feature = "entities-entityspawners",
                 feature = "entities-scitem-carryables",
                 feature = "entities-scitem-doors",
@@ -153245,6 +154189,7 @@ impl EntityEffectSystem_BaseSequencerTaskPtr {
 pub enum EventDispatcherPtr {
     EventDispatcher(Handle<EventDispatcher>),
     #[cfg(any(
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-spaceships",
         feature = "entitlementpolicies"
@@ -153339,7 +154284,6 @@ pub enum EventDispatcherPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -153451,7 +154395,6 @@ pub enum EventDispatcherPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -153558,6 +154501,7 @@ impl EventDispatcherPtr {
                 Self::EventDispatcher(b.alloc_nested::<EventDispatcher>(inst, true))
             }
             #[cfg(any(
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies"
@@ -153670,7 +154614,6 @@ impl EventDispatcherPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -153790,7 +154733,6 @@ impl EventDispatcherPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -153971,7 +154913,6 @@ pub enum SEntityTraversingNodeTypeParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -154441,7 +155382,6 @@ impl SEntityTraversingNodeTypeParamsPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -155100,7 +156040,6 @@ pub enum FireVoxelSelectionShapePtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -155226,7 +156165,6 @@ impl FireVoxelSelectionShapePtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -155450,6 +156388,7 @@ pub enum SRtpcBehaviourPtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -155477,6 +156416,7 @@ pub enum SRtpcBehaviourPtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -155504,6 +156444,7 @@ pub enum SRtpcBehaviourPtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "transitsystem",
@@ -155530,6 +156471,7 @@ pub enum SRtpcBehaviourPtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -155574,6 +156516,7 @@ impl SRtpcBehaviourPtr {
                 feature = "entities-test",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "missionbroker",
                 feature = "player",
                 feature = "ui-buildingblocks",
@@ -155603,6 +156546,7 @@ impl SRtpcBehaviourPtr {
                 feature = "entities-test",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "missionbroker",
                 feature = "player",
                 feature = "ui-buildingblocks",
@@ -155632,6 +156576,7 @@ impl SRtpcBehaviourPtr {
                 feature = "entities-test",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "missionbroker",
                 feature = "player",
                 feature = "transitsystem",
@@ -155660,6 +156605,7 @@ impl SRtpcBehaviourPtr {
                 feature = "entities-test",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "missionbroker",
                 feature = "player",
                 feature = "ui-buildingblocks",
@@ -158620,7 +159566,6 @@ pub enum SHighlightBehaviorNodeParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -159013,7 +159958,6 @@ impl SHighlightBehaviorNodeParamsPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -159175,7 +160119,6 @@ pub enum SInteractionPointPrimitiveParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -159356,7 +160299,6 @@ impl SInteractionPointPrimitiveParamsPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -161386,7 +162328,6 @@ pub enum InteractionConditionParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -161561,7 +162502,6 @@ pub enum InteractionConditionParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -161720,7 +162660,6 @@ pub enum InteractionConditionParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -162198,13 +163137,23 @@ pub enum InteractionConditionParamsPtr {
         feature = "crafting",
         feature = "crewmanifest",
         feature = "entities-basebuilding",
+        feature = "entities-entityspawners",
         feature = "entities-groundvehicles",
+        feature = "entities-haulingentityclass",
+        feature = "entities-scitem-carryables",
         feature = "entities-scitem-characters",
+        feature = "entities-scitem-default_lensdisplay",
+        feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-doors",
+        feature = "entities-scitem-gameplayinteractables",
+        feature = "entities-scitem-human",
         feature = "entities-scitem-itembanks",
         feature = "entities-scitem-mission_entities",
+        feature = "entities-scitem-ships",
         feature = "entities-scitem-shopdisplays",
+        feature = "entities-scitem-starmarine",
         feature = "entities-scitem-usables",
+        feature = "entities-scitem-weapons",
         feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
         feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
         feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
@@ -162212,12 +163161,15 @@ pub enum InteractionConditionParamsPtr {
         feature = "entitlementpolicies",
         feature = "factions",
         feature = "gamemode",
+        feature = "globalshopparams",
         feature = "harvestable",
         feature = "interactionconditions",
         feature = "journalentry",
         feature = "level",
         feature = "loadoutkits",
+        feature = "lootgeneration",
         feature = "megamap",
+        feature = "missionbroker",
         feature = "npcpool",
         feature = "player",
         feature = "reputation",
@@ -162250,7 +163202,6 @@ pub enum InteractionConditionParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -162635,7 +163586,6 @@ pub enum InteractionConditionParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -162770,7 +163720,6 @@ pub enum InteractionConditionParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -162923,7 +163872,6 @@ pub enum InteractionConditionParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -163124,7 +164072,6 @@ pub enum InteractionConditionParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -163266,7 +164213,6 @@ pub enum InteractionConditionParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -163773,12 +164719,12 @@ impl InteractionConditionParamsPtr {
             #[cfg(feature = "entities-scitem-usables")] Some("InteractionConditionEmptyUsableItemPort") => Self::InteractionConditionEmptyUsableItemPort(b.alloc_nested::<InteractionConditionEmptyUsableItemPort>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crafting", feature = "entities-decorations", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-actormovables", feature = "entities-scitem-carryables", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "gamemode", feature = "harvestable", feature = "interactionconditions", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "npcpool", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("InteractionConditionIsUserAI") => Self::InteractionConditionIsUserAI(b.alloc_nested::<InteractionConditionIsUserAI>(inst, true)),
             #[cfg(any(feature = "entities-scitem-doors", feature = "entities-scitem-ships", feature = "interactionconditions"))] Some("InteractionConditionAccountBadge") => Self::InteractionConditionAccountBadge(b.alloc_nested::<InteractionConditionAccountBadge>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionSeatUserRegistered") => Self::InteractionConditionSeatUserRegistered(b.alloc_nested::<InteractionConditionSeatUserRegistered>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionSeatUserRegistered") => Self::InteractionConditionSeatUserRegistered(b.alloc_nested::<InteractionConditionSeatUserRegistered>(inst, true)),
             #[cfg(feature = "entities-scitem-usables")] Some("InteractionConditionUsableAlignmentSlotEmpty") => Self::InteractionConditionUsableAlignmentSlotEmpty(b.alloc_nested::<InteractionConditionUsableAlignmentSlotEmpty>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-decorations", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-actormovables", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-spaceships", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "gamemode", feature = "harvestable", feature = "interactionconditions", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "megamap", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-playerchoice_pitconfig_playerchoicepersonalthought", feature = "ui-uiconfig_starcitizen"))] Some("InteractionConditionOR") => Self::InteractionConditionOR(b.alloc_nested::<InteractionConditionOR>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-actormovables", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionAND") => Self::InteractionConditionAND(b.alloc_nested::<InteractionConditionAND>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-actormovables", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionAND") => Self::InteractionConditionAND(b.alloc_nested::<InteractionConditionAND>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "contracts", feature = "crafting", feature = "entities-entityspawners", feature = "entities-scitem-characters", feature = "entities-scitem-doors", feature = "entities-scitem-missionstorage", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-usables", feature = "entities-scitem-weaponmounts", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "gamemode", feature = "harvestable", feature = "interactionconditions", feature = "level", feature = "loadoutkits", feature = "megamap"))] Some("InteractionConditionNAND") => Self::InteractionConditionNAND(b.alloc_nested::<InteractionConditionNAND>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "commsnotificationstages", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-actormovables", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionNOT") => Self::InteractionConditionNOT(b.alloc_nested::<InteractionConditionNOT>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "commsnotificationstages", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-actormovables", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-storage", feature = "entities-scitem-storagecage", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "transitsystem", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionNOT") => Self::InteractionConditionNOT(b.alloc_nested::<InteractionConditionNOT>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-starmarine", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entities-test", feature = "entitlementpolicies", feature = "factions", feature = "gamemode", feature = "harvestable", feature = "interactionconditions", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "npcpool", feature = "player", feature = "reputation", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("InteractionConditionCheckActorState") => Self::InteractionConditionCheckActorState(b.alloc_nested::<InteractionConditionCheckActorState>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "commsnotifications", feature = "contracts", feature = "entities-scitem-gameplayinteractables", feature = "missionbroker", feature = "missiongiver"))] Some("InteractionConditionEntityTag") => Self::InteractionConditionEntityTag(b.alloc_nested::<InteractionConditionEntityTag>(inst, true)),
             #[cfg(feature = "dormant")] Some("InteractionConditionItemPower") => Self::InteractionConditionItemPower(b.alloc_nested::<InteractionConditionItemPower>(inst, true)),
@@ -163796,10 +164742,10 @@ impl InteractionConditionParamsPtr {
             #[cfg(feature = "interactionconditions")] Some("InteractionConditionCanAffordItem") => Self::InteractionConditionCanAffordItem(b.alloc_nested::<InteractionConditionCanAffordItem>(inst, true)),
             #[cfg(feature = "dormant")] Some("InteractionConditionActorSealedHelmet") => Self::InteractionConditionActorSealedHelmet(b.alloc_nested::<InteractionConditionActorSealedHelmet>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "entities-entityspawners", feature = "entities-scitem-consumables", feature = "harvestable", feature = "lootgeneration"))] Some("InteractionConditionActorWearingUndersuit") => Self::InteractionConditionActorWearingUndersuit(b.alloc_nested::<InteractionConditionActorWearingUndersuit>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-basebuilding", feature = "entities-groundvehicles", feature = "entities-scitem-characters", feature = "entities-scitem-doors", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-usables", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "factions", feature = "gamemode", feature = "harvestable", feature = "interactionconditions", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "megamap", feature = "npcpool", feature = "player", feature = "reputation", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("InteractionConditionCanAttachItem") => Self::InteractionConditionCanAttachItem(b.alloc_nested::<InteractionConditionCanAttachItem>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-basebuilding", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-starmarine", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "factions", feature = "gamemode", feature = "globalshopparams", feature = "harvestable", feature = "interactionconditions", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "npcpool", feature = "player", feature = "reputation", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("InteractionConditionCanAttachItem") => Self::InteractionConditionCanAttachItem(b.alloc_nested::<InteractionConditionCanAttachItem>(inst, true)),
             #[cfg(feature = "dormant")] Some("InteractionConditionCanAttachItemOnHanger") => Self::InteractionConditionCanAttachItemOnHanger(b.alloc_nested::<InteractionConditionCanAttachItemOnHanger>(inst, true)),
             #[cfg(feature = "dormant")] Some("InteractionConditionHasItemTypeAttached") => Self::InteractionConditionHasItemTypeAttached(b.alloc_nested::<InteractionConditionHasItemTypeAttached>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionCanStoreInPersonalInventory") => Self::InteractionConditionCanStoreInPersonalInventory(b.alloc_nested::<InteractionConditionCanStoreInPersonalInventory>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionCanStoreInPersonalInventory") => Self::InteractionConditionCanStoreInPersonalInventory(b.alloc_nested::<InteractionConditionCanStoreInPersonalInventory>(inst, true)),
             #[cfg(feature = "dormant")] Some("InteractionConditionLimitNearbyCarryables") => Self::InteractionConditionLimitNearbyCarryables(b.alloc_nested::<InteractionConditionLimitNearbyCarryables>(inst, true)),
             #[cfg(any(feature = "interactionconditions", feature = "ui-playerchoice_pitconfig_playerchoicepersonalthought", feature = "ui-uiconfig_starcitizen"))] Some("InteractionConditionCanDropItemInCurrentZone") => Self::InteractionConditionCanDropItemInCurrentZone(b.alloc_nested::<InteractionConditionCanDropItemInCurrentZone>(inst, true)),
             #[cfg(any(feature = "interactionconditions", feature = "ui-playerchoice_pitconfig_playerchoicepersonalthought", feature = "ui-uiconfig_starcitizen"))] Some("InteractionConditionCanDropWearableItem") => Self::InteractionConditionCanDropWearableItem(b.alloc_nested::<InteractionConditionCanDropWearableItem>(inst, true)),
@@ -163810,17 +164756,17 @@ impl InteractionConditionParamsPtr {
             #[cfg(any(feature = "entities-entityspawners", feature = "entities-scitem-actormovables", feature = "entities-scitem-usables", feature = "interactionconditions"))] Some("InteractionConditionCanReachMovable") => Self::InteractionConditionCanReachMovable(b.alloc_nested::<InteractionConditionCanReachMovable>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-starmarine", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-spaceships", feature = "entitlementpolicies", feature = "factions", feature = "gamemode", feature = "globalshopparams", feature = "harvestable", feature = "interactionconditions", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "npcpool", feature = "player", feature = "reputation", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("InteractionConditionEntityIsAttachedToInteractor") => Self::InteractionConditionEntityIsAttachedToInteractor(b.alloc_nested::<InteractionConditionEntityIsAttachedToInteractor>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "contracts", feature = "crafting", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-usables", feature = "gamemode", feature = "harvestable", feature = "interactionconditions", feature = "level", feature = "loadoutkits", feature = "megamap", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes"))] Some("InteractionConditionEntityIsHeldByInteractor") => Self::InteractionConditionEntityIsHeldByInteractor(b.alloc_nested::<InteractionConditionEntityIsHeldByInteractor>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionEntityIsAttachedToOtherActor") => Self::InteractionConditionEntityIsAttachedToOtherActor(b.alloc_nested::<InteractionConditionEntityIsAttachedToOtherActor>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionEntityIsHeldByOtherActor") => Self::InteractionConditionEntityIsHeldByOtherActor(b.alloc_nested::<InteractionConditionEntityIsHeldByOtherActor>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionEntityIsAttachedToOtherActor") => Self::InteractionConditionEntityIsAttachedToOtherActor(b.alloc_nested::<InteractionConditionEntityIsAttachedToOtherActor>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionEntityIsHeldByOtherActor") => Self::InteractionConditionEntityIsHeldByOtherActor(b.alloc_nested::<InteractionConditionEntityIsHeldByOtherActor>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "contracts", feature = "crafting", feature = "entities-scitem-characters", feature = "entities-scitem-doors", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-usables", feature = "gamemode", feature = "harvestable", feature = "interactionconditions", feature = "level", feature = "loadoutkits", feature = "megamap"))] Some("InteractionConditionInteractableEntityOwnerHasArmorAttached") => Self::InteractionConditionInteractableEntityOwnerHasArmorAttached(b.alloc_nested::<InteractionConditionInteractableEntityOwnerHasArmorAttached>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-externalinventory", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionLootableNotBeingViewedByAnyOtherInventory") => Self::InteractionConditionLootableNotBeingViewedByAnyOtherInventory(b.alloc_nested::<InteractionConditionLootableNotBeingViewedByAnyOtherInventory>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-externalinventory", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionLootableNotBeingViewedByAnyOtherInventory") => Self::InteractionConditionLootableNotBeingViewedByAnyOtherInventory(b.alloc_nested::<InteractionConditionLootableNotBeingViewedByAnyOtherInventory>(inst, true)),
             #[cfg(feature = "interactionconditions")] Some("InteractionConditionCanBeBodyDragged") => Self::InteractionConditionCanBeBodyDragged(b.alloc_nested::<InteractionConditionCanBeBodyDragged>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "commsnotifications", feature = "contracts", feature = "crewmanifest", feature = "entities-animentity_character", feature = "entities-audio", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-spaceships", feature = "entities-test", feature = "entitlementpolicies", feature = "globalcommsnotificationparams", feature = "interactionconditions", feature = "missionbroker", feature = "missiongiver", feature = "npcpool", feature = "ui-buildingblocks"))] Some("InteractionConditionCanBeBodyDragDropped") => Self::InteractionConditionCanBeBodyDragDropped(b.alloc_nested::<InteractionConditionCanBeBodyDragDropped>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "commsnotifications", feature = "commsnotificationstages", feature = "contracts", feature = "entities-booth_table_centered_seats", feature = "entities-decorations", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-ht_table_bar_1_a", feature = "entities-scitem-actormovables", feature = "entities-scitem-carryables", feature = "entities-scitem-flair", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-ships", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-spaceships", feature = "entities-table_booth_circularbar_direct_8_seat", feature = "entities-table_booth_utilitarian_4_seat", feature = "entities-ui", feature = "entitlementpolicies", feature = "interactionconditions", feature = "player", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("InteractionConditionHasProhibitedItems") => Self::InteractionConditionHasProhibitedItems(b.alloc_nested::<InteractionConditionHasProhibitedItems>(inst, true)),
             #[cfg(feature = "dormant")] Some("InteractionConditionDraggedActorHasProhibitedItems") => Self::InteractionConditionDraggedActorHasProhibitedItems(b.alloc_nested::<InteractionConditionDraggedActorHasProhibitedItems>(inst, true)),
             #[cfg(feature = "dormant")] Some("InteractionConditionHasSupportingItemport") => Self::InteractionConditionHasSupportingItemport(b.alloc_nested::<InteractionConditionHasSupportingItemport>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-externalinventory", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas", feature = "ui-playerchoice_pitconfig_playerchoicepersonalthought", feature = "ui-uiconfig_starcitizen"))] Some("InteractionConditionEntityTags") => Self::InteractionConditionEntityTags(b.alloc_nested::<InteractionConditionEntityTags>(inst, true)),
-            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_juggernaut_elite", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionIsAttachedToItemPort") => Self::InteractionConditionIsAttachedToItemPort(b.alloc_nested::<InteractionConditionIsAttachedToItemPort>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-externalinventory", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-orbgn", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-usables", feature = "entities-scitem-vehicles", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas", feature = "ui-playerchoice_pitconfig_playerchoicepersonalthought", feature = "ui-uiconfig_starcitizen"))] Some("InteractionConditionEntityTags") => Self::InteractionConditionEntityTags(b.alloc_nested::<InteractionConditionEntityTags>(inst, true)),
+            #[cfg(any(feature = "actor-actors", feature = "actorstatuscomponent", feature = "actorstatuscomponent-globalactorstatusparams", feature = "actorstatuscomponent-medicaltieritemconfig", feature = "actorstatuscomponent-playerstatus", feature = "actorstatuscomponent-playerstatus_aiboss", feature = "actorstatuscomponent-playerstatus_aibosselite", feature = "actorstatuscomponent-playerstatusai", feature = "actorstatuscomponent-playerstatusai_110", feature = "actorstatuscomponent-playerstatusai_120", feature = "actorstatuscomponent-playerstatusai_130", feature = "actorstatuscomponent-playerstatusai_140", feature = "actorstatuscomponent-playerstatusai_150", feature = "actorstatuscomponent-playerstatusai_160", feature = "actorstatuscomponent-playerstatusai_170", feature = "actorstatuscomponent-playerstatusai_180", feature = "actorstatuscomponent-playerstatusai_190", feature = "actorstatuscomponent-playerstatusai_captain", feature = "actorstatuscomponent-playerstatusai_elite", feature = "actorstatuscomponent-playerstatusai_juggernaut", feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission", feature = "actorstatuscomponent-playerstatusai_vanduul", feature = "actorstatuscomponent-playerstatusai_vlk_adult", feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated", feature = "actorstatuscomponent-playerstatusai_vlk_juvi", feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex", feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated", feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker", feature = "actorstatuscomponent-playerstatusai_yormandi", feature = "actorstatuscomponent-playerstatuscorpse", feature = "actorstatuscomponent-playerstatuscreature", feature = "actorstatuscomponent-playerstatusea", feature = "actorstatuscomponent-playerstatuspu", feature = "actorstatuscomponent-powersuitstatus", feature = "actorstatuscomponent-powersuitstatus_combat", feature = "actorstatuscomponent-transportstatus", feature = "aiwavecollection", feature = "ammoparams", feature = "areaservices", feature = "autospawn", feature = "cargomanifest", feature = "commsnotifications", feature = "communicationsystem", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-animatedcharacterstatue_kopion", feature = "entities-animatedcharacterstatue_marok", feature = "entities-animatedcharacterstatue_valakkar", feature = "entities-animentity_character", feature = "entities-area", feature = "entities-audio", feature = "entities-basebuilding", feature = "entities-cinematiclabelwithvehicle", feature = "entities-commodities", feature = "entities-decorations", feature = "entities-destruction", feature = "entities-dev", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-mineable", feature = "entities-navpoint_dynamic_spawnedbarge", feature = "entities-scitem-atc", feature = "entities-scitem-cargo", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-fauna", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-harvestables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-missionstorage", feature = "entities-scitem-prop", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-spawers", feature = "entities-scitem-starmarine", feature = "entities-scitem-suit", feature = "entities-scitem-template", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entities-ui", feature = "entitlementpolicies", feature = "factions", feature = "fuelparams", feature = "gamemode", feature = "globalcommsnotificationparams", feature = "globallogoutparams", feature = "globalshopparams", feature = "harvestable", feature = "instancedinterior", feature = "interactionconditions", feature = "inventorycontainers", feature = "item", feature = "itemresourcenetwork", feature = "journalentry", feature = "lawsystem", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "mining", feature = "missionbroker", feature = "missiondata", feature = "missiongiver", feature = "missionscenarios", feature = "npcpool", feature = "player", feature = "playerchoicemenuitems", feature = "playerchoicemenutypes", feature = "reputation", feature = "resourcetypedatabase", feature = "sglobalsalvagerepairbeamparams", feature = "ssolarsystem", feature = "starmap", feature = "ui-buildingblocks", feature = "ui-graphs", feature = "ui-mobiglas"))] Some("InteractionConditionIsAttachedToItemPort") => Self::InteractionConditionIsAttachedToItemPort(b.alloc_nested::<InteractionConditionIsAttachedToItemPort>(inst, true)),
             #[cfg(feature = "dormant")] Some("InteractionConditionSwapOnly") => Self::InteractionConditionSwapOnly(b.alloc_nested::<InteractionConditionSwapOnly>(inst, true)),
             #[cfg(any(feature = "actor-actors", feature = "aiwavecollection", feature = "autospawn", feature = "contracts", feature = "crafting", feature = "crewmanifest", feature = "entities-basebuilding", feature = "entities-entityspawners", feature = "entities-groundvehicles", feature = "entities-haulingentityclass", feature = "entities-scitem-carryables", feature = "entities-scitem-characters", feature = "entities-scitem-consumables", feature = "entities-scitem-default_lensdisplay", feature = "entities-scitem-default_lensdisplay_pu", feature = "entities-scitem-doors", feature = "entities-scitem-flair", feature = "entities-scitem-fps_devices", feature = "entities-scitem-gameplayinteractables", feature = "entities-scitem-human", feature = "entities-scitem-itembanks", feature = "entities-scitem-lootables", feature = "entities-scitem-mission_entities", feature = "entities-scitem-ships", feature = "entities-scitem-shopdisplays", feature = "entities-scitem-starmarine", feature = "entities-scitem-usables", feature = "entities-scitem-weapons", feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a", feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly", feature = "entities-spaceships", feature = "entities-test", feature = "entitlementpolicies", feature = "factions", feature = "gamemode", feature = "globalshopparams", feature = "harvestable", feature = "interactionconditions", feature = "journalentry", feature = "level", feature = "loadoutkits", feature = "lootgeneration", feature = "megamap", feature = "missionbroker", feature = "missiondata", feature = "npcpool", feature = "player", feature = "reputation", feature = "ui-buildingblocks", feature = "ui-graphs"))] Some("InteractionConditionSwapAvailable") => Self::InteractionConditionSwapAvailable(b.alloc_nested::<InteractionConditionSwapAvailable>(inst, true)),
             #[cfg(feature = "entities-scitem-usables")] Some("InteractionConditionAvailableSpaceInLinkedUsableItem") => Self::InteractionConditionAvailableSpaceInLinkedUsableItem(b.alloc_nested::<InteractionConditionAvailableSpaceInLinkedUsableItem>(inst, true)),
@@ -165124,7 +166070,6 @@ pub enum SStateModifierPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -165217,6 +166162,9 @@ pub enum SStateModifierPtr {
     ))]
     SAttachableStateModifier(Handle<SAttachableStateModifier>),
     #[cfg(any(
+        feature = "contracts",
+        feature = "crafting",
+        feature = "entities-scitem-controlpanels",
         feature = "entities-scitem-gameplayinteractables",
         feature = "entities-scitem-weapons",
         feature = "harvestable"
@@ -165243,7 +166191,6 @@ pub enum SStateModifierPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -165629,6 +166576,7 @@ pub enum SStateModifierPtr {
     ))]
     SItemExpiryStateModifier(Handle<SItemExpiryStateModifier>),
     #[cfg(any(
+        feature = "contracts",
         feature = "entities-basebuilding",
         feature = "entities-spaceships",
         feature = "entitlementpolicies"
@@ -165797,6 +166745,7 @@ pub enum SStateModifierPtr {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "missiondata",
         feature = "player",
         feature = "transitsystem",
         feature = "ui-buildingblocks",
@@ -166553,7 +167502,6 @@ impl SStateModifierPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -166648,6 +167596,9 @@ impl SStateModifierPtr {
                 b.alloc_nested::<SAttachableStateModifier>(inst, true),
             ),
             #[cfg(any(
+                feature = "contracts",
+                feature = "crafting",
+                feature = "entities-scitem-controlpanels",
                 feature = "entities-scitem-gameplayinteractables",
                 feature = "entities-scitem-weapons",
                 feature = "harvestable"
@@ -166676,7 +167627,6 @@ impl SStateModifierPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -167100,6 +168050,7 @@ impl SStateModifierPtr {
                 b.alloc_nested::<SItemExpiryStateModifier>(inst, true),
             ),
             #[cfg(any(
+                feature = "contracts",
                 feature = "entities-basebuilding",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies"
@@ -167276,6 +168227,7 @@ impl SStateModifierPtr {
                 feature = "entities-spaceships",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "missiondata",
                 feature = "player",
                 feature = "transitsystem",
                 feature = "ui-buildingblocks",
@@ -167714,7 +168666,6 @@ pub enum SEntityContextBasePtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -168025,7 +168976,6 @@ impl SEntityContextBasePtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -168436,7 +169386,6 @@ pub enum SBaseCargoUnitPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -169033,7 +169982,6 @@ impl SBaseCargoUnitPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -171579,7 +172527,12 @@ impl SItemPortDefAttachmentImplementationBasePtr {
 #[derive(Debug, Clone)]
 pub enum PlacementValidatorPtr {
     PlacementValidator(Handle<PlacementValidator>),
-    #[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+    #[cfg(any(
+        feature = "contracts",
+        feature = "crafting",
+        feature = "entities-scitem-weapons",
+        feature = "harvestable"
+    ))]
     PlacementValidatorPlacingOnMineable(Handle<PlacementValidatorPlacingOnMineable>),
     #[cfg(any(
         feature = "entities-entityspawners",
@@ -171603,7 +172556,12 @@ impl PlacementValidatorPtr {
             Some("PlacementValidator") => {
                 Self::PlacementValidator(b.alloc_nested::<PlacementValidator>(inst, true))
             }
-            #[cfg(any(feature = "entities-scitem-weapons", feature = "harvestable"))]
+            #[cfg(any(
+                feature = "contracts",
+                feature = "crafting",
+                feature = "entities-scitem-weapons",
+                feature = "harvestable"
+            ))]
             Some("PlacementValidatorPlacingOnMineable") => {
                 Self::PlacementValidatorPlacingOnMineable(
                     b.alloc_nested::<PlacementValidatorPlacingOnMineable>(inst, true),
@@ -172566,6 +173524,7 @@ pub enum ItemResourceDynamicAmountBasePtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -172603,7 +173562,6 @@ pub enum ItemResourceDynamicAmountBasePtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -172782,6 +173740,7 @@ impl ItemResourceDynamicAmountBasePtr {
                 feature = "entities-test",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "missionbroker",
                 feature = "player",
                 feature = "ui-buildingblocks",
@@ -172827,7 +173786,6 @@ impl ItemResourceDynamicAmountBasePtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -173438,7 +174396,6 @@ pub enum SBaseResourceUnitPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -173716,7 +174673,6 @@ impl SBaseResourceUnitPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -174118,7 +175074,6 @@ pub enum ItemResourceDeltaBasePtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -174525,7 +175480,6 @@ impl ItemResourceDeltaBasePtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -176770,10 +177724,14 @@ pub enum LootArchetypeV3_BasePtr {
     LootArchetypeV3_NoRef(Handle<LootArchetypeV3_NoRef>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "aiwavecollection",
         feature = "autospawn",
         feature = "commsnotifications",
         feature = "contracts",
+        feature = "crewmanifest",
+        feature = "entities-groundvehicles",
         feature = "entities-scitem-mission_entities",
+        feature = "entities-spaceships",
         feature = "harvestable",
         feature = "lootgeneration",
         feature = "npcpool"
@@ -176816,10 +177774,14 @@ impl LootArchetypeV3_BasePtr {
             }
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "aiwavecollection",
                 feature = "autospawn",
                 feature = "commsnotifications",
                 feature = "contracts",
+                feature = "crewmanifest",
+                feature = "entities-groundvehicles",
                 feature = "entities-scitem-mission_entities",
+                feature = "entities-spaceships",
                 feature = "harvestable",
                 feature = "lootgeneration",
                 feature = "npcpool"
@@ -176933,10 +177895,14 @@ pub enum LootArchetypeV3Selector_BasePtr {
     LootArchetypeV3Selector_NoRef(Handle<LootArchetypeV3Selector_NoRef>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "aiwavecollection",
         feature = "autospawn",
         feature = "commsnotifications",
         feature = "contracts",
+        feature = "crewmanifest",
+        feature = "entities-groundvehicles",
         feature = "entities-scitem-mission_entities",
+        feature = "entities-spaceships",
         feature = "harvestable",
         feature = "lootgeneration",
         feature = "npcpool"
@@ -176978,10 +177944,14 @@ impl LootArchetypeV3Selector_BasePtr {
             ),
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "aiwavecollection",
                 feature = "autospawn",
                 feature = "commsnotifications",
                 feature = "contracts",
+                feature = "crewmanifest",
+                feature = "entities-groundvehicles",
                 feature = "entities-scitem-mission_entities",
+                feature = "entities-spaceships",
                 feature = "harvestable",
                 feature = "lootgeneration",
                 feature = "npcpool"
@@ -177030,10 +178000,17 @@ pub enum ArchetypeOptionalDataV3_BasePtr {
     ArchetypeOptionalDataV3_SpawnWith(Handle<ArchetypeOptionalDataV3_SpawnWith>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "aiwavecollection",
+        feature = "autospawn",
         feature = "commsnotifications",
+        feature = "contracts",
+        feature = "crewmanifest",
+        feature = "entities-groundvehicles",
         feature = "entities-scitem-mission_entities",
+        feature = "entities-spaceships",
         feature = "harvestable",
-        feature = "lootgeneration"
+        feature = "lootgeneration",
+        feature = "npcpool"
     ))]
     ArchetypeOptionalDataV3_StackSize(Handle<ArchetypeOptionalDataV3_StackSize>),
     /// Runtime pointer to a subclass whose feature was disabled at
@@ -177063,10 +178040,17 @@ impl ArchetypeOptionalDataV3_BasePtr {
             ),
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "aiwavecollection",
+                feature = "autospawn",
                 feature = "commsnotifications",
+                feature = "contracts",
+                feature = "crewmanifest",
+                feature = "entities-groundvehicles",
                 feature = "entities-scitem-mission_entities",
+                feature = "entities-spaceships",
                 feature = "harvestable",
-                feature = "lootgeneration"
+                feature = "lootgeneration",
+                feature = "npcpool"
             ))]
             Some("ArchetypeOptionalDataV3_StackSize") => Self::ArchetypeOptionalDataV3_StackSize(
                 b.alloc_nested::<ArchetypeOptionalDataV3_StackSize>(inst, true),
@@ -177146,8 +178130,15 @@ pub enum LootTableOptionalDataV3_BasePtr {
     LootTableOptionalDataV3_NoRef(Handle<LootTableOptionalDataV3_NoRef>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "aiwavecollection",
+        feature = "autospawn",
+        feature = "contracts",
+        feature = "crewmanifest",
+        feature = "entities-groundvehicles",
+        feature = "entities-spaceships",
         feature = "harvestable",
-        feature = "lootgeneration"
+        feature = "lootgeneration",
+        feature = "npcpool"
     ))]
     LootTableOptionalDataV3_PriorityChoice(Handle<LootTableOptionalDataV3_PriorityChoice>),
     #[cfg(any(
@@ -177160,9 +178151,13 @@ pub enum LootTableOptionalDataV3_BasePtr {
     LootTableOptionalDataV3_ChoiceLimit(Handle<LootTableOptionalDataV3_ChoiceLimit>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "aiwavecollection",
         feature = "autospawn",
         feature = "commsnotifications",
         feature = "contracts",
+        feature = "crewmanifest",
+        feature = "entities-groundvehicles",
+        feature = "entities-spaceships",
         feature = "harvestable",
         feature = "lootgeneration",
         feature = "npcpool"
@@ -177170,8 +178165,15 @@ pub enum LootTableOptionalDataV3_BasePtr {
     LootTableOptionalDataV3_DupeLimit(Handle<LootTableOptionalDataV3_DupeLimit>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "aiwavecollection",
+        feature = "autospawn",
+        feature = "contracts",
+        feature = "crewmanifest",
+        feature = "entities-groundvehicles",
+        feature = "entities-spaceships",
         feature = "harvestable",
-        feature = "lootgeneration"
+        feature = "lootgeneration",
+        feature = "npcpool"
     ))]
     LootTableOptionalDataV3_ChanceToExist(Handle<LootTableOptionalDataV3_ChanceToExist>),
     /// Runtime pointer to a subclass whose feature was disabled at
@@ -177197,8 +178199,15 @@ impl LootTableOptionalDataV3_BasePtr {
             ),
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "aiwavecollection",
+                feature = "autospawn",
+                feature = "contracts",
+                feature = "crewmanifest",
+                feature = "entities-groundvehicles",
+                feature = "entities-spaceships",
                 feature = "harvestable",
-                feature = "lootgeneration"
+                feature = "lootgeneration",
+                feature = "npcpool"
             ))]
             Some("LootTableOptionalDataV3_PriorityChoice") => {
                 Self::LootTableOptionalDataV3_PriorityChoice(
@@ -177219,9 +178228,13 @@ impl LootTableOptionalDataV3_BasePtr {
             }
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "aiwavecollection",
                 feature = "autospawn",
                 feature = "commsnotifications",
                 feature = "contracts",
+                feature = "crewmanifest",
+                feature = "entities-groundvehicles",
+                feature = "entities-spaceships",
                 feature = "harvestable",
                 feature = "lootgeneration",
                 feature = "npcpool"
@@ -177231,8 +178244,15 @@ impl LootTableOptionalDataV3_BasePtr {
             ),
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "aiwavecollection",
+                feature = "autospawn",
+                feature = "contracts",
+                feature = "crewmanifest",
+                feature = "entities-groundvehicles",
+                feature = "entities-spaceships",
                 feature = "harvestable",
-                feature = "lootgeneration"
+                feature = "lootgeneration",
+                feature = "npcpool"
             ))]
             Some("LootTableOptionalDataV3_ChanceToExist") => {
                 Self::LootTableOptionalDataV3_ChanceToExist(
@@ -177267,7 +178287,7 @@ pub enum LootV3SecondaryChoicesRecordRef_BasePtr {
     LootV3SecondaryChoicesRecordRef_SingleLayer(
         Handle<LootV3SecondaryChoicesRecordRef_SingleLayer>,
     ),
-    #[deprecated(note = "no record in 5.0.0-ptu.13273298 uses this type")]
+    #[deprecated(note = "no record in 5.0.0-ptu.13381898 uses this type")]
     #[cfg(any(feature = "actor-actors", feature = "harvestable"))]
     LootV3SecondaryChoicesRecordRef_MultiLayer(Handle<LootV3SecondaryChoicesRecordRef_MultiLayer>),
     /// Runtime pointer to a subclass whose feature was disabled at
@@ -177487,10 +178507,17 @@ pub enum QuantityRange_BasePtr {
     QuantityRange_NoRef(Handle<QuantityRange_NoRef>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "aiwavecollection",
+        feature = "autospawn",
         feature = "commsnotifications",
+        feature = "contracts",
+        feature = "crewmanifest",
+        feature = "entities-groundvehicles",
         feature = "entities-scitem-mission_entities",
+        feature = "entities-spaceships",
         feature = "harvestable",
-        feature = "lootgeneration"
+        feature = "lootgeneration",
+        feature = "npcpool"
     ))]
     QuantityRange_Linear(Handle<QuantityRange_Linear>),
     /// Runtime pointer to a subclass whose feature was disabled at
@@ -177516,10 +178543,17 @@ impl QuantityRange_BasePtr {
             }
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "aiwavecollection",
+                feature = "autospawn",
                 feature = "commsnotifications",
+                feature = "contracts",
+                feature = "crewmanifest",
+                feature = "entities-groundvehicles",
                 feature = "entities-scitem-mission_entities",
+                feature = "entities-spaceships",
                 feature = "harvestable",
-                feature = "lootgeneration"
+                feature = "lootgeneration",
+                feature = "npcpool"
             ))]
             Some("QuantityRange_Linear") => {
                 Self::QuantityRange_Linear(b.alloc_nested::<QuantityRange_Linear>(inst, true))
@@ -187653,7 +188687,6 @@ pub enum CoolingEqualizationParamsBasePtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -188076,7 +189109,6 @@ impl CoolingEqualizationParamsBasePtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -200102,6 +201134,7 @@ pub enum ScanProcedureParamsPtr {
         feature = "gamemode",
         feature = "harvestable",
         feature = "level",
+        feature = "loadoutkits",
         feature = "megamap",
         feature = "missionbroker",
         feature = "player",
@@ -203238,6 +204271,7 @@ impl ScanProcedureParamsPtr {
                 feature = "gamemode",
                 feature = "harvestable",
                 feature = "level",
+                feature = "loadoutkits",
                 feature = "megamap",
                 feature = "missionbroker",
                 feature = "player",
@@ -203912,6 +204946,7 @@ pub enum ResourceTypePropertiesPtr {
         feature = "entities-scitem-cargo",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-characters",
+        feature = "entities-scitem-consumables",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-doors",
@@ -204156,6 +205191,7 @@ impl ResourceTypePropertiesPtr {
                 feature = "entities-scitem-cargo",
                 feature = "entities-scitem-carryables",
                 feature = "entities-scitem-characters",
+                feature = "entities-scitem-consumables",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-doors",
@@ -204410,6 +205446,7 @@ pub enum BaseDensityUnitPtr {
         feature = "entities-scitem-cargo",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-characters",
+        feature = "entities-scitem-consumables",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-doors",
@@ -204556,6 +205593,7 @@ impl BaseDensityUnitPtr {
                 feature = "entities-scitem-cargo",
                 feature = "entities-scitem-carryables",
                 feature = "entities-scitem-characters",
+                feature = "entities-scitem-consumables",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-doors",
@@ -204707,6 +205745,7 @@ pub enum ResourceTypeDensityTypePtr {
         feature = "entities-scitem-cargo",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-characters",
+        feature = "entities-scitem-consumables",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-doors",
@@ -204853,6 +205892,7 @@ impl ResourceTypeDensityTypePtr {
                 feature = "entities-scitem-cargo",
                 feature = "entities-scitem-carryables",
                 feature = "entities-scitem-characters",
+                feature = "entities-scitem-consumables",
                 feature = "entities-scitem-default_lensdisplay",
                 feature = "entities-scitem-default_lensdisplay_pu",
                 feature = "entities-scitem-doors",
@@ -205758,6 +206798,7 @@ pub enum SBaseInteractionGameplayTriggerPtr {
         feature = "entities-irradiatedhazardzone",
         feature = "entities-salvagable",
         feature = "entities-scitem-carryables",
+        feature = "entities-scitem-characters",
         feature = "entities-scitem-consumables",
         feature = "entities-scitem-cuttables",
         feature = "entities-scitem-doors",
@@ -206385,6 +207426,7 @@ pub enum SBaseInteractionGameplayTriggerPtr {
     #[cfg(feature = "dormant")]
     SVendingMachineSpawnGameplayTrigger(Handle<SVendingMachineSpawnGameplayTrigger>),
     #[cfg(any(
+        feature = "entities-entityspawners",
         feature = "entities-scitem-doors",
         feature = "entities-scitem-gameplayinteractables",
         feature = "entities-scitem-salvageablerepairable"
@@ -206564,6 +207606,7 @@ impl SBaseInteractionGameplayTriggerPtr {
                 feature = "entities-irradiatedhazardzone",
                 feature = "entities-salvagable",
                 feature = "entities-scitem-carryables",
+                feature = "entities-scitem-characters",
                 feature = "entities-scitem-consumables",
                 feature = "entities-scitem-cuttables",
                 feature = "entities-scitem-doors",
@@ -207343,6 +208386,7 @@ impl SBaseInteractionGameplayTriggerPtr {
                 )
             }
             #[cfg(any(
+                feature = "entities-entityspawners",
                 feature = "entities-scitem-doors",
                 feature = "entities-scitem-gameplayinteractables",
                 feature = "entities-scitem-salvageablerepairable"
@@ -207850,6 +208894,10 @@ pub enum GameplayTrigger_TargetType_BasePtr {
     GameplayTrigger_TargetType_ItemPortReference(
         Handle<GameplayTrigger_TargetType_ItemPortReference>,
     ),
+    #[cfg(feature = "entities-scitem-controlpanels")]
+    GameplayTrigger_TargetType_TraversalTargetPath(
+        Handle<GameplayTrigger_TargetType_TraversalTargetPath>,
+    ),
     #[cfg(feature = "entities-defendarea_inareaassignment")]
     GameplayTrigger_TargetType_ActionArea(Handle<GameplayTrigger_TargetType_ActionArea>),
     #[cfg(any(
@@ -208148,6 +209196,12 @@ impl GameplayTrigger_TargetType_BasePtr {
             Some("GameplayTrigger_TargetType_ItemPortReference") => {
                 Self::GameplayTrigger_TargetType_ItemPortReference(
                     b.alloc_nested::<GameplayTrigger_TargetType_ItemPortReference>(inst, true),
+                )
+            }
+            #[cfg(feature = "entities-scitem-controlpanels")]
+            Some("GameplayTrigger_TargetType_TraversalTargetPath") => {
+                Self::GameplayTrigger_TargetType_TraversalTargetPath(
+                    b.alloc_nested::<GameplayTrigger_TargetType_TraversalTargetPath>(inst, true),
                 )
             }
             #[cfg(feature = "entities-defendarea_inareaassignment")]
@@ -210501,6 +211555,7 @@ impl UserVariableComputeValueBasePtr {
 pub enum GameplayTrigger_SpawnRequestType_BasePtr {
     GameplayTrigger_SpawnRequestType_Base(Handle<GameplayTrigger_SpawnRequestType_Base>),
     #[cfg(any(
+        feature = "entities-entityspawners",
         feature = "entities-scitem-doors",
         feature = "entities-scitem-gameplayinteractables",
         feature = "entities-scitem-salvageablerepairable"
@@ -210526,6 +211581,7 @@ impl GameplayTrigger_SpawnRequestType_BasePtr {
                 )
             }
             #[cfg(any(
+                feature = "entities-entityspawners",
                 feature = "entities-scitem-doors",
                 feature = "entities-scitem-gameplayinteractables",
                 feature = "entities-scitem-salvageablerepairable"
@@ -210620,6 +211676,7 @@ pub enum ClothingTypePtr {
     ClothingType(Handle<ClothingType>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "autospawn",
         feature = "contracts",
         feature = "crafting",
         feature = "entities-basebuilding",
@@ -210641,6 +211698,7 @@ pub enum ClothingTypePtr {
         feature = "level",
         feature = "loadoutkits",
         feature = "megamap",
+        feature = "npcpool",
         feature = "player",
         feature = "reputation",
         feature = "ui-buildingblocks",
@@ -210664,6 +211722,7 @@ impl ClothingTypePtr {
             Some("ClothingType") => Self::ClothingType(b.alloc_nested::<ClothingType>(inst, true)),
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "autospawn",
                 feature = "contracts",
                 feature = "crafting",
                 feature = "entities-basebuilding",
@@ -210685,6 +211744,7 @@ impl ClothingTypePtr {
                 feature = "level",
                 feature = "loadoutkits",
                 feature = "megamap",
+                feature = "npcpool",
                 feature = "player",
                 feature = "reputation",
                 feature = "ui-buildingblocks",
@@ -210827,7 +211887,6 @@ pub enum SOutfitHangerGroupPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -210979,7 +212038,6 @@ impl SOutfitHangerGroupPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -212098,9 +213156,12 @@ impl ConsumableEffectPtr {
 pub enum ConsumableAttachmentPtr {
     #[cfg(any(
         feature = "actor-actors",
+        feature = "aiwavecollection",
         feature = "autospawn",
         feature = "contracts",
+        feature = "crewmanifest",
         feature = "entities-entityspawners",
+        feature = "entities-groundvehicles",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-consumables",
         feature = "entities-scitem-gameplayinteractables",
@@ -212109,6 +213170,7 @@ pub enum ConsumableAttachmentPtr {
         feature = "entities-scitem-mission_entities",
         feature = "entities-scitem-prop",
         feature = "entities-scitem-usables",
+        feature = "entities-spaceships",
         feature = "entitlementpolicies",
         feature = "gamemode",
         feature = "globallogoutparams",
@@ -212129,9 +213191,12 @@ pub enum ConsumableAttachmentPtr {
     ConsumableAttachment(Handle<ConsumableAttachment>),
     #[cfg(any(
         feature = "actor-actors",
+        feature = "aiwavecollection",
         feature = "autospawn",
         feature = "contracts",
+        feature = "crewmanifest",
         feature = "entities-entityspawners",
+        feature = "entities-groundvehicles",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-consumables",
         feature = "entities-scitem-gameplayinteractables",
@@ -212140,6 +213205,7 @@ pub enum ConsumableAttachmentPtr {
         feature = "entities-scitem-mission_entities",
         feature = "entities-scitem-prop",
         feature = "entities-scitem-usables",
+        feature = "entities-spaceships",
         feature = "entitlementpolicies",
         feature = "gamemode",
         feature = "globallogoutparams",
@@ -212174,9 +213240,12 @@ impl ConsumableAttachmentPtr {
         match inst.type_name() {
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "aiwavecollection",
                 feature = "autospawn",
                 feature = "contracts",
+                feature = "crewmanifest",
                 feature = "entities-entityspawners",
+                feature = "entities-groundvehicles",
                 feature = "entities-scitem-carryables",
                 feature = "entities-scitem-consumables",
                 feature = "entities-scitem-gameplayinteractables",
@@ -212185,6 +213254,7 @@ impl ConsumableAttachmentPtr {
                 feature = "entities-scitem-mission_entities",
                 feature = "entities-scitem-prop",
                 feature = "entities-scitem-usables",
+                feature = "entities-spaceships",
                 feature = "entitlementpolicies",
                 feature = "gamemode",
                 feature = "globallogoutparams",
@@ -212207,9 +213277,12 @@ impl ConsumableAttachmentPtr {
             }
             #[cfg(any(
                 feature = "actor-actors",
+                feature = "aiwavecollection",
                 feature = "autospawn",
                 feature = "contracts",
+                feature = "crewmanifest",
                 feature = "entities-entityspawners",
+                feature = "entities-groundvehicles",
                 feature = "entities-scitem-carryables",
                 feature = "entities-scitem-consumables",
                 feature = "entities-scitem-gameplayinteractables",
@@ -212218,6 +213291,7 @@ impl ConsumableAttachmentPtr {
                 feature = "entities-scitem-mission_entities",
                 feature = "entities-scitem-prop",
                 feature = "entities-scitem-usables",
+                feature = "entities-spaceships",
                 feature = "entitlementpolicies",
                 feature = "gamemode",
                 feature = "globallogoutparams",
@@ -212279,6 +213353,7 @@ pub enum SCItemDoorAnimationParamsPtr {
         feature = "entities-ui",
         feature = "entitlementpolicies",
         feature = "harvestable",
+        feature = "missiondata",
         feature = "player",
         feature = "transitsystem",
         feature = "ui-buildingblocks",
@@ -212304,6 +213379,7 @@ pub enum SCItemDoorAnimationParamsPtr {
         feature = "entities-scitem-vehicles",
         feature = "entities-spaceships",
         feature = "entitlementpolicies",
+        feature = "missiondata",
         feature = "transitsystem",
         feature = "ui-buildingblocks"
     ))]
@@ -212373,6 +213449,7 @@ impl SCItemDoorAnimationParamsPtr {
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
                 feature = "harvestable",
+                feature = "missiondata",
                 feature = "player",
                 feature = "transitsystem",
                 feature = "ui-buildingblocks",
@@ -212400,6 +213477,7 @@ impl SCItemDoorAnimationParamsPtr {
                 feature = "entities-scitem-vehicles",
                 feature = "entities-spaceships",
                 feature = "entitlementpolicies",
+                feature = "missiondata",
                 feature = "transitsystem",
                 feature = "ui-buildingblocks"
             ))]
@@ -212481,6 +213559,7 @@ pub enum SDoorCollisionReactionBaseParamsPtr {
         feature = "entities-ui",
         feature = "entitlementpolicies",
         feature = "harvestable",
+        feature = "missiondata",
         feature = "player",
         feature = "transitsystem",
         feature = "ui-buildingblocks",
@@ -212541,6 +213620,7 @@ impl SDoorCollisionReactionBaseParamsPtr {
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
                 feature = "harvestable",
+                feature = "missiondata",
                 feature = "player",
                 feature = "transitsystem",
                 feature = "ui-buildingblocks",
@@ -212614,6 +213694,7 @@ pub enum SCItemDoorPortalModeParamsPtr {
         feature = "entities-ui",
         feature = "entitlementpolicies",
         feature = "harvestable",
+        feature = "missiondata",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs"
@@ -212671,6 +213752,7 @@ impl SCItemDoorPortalModeParamsPtr {
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
                 feature = "harvestable",
+                feature = "missiondata",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs"
@@ -213589,7 +214671,6 @@ pub enum SCItemTurretAngleLimitParamsPtr {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -213830,7 +214911,6 @@ impl SCItemTurretAngleLimitParamsPtr {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -215996,7 +217076,6 @@ pub enum SWeaponActionParamsPtr {
     #[cfg(any(
         feature = "actor-actors",
         feature = "aiwavecollection",
-        feature = "autospawn",
         feature = "contracts",
         feature = "crafting",
         feature = "entities-scitem-carryables",
@@ -216010,8 +217089,7 @@ pub enum SWeaponActionParamsPtr {
         feature = "harvestable",
         feature = "loadoutkits",
         feature = "lootgeneration",
-        feature = "missionbroker",
-        feature = "npcpool"
+        feature = "missionbroker"
     ))]
     SWeaponActionFireHealingBeamParams(Handle<SWeaponActionFireHealingBeamParams>),
     #[cfg(any(
@@ -216388,7 +217466,6 @@ pub enum SWeaponActionParamsPtr {
     #[cfg(any(
         feature = "actor-actors",
         feature = "aiwavecollection",
-        feature = "autospawn",
         feature = "contracts",
         feature = "crafting",
         feature = "entities-entityspawners",
@@ -216404,8 +217481,7 @@ pub enum SWeaponActionParamsPtr {
         feature = "harvestable",
         feature = "loadoutkits",
         feature = "lootgeneration",
-        feature = "missionbroker",
-        feature = "npcpool"
+        feature = "missionbroker"
     ))]
     SWeaponActionMiningParams(Handle<SWeaponActionMiningParams>),
     #[cfg(feature = "dormant")]
@@ -216654,7 +217730,6 @@ impl SWeaponActionParamsPtr {
             #[cfg(any(
                 feature = "actor-actors",
                 feature = "aiwavecollection",
-                feature = "autospawn",
                 feature = "contracts",
                 feature = "crafting",
                 feature = "entities-scitem-carryables",
@@ -216668,8 +217743,7 @@ impl SWeaponActionParamsPtr {
                 feature = "harvestable",
                 feature = "loadoutkits",
                 feature = "lootgeneration",
-                feature = "missionbroker",
-                feature = "npcpool"
+                feature = "missionbroker"
             ))]
             Some("SWeaponActionFireHealingBeamParams") => Self::SWeaponActionFireHealingBeamParams(
                 b.alloc_nested::<SWeaponActionFireHealingBeamParams>(inst, true),
@@ -217090,7 +218164,6 @@ impl SWeaponActionParamsPtr {
             #[cfg(any(
                 feature = "actor-actors",
                 feature = "aiwavecollection",
-                feature = "autospawn",
                 feature = "contracts",
                 feature = "crafting",
                 feature = "entities-entityspawners",
@@ -217106,8 +218179,7 @@ impl SWeaponActionParamsPtr {
                 feature = "harvestable",
                 feature = "loadoutkits",
                 feature = "lootgeneration",
-                feature = "missionbroker",
-                feature = "npcpool"
+                feature = "missionbroker"
             ))]
             Some("SWeaponActionMiningParams") => Self::SWeaponActionMiningParams(
                 b.alloc_nested::<SWeaponActionMiningParams>(inst, true),
@@ -217137,6 +218209,7 @@ pub enum SAuxiliaryWeaponActionParamsPtr {
     #[cfg(any(
         feature = "actor-actors",
         feature = "contracts",
+        feature = "crafting",
         feature = "entities-scitem-weapons",
         feature = "entitlementpolicies",
         feature = "gamemode",
@@ -217147,6 +218220,7 @@ pub enum SAuxiliaryWeaponActionParamsPtr {
     #[cfg(any(
         feature = "actor-actors",
         feature = "contracts",
+        feature = "crafting",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-usables",
         feature = "entities-scitem-weapons",
@@ -217177,6 +218251,7 @@ impl SAuxiliaryWeaponActionParamsPtr {
             #[cfg(any(
                 feature = "actor-actors",
                 feature = "contracts",
+                feature = "crafting",
                 feature = "entities-scitem-weapons",
                 feature = "entitlementpolicies",
                 feature = "gamemode",
@@ -217191,6 +218266,7 @@ impl SAuxiliaryWeaponActionParamsPtr {
             #[cfg(any(
                 feature = "actor-actors",
                 feature = "contracts",
+                feature = "crafting",
                 feature = "entities-scitem-carryables",
                 feature = "entities-scitem-usables",
                 feature = "entities-scitem-weapons",
@@ -220098,7 +221174,7 @@ pub enum SecurityClearanceTokenDataPtr {
         feature = "megamap"
     ))]
     SecurityClearanceTokenData_Ownership(Handle<SecurityClearanceTokenData_Ownership>),
-    #[deprecated(note = "no record in 5.0.0-ptu.13273298 uses this type")]
+    #[deprecated(note = "no record in 5.0.0-ptu.13381898 uses this type")]
     #[cfg(feature = "lawsystem")]
     SecurityClearanceTokenData_Instance(Handle<SecurityClearanceTokenData_Instance>),
     #[cfg(any(feature = "lawsystem", feature = "missiondata"))]
@@ -221007,7 +222083,14 @@ impl TQSOptionPtr {
 #[derive(Debug, Clone)]
 pub enum TimeValue_BasePtr {
     TimeValue_Base(Handle<TimeValue_Base>),
-    #[cfg(feature = "dormant")]
+    #[cfg(any(
+        feature = "contracts",
+        feature = "crafting",
+        feature = "densityclasses",
+        feature = "entities-scitem-characters",
+        feature = "entities-scitem-shopdisplays",
+        feature = "entities-scitem-weapons"
+    ))]
     TimeValue_LongSeconds(Handle<TimeValue_LongSeconds>),
     #[cfg(any(
         feature = "actor-actors",
@@ -221036,7 +222119,14 @@ impl TimeValue_BasePtr {
             Some("TimeValue_Base") => {
                 Self::TimeValue_Base(b.alloc_nested::<TimeValue_Base>(inst, true))
             }
-            #[cfg(feature = "dormant")]
+            #[cfg(any(
+                feature = "contracts",
+                feature = "crafting",
+                feature = "densityclasses",
+                feature = "entities-scitem-characters",
+                feature = "entities-scitem-shopdisplays",
+                feature = "entities-scitem-weapons"
+            ))]
             Some("TimeValue_LongSeconds") => {
                 Self::TimeValue_LongSeconds(b.alloc_nested::<TimeValue_LongSeconds>(inst, true))
             }
@@ -222874,6 +223964,7 @@ pub enum UsableSlottingReferenceElementBasePtr {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-buildingblocks",
         feature = "ui-graphs",
@@ -222987,6 +224078,7 @@ impl UsableSlottingReferenceElementBasePtr {
                 feature = "entities-test",
                 feature = "entities-ui",
                 feature = "entitlementpolicies",
+                feature = "loadoutkits",
                 feature = "player",
                 feature = "ui-buildingblocks",
                 feature = "ui-graphs",
@@ -223660,7 +224752,7 @@ pub enum WeatherEffects_AtmospherePtr {
     WeatherEffects_Atmosphere(Handle<WeatherEffects_Atmosphere>),
     #[cfg(any(feature = "entities-environment", feature = "roomsystem"))]
     WeatherEffects_Atmosphere_PropertyValue(Handle<WeatherEffects_Atmosphere_PropertyValue>),
-    #[deprecated(note = "no record in 5.0.0-ptu.13273298 uses this type")]
+    #[deprecated(note = "no record in 5.0.0-ptu.13381898 uses this type")]
     #[cfg(feature = "roomsystem")]
     WeatherEffects_Atmosphere_MultiPropertyValue(
         Handle<WeatherEffects_Atmosphere_MultiPropertyValue>,
@@ -224022,7 +225114,7 @@ impl SMobiGlasAppParamsBasePtr {
 }
 
 /// Field `SFlashlightParams.lightCookie`, whose target type differs between builds
-/// (4.10.3-live.13220821, 5.0.0-ptu.13273298).
+/// (4.10.3-live.13220821, 5.0.0-ptu.13381898).
 ///
 /// Each variant is one target type; the runtime type name picks it.
 #[derive(Debug, Clone)]
@@ -224048,7 +225140,6 @@ pub enum SFlashlightParams_light_cookie {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -224578,7 +225669,6 @@ impl SFlashlightParams_light_cookie {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -225087,7 +226177,7 @@ impl SFlashlightParams_light_cookie {
 }
 
 /// Field `SFlashlightSplitParams.lightCookie`, whose target type differs between builds
-/// (4.10.3-live.13220821, 5.0.0-ptu.13273298).
+/// (4.10.3-live.13220821, 5.0.0-ptu.13381898).
 ///
 /// Each variant is one target type; the runtime type name picks it.
 #[derive(Debug, Clone)]
@@ -225113,7 +226203,6 @@ pub enum SFlashlightSplitParams_light_cookie {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -225643,7 +226732,6 @@ impl SFlashlightSplitParams_light_cookie {
                 feature = "actorstatuscomponent-playerstatusai_captain",
                 feature = "actorstatuscomponent-playerstatusai_elite",
                 feature = "actorstatuscomponent-playerstatusai_juggernaut",
-                feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
                 feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
                 feature = "actorstatuscomponent-playerstatusai_vanduul",
                 feature = "actorstatuscomponent-playerstatusai_vlk_adult",

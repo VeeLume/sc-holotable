@@ -2372,7 +2372,6 @@ pub struct MultiFeatureIndex {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -2496,7 +2495,6 @@ pub struct MultiFeatureIndex {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -2622,7 +2620,6 @@ pub struct MultiFeatureIndex {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -2928,6 +2925,7 @@ pub struct MultiFeatureIndex {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -3932,7 +3930,6 @@ pub struct MultiFeatureIndex {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -4060,6 +4057,8 @@ pub struct MultiFeatureIndex {
     pub dynamic_camera_effects: HashMap<CigGuid, Handle<DynamicCameraEffects>>,
     #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
     pub seaglobal_special_loadout: HashMap<CigGuid, Handle<SEAGlobalSpecialLoadout>>,
+    #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
+    pub seaglobal_event_loadouts: HashMap<CigGuid, Handle<SEAGlobalEventLoadouts>>,
     #[cfg(any(
         feature = "actor-actorblockhelper",
         feature = "actor-actors",
@@ -4785,7 +4784,6 @@ pub struct MultiFeatureIndex {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -6790,6 +6788,7 @@ pub struct MultiFeatureIndex {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -6816,6 +6815,7 @@ pub struct MultiFeatureIndex {
         feature = "entities-test",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -7199,10 +7199,14 @@ pub struct MultiFeatureIndex {
     pub loot_table_v3_record: HashMap<CigGuid, Handle<LootTableV3Record>>,
     #[cfg(any(
         feature = "actor-actors",
+        feature = "aiwavecollection",
         feature = "autospawn",
         feature = "commsnotifications",
         feature = "contracts",
+        feature = "crewmanifest",
+        feature = "entities-groundvehicles",
         feature = "entities-scitem-mission_entities",
+        feature = "entities-spaceships",
         feature = "harvestable",
         feature = "lootgeneration",
         feature = "npcpool"
@@ -7265,6 +7269,7 @@ pub struct MultiFeatureIndex {
         feature = "entities-spaceships",
         feature = "entities-ui",
         feature = "entitlementpolicies",
+        feature = "loadoutkits",
         feature = "player",
         feature = "ui-armarkerconfiguration",
         feature = "ui-buildingblocks",
@@ -7511,11 +7516,13 @@ pub struct MultiFeatureIndex {
         feature = "actor-actormeleecombat",
         feature = "actor-actors",
         feature = "actor-heavyhipmeleecombat",
+        feature = "aiwavecollection",
         feature = "autospawn",
         feature = "contracts",
         feature = "crafting",
         feature = "crewmanifest",
         feature = "entities-entityspawners",
+        feature = "entities-groundvehicles",
         feature = "entities-scitem-consumables",
         feature = "entities-scitem-gameplayinteractables",
         feature = "entities-scitem-mission_entities",
@@ -9036,6 +9043,7 @@ pub struct MultiFeatureIndex {
         feature = "entities-scitem-cargo",
         feature = "entities-scitem-carryables",
         feature = "entities-scitem-characters",
+        feature = "entities-scitem-consumables",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-doors",
@@ -10154,7 +10162,6 @@ pub struct MultiFeatureIndex {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -11968,9 +11975,11 @@ pub struct MultiFeatureIndex {
     ))]
     pub tint_palette_tree: HashMap<CigGuid, Handle<TintPaletteTree>>,
     #[cfg(any(
+        feature = "actor-actors",
         feature = "entities-scitem-default_lensdisplay",
         feature = "entities-scitem-default_lensdisplay_pu",
         feature = "entities-scitem-suit",
+        feature = "loadoutkits",
         feature = "ui-graphs",
         feature = "ui-transformationinterpolatorrecords"
     ))]
@@ -12055,7 +12064,6 @@ pub struct MultiFeatureIndex {
         feature = "actorstatuscomponent-playerstatusai_captain",
         feature = "actorstatuscomponent-playerstatusai_elite",
         feature = "actorstatuscomponent-playerstatusai_juggernaut",
-        feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
         feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
         feature = "actorstatuscomponent-playerstatusai_vanduul",
         feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -12909,6 +12917,7 @@ pub struct MultiFeatureIndex {
         feature = "entities-ui",
         feature = "entitlementpolicies",
         feature = "harvestable",
+        feature = "loadoutkits",
         feature = "missionbroker",
         feature = "player",
         feature = "ui-buildingblocks",
@@ -13403,8 +13412,6 @@ pub struct MultiFeatureIndex {
         feature = "ui-mobiglas"
     ))]
     pub mobi_glas_app_data: HashMap<CigGuid, Handle<MobiGlasAppData>>,
-    #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
-    pub seaglobal_event_loadouts: HashMap<CigGuid, Handle<SEAGlobalEventLoadouts>>,
     #[cfg(any(
         feature = "actor-actors",
         feature = "harvestable",
@@ -15898,7 +15905,6 @@ impl MultiFeatureIndex {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -16024,7 +16030,6 @@ impl MultiFeatureIndex {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -16152,7 +16157,6 @@ impl MultiFeatureIndex {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -16470,6 +16474,7 @@ impl MultiFeatureIndex {
             feature = "entities-test",
             feature = "entities-ui",
             feature = "entitlementpolicies",
+            feature = "loadoutkits",
             feature = "missionbroker",
             feature = "player",
             feature = "ui-buildingblocks",
@@ -17543,7 +17548,6 @@ impl MultiFeatureIndex {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -17682,6 +17686,10 @@ impl MultiFeatureIndex {
         #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
         {
             total += self.seaglobal_special_loadout.len();
+        }
+        #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
+        {
+            total += self.seaglobal_event_loadouts.len();
         }
         #[cfg(any(
             feature = "actor-actorblockhelper",
@@ -18416,7 +18424,6 @@ impl MultiFeatureIndex {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -20515,6 +20522,7 @@ impl MultiFeatureIndex {
             feature = "entities-test",
             feature = "entities-ui",
             feature = "entitlementpolicies",
+            feature = "loadoutkits",
             feature = "missionbroker",
             feature = "player",
             feature = "ui-buildingblocks",
@@ -20543,6 +20551,7 @@ impl MultiFeatureIndex {
             feature = "entities-test",
             feature = "entities-ui",
             feature = "entitlementpolicies",
+            feature = "loadoutkits",
             feature = "missionbroker",
             feature = "player",
             feature = "ui-buildingblocks",
@@ -20956,10 +20965,14 @@ impl MultiFeatureIndex {
         }
         #[cfg(any(
             feature = "actor-actors",
+            feature = "aiwavecollection",
             feature = "autospawn",
             feature = "commsnotifications",
             feature = "contracts",
+            feature = "crewmanifest",
+            feature = "entities-groundvehicles",
             feature = "entities-scitem-mission_entities",
+            feature = "entities-spaceships",
             feature = "harvestable",
             feature = "lootgeneration",
             feature = "npcpool"
@@ -21030,6 +21043,7 @@ impl MultiFeatureIndex {
             feature = "entities-spaceships",
             feature = "entities-ui",
             feature = "entitlementpolicies",
+            feature = "loadoutkits",
             feature = "player",
             feature = "ui-armarkerconfiguration",
             feature = "ui-buildingblocks",
@@ -21282,11 +21296,13 @@ impl MultiFeatureIndex {
             feature = "actor-actormeleecombat",
             feature = "actor-actors",
             feature = "actor-heavyhipmeleecombat",
+            feature = "aiwavecollection",
             feature = "autospawn",
             feature = "contracts",
             feature = "crafting",
             feature = "crewmanifest",
             feature = "entities-entityspawners",
+            feature = "entities-groundvehicles",
             feature = "entities-scitem-consumables",
             feature = "entities-scitem-gameplayinteractables",
             feature = "entities-scitem-mission_entities",
@@ -22964,6 +22980,7 @@ impl MultiFeatureIndex {
             feature = "entities-scitem-cargo",
             feature = "entities-scitem-carryables",
             feature = "entities-scitem-characters",
+            feature = "entities-scitem-consumables",
             feature = "entities-scitem-default_lensdisplay",
             feature = "entities-scitem-default_lensdisplay_pu",
             feature = "entities-scitem-doors",
@@ -24136,7 +24153,6 @@ impl MultiFeatureIndex {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -26027,9 +26043,11 @@ impl MultiFeatureIndex {
             total += self.tint_palette_tree.len();
         }
         #[cfg(any(
+            feature = "actor-actors",
             feature = "entities-scitem-default_lensdisplay",
             feature = "entities-scitem-default_lensdisplay_pu",
             feature = "entities-scitem-suit",
+            feature = "loadoutkits",
             feature = "ui-graphs",
             feature = "ui-transformationinterpolatorrecords"
         ))]
@@ -26125,7 +26143,6 @@ impl MultiFeatureIndex {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -26998,6 +27015,7 @@ impl MultiFeatureIndex {
             feature = "entities-ui",
             feature = "entitlementpolicies",
             feature = "harvestable",
+            feature = "loadoutkits",
             feature = "missionbroker",
             feature = "player",
             feature = "ui-buildingblocks",
@@ -27512,10 +27530,6 @@ impl MultiFeatureIndex {
         ))]
         {
             total += self.mobi_glas_app_data.len();
-        }
-        #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
-        {
-            total += self.seaglobal_event_loadouts.len();
         }
         #[cfg(any(
             feature = "actor-actors",

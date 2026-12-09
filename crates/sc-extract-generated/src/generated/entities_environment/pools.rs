@@ -34,6 +34,8 @@ pub struct EntitiesEnvironmentPools {
     pub texture3_dfield_geom: Vec<Option<Texture3DFieldGeom>>,
     pub quantum_obstacle_params: Vec<Option<QuantumObstacleParams>>,
     pub solar_system_component_params: Vec<Option<SolarSystemComponentParams>>,
+    pub sentity_component_blended_rectangle_smoothing_terrain_modifier_params:
+        Vec<Option<SEntityComponentBlendedRectangleSmoothingTerrainModifierParams>>,
     pub sentity_component_blended_smoothing_terrain_modifier_params:
         Vec<Option<SEntityComponentBlendedSmoothingTerrainModifierParams>>,
     pub sentity_component_noisy_smoothing_modification_object_params:

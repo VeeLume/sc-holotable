@@ -3480,7 +3480,6 @@ fn extract_record_cockpit_responses<'a>(b: &mut Builder<'a>, guid: CigGuid, inst
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -3682,7 +3681,6 @@ fn extract_record_contextual_communication_config<'a>(
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -3813,7 +3811,6 @@ fn extract_record_communication_name<'a>(b: &mut Builder<'a>, guid: CigGuid, ins
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -4250,6 +4247,7 @@ fn extract_record_entity_audio_controller_rtpc_subscriber_list_def<'a>(
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -5840,7 +5838,6 @@ fn extract_record_dev_owner<'a>(b: &mut Builder<'a>, guid: CigGuid, inst: Instan
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -6128,6 +6125,20 @@ fn extract_record_seaglobal_special_loadout<'a>(
     b.records
         .multi_feature
         .seaglobal_special_loadout
+        .insert(guid, id);
+}
+
+#[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
+fn extract_record_seaglobal_event_loadouts<'a>(
+    b: &mut Builder<'a>,
+    guid: CigGuid,
+    inst: Instance<'a>,
+) {
+    let id: Handle<SEAGlobalEventLoadouts> =
+        Handle::new(b.alloc_record::<SEAGlobalEventLoadouts>(inst, guid));
+    b.records
+        .multi_feature
+        .seaglobal_event_loadouts
         .insert(guid, id);
 }
 
@@ -6944,7 +6955,6 @@ fn extract_record_scarryable_ikinteraction_list<'a>(
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -9824,6 +9834,7 @@ fn extract_record_global_jump_tunnel_host_params<'a>(
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -9862,6 +9873,7 @@ fn extract_record_jump_drive_flight_params<'a>(
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -10433,10 +10445,14 @@ fn extract_record_loot_table_v3_record<'a>(b: &mut Builder<'a>, guid: CigGuid, i
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -10577,6 +10593,7 @@ fn extract_record_marker_tracking_common_map_parameters<'a>(
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-armarkerconfiguration",
     feature = "ui-buildingblocks",
@@ -10875,11 +10892,13 @@ fn extract_record_mega_map<'a>(b: &mut Builder<'a>, guid: CigGuid, inst: Instanc
     feature = "actor-actormeleecombat",
     feature = "actor-actors",
     feature = "actor-heavyhipmeleecombat",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-mission_entities",
@@ -13648,6 +13667,7 @@ fn extract_record_reputation_value_settings<'a>(
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -15150,7 +15170,6 @@ fn extract_record_scitem_comms_component_setup<'a>(
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -17612,9 +17631,11 @@ fn extract_record_tint_palette_tree<'a>(b: &mut Builder<'a>, guid: CigGuid, inst
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs",
     feature = "ui-transformationinterpolatorrecords"
 ))]
@@ -17969,7 +17990,6 @@ fn extract_record_flight_huduiview_config<'a>(
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -18944,6 +18964,7 @@ fn extract_record_svehicle_ai_damage_modifiers<'a>(
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -19625,20 +19646,6 @@ fn extract_record_web_customization_global_params<'a>(
 fn extract_record_mobi_glas_app_data<'a>(b: &mut Builder<'a>, guid: CigGuid, inst: Instance<'a>) {
     let id: Handle<MobiGlasAppData> = Handle::new(b.alloc_record::<MobiGlasAppData>(inst, guid));
     b.records.multi_feature.mobi_glas_app_data.insert(guid, id);
-}
-
-#[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
-fn extract_record_seaglobal_event_loadouts<'a>(
-    b: &mut Builder<'a>,
-    guid: CigGuid,
-    inst: Instance<'a>,
-) {
-    let id: Handle<SEAGlobalEventLoadouts> =
-        Handle::new(b.alloc_record::<SEAGlobalEventLoadouts>(inst, guid));
-    b.records
-        .multi_feature
-        .seaglobal_event_loadouts
-        .insert(guid, id);
 }
 
 #[cfg(any(
@@ -22853,7 +22860,6 @@ impl crate::RecordLookup for CockpitResponses {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -23037,7 +23043,6 @@ impl crate::RecordLookup for ContextualCommunicationConfig {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -23168,7 +23173,6 @@ impl crate::RecordLookup for CommunicationName {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -23571,6 +23575,7 @@ impl crate::RecordLookup for EntityAudioControllerRtpcSubscriberListDef {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -25035,7 +25040,6 @@ impl crate::RecordLookup for DevOwner {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -25288,6 +25292,17 @@ impl crate::RecordLookup for SEAGlobalSpecialLoadout {
         index
             .multi_feature
             .seaglobal_special_loadout
+            .get(guid)
+            .copied()
+    }
+}
+
+#[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
+impl crate::RecordLookup for SEAGlobalEventLoadouts {
+    fn lookup(index: &RecordIndex, guid: &CigGuid) -> Option<Handle<Self>> {
+        index
+            .multi_feature
+            .seaglobal_event_loadouts
             .get(guid)
             .copied()
     }
@@ -26090,7 +26105,6 @@ impl crate::RecordLookup for SCarryableIKInteractionList {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -28818,6 +28832,7 @@ impl crate::RecordLookup for GlobalJumpTunnelHostParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -28853,6 +28868,7 @@ impl crate::RecordLookup for JumpDriveFlightParams {
     feature = "entities-test",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -29385,10 +29401,14 @@ impl crate::RecordLookup for LootTableV3Record {
 
 #[cfg(any(
     feature = "actor-actors",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "commsnotifications",
     feature = "contracts",
+    feature = "crewmanifest",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-mission_entities",
+    feature = "entities-spaceships",
     feature = "harvestable",
     feature = "lootgeneration",
     feature = "npcpool"
@@ -29512,6 +29532,7 @@ impl crate::RecordLookup for MarkerTrackingCommonMapParameters {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "loadoutkits",
     feature = "player",
     feature = "ui-armarkerconfiguration",
     feature = "ui-buildingblocks",
@@ -29799,11 +29820,13 @@ impl crate::RecordLookup for MegaMap {
     feature = "actor-actormeleecombat",
     feature = "actor-actors",
     feature = "actor-heavyhipmeleecombat",
+    feature = "aiwavecollection",
     feature = "autospawn",
     feature = "contracts",
     feature = "crafting",
     feature = "crewmanifest",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-consumables",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-mission_entities",
@@ -32281,6 +32304,7 @@ impl crate::RecordLookup for ReputationValueSettings {
     feature = "entities-scitem-cargo",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
+    feature = "entities-scitem-consumables",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-doors",
@@ -33705,7 +33729,6 @@ impl crate::RecordLookup for SCItemCommsComponentSetup {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -36045,9 +36068,11 @@ impl crate::RecordLookup for TintPaletteTree {
 }
 
 #[cfg(any(
+    feature = "actor-actors",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-suit",
+    feature = "loadoutkits",
     feature = "ui-graphs",
     feature = "ui-transformationinterpolatorrecords"
 ))]
@@ -36362,7 +36387,6 @@ impl crate::RecordLookup for FlightHUDUIView_Config {
     feature = "actorstatuscomponent-playerstatusai_captain",
     feature = "actorstatuscomponent-playerstatusai_elite",
     feature = "actorstatuscomponent-playerstatusai_juggernaut",
-    feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
     feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
     feature = "actorstatuscomponent-playerstatusai_vanduul",
     feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -37318,6 +37342,7 @@ impl crate::RecordLookup for SVehicleAiDamageModifiers {
     feature = "entities-ui",
     feature = "entitlementpolicies",
     feature = "harvestable",
+    feature = "loadoutkits",
     feature = "missionbroker",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -37965,17 +37990,6 @@ impl crate::RecordLookup for WebCustomizationGlobalParams {
 impl crate::RecordLookup for MobiGlasAppData {
     fn lookup(index: &RecordIndex, guid: &CigGuid) -> Option<Handle<Self>> {
         index.multi_feature.mobi_glas_app_data.get(guid).copied()
-    }
-}
-
-#[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
-impl crate::RecordLookup for SEAGlobalEventLoadouts {
-    fn lookup(index: &RecordIndex, guid: &CigGuid) -> Option<Handle<Self>> {
-        index
-            .multi_feature
-            .seaglobal_event_loadouts
-            .get(guid)
-            .copied()
     }
 }
 
@@ -40649,7 +40663,6 @@ impl<'a> Builder<'a> {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -40795,7 +40808,6 @@ impl<'a> Builder<'a> {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -40923,7 +40935,6 @@ impl<'a> Builder<'a> {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -41253,6 +41264,7 @@ impl<'a> Builder<'a> {
             feature = "entities-test",
             feature = "entities-ui",
             feature = "entitlementpolicies",
+            feature = "loadoutkits",
             feature = "missionbroker",
             feature = "player",
             feature = "ui-buildingblocks",
@@ -42398,7 +42410,6 @@ impl<'a> Builder<'a> {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -42569,6 +42580,10 @@ impl<'a> Builder<'a> {
         #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
         if let Some(&i) = name_to_idx.get(SEAGlobalSpecialLoadout::TYPE_NAME) {
             dispatch[i] = Some(extract_record_seaglobal_special_loadout);
+        }
+        #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
+        if let Some(&i) = name_to_idx.get(SEAGlobalEventLoadouts::TYPE_NAME) {
+            dispatch[i] = Some(extract_record_seaglobal_event_loadouts);
         }
         #[cfg(feature = "emotions")]
         if let Some(&i) = name_to_idx.get(EmotionList::TYPE_NAME) {
@@ -43322,7 +43337,6 @@ impl<'a> Builder<'a> {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -45589,6 +45603,7 @@ impl<'a> Builder<'a> {
             feature = "entities-test",
             feature = "entities-ui",
             feature = "entitlementpolicies",
+            feature = "loadoutkits",
             feature = "missionbroker",
             feature = "player",
             feature = "ui-buildingblocks",
@@ -45617,6 +45632,7 @@ impl<'a> Builder<'a> {
             feature = "entities-test",
             feature = "entities-ui",
             feature = "entitlementpolicies",
+            feature = "loadoutkits",
             feature = "missionbroker",
             feature = "player",
             feature = "ui-buildingblocks",
@@ -46050,10 +46066,14 @@ impl<'a> Builder<'a> {
         }
         #[cfg(any(
             feature = "actor-actors",
+            feature = "aiwavecollection",
             feature = "autospawn",
             feature = "commsnotifications",
             feature = "contracts",
+            feature = "crewmanifest",
+            feature = "entities-groundvehicles",
             feature = "entities-scitem-mission_entities",
+            feature = "entities-spaceships",
             feature = "harvestable",
             feature = "lootgeneration",
             feature = "npcpool"
@@ -46132,6 +46152,7 @@ impl<'a> Builder<'a> {
             feature = "entities-spaceships",
             feature = "entities-ui",
             feature = "entitlementpolicies",
+            feature = "loadoutkits",
             feature = "player",
             feature = "ui-armarkerconfiguration",
             feature = "ui-buildingblocks",
@@ -46392,11 +46413,13 @@ impl<'a> Builder<'a> {
             feature = "actor-actormeleecombat",
             feature = "actor-actors",
             feature = "actor-heavyhipmeleecombat",
+            feature = "aiwavecollection",
             feature = "autospawn",
             feature = "contracts",
             feature = "crafting",
             feature = "crewmanifest",
             feature = "entities-entityspawners",
+            feature = "entities-groundvehicles",
             feature = "entities-scitem-consumables",
             feature = "entities-scitem-gameplayinteractables",
             feature = "entities-scitem-mission_entities",
@@ -48242,6 +48265,7 @@ impl<'a> Builder<'a> {
             feature = "entities-scitem-cargo",
             feature = "entities-scitem-carryables",
             feature = "entities-scitem-characters",
+            feature = "entities-scitem-consumables",
             feature = "entities-scitem-default_lensdisplay",
             feature = "entities-scitem-default_lensdisplay_pu",
             feature = "entities-scitem-doors",
@@ -49458,7 +49482,6 @@ impl<'a> Builder<'a> {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -51457,9 +51480,11 @@ impl<'a> Builder<'a> {
             dispatch[i] = Some(extract_record_tint_palette_tree);
         }
         #[cfg(any(
+            feature = "actor-actors",
             feature = "entities-scitem-default_lensdisplay",
             feature = "entities-scitem-default_lensdisplay_pu",
             feature = "entities-scitem-suit",
+            feature = "loadoutkits",
             feature = "ui-graphs",
             feature = "ui-transformationinterpolatorrecords"
         ))]
@@ -51631,7 +51656,6 @@ impl<'a> Builder<'a> {
             feature = "actorstatuscomponent-playerstatusai_captain",
             feature = "actorstatuscomponent-playerstatusai_elite",
             feature = "actorstatuscomponent-playerstatusai_juggernaut",
-            feature = "actorstatuscomponent-playerstatusai_juggernaut_elite",
             feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
             feature = "actorstatuscomponent-playerstatusai_vanduul",
             feature = "actorstatuscomponent-playerstatusai_vlk_adult",
@@ -52516,6 +52540,7 @@ impl<'a> Builder<'a> {
             feature = "entities-ui",
             feature = "entitlementpolicies",
             feature = "harvestable",
+            feature = "loadoutkits",
             feature = "missionbroker",
             feature = "player",
             feature = "ui-buildingblocks",
@@ -53070,10 +53095,6 @@ impl<'a> Builder<'a> {
         ))]
         if let Some(&i) = name_to_idx.get(MobiGlasAppData::TYPE_NAME) {
             dispatch[i] = Some(extract_record_mobi_glas_app_data);
-        }
-        #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
-        if let Some(&i) = name_to_idx.get(SEAGlobalEventLoadouts::TYPE_NAME) {
-            dispatch[i] = Some(extract_record_seaglobal_event_loadouts);
         }
         #[cfg(any(
             feature = "actor-actors",

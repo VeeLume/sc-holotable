@@ -229,6 +229,8 @@ pub struct DataPools {
     pub entities_scitem_characters: super::entities_scitem_characters::EntitiesScitemCharactersPools,
     #[cfg(feature = "entities-scitem-commsreceiver")]
     pub entities_scitem_commsreceiver: super::entities_scitem_commsreceiver::EntitiesScitemCommsreceiverPools,
+    #[cfg(feature = "entities-scitem-controlpanels")]
+    pub entities_scitem_controlpanels: super::entities_scitem_controlpanels::EntitiesScitemControlpanelsPools,
     #[cfg(feature = "entities-scitem-default_lensdisplay_pu")]
     pub entities_scitem_default_lensdisplay_pu: super::entities_scitem_default_lensdisplay_pu::EntitiesScitemDefault_lensdisplay_puPools,
     #[cfg(feature = "entities-scitem-deliveryitemportmanager")]

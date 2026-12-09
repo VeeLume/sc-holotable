@@ -308,7 +308,7 @@ impl<'a> Extract<'a> for SubsumptionConversationLinkComponentParams {
 /// DCB type: `ProxyNavigationVolumeParams`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct ProxyNavigationVolumeParams {}
 
 impl Pooled for ProxyNavigationVolumeParams {
@@ -1371,7 +1371,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsBooleanFromStringSwitch {
 /// DCB type: `BuildingBlocks_BindingsBooleanBooleanSelect`
 /// Inherits from: `BuildingBlocks_BindingsBooleanBase`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct BuildingBlocks_BindingsBooleanBooleanSelect {
     /// `isTrue` (Boolean)
     pub is_true: bool,
@@ -8485,7 +8485,7 @@ impl<'a> Extract<'a> for ArmouryTerminalParams {
 /// DCB type: `DynamicEditorVariablesComponentParams`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct DynamicEditorVariablesComponentParams {}
 
 impl Pooled for DynamicEditorVariablesComponentParams {
@@ -11767,7 +11767,7 @@ pub struct EntityComponentSpawnClosetParams {
     pub default_doors_open: bool,
     /// `autoSpawnsRecords` (Reference (array))
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub auto_spawns_records: Vec<CigGuid>,
 }
 
@@ -11844,7 +11844,7 @@ pub struct EntityComponentSpawnClosetTransitManagerParams {
     pub default_doors_open: bool,
     /// `autoSpawnsRecords` (Reference (array))
     ///
-    /// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
     pub auto_spawns_records: Vec<CigGuid>,
 }
 
@@ -13368,7 +13368,7 @@ impl<'a> Extract<'a> for DefaultBlueprintSelection_Base_NonRef {
 /// DCB type: `CraftingModifierType_Base_NonRef`
 /// Inherits from: `CraftingModifierType_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct CraftingModifierType_Base_NonRef {}
 
 impl Pooled for CraftingModifierType_Base_NonRef {
@@ -13390,7 +13390,7 @@ impl<'a> Extract<'a> for CraftingModifierType_Base_NonRef {
 /// DCB type: `CraftingModifierCondition_Base_NonRef`
 /// Inherits from: `CraftingModifierCondition_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct CraftingModifierCondition_Base_NonRef {}
 
 impl Pooled for CraftingModifierCondition_Base_NonRef {
@@ -13412,7 +13412,7 @@ impl<'a> Extract<'a> for CraftingModifierCondition_Base_NonRef {
 /// DCB type: `CraftingModifierCondition_ProcessTypes`
 /// Inherits from: `CraftingModifierCondition_Base_NonRef`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct CraftingModifierCondition_ProcessTypes {
     /// `processTypes` (EnumChoice (array))
     pub process_types: Vec<ECraftingProcessType>,
@@ -13445,7 +13445,7 @@ impl<'a> Extract<'a> for CraftingModifierCondition_ProcessTypes {
 /// DCB type: `CraftingModifierCondition_BlueprintWhitelist`
 /// Inherits from: `CraftingModifierCondition_Base_NonRef`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct CraftingModifierCondition_BlueprintWhitelist {
     /// `blueprintWhitelist` (Reference (array))
     pub blueprint_whitelist: Vec<CigGuid>,
@@ -13536,7 +13536,7 @@ impl<'a> Extract<'a> for CraftingQualityDistributionUniform {
 /// DCB type: `CraftingQualityLocationOverrideEntry_Base_NonRef`
 /// Inherits from: `CraftingQualityLocationOverrideEntry_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct CraftingQualityLocationOverrideEntry_Base_NonRef {}
 
 impl Pooled for CraftingQualityLocationOverrideEntry_Base_NonRef {
@@ -14357,7 +14357,7 @@ impl<'a> Extract<'a> for SStreamingObjectContainerComponentParams {
 /// DCB type: `SHelperPositionParams`
 /// Inherits from: `SHazardAreaPositionParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct SHelperPositionParams {
     /// `helperName` (String)
     pub helper_name: String,
@@ -14728,7 +14728,7 @@ impl<'a> Extract<'a> for SRenderToTextureViewBaseParams {
 /// DCB type: `GreenZoneContextData`
 /// Inherits from: `HierarchicalContextualData`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct GreenZoneContextData {
     /// `greenZoneSettings` (Class)
     pub green_zone_settings: Option<Handle<GreenZoneFlagsDef>>,
@@ -14905,59 +14905,6 @@ impl<'a> Extract<'a> for RearmRefuelTerminalParams {
     const TYPE_NAME: &'static str = "RearmRefuelTerminalParams";
     fn extract(_inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
         Self {}
-    }
-}
-
-/// DCB type: `SEntityComponentBlendedRectangleSmoothingTerrainModifierParams`
-/// Inherits from: `DataForgeComponentParams`
-///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
-pub struct SEntityComponentBlendedRectangleSmoothingTerrainModifierParams {
-    /// `lengthX` (Single)
-    pub length_x: f32,
-    /// `lengthY` (Single)
-    pub length_y: f32,
-    /// `cornerRadius` (Single)
-    pub corner_radius: f32,
-    /// `falloffWidth` (Single)
-    pub falloff_width: f32,
-    /// `threshold` (Single)
-    pub threshold: f32,
-    /// `noiseAmount` (Single)
-    pub noise_amount: f32,
-    /// `noiseFrequency` (Single)
-    pub noise_frequency: f32,
-    /// `seed` (Int32)
-    pub seed: i32,
-}
-
-impl Pooled for SEntityComponentBlendedRectangleSmoothingTerrainModifierParams {
-    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
-        &pools
-            .dormant
-            .sentity_component_blended_rectangle_smoothing_terrain_modifier_params
-    }
-    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
-        &mut pools
-            .dormant
-            .sentity_component_blended_rectangle_smoothing_terrain_modifier_params
-    }
-}
-
-impl<'a> Extract<'a> for SEntityComponentBlendedRectangleSmoothingTerrainModifierParams {
-    const TYPE_NAME: &'static str =
-        "SEntityComponentBlendedRectangleSmoothingTerrainModifierParams";
-    fn extract(inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
-        Self {
-            length_x: inst.get_f32("lengthX").unwrap_or_default(),
-            length_y: inst.get_f32("lengthY").unwrap_or_default(),
-            corner_radius: inst.get_f32("cornerRadius").unwrap_or_default(),
-            falloff_width: inst.get_f32("falloffWidth").unwrap_or_default(),
-            threshold: inst.get_f32("threshold").unwrap_or_default(),
-            noise_amount: inst.get_f32("noiseAmount").unwrap_or_default(),
-            noise_frequency: inst.get_f32("noiseFrequency").unwrap_or_default(),
-            seed: inst.get_i32("seed").unwrap_or_default(),
-        }
     }
 }
 
@@ -16525,6 +16472,36 @@ impl<'a> Extract<'a> for CodeDrivenChatProviderSettings {
     }
 }
 
+/// DCB type: `LoadoutUnifiedRange`
+/// Inherits from: `Range`
+///
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+pub struct LoadoutUnifiedRange {
+    /// `minimum` (Single)
+    pub minimum: f32,
+    /// `maximum` (Single)
+    pub maximum: f32,
+}
+
+impl Pooled for LoadoutUnifiedRange {
+    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
+        &pools.dormant.loadout_unified_range
+    }
+    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
+        &mut pools.dormant.loadout_unified_range
+    }
+}
+
+impl<'a> Extract<'a> for LoadoutUnifiedRange {
+    const TYPE_NAME: &'static str = "LoadoutUnifiedRange";
+    fn extract(inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
+        Self {
+            minimum: inst.get_f32("minimum").unwrap_or_default(),
+            maximum: inst.get_f32("maximum").unwrap_or_default(),
+        }
+    }
+}
+
 /// DCB type: `SLoadoutRequirementAND`
 /// Inherits from: `SLoadoutRequirementBase`
 pub struct SLoadoutRequirementAND {
@@ -17096,7 +17073,7 @@ impl<'a> Extract<'a> for SEntitiesGroupComponentParams {
 /// DCB type: `LocationLawContextData`
 /// Inherits from: `HierarchicalContextualData`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct LocationLawContextData {
     /// `jurisdiction` (Reference)
     pub jurisdiction: Option<CigGuid>,
@@ -17126,7 +17103,7 @@ impl<'a> Extract<'a> for LocationLawContextData {
 /// DCB type: `LocationCraftingQualityContextData`
 /// Inherits from: `HierarchicalContextualData`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct LocationCraftingQualityContextData {
     /// `qualityOverride` (Reference)
     pub quality_override: Option<CigGuid>,
@@ -17156,7 +17133,7 @@ impl<'a> Extract<'a> for LocationCraftingQualityContextData {
 /// DCB type: `LocationManufacturerContextData`
 /// Inherits from: `HierarchicalContextualData`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct LocationManufacturerContextData {
     /// `manufacturer` (Reference)
     pub manufacturer: Option<CigGuid>,
@@ -17186,7 +17163,7 @@ impl<'a> Extract<'a> for LocationManufacturerContextData {
 /// DCB type: `LocationHarvestableHostContextData`
 /// Inherits from: `HierarchicalContextualData`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct LocationHarvestableHostContextData {
     /// `slotsProbabilityScale` (Single)
     pub slots_probability_scale: f32,
@@ -18400,7 +18377,7 @@ impl<'a> Extract<'a> for SEntityDensityClassOverridesRef {
 /// DCB type: `SEntityComponentEntityReferenceOverrideMetadataParams`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct SEntityComponentEntityReferenceOverrideMetadataParams {}
 
 impl Pooled for SEntityComponentEntityReferenceOverrideMetadataParams {
@@ -21701,7 +21678,7 @@ impl<'a> Extract<'a> for InteractionConditionStaminaRequirement {
 /// DCB type: `SStateAutoChangeRandomDelayOffset`
 /// Inherits from: `SStateAutoChange`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct SStateAutoChangeRandomDelayOffset {
     /// `NextState` (WeakPointer)
     pub next_state: Option<Handle<SInteractionState>>,
@@ -24644,7 +24621,7 @@ impl<'a> Extract<'a> for LootTableOptionalDataV3_NoRef {
 /// DCB type: `LootV3SecondaryChoiceLayer_NoRef`
 /// Inherits from: `LootV3SecondaryChoiceLayer_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct LootV3SecondaryChoiceLayer_NoRef {}
 
 impl Pooled for LootV3SecondaryChoiceLayer_NoRef {
@@ -24666,7 +24643,7 @@ impl<'a> Extract<'a> for LootV3SecondaryChoiceLayer_NoRef {
 /// DCB type: `LootV3SecondaryChoiceLayer_RecordRef`
 /// Inherits from: `LootV3SecondaryChoiceLayer_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct LootV3SecondaryChoiceLayer_RecordRef {
     /// `singleLayerRecord` (Reference)
     pub single_layer_record: Option<CigGuid>,
@@ -24736,7 +24713,7 @@ impl<'a> Extract<'a> for QuantityRange_NoRef {
 /// DCB type: `LootThemeSelector_NoRef`
 /// Inherits from: `LootThemeSelector_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct LootThemeSelector_NoRef {}
 
 impl Pooled for LootThemeSelector_NoRef {
@@ -24758,7 +24735,7 @@ impl<'a> Extract<'a> for LootThemeSelector_NoRef {
 /// DCB type: `LootSubThemeModifier_NoRef`
 /// Inherits from: `LootSubThemeModifier_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct LootSubThemeModifier_NoRef {}
 
 impl Pooled for LootSubThemeModifier_NoRef {
@@ -25427,7 +25404,7 @@ impl<'a> Extract<'a> for AISyncedMeleeAttack {
 /// DCB type: `AutoSpawnClassPool`
 /// Inherits from: `AutoSpawnClass`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct AutoSpawnClassPool {
     /// `classPool` (Reference (array))
     pub class_pool: Vec<CigGuid>,
@@ -25466,7 +25443,7 @@ impl<'a> Extract<'a> for AutoSpawnClassPool {
 /// DCB type: `DefendAreaAssignment`
 /// Inherits from: `OnSpawnAssignment`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct DefendAreaAssignment {
     /// `areaPositiveTags` (Class)
     pub area_positive_tags: Option<Handle<TagList>>,
@@ -25508,7 +25485,7 @@ impl<'a> Extract<'a> for DefendAreaAssignment {
 /// DCB type: `AutoSpawnsDataManual`
 /// Inherits from: `AutoSpawnsData`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct AutoSpawnsDataManual {
     /// `autoSpawnData` (Class)
     pub auto_spawn_data: Option<Handle<AutoSpawnData>>,
@@ -26069,7 +26046,7 @@ impl<'a> Extract<'a> for HaulingOrder_Or {
 /// DCB type: `LocationCondition_ExcludedLocationClass`
 /// Inherits from: `LocationCondition_LocationClassBase`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct LocationCondition_ExcludedLocationClass {
     /// `locationClass` (Reference)
     pub location_class: Option<CigGuid>,
@@ -26099,7 +26076,7 @@ impl<'a> Extract<'a> for LocationCondition_ExcludedLocationClass {
 /// DCB type: `LocationCondition_ExcludedLocationClasses`
 /// Inherits from: `LocationCondition_LocationClassBase`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct LocationCondition_ExcludedLocationClasses {
     /// `locationClasses` (Reference (array))
     pub location_classes: Vec<CigGuid>,
@@ -26138,7 +26115,7 @@ impl<'a> Extract<'a> for LocationCondition_ExcludedLocationClasses {
 /// DCB type: `LocationCondition_SameLocation`
 /// Inherits from: `LocationCondition_OtherLocationBase`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct LocationCondition_SameLocation {
     /// `location` (WeakPointer)
     pub location: Option<Handle<MissionProperty>>,
@@ -26173,7 +26150,7 @@ impl<'a> Extract<'a> for LocationCondition_SameLocation {
 /// DCB type: `DataSetMatchCondition_FactionIdentityDef`
 /// Inherits from: `BaseDataSetMatchCondition`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct DataSetMatchCondition_FactionIdentityDef {
     /// `factionIdentity` (Reference)
     pub faction_identity: Option<CigGuid>,
@@ -26648,7 +26625,7 @@ impl<'a> Extract<'a> for MissionPropertyValue_Investigation {
 /// DCB type: `SpawnClosetSearchOptions_EntityDeclaration`
 /// Inherits from: `SpawnClosetSearchOptionsBase`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct SpawnClosetSearchOptions_EntityDeclaration {
     /// `entityDeclaration` (Reference)
     pub entity_declaration: Option<CigGuid>,
@@ -26746,7 +26723,7 @@ impl<'a> Extract<'a> for MissionVariableString {
 /// DCB type: `ModuleDeclarationType_Instance`
 /// Inherits from: `ModuleDeclarationType_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct ModuleDeclarationType_Instance {}
 
 impl Pooled for ModuleDeclarationType_Instance {
@@ -26810,7 +26787,7 @@ impl<'a> Extract<'a> for VariableDeclaration_SpawnedEntities {
 /// DCB type: `VariableDeclaration_Objective`
 /// Inherits from: `VariableDeclaration_Base`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct VariableDeclaration_Objective {
     /// `subsumptionVariableName` (String)
     pub subsumption_variable_name: String,
@@ -28503,7 +28480,7 @@ impl<'a> Extract<'a> for SEntityObjectContainerGridProperty {
 /// DCB type: `SEntitySurrogateManagerPhysicsControllerParams`
 /// Inherits from: `SEntityBasePhysicsControllerParams`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct SEntitySurrogateManagerPhysicsControllerParams {
     /// `Mass` (Single)
     pub mass: f32,
@@ -32565,7 +32542,7 @@ impl<'a> Extract<'a> for GameplayTriggerConditionCheckEntityTag {
 /// DCB type: `GameplayTriggerConditionCheckIsTargetValid`
 /// Inherits from: `GameplayTriggerCondition`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct GameplayTriggerConditionCheckIsTargetValid {}
 
 impl Pooled for GameplayTriggerConditionCheckIsTargetValid {
@@ -32591,7 +32568,7 @@ impl<'a> Extract<'a> for GameplayTriggerConditionCheckIsTargetValid {
 /// DCB type: `GameplayTriggerConditionCheckIsInEditor`
 /// Inherits from: `GameplayTriggerCondition`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct GameplayTriggerConditionCheckIsInEditor {}
 
 impl Pooled for GameplayTriggerConditionCheckIsInEditor {
@@ -32613,7 +32590,7 @@ impl<'a> Extract<'a> for GameplayTriggerConditionCheckIsInEditor {
 /// DCB type: `GameplayTriggerConditionCheckIsInGameSimMode`
 /// Inherits from: `GameplayTriggerCondition`
 ///
-/// New in 5.0.0-ptu.13273298; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
 pub struct GameplayTriggerConditionCheckIsInGameSimMode {}
 
 impl Pooled for GameplayTriggerConditionCheckIsInGameSimMode {
@@ -37021,31 +36998,6 @@ impl<'a> Extract<'a> for TileParams {
     }
 }
 
-/// DCB type: `TimeValue_LongSeconds`
-/// Inherits from: `TimeValue_Base`
-pub struct TimeValue_LongSeconds {
-    /// `seconds` (Double)
-    pub seconds: f64,
-}
-
-impl Pooled for TimeValue_LongSeconds {
-    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
-        &pools.dormant.time_value_long_seconds
-    }
-    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
-        &mut pools.dormant.time_value_long_seconds
-    }
-}
-
-impl<'a> Extract<'a> for TimeValue_LongSeconds {
-    const TYPE_NAME: &'static str = "TimeValue_LongSeconds";
-    fn extract(inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
-        Self {
-            seconds: inst.get_f64("seconds").unwrap_or_default(),
-        }
-    }
-}
-
 /// DCB type: `TransportTestPermissionsInterface`
 /// Inherits from: `TransportPermissionsInterface`
 pub struct TransportTestPermissionsInterface {}
@@ -37072,7 +37024,7 @@ pub struct TransportIIMHangarInterface {
     /// `locInstancedCategoryName` (Locale)
     pub loc_instanced_category_name: LocaleKey,
     /// `useReservationQueue` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13273298")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
     pub use_reservation_queue: bool,
 }
 
