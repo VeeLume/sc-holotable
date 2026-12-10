@@ -6,7 +6,10 @@ use std::any::TypeId;
 use std::collections::HashMap;
 
 use sc_extract::generated::*;
-use sc_extract::{DataPools, Guid, Handle, LocaleKey};
+use sc_extract::{DataPools, Guid, Handle, LocaleKey, RecordStore};
+
+use crate::color::ColorRole;
+use crate::expr::{Arithmetic, ColorSource, ColorValue, Comparison, Statement, ValueExpr};
 
 use crate::model::{
     CanvasSizing, Curve, CurveAxis, Dim, Edges, Flex, FlexAlign, FlexDirection, FlexWrap, Frame,
@@ -160,8 +163,9 @@ with_widget_types!(define_widget_dispatch);
 /// Read one widget: base fields, then what its kind adds.
 pub(crate) fn read_widget(
     ptr: &BuildingBlocks_WidgetBasePtr,
-    pools: &DataPools,
+    store: &RecordStore,
 ) -> Option<RawWidget> {
+    let pools = &store.pools;
     let mut w = read_base(ptr, pools)?;
     match ptr {
         BuildingBlocks_WidgetBasePtr::BuildingBlocks_DisplayWidget(_) => {
@@ -203,7 +207,12 @@ pub(crate) fn read_widget(
             if let Some(t) = h.get(pools) {
                 w.kind = RawKind::Done(WidgetKind::Text);
                 w.text = Some(TextStyle {
-                    font_style: Styled::inline(t.font_style),
+                    // An empty font style is not decided by the widget;
+                    // nothing this crate reads decides it either.
+                    font_style: match t.font_style {
+                        Some(f) => Styled::inline(Some(f)),
+                        None => Styled::unresolved(None),
+                    },
                     px: Styled::inline(Some(t.font_size)),
                     case: Styled::inline(text_case(&t.case_modifier)),
                     h_align: Styled::inline(h_align(&t.text_alignment)),
@@ -214,6 +223,7 @@ pub(crate) fn read_widget(
                     preset: None,
                     word_wrap: t.word_wrap,
                     auto_size: [t.horizontal_auto_size, t.vertical_auto_size],
+                    color: t.color.as_ref().map(|c| color_value(c, store)),
                 });
                 w.content = non_empty(&t.loc_string).map(TextSource::Static);
             }
@@ -238,6 +248,7 @@ pub(crate) fn read_widget(
                     preset: label.map(|l| text_preset(&l.style)),
                     word_wrap: false,
                     auto_size: [false, false],
+                    color: None,
                 });
                 w.content = label
                     .filter(|l| l.show)
@@ -430,6 +441,7 @@ fn fold_localized(
                         text: side(&n.input_false, &n.is_false),
                     },
                 ],
+                selector: fold_boolean(n.input.as_ref(), pools, depth + 1),
             }
         }),
         L::BuildingBlocks_BindingsLocalizationFromIntegerSwitch(h) => h.get(pools).map(|n| {
@@ -452,7 +464,10 @@ fn fold_localized(
                     None => literal(&n.default_value),
                 },
             });
-            TextExpr::Choice { options }
+            TextExpr::Choice {
+                options,
+                selector: fold_integer(n.input.as_ref(), pools, depth + 1),
+            }
         }),
         L::BuildingBlocks_BindingsLocalizedModifyCase(h) => h.get(pools).map(|n| TextExpr::Case {
             case: text_case(&n.case_modifier),
@@ -463,20 +478,31 @@ fn fold_localized(
     folded.unwrap_or_else(|| opaque(ptr))
 }
 
-/// Follow a number through pass-through steps to the variable it reads.
+/// A formatter's input: the variable a pass-through chain reads, and the
+/// whole computation.
 fn number_operand(
     ptr: Option<&BuildingBlocks_BindingsNumberBasePtr>,
     pools: &DataPools,
     depth: u32,
 ) -> Operand {
+    Operand {
+        variable: number_variable(ptr, pools, depth),
+        expr: fold_number(ptr, pools, depth),
+    }
+}
+
+/// Follow a number through pass-through steps to the variable it reads.
+fn number_variable(
+    ptr: Option<&BuildingBlocks_BindingsNumberBasePtr>,
+    pools: &DataPools,
+    depth: u32,
+) -> Option<String> {
     use BuildingBlocks_BindingsNumberBasePtr as N;
     let mut cur = ptr;
     for _ in depth..MAX_DEPTH {
         cur = match cur {
             Some(N::BuildingBlocks_BindingsNumberVariable(h)) => {
-                return Operand {
-                    variable: h.get(pools).map(|v| v.binding.clone()),
-                };
+                return h.get(pools).map(|v| v.binding.clone());
             }
             Some(N::BuildingBlocks_BindingsNumberArithmatic(h)) => match h.get(pools) {
                 // A constant operand keeps it a pass-through; a second
@@ -493,28 +519,332 @@ fn number_operand(
             Some(N::BuildingBlocks_BindingsNumberFromInteger(h)) => {
                 return h
                     .get(pools)
-                    .map(|n| integer_operand(n.input.as_ref(), pools, depth + 1))
-                    .unwrap_or(Operand { variable: None });
+                    .and_then(|n| integer_variable(n.input.as_ref()))
+                    .and_then(|v| v.get(pools).map(|v| v.binding.clone()));
             }
             _ => break,
         };
     }
-    Operand { variable: None }
+    None
 }
 
-/// Follow an integer to the variable it reads.
+fn integer_variable(
+    ptr: Option<&BuildingBlocks_BindingsIntegerBasePtr>,
+) -> Option<Handle<BuildingBlocks_BindingsIntegerVariable>> {
+    match ptr {
+        Some(BuildingBlocks_BindingsIntegerBasePtr::BuildingBlocks_BindingsIntegerVariable(h)) => {
+            Some(*h)
+        }
+        _ => None,
+    }
+}
+
+/// Fold a number node into a [`ValueExpr`] (see the `expr` module docs
+/// for how constants fill missing inputs).
+pub(crate) fn fold_number(
+    ptr: Option<&BuildingBlocks_BindingsNumberBasePtr>,
+    pools: &DataPools,
+    depth: u32,
+) -> ValueExpr {
+    use BuildingBlocks_BindingsNumberBasePtr as N;
+    let Some(ptr) = ptr else {
+        return ValueExpr::Missing;
+    };
+    if depth > MAX_DEPTH {
+        return value_opaque(ptr);
+    }
+    let next = |p: Option<&N>| Box::new(fold_number(p, pools, depth + 1));
+    let or_const = |p: Option<&N>, c: f32| match p {
+        Some(_) => next(p),
+        None => Box::new(ValueExpr::Constant(f64::from(c))),
+    };
+    let folded = match ptr {
+        N::BuildingBlocks_BindingsNumberVariable(h) => {
+            h.get(pools).map(|v| ValueExpr::Variable(v.binding.clone()))
+        }
+        N::BuildingBlocks_BindingsNumberComponentParameter(h) => {
+            h.get(pools).map(|p| ValueExpr::Parameter {
+                name: p.name.clone(),
+                default: f64::from(p.default_value),
+            })
+        }
+        N::BuildingBlocks_BindingsNumberArithmatic(h) => h.get(pools).and_then(|a| {
+            let op = arithmetic(&a.r#type);
+            let neutral = match op {
+                Arithmetic::Mul | Arithmetic::Div => 1.0,
+                Arithmetic::Add | Arithmetic::Sub => 0.0,
+                _ => f32::NAN,
+            };
+            // Both inputs and a constant that would change the result:
+            // what the constant does is not in the data.
+            if a.input.is_some() && a.input_b.is_some() && a.amount != neutral {
+                return None;
+            }
+            Some(ValueExpr::Arithmetic {
+                op,
+                lhs: or_const(a.input.as_ref(), a.amount),
+                rhs: or_const(a.input_b.as_ref(), a.amount),
+            })
+        }),
+        N::BuildingBlocks_BindingsNumberClamp(h) => h.get(pools).map(|c| ValueExpr::Clamp {
+            input: next(c.input.as_ref()),
+            min: or_const(c.input_min_value.as_ref(), c.min_value),
+            max: or_const(c.input_max_value.as_ref(), c.max_value),
+        }),
+        N::BuildingBlocks_BindingsNumberRound(h) => h.get(pools).map(|r| ValueExpr::Round {
+            places: r.amount,
+            input: next(r.input.as_ref()),
+        }),
+        N::BuildingBlocks_BindingsNumberFromInteger(h) => h
+            .get(pools)
+            .filter(|n| !n.as_seconds)
+            .map(|n| fold_integer(n.input.as_ref(), pools, depth + 1)),
+        N::BuildingBlocks_BindingsNumberFromBoolean(h) => h.get(pools).map(|n| ValueExpr::Select {
+            condition: Box::new(fold_boolean(n.input.as_ref(), pools, depth + 1)),
+            if_true: or_const(n.input_true.as_ref(), n.is_true),
+            if_false: or_const(n.input_false.as_ref(), n.is_false),
+        }),
+        _ => None,
+    };
+    folded.unwrap_or_else(|| value_opaque(ptr))
+}
+
+/// Fold a boolean node into a [`ValueExpr`] (1 or 0).
+pub(crate) fn fold_boolean(
+    ptr: Option<&BuildingBlocks_BindingsBooleanBasePtr>,
+    pools: &DataPools,
+    depth: u32,
+) -> ValueExpr {
+    use BuildingBlocks_BindingsBooleanBasePtr as B;
+    let Some(ptr) = ptr else {
+        return ValueExpr::Missing;
+    };
+    if depth > MAX_DEPTH {
+        return value_opaque(ptr);
+    }
+    let all = |inputs: &[B]| {
+        inputs
+            .iter()
+            .map(|i| fold_boolean(Some(i), pools, depth + 1))
+            .collect()
+    };
+    let folded = match ptr {
+        B::BuildingBlocks_BindingsBooleanVariable(h) => {
+            h.get(pools).map(|v| ValueExpr::Variable(v.binding.clone()))
+        }
+        B::BuildingBlocks_BindingsBooleanComponentParameter(h) => {
+            h.get(pools).map(|p| ValueExpr::Parameter {
+                name: p.name.clone(),
+                default: if p.default_value { 1.0 } else { 0.0 },
+            })
+        }
+        B::BuildingBlocks_BindingsBooleanFromNumber(h) => h.get(pools).map(|c| {
+            let rhs = match &c.input_b {
+                Some(b) => fold_number(Some(b), pools, depth + 1),
+                None => ValueExpr::Constant(f64::from(c.number)),
+            };
+            ValueExpr::Compare {
+                op: comparison(&c.r#type),
+                lhs: Box::new(fold_number(c.input.as_ref(), pools, depth + 1)),
+                rhs: Box::new(rhs),
+            }
+        }),
+        B::BuildingBlocks_BindingsBooleanEvaluateAnd(h) => {
+            h.get(pools).map(|n| ValueExpr::All(all(&n.inputs)))
+        }
+        B::BuildingBlocks_BindingsBooleanEvaluateOr(h) => {
+            h.get(pools).map(|n| ValueExpr::Any(all(&n.inputs)))
+        }
+        B::BuildingBlocks_BindingsBooleanInvert(h) => h
+            .get(pools)
+            .map(|n| ValueExpr::Not(Box::new(fold_boolean(n.input.as_ref(), pools, depth + 1)))),
+        _ => None,
+    };
+    folded.unwrap_or_else(|| value_opaque(ptr))
+}
+
+/// Fold an integer node into a [`ValueExpr`].
+pub(crate) fn fold_integer(
+    ptr: Option<&BuildingBlocks_BindingsIntegerBasePtr>,
+    pools: &DataPools,
+    depth: u32,
+) -> ValueExpr {
+    use BuildingBlocks_BindingsIntegerBasePtr as I;
+    let Some(ptr) = ptr else {
+        return ValueExpr::Missing;
+    };
+    if depth > MAX_DEPTH {
+        return value_opaque(ptr);
+    }
+    let or_const = |p: Option<&I>, c: i64| match p {
+        Some(_) => Box::new(fold_integer(p, pools, depth + 1)),
+        None => Box::new(ValueExpr::Constant(c as f64)),
+    };
+    let folded = match ptr {
+        I::BuildingBlocks_BindingsIntegerVariable(h) => {
+            h.get(pools).map(|v| ValueExpr::Variable(v.binding.clone()))
+        }
+        I::BuildingBlocks_BindingsIntegerComponentParameter(h) => {
+            h.get(pools).map(|p| ValueExpr::Parameter {
+                name: p.name.clone(),
+                default: p.default_value as f64,
+            })
+        }
+        I::BuildingBlocks_BindingsIntegerFromBoolean(h) => {
+            h.get(pools).map(|n| ValueExpr::Select {
+                condition: Box::new(fold_boolean(n.input.as_ref(), pools, depth + 1)),
+                if_true: or_const(n.input_true.as_ref(), n.is_true),
+                if_false: or_const(n.input_false.as_ref(), n.is_false),
+            })
+        }
+        I::BuildingBlocks_BindingsIntegerFromNumberCompare(h) => {
+            h.get(pools).map(|n| ValueExpr::Classify {
+                input: Box::new(fold_number(n.input.as_ref(), pools, depth + 1)),
+                statements: n
+                    .statements
+                    .iter()
+                    .filter_map(|s| s.get(pools))
+                    .map(|s| Statement {
+                        conditions: s
+                            .conditions
+                            .iter()
+                            .filter_map(|c| c.get(pools))
+                            .map(|c| (comparison(&c.comparison), f64::from(c.value)))
+                            .collect(),
+                        result: s.result,
+                    })
+                    .collect(),
+                default: n.default,
+            })
+        }
+        _ => None,
+    };
+    folded.unwrap_or_else(|| value_opaque(ptr))
+}
+
+/// Fill-colour bindings of a canvas: widget → the colour bound to its
+/// `FillColor`.
+pub(crate) fn color_bindings(
+    operations: &[BuildingBlocks_NodePtr],
+    store: &RecordStore,
+) -> HashMap<NodeKey, ColorSource> {
+    let pools = &store.pools;
+    let mut out = HashMap::new();
+    for op in operations {
+        let BuildingBlocks_NodePtr::BuildingBlocks_BindingsColorField(h) = op else {
+            continue;
+        };
+        let Some(field) = h.get(pools) else { continue };
+        if !matches!(field.field, BB_ColorField::FillColor) {
+            continue;
+        }
+        let Some(widget) = field.widget.as_ref().and_then(widget_key) else {
+            continue;
+        };
+        let source = match &field.input {
+            Some(
+                BuildingBlocks_BindingsColorBasePtr::BuildingBlocks_BindingsColorFromIntegerSwitch(
+                    s,
+                ),
+            ) => s.get(pools).map(|s| ColorSource::Switch {
+                selector: fold_integer(s.input.as_ref(), pools, 0),
+                options: s
+                    .pairs
+                    .iter()
+                    .filter_map(|p| p.get(pools))
+                    .filter_map(|p| Some((p.integer, color_value(p.color.as_ref()?, store))))
+                    .collect(),
+                default: s.default_value.as_ref().map(|c| color_value(c, store)),
+            }),
+            _ => None,
+        };
+        let source = source.unwrap_or_else(|| ColorSource::Opaque {
+            type_name: field
+                .input
+                .as_ref()
+                .map_or("None".to_string(), variant_name),
+        });
+        out.insert(widget, source);
+    }
+    out
+}
+
+fn color_value(c: &BuildingBlocks_ColorBasePtr, store: &RecordStore) -> ColorValue {
+    match c {
+        BuildingBlocks_ColorBasePtr::BuildingBlocks_ColorStyle(h) => {
+            let role = h.get(&store.pools).and_then(|s| {
+                ColorRole::ALL
+                    .into_iter()
+                    .find(|r| r.as_dcb_str() == s.color.as_dcb_str())
+                    .map(|role| (role, s.alpha))
+            });
+            match role {
+                Some((role, alpha)) => ColorValue::Role { role, alpha },
+                None => ColorValue::Opaque {
+                    type_name: variant_name(c),
+                },
+            }
+        }
+        other => match crate::color::resolve(other, &store.records, &store.pools) {
+            Some(rgba) => ColorValue::Solid(rgba),
+            None => ColorValue::Opaque {
+                type_name: variant_name(other),
+            },
+        },
+    }
+}
+
+fn arithmetic(t: &BB_BindingsArithmeticType) -> Arithmetic {
+    use BB_BindingsArithmeticType as T;
+    match t {
+        T::Add => Arithmetic::Add,
+        T::Sub => Arithmetic::Sub,
+        T::Mul => Arithmetic::Mul,
+        T::Div => Arithmetic::Div,
+        T::Min => Arithmetic::Min,
+        T::Max => Arithmetic::Max,
+        T::Mod => Arithmetic::Mod,
+        T::Pow => Arithmetic::Pow,
+        other => Arithmetic::Unrecognized(other.as_dcb_str().to_string()),
+    }
+}
+
+fn comparison(t: &BB_ComparisonOperatorType) -> Comparison {
+    use BB_ComparisonOperatorType as T;
+    match t {
+        T::Equal => Comparison::Equal,
+        T::NotEqual => Comparison::NotEqual,
+        T::Greater => Comparison::Greater,
+        T::GreaterOrEqual => Comparison::GreaterOrEqual,
+        T::Less => Comparison::Less,
+        T::LessOrEqual => Comparison::LessOrEqual,
+        other => Comparison::Unrecognized(other.as_dcb_str().to_string()),
+    }
+}
+
+fn variant_name(d: &impl std::fmt::Debug) -> String {
+    let s = format!("{d:?}");
+    s.split('(').next().unwrap_or(&s).to_string()
+}
+
+fn value_opaque(ptr: &impl std::fmt::Debug) -> ValueExpr {
+    ValueExpr::Opaque {
+        type_name: variant_name(ptr),
+    }
+}
+
+/// An integer formatter's input: the variable it reads directly, and the
+/// whole computation.
 fn integer_operand(
     ptr: Option<&BuildingBlocks_BindingsIntegerBasePtr>,
     pools: &DataPools,
-    _depth: u32,
+    depth: u32,
 ) -> Operand {
-    match ptr {
-        Some(BuildingBlocks_BindingsIntegerBasePtr::BuildingBlocks_BindingsIntegerVariable(h)) => {
-            Operand {
-                variable: h.get(pools).map(|v| v.binding.clone()),
-            }
-        }
-        _ => Operand { variable: None },
+    Operand {
+        variable: integer_variable(ptr)
+            .and_then(|h| h.get(pools))
+            .map(|v| v.binding.clone()),
+        expr: fold_integer(ptr, pools, depth),
     }
 }
 

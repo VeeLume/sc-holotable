@@ -84,6 +84,7 @@
 //! ```
 
 mod color;
+mod expr;
 mod font;
 mod layout;
 mod model;
@@ -95,11 +96,12 @@ mod text;
 use std::collections::{HashMap, HashSet};
 
 use sc_extract::generated::{BuildingBlocks_Canvas, RecordLookup};
-use sc_extract::{DataPools, Guid, RecordStore};
+use sc_extract::{Guid, RecordStore};
 use serde::{Deserialize, Serialize};
 use tracing::debug;
 
 pub use color::{ColorRole, Rgba, Style, Styles, StylesBuilder};
+pub use expr::{Arithmetic, ColorSource, ColorValue, Comparison, Statement, ValueExpr};
 pub use font::{FontStyle, FontStyles, FontStylesBuilder};
 pub use model::{
     CanvasSizing, Curve, CurveAxis, Dim, Edges, Flex, FlexAlign, FlexDirection, FlexWrap, Frame,
@@ -252,7 +254,7 @@ impl Canvases {
         let mut canvases = Self::new();
         for (&guid, &handle) in &store.records.multi_feature.building_blocks_canvas {
             if let Some(c) = handle.get(&store.pools) {
-                canvases.insert(project_one(guid, c, &store.pools));
+                canvases.insert(project_one(guid, c, store));
             }
         }
         canvases
@@ -361,7 +363,8 @@ impl sc_extract::RecordCollection for Canvases {
 
 /// Project one canvas record. Shared by [`Canvases::build`] and
 /// [`CanvasesBuilder`].
-fn project_one(guid: Guid, c: &BuildingBlocks_Canvas, pools: &DataPools) -> Canvas {
+fn project_one(guid: Guid, c: &BuildingBlocks_Canvas, store: &RecordStore) -> Canvas {
+    let pools = &store.pools;
     let size = c
         .size
         .and_then(|h| h.get(pools))
@@ -373,7 +376,7 @@ fn project_one(guid: Guid, c: &BuildingBlocks_Canvas, pools: &DataPools) -> Canv
     let mut seen = HashSet::new();
     for (ptrs, library) in [(&c.scene, false), (&c.library, true)] {
         for ptr in ptrs {
-            let Some(raw) = read::read_widget(ptr, pools) else {
+            let Some(raw) = read::read_widget(ptr, store) else {
                 debug!(%guid, "unreadable widget pointer");
                 continue;
             };
@@ -389,6 +392,7 @@ fn project_one(guid: Guid, c: &BuildingBlocks_Canvas, pools: &DataPools) -> Canv
         .map(|(i, r)| (r.key, WidgetId(i as u32)))
         .collect();
     let mut bindings = read::text_bindings(&c.operations, pools);
+    let mut fills = read::color_bindings(&c.operations, store);
 
     let mut widgets: Vec<Widget> = raws
         .into_iter()
@@ -422,6 +426,7 @@ fn project_one(guid: Guid, c: &BuildingBlocks_Canvas, pools: &DataPools) -> Canv
                 frame: r.frame,
                 flex: r.flex,
                 curve: r.curve,
+                fill: fills.remove(&r.key),
                 style_tags: r.style_tags,
                 text: r.text,
                 content,
@@ -527,7 +532,7 @@ impl sc_extract::RecordVisitor for CanvasesBuilder {
             return;
         };
         if let Some(c) = handle.get(&store.pools) {
-            self.inner.insert(project_one(item.guid, c, &store.pools));
+            self.inner.insert(project_one(item.guid, c, store));
         }
     }
 

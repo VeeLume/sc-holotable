@@ -268,7 +268,7 @@ fn project_one(guid: Guid, s: &BuildingBlocks_Style, store: &RecordStore) -> Sty
 /// 4.10, so how the game applies it is unverified. A role of the
 /// surrounding style (`BuildingBlocks_ColorStyle`) is not followed: no
 /// style's palette uses one.
-fn resolve(
+pub(crate) fn resolve(
     color: &BuildingBlocks_ColorBasePtr,
     records: &RecordIndex,
     pools: &DataPools,

@@ -231,7 +231,7 @@ fn expr(e: &TextExpr, label: &dyn Fn(&sc_extract::LocaleKey) -> String) -> Strin
                 .collect::<Vec<_>>()
                 .join(sep)
         }
-        TextExpr::Choice { options } => format!(
+        TextExpr::Choice { options, .. } => format!(
             "one of [{}]",
             options
                 .iter()

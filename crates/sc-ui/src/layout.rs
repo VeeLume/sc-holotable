@@ -460,6 +460,7 @@ mod tests {
             frame,
             flex: None,
             curve: None,
+            fill: None,
             style_tags: Vec::new(),
             text: None,
             content: None,

@@ -136,7 +136,7 @@ impl TextFields {
                     .extend(rules(&b.entries, &tag_set, pools));
             }
         }
-        let standard = crate::project_one(guid, canvas, pools);
+        let standard = crate::project_one(guid, canvas, store);
         if text_widget(&standard).is_none() {
             warn!(%guid, "standard text field canvas has no bound text widget: no label boxes");
         }

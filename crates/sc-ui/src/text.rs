@@ -15,6 +15,8 @@
 //!   step with font size (`-9` at 32 px, `-120` at 300 px), unverified.
 
 use sc_extract::{Guid, LocaleKey};
+
+use crate::expr::{ColorValue, ValueExpr};
 use serde::{Deserialize, Serialize};
 
 /// Where a resolved style value came from.
@@ -170,6 +172,11 @@ pub struct TextStyle {
     pub word_wrap: bool,
     /// Whether the box grows with the text, horizontally and vertically.
     pub auto_size: [bool; 2],
+    /// The text's own colour (`color` of a text widget; the mining laser
+    /// panel's titles: the style's `Bright`). A binding on the widget's
+    /// fill colour ([`crate::Widget::fill`]) overrides it at runtime.
+    /// `None` for text fields, whose colour is a component parameter.
+    pub color: Option<ColorValue>,
 }
 
 /// What a text widget says.
@@ -216,10 +223,16 @@ pub enum TextExpr {
         with_space: bool,
     },
     /// One of several texts picked at runtime (a boolean or an integer
-    /// switch). The input that picks is not modelled.
+    /// switch).
     Choice {
         /// The candidates, `default` last when there is one.
         options: Vec<Choice>,
+        /// What picks: an integer matched against [`Choice::when`], or a
+        /// boolean (1 picks `when: Some(1)`, 0 `when: Some(0)`). The mining
+        /// scan's mass: `depositmass < 1` picks two decimals; its
+        /// difficulty: a [`ValueExpr::Classify`] of the deposit's mass over
+        /// the laser's fracture power.
+        selector: ValueExpr,
     },
     /// Case changed at runtime.
     Case {
@@ -261,6 +274,10 @@ pub struct Operand {
     /// The runtime variable it comes from, when the chain is a simple
     /// pass-through (see [`TextExpr`]).
     pub variable: Option<String>,
+    /// The whole computation (the mining scan's instability: the deposit's
+    /// value times the laser's modifier when that applies). Evaluate it
+    /// with [`ValueExpr::eval`].
+    pub expr: ValueExpr,
 }
 
 /// How a number becomes text.

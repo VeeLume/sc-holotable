@@ -4,6 +4,7 @@
 use sc_extract::Guid;
 use serde::{Deserialize, Serialize};
 
+use crate::expr::ColorSource;
 use crate::text::{TextSource, TextStyle};
 
 /// A widget's index in its canvas's arena ([`crate::Canvas::widgets`]).
@@ -457,6 +458,9 @@ pub struct Widget {
     pub flex: Option<Flex>,
     /// How the widget is drawn bent, when it is.
     pub curve: Option<Curve>,
+    /// The colour a binding draws it in (`FillColor`; for text, the text's
+    /// colour), when one does. The widget's own static colour is not read.
+    pub fill: Option<ColorSource>,
     /// Style tags (tag-database GUIDs) that style sheets select on.
     pub style_tags: Vec<Guid>,
     /// How its text is drawn, for text widgets.
