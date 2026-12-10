@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.64.0] - 2026-12-10
+
 ### Added
 
 - **Bent widgets in `sc-ui`**: `Curve` (`radialTransform`: `fraction`, the part of a full circle the widget's length bends through; `axis` as `CurveAxis`; raw `conic_slant`). The layout stays the flat rect. The mining charge arc (`f` 0.26, a chord of 0.892 of its flat height) agrees with sc-screenscan's traced 0.88; the throttle and extraction arcs are 0.25. `hud_component_dump` prints it.
