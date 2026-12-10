@@ -1,6 +1,7 @@
 //! Every widget of the canvases a dashboard hosts, laid out where the
 //! dashboard puts them: path, kind, solved placement in dashboard pixels,
-//! curvature and text. Defaults to the Golem's mining dashboard and the
+//! curvature and text, and for a text field the box its text is laid in
+//! (`TextFields::label`). Defaults to the Golem's mining dashboard and the
 //! throttle and bar-switch components; pass a dashboard record name and
 //! component record names to dump others.
 //!
@@ -9,7 +10,7 @@
 //! ```
 
 use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore, Guid};
-use sc_ui::{Canvases, Placement, RecordCollection, TextSource};
+use sc_ui::{Canvases, Placement, RecordCollection, TextFields, TextSource, WidgetKind};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let install = sc_discovery::discover_primary()?;
@@ -37,6 +38,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ];
     }
     let canvases = Canvases::build(datacore.records());
+    let text_fields = TextFields::build(datacore.records());
     // Record names are a probe's labels, not a join.
     let dashboard = canvases
         .iter()
@@ -62,15 +64,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             h.frame.h,
             name(&h.screen)
         );
+        let show = |p: &Placement| match p {
+            Placement::Solved(r) => format!("[{:.1} {:.1} {:.1}x{:.1}]", r.x, r.y, r.w, r.h),
+            Placement::Anchored { point, pivot, size } => format!(
+                "anchored ({:.1}, {:.1}) pivot {pivot:?} size {size:?}",
+                point[0], point[1]
+            ),
+            Placement::Runtime => "runtime".into(),
+        };
         for w in &canvas.widgets {
-            let at = match &layout[w.id.index()].placement {
-                Placement::Solved(r) => format!("[{:.1} {:.1} {:.1}x{:.1}]", r.x, r.y, r.w, r.h),
-                Placement::Anchored { point, pivot, size } => format!(
-                    "anchored ({:.1}, {:.1}) pivot {pivot:?} size {size:?}",
-                    point[0], point[1]
-                ),
-                Placement::Runtime => "runtime".into(),
-            };
+            let mut at = show(&layout[w.id.index()].placement);
+            if matches!(w.kind, WidgetKind::TextField)
+                && let Some(label) = text_fields.label(&layout[w.id.index()])
+            {
+                let align = w
+                    .text
+                    .as_ref()
+                    .map(|t| (&t.h_align.value, &t.v_align.value));
+                at = format!("{at} label {} align {align:?}", show(&label));
+            }
             let text = match &w.content {
                 Some(TextSource::Static(k)) => format!(
                     " {} \"{}\"",

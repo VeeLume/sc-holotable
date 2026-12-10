@@ -29,7 +29,9 @@ use sc_extract::{DataPools, Guid, RecordStore};
 use serde::{Deserialize, Serialize};
 use tracing::warn;
 
-use crate::text::{Provenance, Styled, TextPreset, TextStyle};
+use crate::Canvas;
+use crate::model::{Layout, Placement, Rect, WidgetId, WidgetKind};
+use crate::text::{Provenance, Styled, TextExpr, TextPreset, TextSource, TextStyle};
 
 impl TextPreset {
     /// The preset's position in `BB_TextFieldWidgetStylePreset`, which is
@@ -77,6 +79,9 @@ pub struct PresetRule {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct TextFields {
     canvas: Option<Guid>,
+    /// The standard canvas itself, laid out per field by
+    /// [`TextFields::label`].
+    standard: Option<Canvas>,
     tags: HashMap<i64, Guid>,
     default: Vec<PresetRule>,
     brands: HashMap<Guid, Vec<PresetRule>>,
@@ -131,12 +136,74 @@ impl TextFields {
                     .extend(rules(&b.entries, &tag_set, pools));
             }
         }
+        let standard = crate::project_one(guid, canvas, pools);
+        if text_widget(&standard).is_none() {
+            warn!(%guid, "standard text field canvas has no bound text widget: no label boxes");
+        }
         Self {
             canvas: Some(guid),
+            standard: Some(standard),
             tags,
             default,
             brands,
         }
+    }
+
+    /// Where a text field's text is laid: the standard canvas's text widget
+    /// (`TextInstance`) laid out at the field's size, placed in the field's
+    /// canvas pixels. `field` is the text field's [`Layout`]; `None` when
+    /// its rect is not [`Placement::Solved`] or the standard canvas is
+    /// missing.
+    ///
+    /// LIVE 4.10: the text hangs from the field's top-left corner, spans
+    /// its full width and is as tall as its lines ([`Placement::Anchored`]
+    /// with no height), wrapping at that width. The field's alignment is
+    /// passed in as parameters (`HorizontalTextAlignment`,
+    /// `VerticalTextAlignment`), so right-aligned text ends at the field's
+    /// right edge, and top-aligned text starts at its top; how a centred or
+    /// bottom alignment moves text in a box as tall as its lines is not
+    /// verified (the mining throttle's `Percentage` is centred). The field's
+    /// `labelProperties` anchor and scale are not read by the standard
+    /// canvas. Where the glyphs sit inside a line (ascent, side bearings)
+    /// is font metrics, which this crate does not read.
+    ///
+    /// ```no_run
+    /// # use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore};
+    /// # use sc_ui::{Canvases, TextFields, WidgetKind};
+    /// # let install = sc_discovery::discover_primary()?;
+    /// # let assets = AssetSource::from_install(&install)?;
+    /// # let data = AssetData::extract(&assets, &AssetConfig::minimal())?;
+    /// # let datacore = Datacore::parse(&assets, &data)?;
+    /// let canvases = Canvases::build(datacore.records());
+    /// let text_fields = TextFields::build(datacore.records());
+    /// # let canvas = sc_ui::RecordCollection::values(&canvases).next().unwrap();
+    /// for w in &canvas.widgets {
+    ///     if matches!(w.kind, WidgetKind::TextField) {
+    ///         println!("{}: {:?}", w.path, text_fields.label(&w.layout));
+    ///     }
+    /// }
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    pub fn label(&self, field: &Layout) -> Option<Placement> {
+        let canvas = self.standard.as_ref()?;
+        let text = text_widget(canvas)?;
+        let rect = field.placement.rect()?;
+        let [sx, sy] = field.scale.map(|s| s.abs().max(f32::EPSILON));
+        let layouts = canvas.layout([rect.w / sx, rect.h / sy]);
+        let placed = &layouts.get(text.index())?.placement;
+        let scale = |p: [f32; 2]| [rect.x + p[0] * sx, rect.y + p[1] * sy];
+        Some(match placed {
+            Placement::Solved(r) => {
+                let [x, y] = scale([r.x, r.y]);
+                Placement::Solved(Rect::new(x, y, r.w * sx, r.h * sy))
+            }
+            Placement::Anchored { point, pivot, size } => Placement::Anchored {
+                point: scale(*point),
+                pivot: *pivot,
+                size: [size[0].map(|w| w * sx), size[1].map(|h| h * sy)],
+            },
+            Placement::Runtime => Placement::Runtime,
+        })
     }
 
     /// The style tag a preset puts on its text.
@@ -197,6 +264,15 @@ impl TextFields {
                 };
             }
         }
+        // Wrapping is the standard canvas's text widget's own.
+        if let Some(t) = self
+            .standard
+            .as_ref()
+            .and_then(|c| c.widget(text_widget(c)?))
+            .and_then(|w| w.text.as_ref())
+        {
+            out.word_wrap = t.word_wrap;
+        }
         for (rule, from) in self.rules(preset, brand) {
             fill(&mut out.font_style, rule.font_style.map(Some), &from);
             fill(&mut out.px, rule.px.map(Some), &from);
@@ -206,6 +282,22 @@ impl TextFields {
         }
         out
     }
+}
+
+/// The text widget a text field canvas draws its value with: the one whose
+/// text is bound to a component parameter (`TextInstance` ← `Label`).
+fn text_widget(canvas: &Canvas) -> Option<WidgetId> {
+    canvas
+        .widgets
+        .iter()
+        .find(|w| {
+            matches!(w.kind, WidgetKind::Text)
+                && matches!(
+                    w.content,
+                    Some(TextSource::Bound(TextExpr::Parameter { .. }))
+                )
+        })
+        .map(|w| w.id)
 }
 
 /// Preset integer → tag, from the switch that sets the text's
