@@ -244,7 +244,10 @@ pub enum WidgetKind {
     /// Text drawn by the widget itself (`BuildingBlocks_WidgetText`).
     Text,
     /// A text component (`BuildingBlocks_WidgetTextField`): its text is
-    /// drawn by a component canvas, styled by a preset.
+    /// drawn by a component canvas, styled by a preset. Its
+    /// [`Widget::content`] is the value bound to it (the binding on its
+    /// `ParamInput0`, which the standard canvas draws as its text) or, with
+    /// none, its static label.
     TextField,
     /// A list repeating a template once per element of a runtime array
     /// (`BuildingBlocks_WidgetList`).

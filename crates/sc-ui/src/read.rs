@@ -247,8 +247,30 @@ pub(crate) fn read_widget(
     Some(w)
 }
 
-/// Text bindings of a canvas: widget → the folded expression bound to its
-/// `Text` field.
+/// Whether a component canvas draws its `ParamInput0` parameter as text:
+/// some `Text` binding of it reads that parameter. True for the standard
+/// text field canvas (`TextInstance` ← `Label`), which is what lets
+/// [`text_bindings`] read a text field's `ParamInput0` binding as its text.
+pub(crate) fn draws_parameter0(operations: &[BuildingBlocks_NodePtr], pools: &DataPools) -> bool {
+    operations.iter().any(|op| {
+        let BuildingBlocks_NodePtr::BuildingBlocks_BindingsLocalizedField(h) = op else {
+            return false;
+        };
+        h.get(pools).is_some_and(|f| {
+            matches!(f.field, BB_LocalizedField::Text)
+                && matches!(
+                    &f.input,
+                    Some(BuildingBlocks_BindingsLocalizedBasePtr::BuildingBlocks_BindingsLocalizedComponentParameter(p))
+                        if p.get(pools).is_some_and(|p| matches!(p.parameter, BB_ComponentParameter::ParamInput0))
+                )
+        })
+    })
+}
+
+/// Text bindings of a canvas: widget → the folded expression bound to what
+/// it draws. For a text widget that is its `Text` field; for a text field
+/// drawn by the standard canvas it is `ParamInput0`, the component
+/// parameter that canvas draws as its text ([`draws_parameter0`]).
 pub(crate) fn text_bindings(
     operations: &[BuildingBlocks_NodePtr],
     pools: &DataPools,
@@ -259,7 +281,20 @@ pub(crate) fn text_bindings(
             continue;
         };
         let Some(field) = h.get(pools) else { continue };
-        if !matches!(field.field, BB_LocalizedField::Text) {
+        let draws_text = match (&field.field, &field.widget) {
+            (BB_LocalizedField::Text, _) => true,
+            (
+                BB_LocalizedField::ParamInput0,
+                Some(BuildingBlocks_WidgetBasePtr::BuildingBlocks_WidgetTextField(t)),
+            ) => {
+                // A text field with a canvas of its own draws whichever
+                // parameter that canvas binds; only the standard one's is
+                // known.
+                t.get(pools).is_some_and(|t| t.canvas.is_none())
+            }
+            _ => false,
+        };
+        if !draws_text {
             continue;
         }
         let Some(widget) = field.widget.as_ref().and_then(widget_key) else {

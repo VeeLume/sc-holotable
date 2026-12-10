@@ -105,6 +105,12 @@ impl TextFields {
             return Self::new();
         };
         let pools = &store.pools;
+        if !crate::read::draws_parameter0(&canvas.operations, pools) {
+            warn!(
+                %guid,
+                "standard text field canvas no longer draws ParamInput0: text field values read from it may be wrong"
+            );
+        }
         let tags = preset_tags(&canvas.operations, pools);
         if tags.is_empty() {
             warn!(%guid, "standard text field canvas has no preset switch");

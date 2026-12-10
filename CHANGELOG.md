@@ -13,6 +13,10 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`sc-ui` reads a text field's value binding.** A text field's value is bound to its `ParamInput0`, the component parameter the standard text field canvas draws as its text, not to `Text`, so `Widget::content` showed only the static label. It is now `TextSource::Bound` with the number format: the mining HUD's laser throttle (`laserthrottle`, 0 places + `%`), extraction speed (`extractionthroughput`, 2 places) and cargo (`currentCargo / maxCargo SCU`, 2 places), re-proved by the `textfield_binding_probe` example. Text fields with a canvas of their own keep their label. `TextFields::build` warns if the standard canvas stops drawing `ParamInput0`.
+
 ## [v0.63.1] - 2026-12-09
 
 ### Bindings
