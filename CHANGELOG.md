@@ -13,6 +13,14 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **Bent widgets in `sc-ui`**: `Curve` (`radialTransform`: `fraction`, the part of a full circle the widget's length bends through; `axis` as `CurveAxis`; raw `conic_slant`). The layout stays the flat rect. The mining charge arc (`f` 0.26, a chord of 0.892 of its flat height) agrees with sc-screenscan's traced 0.88; the throttle and extraction arcs are 0.25. `hud_component_dump` prints it.
+
+### Changed (breaking)
+
+- **`sc_ui::Widget` gains `curve: Option<Curve>`.** Code building a `Widget` literal adds `curve: None`.
+
 ### Fixed
 
 - **`sc-ui` reads a text field's value binding.** A text field's value is bound to its `ParamInput0`, the component parameter the standard text field canvas draws as its text, not to `Text`, so `Widget::content` showed only the static label. It is now `TextSource::Bound` with the number format: the mining HUD's laser throttle (`laserthrottle`, 0 places + `%`), extraction speed (`extractionthroughput`, 2 places) and cargo (`currentCargo / maxCargo SCU`, 2 places), re-proved by the `textfield_binding_probe` example. Text fields with a canvas of their own keep their label. `TextFields::build` warns if the standard canvas stops drawing `ParamInput0`.

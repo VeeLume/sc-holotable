@@ -459,6 +459,7 @@ mod tests {
             alpha: 1.0,
             frame,
             flex: None,
+            curve: None,
             style_tags: Vec::new(),
             text: None,
             content: None,

@@ -9,7 +9,8 @@ use sc_extract::generated::*;
 use sc_extract::{DataPools, Guid, Handle, LocaleKey};
 
 use crate::model::{
-    CanvasSizing, Dim, Edges, Flex, FlexAlign, FlexDirection, FlexWrap, Frame, SizeMode, WidgetKind,
+    CanvasSizing, Curve, CurveAxis, Dim, Edges, Flex, FlexAlign, FlexDirection, FlexWrap, Frame,
+    SizeMode, WidgetKind,
 };
 use crate::text::{
     Choice, HAlign, NumberFormat, Operand, Styled, TextCase, TextExpr, TextPreset, TextSource,
@@ -40,6 +41,7 @@ pub(crate) struct RawWidget {
     pub alpha: f32,
     pub frame: Frame,
     pub flex: Option<Flex>,
+    pub curve: Option<Curve>,
     pub style_tags: Vec<Guid>,
     pub text: Option<TextStyle>,
     pub content: Option<TextSource>,
@@ -142,6 +144,7 @@ macro_rules! define_widget_dispatch {
                         margin: edges(w.margin, pools),
                     },
                     flex: w.layout_policy.as_ref().and_then(|p| flex(p, pools)),
+                    curve: w.radial_transform.and_then(|r| r.get(pools)).and_then(curve),
                     style_tags: w.style_tags.clone(),
                     text: None,
                     content: None,
@@ -598,6 +601,19 @@ fn flex(p: &BuildingBlocks_LayoutPolicyBasePtr, pools: &DataPools) -> Option<Fle
         },
         column_spacing: f.column_spacing,
         row_spacing: f.row_spacing,
+    })
+}
+
+fn curve(r: &BuildingBlocks_RadialTransform) -> Option<Curve> {
+    (r.transform_multiplier != 0.0).then(|| Curve {
+        fraction: r.transform_multiplier,
+        axis: match &r.curvature_axis {
+            BB_CurvatureAxis::X => CurveAxis::X,
+            BB_CurvatureAxis::Y => CurveAxis::Y,
+            BB_CurvatureAxis::Z => CurveAxis::Z,
+            other => CurveAxis::Unrecognized(other.as_dcb_str().to_string()),
+        },
+        conic_slant: r.conic_slant_factor,
     })
 }
 

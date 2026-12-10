@@ -80,11 +80,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 Some(TextSource::Bound(e)) => format!(" bound {e:?}"),
                 None => String::new(),
             };
+            let curve = w.curve.as_ref().map_or(String::new(), |c| {
+                format!(" curve {} about {:?}", c.fraction, c.axis)
+            });
             println!(
-                "  {:<60} {:<22} {}{}",
+                "  {:<60} {:<22} {}{}{}",
                 w.path,
                 format!("{:?}", w.kind).chars().take(22).collect::<String>(),
                 at,
+                curve,
                 text
             );
         }

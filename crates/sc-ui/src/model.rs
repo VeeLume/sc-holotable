@@ -223,6 +223,41 @@ pub struct Flex {
     pub row_spacing: f32,
 }
 
+/// The axis a widget bends about (`BB_CurvatureAxis`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub enum CurveAxis {
+    /// The canvas's x axis.
+    X,
+    /// The canvas's y axis.
+    Y,
+    /// The canvas's z axis, the normal of its plane: the widget bends
+    /// within the canvas plane (the mining HUD's arcs).
+    Z,
+    /// A value this crate does not know, as the DCB spells it.
+    Unrecognized(String),
+}
+
+/// A widget drawn bent along a circle (`radialTransform`). The layout
+/// stays flat: [`Widget::layout`] is the unbent rect.
+///
+/// [`Curve::fraction`] reads as the part of a full circle the widget's
+/// length bends through, so its chord is `sin(πf) / (πf)` of that length.
+/// Checked on one widget only: the mining charge arc
+/// (`HUD_Base_MiningPowerComponent/Curvature`, `f` = 0.26) predicts a
+/// chord of 0.892 of its flat height, and sc-screenscan traced 0.88 on
+/// Golem screenshots. Which way it bends and how children follow
+/// (`radialTransformChild`) are not read.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Curve {
+    /// `transformMultiplier`: the fraction of a full circle the widget's
+    /// length bends through. Never 0 (a widget with 0 has no curve).
+    pub fraction: f32,
+    /// `curvatureAxis`: the axis it bends about.
+    pub axis: CurveAxis,
+    /// `conicSlantFactor`: raw, 0 on every mining arc; meaning unverified.
+    pub conic_slant: f32,
+}
+
 /// How a canvas widget lays out the canvas it hosts
 /// (`BB_CanvasWidgetSizingMethod`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -420,6 +455,8 @@ pub struct Widget {
     /// The flex policy when the widget lays its children out as a flex
     /// container.
     pub flex: Option<Flex>,
+    /// How the widget is drawn bent, when it is.
+    pub curve: Option<Curve>,
     /// Style tags (tag-database GUIDs) that style sheets select on.
     pub style_tags: Vec<Guid>,
     /// How its text is drawn, for text widgets.

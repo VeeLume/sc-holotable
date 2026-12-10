@@ -102,8 +102,8 @@ use tracing::debug;
 pub use color::{ColorRole, Rgba, Style, Styles, StylesBuilder};
 pub use font::{FontStyle, FontStyles, FontStylesBuilder};
 pub use model::{
-    CanvasSizing, Dim, Edges, Flex, FlexAlign, FlexDirection, FlexWrap, Frame, Layout, Placement,
-    Rect, Repeat, SizeMode, Widget, WidgetId, WidgetKind,
+    CanvasSizing, Curve, CurveAxis, Dim, Edges, Flex, FlexAlign, FlexDirection, FlexWrap, Frame,
+    Layout, Placement, Rect, Repeat, SizeMode, Widget, WidgetId, WidgetKind,
 };
 pub use projection::{Camera, Surface};
 pub use style::{PresetRule, TextFields};
@@ -421,6 +421,7 @@ fn project_one(guid: Guid, c: &BuildingBlocks_Canvas, pools: &DataPools) -> Canv
                 alpha: r.alpha,
                 frame: r.frame,
                 flex: r.flex,
+                curve: r.curve,
                 style_tags: r.style_tags,
                 text: r.text,
                 content,
