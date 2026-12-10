@@ -16,6 +16,8 @@ pinned. Both tag kinds are monotonic and immutable.
 ### Added
 
 - **Bent widgets in `sc-ui`**: `Curve` (`radialTransform`: `fraction`, the part of a full circle the widget's length bends through; `axis` as `CurveAxis`; raw `conic_slant`). The layout stays the flat rect. The mining charge arc (`f` 0.26, a chord of 0.892 of its flat height) agrees with sc-screenscan's traced 0.88; the throttle and extraction arcs are 0.25. `hud_component_dump` prints it.
+- **The player's settings (`sc-discovery`)**: `Installation::profile()` reads the default profile's `attributes.xml` (`Installation::profile_path`) into `Profile`: vertical `fov` as set on the slider, `width` / `height`, `aspect_modifier`, `window_mode`, `head_tracking_source`, `shake_scale`, `g_force_head_bob_scale`, and every attribute raw (`Profile::attribute`, `Profile::attributes`). `Installation::language()` is `g_language` from `user.cfg`. New `Error::ProfileUnreadable`. Example `profile`.
+- **The active language's text and fonts (`sc-extract`)**: `LocaleMap::read(&install, &assets, language)` takes the loose `data/Localization/<language>/global.ini` when one exists (sc-langpatch's override), else the archive's copy; `LocaleMap::parse_any` reads either encoding the game reads (UTF-8 with BOM, UTF-16 LE). `FontConfig::read(&assets, language)` gives the language's own font map where the archive ships one (the four CJK localizations), else the shared one. Example `active_locale`.
 
 ### Changed (breaking)
 

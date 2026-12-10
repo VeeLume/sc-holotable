@@ -100,6 +100,32 @@ impl FontConfig {
         Ok(Self { maps })
     }
 
+    /// The font map the game uses in `language` (a folder under
+    /// `Data/Localization/`): the localization's own
+    /// ([`FontConfig::localized_path`]) when the archive ships one, else
+    /// the shared [`FontConfig::PATH`]. Returns the in-archive path read
+    /// with the map; its movie is the matching
+    /// [`FontConfig::localized_movie_path`] or [`FontConfig::MOVIE_PATH`].
+    ///
+    /// ```no_run
+    /// # use sc_extract::{AssetSource, FontConfig};
+    /// let install = sc_discovery::discover_primary()?;
+    /// let assets = AssetSource::from_install(&install)?;
+    /// let (path, fonts) = FontConfig::read(&assets, "japanese_(japan)")?;
+    /// println!("{path}: {:?}", fonts.face("$Text1Bold"));
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    pub fn read(assets: &crate::AssetSource, language: &str) -> Result<(String, Self)> {
+        let own = Self::localized_path(language);
+        if let Some(bytes) = assets.try_read(&own)? {
+            return Ok((own, Self::parse(&bytes)?));
+        }
+        Ok((
+            Self::PATH.to_string(),
+            Self::parse(&assets.read(Self::PATH)?)?,
+        ))
+    }
+
     /// The face an alias links to: `$Text1Bold` → `Blender Pro Bold`.
     /// The first entry wins when an alias is listed twice.
     pub fn face(&self, alias: &str) -> Option<&str> {

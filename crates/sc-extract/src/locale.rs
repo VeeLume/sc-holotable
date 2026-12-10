@@ -152,6 +152,63 @@ impl LocaleMap {
         Self::parse(&bytes)
     }
 
+    /// Parse a `global.ini` in either encoding the game reads: UTF-8 when
+    /// it starts with the UTF-8 BOM ([`LocaleMap::parse_utf8_bom`]), else
+    /// UTF-16 LE ([`LocaleMap::parse`]).
+    pub fn parse_any(bytes: &[u8]) -> Result<Self> {
+        if bytes.starts_with(&[0xEF, 0xBB, 0xBF]) {
+            Self::parse_utf8_bom(bytes)
+        } else {
+            Self::parse(bytes)
+        }
+    }
+
+    /// The text the game shows an install in `language` (a folder under
+    /// `Data/Localization/`, e.g. [`sc_discovery::Installation::language`],
+    /// `english` when that is `None`): the loose override
+    /// [`sc_discovery::Installation::localization_dir`]`/global.ini` when
+    /// it exists (sc-langpatch writes one), else the archive's
+    /// `Data/Localization/<language>/global.ini`.
+    ///
+    /// Fails with [`Error::FileNotInP4k`] when neither exists, and with a
+    /// parse error when the file found does not parse.
+    ///
+    /// ```no_run
+    /// # use sc_extract::{AssetSource, LocaleMap};
+    /// let install = sc_discovery::discover_primary()?;
+    /// let assets = AssetSource::from_install(&install)?;
+    /// let language = install.language().unwrap_or_else(|| "english".into());
+    /// let locale = LocaleMap::read(&install, &assets, &language)?;
+    /// println!("{:?}", locale.resolve("@hud_mining_power_chargelevel"));
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    pub fn read(
+        install: &sc_discovery::Installation,
+        assets: &crate::AssetSource,
+        language: &str,
+    ) -> Result<Self> {
+        let loose = install
+            .root
+            .join("data")
+            .join("Localization")
+            .join(language)
+            .join("global.ini");
+        match std::fs::read(&loose) {
+            Ok(bytes) => {
+                tracing::info!(path = %loose.display(), "localization override");
+                Self::parse_any(&bytes)
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                let path = format!("Data/Localization/{language}/global.ini");
+                Self::parse_any(&assets.read(&path)?)
+            }
+            Err(source) => Err(Error::LocaleIoError {
+                path: loose,
+                source,
+            }),
+        }
+    }
+
     /// Parse a `global.ini` from raw bytes that use **UTF-8 with BOM**
     /// rather than the game's native UTF-16 LE. This is the encoding
     /// `sc-langpatch` writes its override files in.
@@ -325,6 +382,20 @@ pub fn is_placeholder(text: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn parse_any_reads_both_encodings() {
+        let mut utf16 = vec![0xFF, 0xFE];
+        utf16.extend("a_key,P=Ä\r\n".encode_utf16().flat_map(u16::to_le_bytes));
+        let mut utf8 = vec![0xEF, 0xBB, 0xBF];
+        utf8.extend("a_key=Ä\n".bytes());
+        for bytes in [utf16, utf8] {
+            assert_eq!(
+                LocaleMap::parse_any(&bytes).unwrap().get("a_key"),
+                Some("Ä")
+            );
+        }
+    }
 
     #[test]
     fn placeholder_text_is_unresolved_for_names() {

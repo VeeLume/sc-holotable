@@ -109,6 +109,7 @@ mod launcher_store;
 mod log_parser;
 mod manifest;
 mod patch_state;
+mod profile;
 
 pub use channel::Channel;
 pub use discovery::{
@@ -129,3 +130,4 @@ pub use log_parser::{
 };
 pub use manifest::{BuildManifest, read_build_manifest};
 pub use patch_state::{LauncherRun, PatchState, RunKind, RunOutcome, Unsettled, launcher_runs};
+pub use profile::Profile;

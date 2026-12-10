@@ -79,6 +79,14 @@ pub enum Error {
     #[error("RSI Launcher store not found at {0}")]
     LauncherStoreNotFound(PathBuf),
 
+    /// The player's profile settings (`attributes.xml`) could not be read.
+    #[error("failed to read profile settings at {path}")]
+    ProfileUnreadable {
+        path: PathBuf,
+        #[source]
+        source: io::Error,
+    },
+
     /// The launcher's persistent store file exists but could not be read.
     #[error("failed to read launcher store at {path}")]
     LauncherStoreUnreadable {
