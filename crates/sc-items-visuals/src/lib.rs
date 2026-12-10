@@ -43,12 +43,14 @@ mod scene;
 
 use std::collections::HashMap;
 
+use sc_extract::generated::RecordLookup;
 use sc_extract::generated::{
-    DataForgeComponentParamsPtr, EntityClassDefinition, Handle, QuatT, SGeometryNodeParams,
-    SItemPortDefAttachmentImplementationBasePtr, SItemPortLoadoutBaseParamsPtr,
-    SItemPortLoadoutEntryParams, SMaterialNodeParams, TintPaletteRef,
+    DataForgeComponentParamsPtr, ESuggestedFOVMode, EntityClassDefinition, Handle, QuatT,
+    SGeometryNodeParams, SItemPortDefAttachmentImplementationBasePtr,
+    SItemPortLoadoutBaseParamsPtr, SItemPortLoadoutEntryParams, SMaterialNodeParams,
+    SuggestedFOVSetup, TintPaletteRef,
 };
-use sc_extract::{AssetIndexBuilder, DataPools, Datacore, Guid};
+use sc_extract::{AssetIndexBuilder, DataPools, Datacore, Guid, RecordStore};
 use sc_items::Items;
 use serde::{Deserialize, Serialize};
 use tracing::{debug, warn};
@@ -108,6 +110,37 @@ pub struct Seat {
     /// the tag that routes the character's seat fragments to a seat's own
     /// Mannequin database (`ESPR_Talon_Seat`); empty when it has none.
     pub class_tag: String,
+    /// `seatFOV`: the vertical FOV the seat asks the player's view for
+    /// (`SuggestedFOVSetup`); `None` when it asks for none. LIVE 4.10: one
+    /// setup, 60° `ApplyIfBigger`, on 419 of 614 seats (`seat_fov_probe`
+    /// in `sc-vehicles`, which also has the rule that turns it into the
+    /// rendered FOV).
+    pub fov: Option<FovRequest>,
+}
+
+/// A seat's request for the player's vertical FOV (`SuggestedFOVSetup`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct FovRequest {
+    /// `suggestedFOV`: vertical, degrees.
+    pub fov: f32,
+    /// `mode`: how it combines with the player's own FOV.
+    pub mode: FovMode,
+}
+
+/// How a seat's FOV request combines with the player's own setting
+/// (`ESuggestedFOVMode`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum FovMode {
+    /// `SuggestedFOVMode_None`: no request.
+    None,
+    /// `SuggestedFOVMode_ForceAlways`.
+    ForceAlways,
+    /// `SuggestedFOVMode_ApplyIfBigger`: the larger of the two wins.
+    ApplyIfBigger,
+    /// `SuggestedFOVMode_ApplyIfLower`.
+    ApplyIfLower,
+    /// A value this crate does not know, as the DCB spells it.
+    Unrecognized(String),
 }
 
 /// An `SGeometryNodeParams`.
@@ -307,7 +340,7 @@ impl Visuals {
             if items.get(&guid).is_none() && !is_vehicle(ecd) {
                 continue;
             }
-            if let Some(v) = visual(ecd, pools, &names) {
+            if let Some(v) = visual(ecd, store, &names) {
                 debug!(%guid, "visual");
                 by_guid.insert(guid, v);
             }
@@ -350,9 +383,10 @@ impl RecordCollection for Visuals {
 
 fn visual(
     ecd: &EntityClassDefinition,
-    pools: &DataPools,
+    store: &RecordStore,
     names: &HashMap<String, Guid>,
 ) -> Option<Visual> {
+    let pools = &store.pools;
     let mut geometry_params = None;
     let mut ports = Vec::new();
     let mut default_loadout = Vec::new();
@@ -406,6 +440,7 @@ fn visual(
                             .and_then(|a| non_empty(&a.bone_name)),
                         control_template: params.control_template.clone(),
                         class_tag: String::new(),
+                        fov: params.seat_fov.and_then(|g| fov_request(&g, store)),
                     });
                 }
             }
@@ -430,6 +465,21 @@ fn visual(
         grid,
         animation_database,
         seat,
+    })
+}
+
+fn fov_request(guid: &Guid, store: &RecordStore) -> Option<FovRequest> {
+    let s = SuggestedFOVSetup::lookup(&store.records, guid)?.get(&store.pools)?;
+    let mode = match &s.mode {
+        ESuggestedFOVMode::SuggestedFOVMode_None => FovMode::None,
+        ESuggestedFOVMode::SuggestedFOVMode_ForceAlways => FovMode::ForceAlways,
+        ESuggestedFOVMode::SuggestedFOVMode_ApplyIfBigger => FovMode::ApplyIfBigger,
+        ESuggestedFOVMode::SuggestedFOVMode_ApplyIfLower => FovMode::ApplyIfLower,
+        other => FovMode::Unrecognized(other.as_dcb_str().to_string()),
+    };
+    Some(FovRequest {
+        fov: s.suggested_fov,
+        mode,
     })
 }
 

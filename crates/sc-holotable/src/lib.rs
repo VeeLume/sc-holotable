@@ -341,8 +341,8 @@ pub mod prelude {
     };
     #[cfg(feature = "vehicles")]
     pub use sc_vehicles::{
-        Defense, Flight, ItemportModifiers, Loadout, NetworkParams, PortContainers, PowerNetwork,
-        Quantum, ResourceProfiles, ShipSignature, Vehicle, Vehicles,
+        Defense, Flight, FovLimits, ItemportModifiers, Loadout, NetworkParams, PortContainers,
+        PowerNetwork, Quantum, ResourceProfiles, ShipSignature, Vehicle, Vehicles,
     };
     #[cfg(feature = "weapons")]
     pub use sc_weapons::{FpsWeapon, Missile, ShipWeapon, WeaponPools, Weapons};

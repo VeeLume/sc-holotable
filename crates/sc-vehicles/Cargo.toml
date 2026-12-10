@@ -12,11 +12,13 @@ rust-version.workspace = true
 #   entities-groundvehicles ground vehicle EntityClassDefinitions
 #   entities-scitem         the items in their loadouts (child ports, default loadouts)
 #   itemresourcenetwork     ItemResourceNetworkGlobal (power split, distribution defaults)
+#   fovaspectratiorangetables  ActorFOVViewParams (the global vertical FOV limits)
 sc-extract = { workspace = true, features = [
     "entities-spaceships",
     "entities-groundvehicles",
     "entities-scitem",
     "itemresourcenetwork",
+    "fovaspectratiorangetables",
 ] }
 sc-items = { workspace = true }
 # `Resource` groups: which holds take which ore or salvage (`Storage::capacity_for`).

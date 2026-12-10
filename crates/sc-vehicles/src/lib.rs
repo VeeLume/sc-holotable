@@ -46,6 +46,7 @@ mod display;
 mod distribution;
 mod eye;
 mod flight;
+mod fov;
 mod geometry;
 mod interior;
 mod loadout;
@@ -74,6 +75,7 @@ pub use distribution::{
 };
 pub use eye::{Body, Eye, Pilot};
 pub use flight::{Accelerations, Burn, Flight, port_axes};
+pub use fov::FovLimits;
 pub use geometry::{
     Aabb, GeometryPaths, HullGeometry, PartMesh, Placement, Transform, apply, mul, port_frames,
 };

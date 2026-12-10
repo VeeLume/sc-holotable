@@ -92,7 +92,8 @@ impl Eye {
     /// `k/2 · (1/tan 32.5° − 1/tan(v/2))`, `k` = 0.05058 (constants read
     /// from the LIVE 4.10 executable): 4 mm back at 60°, 11.6 mm forward at
     /// 84°. The game floors `v` at 0.9 × a `FOVGlobalSettings` field, below
-    /// every pilot seat's FOV, which this leaves out.
+    /// every pilot seat's FOV, which this leaves out. The rendered `v`
+    /// itself is [`FovLimits::rendered`](crate::FovLimits::rendered).
     pub fn at_fov(&self, vertical_fov: f32) -> [f32; 3] {
         const K: f32 = 0.05058;
         const REFERENCE_HALF_ANGLE: f32 = 32.5;
