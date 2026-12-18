@@ -1132,7 +1132,7 @@ impl<'a> Extract<'a> for SolarSystemComponentParams {
 /// DCB type: `SEntityComponentBlendedRectangleSmoothingTerrainModifierParams`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 pub struct SEntityComponentBlendedRectangleSmoothingTerrainModifierParams {
     /// `lengthX` (Single)
     pub length_x: f32,
@@ -1185,7 +1185,7 @@ impl<'a> Extract<'a> for SEntityComponentBlendedRectangleSmoothingTerrainModifie
 /// DCB type: `SEntityComponentBlendedSmoothingTerrainModifierParams`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 pub struct SEntityComponentBlendedSmoothingTerrainModifierParams {
     /// `innerRadius` (Single)
     pub inner_radius: f32,
@@ -2295,7 +2295,7 @@ impl<'a> Extract<'a> for RadiationState {
 
 /// DCB type: `SEntityComponentManagedEntityRegionParams`
 /// Inherits from: `DataForgeComponentParams`
-#[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+#[deprecated(note = "absent from 5.0.0-ptu.13461600")]
 pub struct SEntityComponentManagedEntityRegionParams {}
 
 impl Pooled for SEntityComponentManagedEntityRegionParams {
@@ -2320,7 +2320,7 @@ impl<'a> Extract<'a> for SEntityComponentManagedEntityRegionParams {
 
 /// DCB type: `SEntityComponentManagedEntityZoneParams`
 /// Inherits from: `DataForgeComponentParams`
-#[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+#[deprecated(note = "absent from 5.0.0-ptu.13461600")]
 pub struct SEntityComponentManagedEntityZoneParams {}
 
 impl Pooled for SEntityComponentManagedEntityZoneParams {

@@ -22,7 +22,7 @@ use super::super::*;
 pub struct STractorBeamHoloVisualParams {
     /// `defaultAttachAxesToAlign` (EnumChoice)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub default_attach_axes_to_align: EItemPortAttachRotationLimitAxis,
     /// `minAlignmentValidHolo` (Single)
     pub min_alignment_valid_holo: f32,
@@ -153,6 +153,10 @@ pub struct SGlobalTractorBeamParams {
     pub ignore_entity_tag: Option<CigGuid>,
     /// `magLockedTag` (Reference)
     pub mag_locked_tag: Option<CigGuid>,
+    /// `alwaysUnlockedPortTag` (Reference)
+    ///
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+    pub always_unlocked_port_tag: Option<CigGuid>,
     /// `checkParentForIgnoreTag` (Boolean)
     pub check_parent_for_ignore_tag: bool,
 }
@@ -206,6 +210,10 @@ impl<'a> Extract<'a> for SGlobalTractorBeamParams {
                 .map(|r| r.guid),
             mag_locked_tag: inst
                 .get("magLockedTag")
+                .and_then(|v| v.as_record_ref())
+                .map(|r| r.guid),
+            always_unlocked_port_tag: inst
+                .get("alwaysUnlockedPortTag")
                 .and_then(|v| v.as_record_ref())
                 .map(|r| r.guid),
             check_parent_for_ignore_tag: inst

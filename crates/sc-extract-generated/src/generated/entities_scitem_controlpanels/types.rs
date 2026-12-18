@@ -21,7 +21,7 @@ use super::super::*;
 /// DCB type: `GameplayTrigger_TargetType_TraversalTargetPath`
 /// Inherits from: `GameplayTrigger_TargetType_Base`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 pub struct GameplayTrigger_TargetType_TraversalTargetPath {
     /// `optionalTarget` (Boolean)
     pub optional_target: bool,
