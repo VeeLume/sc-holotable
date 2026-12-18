@@ -5212,7 +5212,7 @@ pub struct SubsumptionComponentParams {
     pub mastergraph_state_overrides: Vec<Handle<SMastergraphStateOverride>>,
     /// `tokenRuleConfig` (Reference)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub token_rule_config: Option<CigGuid>,
 }
 
@@ -5388,7 +5388,7 @@ pub struct AttentionTargetComponentParams {
     pub attacker_score: f32,
     /// `recentTargetMemoryDuration` (Single)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub recent_target_memory_duration: f32,
 }
 
@@ -14254,7 +14254,7 @@ pub struct SActorAnimationComponentParams {
     pub consume_ikenabled: bool,
     /// `stateMachineMannequinTags` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub state_machine_mannequin_tags: Option<Handle<SStateMachineMannequinTags>>,
 }
 
@@ -14334,7 +14334,7 @@ impl<'a> Extract<'a> for SActorAnimationComponentParams {
 
 /// DCB type: `SStateMachineMannequinTags`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
@@ -14441,7 +14441,7 @@ impl<'a> Extract<'a> for SStateMachineMannequinTags {
 
 /// DCB type: `SStateMachineMannequinTagDef`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
@@ -54849,7 +54849,7 @@ pub struct AmmoParams {
     pub whiz_sound_distance: f32,
     /// `impactAIStimulusDistance` (Single)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub impact_aistimulus_distance: f32,
     /// `ricochetSound` (Class)
     pub ricochet_sound: Option<Handle<GlobalResourceAudio>>,
@@ -62265,6 +62265,7 @@ impl<'a> Extract<'a> for SAnimationScopeContext {
     feature = "entities-animentity_attachable_espr_prowler_glass_copilot",
     feature = "entities-animentity_attachable_espr_talon_glass",
     feature = "entities-dev",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-doors",
@@ -62302,6 +62303,7 @@ pub struct SSequencerAnimationTaskParams {
     feature = "entities-animentity_attachable_espr_prowler_glass_copilot",
     feature = "entities-animentity_attachable_espr_talon_glass",
     feature = "entities-dev",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-doors",
@@ -62339,6 +62341,7 @@ impl Pooled for SSequencerAnimationTaskParams {
     feature = "entities-animentity_attachable_espr_prowler_glass_copilot",
     feature = "entities-animentity_attachable_espr_talon_glass",
     feature = "entities-dev",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-doors",
@@ -84512,6 +84515,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsIntegerArithmatic {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-gameplayinteractables",
@@ -84547,6 +84551,7 @@ pub struct BuildingBlocks_BindingsIntegerArithmeticMulti {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-gameplayinteractables",
@@ -84588,6 +84593,7 @@ impl Pooled for BuildingBlocks_BindingsIntegerArithmeticMulti {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-gameplayinteractables",
@@ -103783,6 +103789,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsLocalizedSIUnitFromNumber {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -103842,6 +103849,7 @@ pub struct BuildingBlocks_BindingsLocalizedCurrencyFromNumber {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -103899,6 +103907,7 @@ impl Pooled for BuildingBlocks_BindingsLocalizedCurrencyFromNumber {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -109626,6 +109635,7 @@ impl<'a> Extract<'a> for BuildingBlocks_BindingsColorFromIntegerPacked {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -109681,6 +109691,7 @@ pub struct BuildingBlocks_BindingsColorFromNumberInterpolate {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -109730,6 +109741,7 @@ impl Pooled for BuildingBlocks_BindingsColorFromNumberInterpolate {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -125455,6 +125467,7 @@ impl<'a> Extract<'a> for BuildingBlocks_FlexItem {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -125477,6 +125490,7 @@ pub struct BuildingBlocks_DropTarget {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -125501,6 +125515,7 @@ impl Pooled for BuildingBlocks_DropTarget {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -125541,6 +125556,7 @@ impl<'a> Extract<'a> for BuildingBlocks_DropTarget {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -125585,6 +125601,7 @@ pub struct BuildingBlocks_DropTargetItem {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -125609,6 +125626,7 @@ impl Pooled for BuildingBlocks_DropTargetItem {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -143349,6 +143367,7 @@ impl<'a> Extract<'a> for BuildingBlocks_FieldModifierNumber {
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
     feature = "entities-scitem-prop",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -143517,6 +143536,7 @@ pub struct BuildingBlocks_FieldModifierString {
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
     feature = "entities-scitem-prop",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -143687,6 +143707,7 @@ impl Pooled for BuildingBlocks_FieldModifierString {
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
     feature = "entities-scitem-prop",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -148523,6 +148544,7 @@ impl<'a> Extract<'a> for BuildingBlocks_EntityRendererPolicy {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "ui-buildingblocks"
@@ -148535,6 +148557,7 @@ pub struct BuildingBlocks_PaintRendererPolicy {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "ui-buildingblocks"
@@ -148551,6 +148574,7 @@ impl Pooled for BuildingBlocks_PaintRendererPolicy {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "ui-buildingblocks"
@@ -153702,6 +153726,7 @@ impl<'a> Extract<'a> for BuildingBlocks_FieldModifierEnumeratedTypeContentBoxPos
     feature = "entities-basebuilding",
     feature = "entities-environment",
     feature = "entities-environmentscreen",
+    feature = "entities-groundvehicles",
     feature = "entities-haulingentityclass",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-controlpanels",
@@ -153737,6 +153762,7 @@ pub struct BuildingBlocks_FieldModifierEnumeratedTypeTextFieldWidgetStylePreset 
     feature = "entities-basebuilding",
     feature = "entities-environment",
     feature = "entities-environmentscreen",
+    feature = "entities-groundvehicles",
     feature = "entities-haulingentityclass",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-controlpanels",
@@ -153778,6 +153804,7 @@ impl Pooled for BuildingBlocks_FieldModifierEnumeratedTypeTextFieldWidgetStylePr
     feature = "entities-basebuilding",
     feature = "entities-environment",
     feature = "entities-environmentscreen",
+    feature = "entities-groundvehicles",
     feature = "entities-haulingentityclass",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-controlpanels",
@@ -159652,9 +159679,12 @@ impl<'a> Extract<'a> for BuildingBlocks_ComponentParameterInputNumber {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "gamemode",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "level",
     feature = "loadoutkits",
+    feature = "megamap",
     feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -159693,9 +159723,12 @@ pub struct BuildingBlocks_ComponentParameterInputString {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "gamemode",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "level",
     feature = "loadoutkits",
+    feature = "megamap",
     feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -159740,9 +159773,12 @@ impl Pooled for BuildingBlocks_ComponentParameterInputString {
     feature = "entities-spaceships",
     feature = "entities-ui",
     feature = "entitlementpolicies",
+    feature = "gamemode",
     feature = "genericmobiterminals",
     feature = "harvestable",
+    feature = "level",
     feature = "loadoutkits",
+    feature = "megamap",
     feature = "npcpool",
     feature = "player",
     feature = "ui-buildingblocks",
@@ -163667,6 +163703,7 @@ impl<'a> Extract<'a> for BuildingBlocks_FieldTransitionColor {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -163834,6 +163871,7 @@ pub struct BuildingBlocks_TimelineTypeReference {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -164005,6 +164043,7 @@ impl Pooled for BuildingBlocks_TimelineTypeReference {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -164831,6 +164870,7 @@ impl<'a> Extract<'a> for BuildingBlocks_TimelineTypeEmbedded {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -164997,6 +165037,7 @@ pub struct BuildingBlocks_Timeline {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -165167,6 +165208,7 @@ impl Pooled for BuildingBlocks_Timeline {
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -172731,6 +172773,7 @@ impl<'a> Extract<'a> for BuildingBlocks_WidgetCustomShape {
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
     feature = "entities-scitem-prop",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -173023,6 +173066,7 @@ pub struct BuildingBlocks_WidgetImage {
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
     feature = "entities-scitem-prop",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -173181,6 +173225,7 @@ impl Pooled for BuildingBlocks_WidgetImage {
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
     feature = "entities-scitem-prop",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -180470,6 +180515,7 @@ impl<'a> Extract<'a> for BuildingBlocks_ActorEntityWidget {
     feature = "contracts",
     feature = "entities-audio",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -180641,6 +180687,7 @@ pub struct BuildingBlocks_GeneralEntityWidget {
     feature = "contracts",
     feature = "entities-audio",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -180674,6 +180721,7 @@ impl Pooled for BuildingBlocks_GeneralEntityWidget {
     feature = "contracts",
     feature = "entities-audio",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -184066,6 +184114,7 @@ impl<'a> Extract<'a> for BuildingBlocks_WidgetLight {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -184105,6 +184154,7 @@ pub struct BuildingBlocks_WidgetLightSetting {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -184134,6 +184184,7 @@ impl Pooled for BuildingBlocks_WidgetLightSetting {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -184177,6 +184228,7 @@ impl<'a> Extract<'a> for BuildingBlocks_WidgetLightSetting {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -184334,6 +184386,7 @@ pub struct BuildingBlocks_WidgetLighting {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -184363,6 +184416,7 @@ impl Pooled for BuildingBlocks_WidgetLighting {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
     feature = "entities-scitem-itembanks",
@@ -205349,6 +205403,7 @@ impl<'a> Extract<'a> for BuildingBlocks_ComponentCustomButtonSecondary {
     feature = "entities-basebuilding",
     feature = "entities-environment",
     feature = "entities-environmentscreen",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -205508,6 +205563,7 @@ pub struct BuildingBlocks_ComponentGeneralListItem {
     feature = "entities-basebuilding",
     feature = "entities-environment",
     feature = "entities-environmentscreen",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -205541,6 +205597,7 @@ impl Pooled for BuildingBlocks_ComponentGeneralListItem {
     feature = "entities-basebuilding",
     feature = "entities-environment",
     feature = "entities-environmentscreen",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-gameplayinteractables",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
@@ -208315,6 +208372,7 @@ impl<'a> Extract<'a> for BuildingBlocks_ComponentCustomListItem {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "ui-buildingblocks"
@@ -208467,6 +208525,7 @@ pub struct BuildingBlocks_TabListBase {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "ui-buildingblocks"
@@ -208483,6 +208542,7 @@ impl Pooled for BuildingBlocks_TabListBase {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "ui-buildingblocks"
@@ -209468,6 +209528,7 @@ impl<'a> Extract<'a> for BuildingBlocks_ComponentOptionTabList {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-ships",
@@ -209630,6 +209691,7 @@ pub struct BuildingBlocks_ComponentNavigationTabList {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-ships",
@@ -209660,6 +209722,7 @@ impl Pooled for BuildingBlocks_ComponentNavigationTabList {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-scitem-ships",
@@ -216898,6 +216961,7 @@ impl<'a> Extract<'a> for BuildingBlocks_TriggerSubsumptionCallback {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -216915,6 +216979,7 @@ pub struct BuildingBlocks_TriggerCloseContextMenu {}
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -216943,6 +217008,7 @@ impl Pooled for BuildingBlocks_TriggerCloseContextMenu {
     feature = "actor-actors",
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-itembanks",
     feature = "entities-scitem-mission_entities",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -218819,6 +218885,7 @@ impl<'a> Extract<'a> for BuildingBlocks_ShapeTriangle {
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
     feature = "entities-scitem-prop",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -218979,6 +219046,7 @@ pub struct BuildingBlocks_ColorPicker {
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
     feature = "entities-scitem-prop",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -219137,6 +219205,7 @@ impl Pooled for BuildingBlocks_ColorPicker {
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-nonusables",
     feature = "entities-scitem-prop",
+    feature = "entities-scitem-prototypeentities",
     feature = "entities-scitem-scitemdisplayscreen",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
@@ -265608,6 +265677,7 @@ impl<'a> Extract<'a> for IntoxicationTurretModifierParams {
 
 /// DCB type: `IntoxicationWheeledModifierParams`
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-groundvehicles",
     feature = "entities-scitem-ships",
     feature = "intoxication"
@@ -265622,6 +265692,7 @@ pub struct IntoxicationWheeledModifierParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-groundvehicles",
     feature = "entities-scitem-ships",
     feature = "intoxication"
@@ -265636,6 +265707,7 @@ impl Pooled for IntoxicationWheeledModifierParams {
 }
 
 #[cfg(any(
+    feature = "contracts",
     feature = "entities-groundvehicles",
     feature = "entities-scitem-ships",
     feature = "intoxication"
@@ -275917,7 +275989,7 @@ pub struct SubHarvestableConfig {
     pub config_respawn_time_multiplier: f32,
     /// `lootThemes` (Reference (array))
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub loot_themes: Vec<CigGuid>,
     /// `subHarvestables` (Class (array))
     pub sub_harvestables: Vec<Handle<SubHarvestableSlot>>,
@@ -276084,7 +276156,7 @@ impl<'a> Extract<'a> for TaggedSubHarvestableConfig {
 pub struct SubHarvestableMultiConfig {
     /// `lootThemes` (Reference (array))
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub loot_themes: Vec<CigGuid>,
     /// `defaultConfig` (StrongPointer)
     pub default_config: Option<SubHarvestableConfigSingleBasePtr>,
@@ -276654,7 +276726,7 @@ impl<'a> Extract<'a> for HarvestConditionHealth {
 pub struct HarvestDespawnTimerParams {
     /// `useDespawnBehaviour` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub use_despawn_behaviour: bool,
     /// `despawnTimeSeconds` (Int32)
     pub despawn_time_seconds: i32,
@@ -282950,7 +283022,7 @@ pub struct MiningGlobalParams {
     pub default_mass: f32,
     /// `compositionMassMultiplier` (Single)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub composition_mass_multiplier: f32,
     /// `fractureParticleEffect` (Class)
     pub fracture_particle_effect: Option<Handle<GlobalResourceParticle>>,
@@ -288914,11 +288986,11 @@ pub struct ProceduralPlanetAudioData {
     pub first_room_is_planet_room_rtpc: Option<Handle<AudioRtpc>>,
     /// `firstRoomIsPlanetRoomNotIncludingShipsRtpc` (Class)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub first_room_is_planet_room_not_including_ships_rtpc: Option<Handle<AudioRtpc>>,
     /// `firstRoomIsPlanetRoomOrVehicleRoomRtpc` (Class)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub first_room_is_planet_room_or_vehicle_room_rtpc: Option<Handle<AudioRtpc>>,
     /// `effectTagMovementRtpcs` (Class (array))
     pub effect_tag_movement_rtpcs: Vec<Handle<ProceduralPlanetAudioTagAndRtpc>>,
@@ -290171,7 +290243,7 @@ pub struct EntityComponentSpawnClosetRoomParams {
     pub default_doors_open: bool,
     /// `autoSpawnsRecords` (Reference (array))
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub auto_spawns_records: Vec<CigGuid>,
 }
 
@@ -290705,7 +290777,7 @@ pub struct SurfaceRaindropsComponentParams {
     /// `renderNodeLoadoutEntries` (WeakPointer (array))
     pub render_node_loadout_entries: Vec<Handle<SItemPortLoadoutEntryParams>>,
     /// `occluderSettings` (Class)
-    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
     pub occluder_settings: Option<Handle<SurfaceRaindrops_Occluder>>,
 }
 
@@ -291997,7 +292069,7 @@ pub struct SurfaceRaindrops_Override {
     /// `snowEnabled` (Boolean)
     pub snow_enabled: bool,
     /// `useFlatVisor` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
     pub use_flat_visor: bool,
 }
 
@@ -293876,6 +293948,7 @@ impl<'a> Extract<'a> for VendingMachineParams {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -293926,6 +293999,7 @@ pub struct CtxGraph_Dependency {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -293976,6 +294050,7 @@ impl Pooled for CtxGraph_Dependency {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -294040,6 +294115,7 @@ impl<'a> Extract<'a> for CtxGraph_Dependency {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -294086,6 +294162,7 @@ pub struct CtxGraph_Group {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -294136,6 +294213,7 @@ impl Pooled for CtxGraph_Group {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -294199,6 +294277,7 @@ impl<'a> Extract<'a> for CtxGraph_Group {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -294249,6 +294328,7 @@ pub struct CtxGraph_Context {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -294299,6 +294379,7 @@ impl Pooled for CtxGraph_Context {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -294381,6 +294462,7 @@ impl<'a> Extract<'a> for CtxGraph_Context {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -294429,6 +294511,7 @@ pub struct CtxGraph {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -294479,6 +294562,7 @@ impl Pooled for CtxGraph {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -312154,6 +312238,7 @@ impl<'a> Extract<'a> for CraftingBlueprintTier {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "journalentry"
@@ -312164,6 +312249,7 @@ pub struct BlueprintCategoryRecord {}
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "journalentry"
@@ -312181,6 +312267,7 @@ impl Pooled for BlueprintCategoryRecord {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
     feature = "journalentry"
@@ -312197,6 +312284,7 @@ impl<'a> Extract<'a> for BlueprintCategoryRecord {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312208,6 +312296,7 @@ pub struct BlueprintCategoryAvailability_Whitelist {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312227,6 +312316,7 @@ impl Pooled for BlueprintCategoryAvailability_Whitelist {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312378,6 +312468,7 @@ impl<'a> Extract<'a> for CraftingBlueprintRecord {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312389,6 +312480,7 @@ pub struct CrafterDoorStateEvent {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312404,6 +312496,7 @@ impl Pooled for CrafterDoorStateEvent {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312421,10 +312514,11 @@ impl<'a> Extract<'a> for CrafterDoorStateEvent {
 /// DCB type: `CraftingModifierType_Time`
 /// Inherits from: `CraftingModifierType_Base_NonRef`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312436,6 +312530,7 @@ pub struct CraftingModifierType_Time {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312451,6 +312546,7 @@ impl Pooled for CraftingModifierType_Time {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312466,10 +312562,11 @@ impl<'a> Extract<'a> for CraftingModifierType_Time {
 /// DCB type: `CraftingModifierCondition_BlueprintCategory`
 /// Inherits from: `CraftingModifierCondition_Base_NonRef`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312481,6 +312578,7 @@ pub struct CraftingModifierCondition_BlueprintCategory {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312500,6 +312598,7 @@ impl Pooled for CraftingModifierCondition_BlueprintCategory {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312526,10 +312625,11 @@ impl<'a> Extract<'a> for CraftingModifierCondition_BlueprintCategory {
 
 /// DCB type: `CraftingModifierParams`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312543,6 +312643,7 @@ pub struct CraftingModifierParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312558,6 +312659,7 @@ impl Pooled for CraftingModifierParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312585,6 +312687,7 @@ impl<'a> Extract<'a> for CraftingModifierParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312604,6 +312707,7 @@ pub struct CraftingQueueCoreParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312619,6 +312723,7 @@ impl Pooled for CraftingQueueCoreParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312650,6 +312755,7 @@ impl<'a> Extract<'a> for CraftingQueueCoreParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312663,6 +312769,7 @@ pub struct CrafterInteractionParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312678,6 +312785,7 @@ impl Pooled for CrafterInteractionParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312712,6 +312820,7 @@ impl<'a> Extract<'a> for CrafterInteractionParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312724,17 +312833,18 @@ pub struct CrafterComponentParams {
     pub interaction_params: Option<Handle<CrafterInteractionParams>>,
     /// `baseCraftingTime` (Single)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub base_crafting_time: f32,
     /// `modifiers` (Class (array))
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub modifiers: Vec<Handle<CraftingModifierParams>>,
 }
 
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312750,6 +312860,7 @@ impl Pooled for CrafterComponentParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312814,6 +312925,7 @@ impl<'a> Extract<'a> for CrafterComponentParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312831,6 +312943,7 @@ pub struct CrafterPagedUIListParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312846,6 +312959,7 @@ impl Pooled for CrafterPagedUIListParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312874,13 +312988,14 @@ impl<'a> Extract<'a> for CrafterPagedUIListParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
 pub struct CrafterUIProviderComponentParams {
     /// `description` (Locale)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub description: LocaleKey,
     /// `blueprintPagedListParams` (Class)
     pub blueprint_paged_list_params: Option<Handle<CrafterPagedUIListParams>>,
@@ -312891,6 +313006,7 @@ pub struct CrafterUIProviderComponentParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -312906,6 +313022,7 @@ impl Pooled for CrafterUIProviderComponentParams {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -315263,7 +315380,7 @@ pub struct CrewData {
     pub entity_class_definition: Option<CigGuid>,
     /// `npcArchetype` (Reference)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub npc_archetype: Option<CigGuid>,
     /// `outfitTags` (Reference (array))
     pub outfit_tags: Vec<CigGuid>,
@@ -317616,6 +317733,7 @@ impl<'a> Extract<'a> for DamageResistance {
     feature = "crafting",
     feature = "damage",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -317650,6 +317768,7 @@ pub struct ImpactForceResistance {
     feature = "crafting",
     feature = "damage",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -317688,6 +317807,7 @@ impl Pooled for ImpactForceResistance {
     feature = "crafting",
     feature = "damage",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -317727,6 +317847,7 @@ impl<'a> Extract<'a> for ImpactForceResistance {
     feature = "crafting",
     feature = "damage",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -317763,6 +317884,7 @@ pub struct DamageResistanceMacro {
     feature = "crafting",
     feature = "damage",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -317801,6 +317923,7 @@ impl Pooled for DamageResistanceMacro {
     feature = "crafting",
     feature = "damage",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -326374,16 +326497,12 @@ pub struct SEALoadoutSetup {
     pub forced_loadout: Option<CigGuid>,
     /// `customLoadoutInPresetSelection` (EnumChoice)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub custom_loadout_in_preset_selection: EACustomLoadoutInPresetSelection,
-    /// `customLoadoutDisplayName` (Locale)
+    /// `customLoadout` (Class)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
-    pub custom_loadout_display_name: LocaleKey,
-    /// `customLoadoutIcon` (String)
-    ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
-    pub custom_loadout_icon: String,
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+    pub custom_loadout: Option<Handle<SEALoadoutSet>>,
 }
 
 #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
@@ -326399,7 +326518,7 @@ impl Pooled for SEALoadoutSetup {
 #[cfg(any(feature = "gamemode", feature = "level", feature = "megamap"))]
 impl<'a> Extract<'a> for SEALoadoutSetup {
     const TYPE_NAME: &'static str = "SEALoadoutSetup";
-    fn extract(inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
+    fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
         Self {
             load_customization_snapshot: inst
                 .get_bool("loadCustomizationSnapshot")
@@ -326411,14 +326530,13 @@ impl<'a> Extract<'a> for SEALoadoutSetup {
             custom_loadout_in_preset_selection: EACustomLoadoutInPresetSelection::from_dcb_str(
                 inst.get_str("customLoadoutInPresetSelection").unwrap_or(""),
             ),
-            custom_loadout_display_name: inst
-                .get_str("customLoadoutDisplayName")
-                .map(LocaleKey::from)
-                .unwrap_or_default(),
-            custom_loadout_icon: inst
-                .get_str("customLoadoutIcon")
-                .map(String::from)
-                .unwrap_or_default(),
+            custom_loadout: match inst.get("customLoadout") {
+                Some(Value::Class { struct_index, data }) => Some(b.alloc_nested::<SEALoadoutSet>(
+                    Instance::from_inline_data(b.db, struct_index, data),
+                    false,
+                )),
+                _ => None,
+            },
         }
     }
 }
@@ -326631,16 +326749,12 @@ pub struct SEALoadoutFPSGunGameSetup {
     pub forced_loadout: Option<CigGuid>,
     /// `customLoadoutInPresetSelection` (EnumChoice)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub custom_loadout_in_preset_selection: EACustomLoadoutInPresetSelection,
-    /// `customLoadoutDisplayName` (Locale)
+    /// `customLoadout` (Class)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
-    pub custom_loadout_display_name: LocaleKey,
-    /// `customLoadoutIcon` (String)
-    ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
-    pub custom_loadout_icon: String,
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+    pub custom_loadout: Option<Handle<SEALoadoutSet>>,
     /// `defaultMelee` (Reference)
     pub default_melee: Option<CigGuid>,
     /// `weaponLists` (Class (array))
@@ -326694,14 +326808,13 @@ impl<'a> Extract<'a> for SEALoadoutFPSGunGameSetup {
             custom_loadout_in_preset_selection: EACustomLoadoutInPresetSelection::from_dcb_str(
                 inst.get_str("customLoadoutInPresetSelection").unwrap_or(""),
             ),
-            custom_loadout_display_name: inst
-                .get_str("customLoadoutDisplayName")
-                .map(LocaleKey::from)
-                .unwrap_or_default(),
-            custom_loadout_icon: inst
-                .get_str("customLoadoutIcon")
-                .map(String::from)
-                .unwrap_or_default(),
+            custom_loadout: match inst.get("customLoadout") {
+                Some(Value::Class { struct_index, data }) => Some(b.alloc_nested::<SEALoadoutSet>(
+                    Instance::from_inline_data(b.db, struct_index, data),
+                    false,
+                )),
+                _ => None,
+            },
             default_melee: inst
                 .get("defaultMelee")
                 .and_then(|v| v.as_record_ref())
@@ -332612,6 +332725,10 @@ pub struct ThrusterMFXEntityParams {
     pub minimum_emit_angle_scale: f32,
     /// `maximumEmitAngleScale` (Single)
     pub maximum_emit_angle_scale: f32,
+    /// `cutoffSpeed` (Single)
+    ///
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+    pub cutoff_speed: f32,
 }
 
 #[cfg(any(
@@ -332685,6 +332802,7 @@ impl<'a> Extract<'a> for ThrusterMFXEntityParams {
                 .unwrap_or_default(),
             minimum_emit_angle_scale: inst.get_f32("minimumEmitAngleScale").unwrap_or_default(),
             maximum_emit_angle_scale: inst.get_f32("maximumEmitAngleScale").unwrap_or_default(),
+            cutoff_speed: inst.get_f32("cutoffSpeed").unwrap_or_default(),
         }
     }
 }
@@ -332731,6 +332849,30 @@ pub struct WakeMFXEntityParams {
     pub size_scale_multiplier: f32,
     /// `strengthDistanceFalloffThreshold` (Single)
     pub strength_distance_falloff_threshold: f32,
+    /// `speedRange` (Class)
+    ///
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+    pub speed_range: Option<Handle<Range>>,
+    /// `waterSimSize` (Single)
+    ///
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+    pub water_sim_size: f32,
+    /// `foamRange` (Class)
+    ///
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+    pub foam_range: Option<Handle<Range>>,
+    /// `foamWidthExponent` (Single)
+    ///
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+    pub foam_width_exponent: f32,
+    /// `foamNoiseStrength` (Single)
+    ///
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+    pub foam_noise_strength: f32,
+    /// `hitDepthRange` (Class)
+    ///
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+    pub hit_depth_range: Option<Handle<Range>>,
 }
 
 #[cfg(any(
@@ -332798,7 +332940,7 @@ impl Pooled for WakeMFXEntityParams {
 ))]
 impl<'a> Extract<'a> for WakeMFXEntityParams {
     const TYPE_NAME: &'static str = "WakeMFXEntityParams";
-    fn extract(inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
+    fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
         Self {
             custom_effect: inst
                 .get_str("customEffect")
@@ -332813,6 +332955,30 @@ impl<'a> Extract<'a> for WakeMFXEntityParams {
             strength_distance_falloff_threshold: inst
                 .get_f32("strengthDistanceFalloffThreshold")
                 .unwrap_or_default(),
+            speed_range: match inst.get("speedRange") {
+                Some(Value::Class { struct_index, data }) => Some(b.alloc_nested::<Range>(
+                    Instance::from_inline_data(b.db, struct_index, data),
+                    false,
+                )),
+                _ => None,
+            },
+            water_sim_size: inst.get_f32("waterSimSize").unwrap_or_default(),
+            foam_range: match inst.get("foamRange") {
+                Some(Value::Class { struct_index, data }) => Some(b.alloc_nested::<Range>(
+                    Instance::from_inline_data(b.db, struct_index, data),
+                    false,
+                )),
+                _ => None,
+            },
+            foam_width_exponent: inst.get_f32("foamWidthExponent").unwrap_or_default(),
+            foam_noise_strength: inst.get_f32("foamNoiseStrength").unwrap_or_default(),
+            hit_depth_range: match inst.get("hitDepthRange") {
+                Some(Value::Class { struct_index, data }) => Some(b.alloc_nested::<Range>(
+                    Instance::from_inline_data(b.db, struct_index, data),
+                    false,
+                )),
+                _ => None,
+            },
         }
     }
 }
@@ -335758,7 +335924,7 @@ impl<'a> Extract<'a> for EAPickupParams {
 /// DCB type: `SRootPositionParams`
 /// Inherits from: `SHazardAreaPositionParams`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "ammoparams",
@@ -335856,7 +336022,7 @@ impl<'a> Extract<'a> for SRootPositionParams {
 pub struct SSphereHazardAreaShapeParams {
     /// `positionParams` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub position_params: Option<SHazardAreaPositionParamsPtr>,
     /// `radius` (Single)
     pub radius: f32,
@@ -335932,7 +336098,7 @@ impl<'a> Extract<'a> for SSphereHazardAreaShapeParams {
 pub struct SBoxHazardAreaShapeParams {
     /// `positionParams` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub position_params: Option<SHazardAreaPositionParamsPtr>,
     /// `dimensions` (Class)
     pub dimensions: Option<Handle<Vec3>>,
@@ -339405,7 +339571,7 @@ pub struct UIBuildingBlocksEntityComponentParams {
     pub enable_full_screen_mouse: bool,
     /// `forceApplyDefaultStyle` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub force_apply_default_style: bool,
     /// `defaultStyle` (Reference)
     pub default_style: Option<CigGuid>,
@@ -339897,6 +340063,7 @@ impl<'a> Extract<'a> for UIBuildingBlocksEntityComponentParams {
     feature = "entities-scitem-spawers",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -340013,6 +340180,7 @@ pub struct UICanvasDecalDescriptorEntityComponentParams {
     feature = "entities-scitem-spawers",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -340137,6 +340305,7 @@ impl Pooled for UICanvasDecalDescriptorEntityComponentParams {
     feature = "entities-scitem-spawers",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -349843,7 +350012,7 @@ pub struct SCommentEntityParams {
     pub color: Option<Handle<SRGB8>>,
     /// `framed` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub framed: bool,
 }
 
@@ -353366,7 +353535,7 @@ pub struct SCEntranceItem {
     pub joint_name: String,
     /// `optionalItemPortName` (String)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub optional_item_port_name: String,
     /// `positionOffset` (Class)
     pub position_offset: Option<Handle<Vec3>>,
@@ -369065,6 +369234,7 @@ impl<'a> Extract<'a> for SEntityComponentDefaultLoadoutParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -369190,6 +369360,7 @@ pub struct HeatDegradation {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -369317,6 +369488,7 @@ impl Pooled for HeatDegradation {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -369450,6 +369622,7 @@ impl<'a> Extract<'a> for HeatDegradation {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -369575,6 +369748,7 @@ pub struct FunctionalityDegradation {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -369702,6 +369876,7 @@ impl Pooled for FunctionalityDegradation {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -369837,6 +370012,7 @@ impl<'a> Extract<'a> for FunctionalityDegradation {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -369966,6 +370142,7 @@ pub struct DegradeFromParentParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -370093,6 +370270,7 @@ impl Pooled for DegradeFromParentParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -370231,6 +370409,7 @@ impl<'a> Extract<'a> for DegradeFromParentParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -370356,6 +370535,7 @@ pub struct SDegradationParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -370483,6 +370663,7 @@ impl Pooled for SDegradationParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -370625,6 +370806,7 @@ impl<'a> Extract<'a> for SDegradationParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -370762,6 +370944,7 @@ pub struct SAccumulatorParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -370889,6 +371072,7 @@ impl Pooled for SAccumulatorParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -371043,6 +371227,7 @@ impl<'a> Extract<'a> for SAccumulatorParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -371202,6 +371387,7 @@ pub struct SWearAccumulatorParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -371329,6 +371515,7 @@ impl Pooled for SWearAccumulatorParams {
     feature = "entities-scitem-suit",
     feature = "entities-scitem-test_station_power_plant",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-spaceships",
     feature = "entities-test",
@@ -379031,13 +379218,13 @@ pub struct KioskInteractionEntityComponentParams {
     pub auto_close_radius_in_non_foucse_mode: f32,
     /// `disallowLookAway` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub disallow_look_away: bool,
     /// `supportWalkToAlign` (Boolean)
     pub support_walk_to_align: bool,
     /// `supportWalkToAlignInVR` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub support_walk_to_align_in_vr: bool,
     /// `openInteraction` (WeakPointer)
     pub open_interaction: Option<Handle<SSharedInteractionParams>>,
@@ -379056,7 +379243,7 @@ pub struct KioskInteractionEntityComponentParams {
     /// `preventForceReactions` (Boolean)
     pub prevent_force_reactions: bool,
     /// `blockLookInputs` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
     pub block_look_inputs: bool,
 }
 
@@ -379313,10 +379500,10 @@ impl<'a> Extract<'a> for KioskInteractionEntityComponentParams {
 pub struct LocationComponentParams {
     /// `locationClass` (EnumChoice)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub location_class: LocationClass,
     /// `shapeLinkName` (String)
-    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
     pub shape_link_name: String,
 }
 
@@ -379981,10 +380168,10 @@ pub struct SNavPointObjectMetadataParams {
     /// `showInRouteOnly` (Boolean)
     pub show_in_route_only: bool,
     /// `allowHierarchyDuplicates` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
     pub allow_hierarchy_duplicates: bool,
     /// `saveToLocalPlayerObjectDataBank` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
     pub save_to_local_player_object_data_bank: bool,
 }
 
@@ -380687,7 +380874,7 @@ impl<'a> Extract<'a> for SEntityComponentObjectMetadataParams {
 /// DCB type: `SEntityComponentMissionLocationMetadataParams`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "entities-missionlocationtemplate",
     feature = "entities-objectcontainers"
@@ -380725,7 +380912,7 @@ impl<'a> Extract<'a> for SEntityComponentMissionLocationMetadataParams {
 /// DCB type: `SEntityComponentNavPointMetadataParams`
 /// Inherits from: `DataForgeComponentParams`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "entities-actionarealocationtemplate",
     feature = "entities-baselocationtemplate",
@@ -425342,7 +425529,7 @@ impl<'a> Extract<'a> for Faction {
 
 /// DCB type: `EncounterPresetWeight`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -425406,7 +425593,7 @@ impl<'a> Extract<'a> for EncounterPresetWeight {
 
 /// DCB type: `FactionIdentity`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -425559,11 +425746,11 @@ pub struct FactionReputation {
     pub display_name: LocaleKey,
     /// `description` (Locale)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub description: LocaleKey,
     /// `background` (String)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub background: String,
     /// `GEID` (UInt64)
     pub geid: u64,
@@ -425571,11 +425758,11 @@ pub struct FactionReputation {
     pub logo: String,
     /// `missionBoardLogo` (String)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub mission_board_logo: String,
     /// `guildBanner` (String)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub guild_banner: String,
     /// `hideInDelpihApp` (Boolean)
     pub hide_in_delpih_app: bool,
@@ -427009,6 +427196,7 @@ impl<'a> Extract<'a> for EntityComponentFireIgniter {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427049,6 +427237,7 @@ pub struct FoleyDefinition {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427089,6 +427278,7 @@ impl Pooled for FoleyDefinition {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427164,6 +427354,7 @@ impl<'a> Extract<'a> for FoleyDefinition {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427201,6 +427392,7 @@ pub struct FoleyBone {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427242,6 +427434,7 @@ impl Pooled for FoleyBone {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427368,6 +427561,7 @@ impl<'a> Extract<'a> for FoleyAxis {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427418,6 +427612,7 @@ pub struct FoleyOneShot {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427458,6 +427653,7 @@ impl Pooled for FoleyOneShot {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427528,6 +427724,7 @@ impl<'a> Extract<'a> for FoleyOneShot {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427572,6 +427769,7 @@ pub struct FoleyCollision {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427612,6 +427810,7 @@ impl Pooled for FoleyCollision {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427660,6 +427859,7 @@ impl<'a> Extract<'a> for FoleyCollision {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427706,6 +427906,7 @@ pub struct FoleyLoop {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427746,6 +427947,7 @@ impl Pooled for FoleyLoop {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427814,6 +428016,7 @@ impl<'a> Extract<'a> for FoleyLoop {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427872,6 +428075,7 @@ pub struct FoleyItem {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -427912,6 +428116,7 @@ impl Pooled for FoleyItem {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -428037,6 +428242,7 @@ impl<'a> Extract<'a> for FoleyItem {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -428074,6 +428280,7 @@ pub struct AudioFootstepSurfacesDefinition {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -428115,6 +428322,7 @@ impl Pooled for AudioFootstepSurfacesDefinition {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -428175,6 +428383,7 @@ impl<'a> Extract<'a> for AudioFootstepSurfacesDefinition {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -428224,6 +428433,7 @@ pub struct AudioFootstepSurfaceMapping {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -428265,6 +428475,7 @@ impl Pooled for AudioFootstepSurfaceMapping {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -428332,6 +428543,7 @@ impl<'a> Extract<'a> for AudioFootstepSurfaceMapping {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -428380,6 +428592,7 @@ pub struct UserRTPC {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -428428,6 +428641,7 @@ impl Pooled for UserRTPC {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-carryables",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -428481,6 +428695,7 @@ impl<'a> Extract<'a> for UserRTPC {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -428550,6 +428765,7 @@ pub struct FoleyFootstepDefinition {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -428591,6 +428807,7 @@ impl Pooled for FoleyFootstepDefinition {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -435941,7 +436158,7 @@ pub struct RadarOptionParams {
     pub allow_emissions_hud: bool,
     /// `allowFPSPingWave` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub allow_fpsping_wave: bool,
 }
 
@@ -481036,12 +481253,14 @@ impl<'a> Extract<'a> for InteractionConditionAND {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weaponmounts",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -481067,12 +481286,14 @@ pub struct InteractionConditionNAND {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weaponmounts",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -481098,12 +481319,14 @@ impl Pooled for InteractionConditionNAND {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-shopdisplays",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weaponmounts",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -485032,6 +485255,7 @@ impl<'a> Extract<'a> for InteractionConditionEntityIsAttachedToOtherActor {
     feature = "entities-cinematiclabelwithvehicle",
     feature = "entities-commodities",
     feature = "entities-decorations",
+    feature = "entities-destruction",
     feature = "entities-dev",
     feature = "entities-entityspawners",
     feature = "entities-groundvehicles",
@@ -485062,6 +485286,7 @@ impl<'a> Extract<'a> for InteractionConditionEntityIsAttachedToOtherActor {
     feature = "entities-scitem-spawers",
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
+    feature = "entities-scitem-template",
     feature = "entities-scitem-usables",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -485089,9 +485314,11 @@ impl<'a> Extract<'a> for InteractionConditionEntityIsAttachedToOtherActor {
     feature = "loadoutkits",
     feature = "lootgeneration",
     feature = "megamap",
+    feature = "mining",
     feature = "missionbroker",
     feature = "missiondata",
     feature = "missiongiver",
+    feature = "missionscenarios",
     feature = "npcpool",
     feature = "player",
     feature = "playerchoicemenuitems",
@@ -485168,6 +485395,7 @@ pub struct InteractionConditionEntityIsHeldByOtherActor {
     feature = "entities-cinematiclabelwithvehicle",
     feature = "entities-commodities",
     feature = "entities-decorations",
+    feature = "entities-destruction",
     feature = "entities-dev",
     feature = "entities-entityspawners",
     feature = "entities-groundvehicles",
@@ -485198,6 +485426,7 @@ pub struct InteractionConditionEntityIsHeldByOtherActor {
     feature = "entities-scitem-spawers",
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
+    feature = "entities-scitem-template",
     feature = "entities-scitem-usables",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -485225,9 +485454,11 @@ pub struct InteractionConditionEntityIsHeldByOtherActor {
     feature = "loadoutkits",
     feature = "lootgeneration",
     feature = "megamap",
+    feature = "mining",
     feature = "missionbroker",
     feature = "missiondata",
     feature = "missiongiver",
+    feature = "missionscenarios",
     feature = "npcpool",
     feature = "player",
     feature = "playerchoicemenuitems",
@@ -485312,6 +485543,7 @@ impl Pooled for InteractionConditionEntityIsHeldByOtherActor {
     feature = "entities-cinematiclabelwithvehicle",
     feature = "entities-commodities",
     feature = "entities-decorations",
+    feature = "entities-destruction",
     feature = "entities-dev",
     feature = "entities-entityspawners",
     feature = "entities-groundvehicles",
@@ -485342,6 +485574,7 @@ impl Pooled for InteractionConditionEntityIsHeldByOtherActor {
     feature = "entities-scitem-spawers",
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
+    feature = "entities-scitem-template",
     feature = "entities-scitem-usables",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
@@ -485369,9 +485602,11 @@ impl Pooled for InteractionConditionEntityIsHeldByOtherActor {
     feature = "loadoutkits",
     feature = "lootgeneration",
     feature = "megamap",
+    feature = "mining",
     feature = "missionbroker",
     feature = "missiondata",
     feature = "missiongiver",
+    feature = "missionscenarios",
     feature = "npcpool",
     feature = "player",
     feature = "playerchoicemenuitems",
@@ -489753,10 +489988,12 @@ impl<'a> Extract<'a> for InteractionConditionCanOpenExternalInventory {
     feature = "aiwavecollection",
     feature = "contracts",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-actormovables",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weaponmounts",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -489775,10 +490012,12 @@ pub struct InteractionConditionActorStatusEffect {
     feature = "aiwavecollection",
     feature = "contracts",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-actormovables",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weaponmounts",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -489801,10 +490040,12 @@ impl Pooled for InteractionConditionActorStatusEffect {
     feature = "aiwavecollection",
     feature = "contracts",
     feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-actormovables",
     feature = "entities-scitem-missionstorage",
     feature = "entities-scitem-ships",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weaponmounts",
     feature = "entities-spaceships",
     feature = "entitlementpolicies",
@@ -490801,6 +491042,408 @@ impl<'a> Extract<'a> for InteractionConditionEntityOrientation {
                     Instance::from_inline_data(b.db, struct_index, data),
                     false,
                 )),
+                _ => None,
+            },
+        }
+    }
+}
+
+/// DCB type: `InteractionConditionPickUpMissionItem`
+/// Inherits from: `InteractionConditionParams`
+///
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+#[cfg(any(
+    feature = "actor-actors",
+    feature = "actorstatuscomponent",
+    feature = "actorstatuscomponent-globalactorstatusparams",
+    feature = "actorstatuscomponent-medicaltieritemconfig",
+    feature = "actorstatuscomponent-playerstatus",
+    feature = "actorstatuscomponent-playerstatus_aiboss",
+    feature = "actorstatuscomponent-playerstatus_aibosselite",
+    feature = "actorstatuscomponent-playerstatusai",
+    feature = "actorstatuscomponent-playerstatusai_110",
+    feature = "actorstatuscomponent-playerstatusai_120",
+    feature = "actorstatuscomponent-playerstatusai_130",
+    feature = "actorstatuscomponent-playerstatusai_140",
+    feature = "actorstatuscomponent-playerstatusai_150",
+    feature = "actorstatuscomponent-playerstatusai_160",
+    feature = "actorstatuscomponent-playerstatusai_170",
+    feature = "actorstatuscomponent-playerstatusai_180",
+    feature = "actorstatuscomponent-playerstatusai_190",
+    feature = "actorstatuscomponent-playerstatusai_captain",
+    feature = "actorstatuscomponent-playerstatusai_elite",
+    feature = "actorstatuscomponent-playerstatusai_juggernaut",
+    feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
+    feature = "actorstatuscomponent-playerstatusai_vanduul",
+    feature = "actorstatuscomponent-playerstatusai_vlk_adult",
+    feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated",
+    feature = "actorstatuscomponent-playerstatusai_vlk_juvi",
+    feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated",
+    feature = "actorstatuscomponent-playerstatusai_vlkapex",
+    feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated",
+    feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker",
+    feature = "actorstatuscomponent-playerstatusai_yormandi",
+    feature = "actorstatuscomponent-playerstatuscorpse",
+    feature = "actorstatuscomponent-playerstatuscreature",
+    feature = "actorstatuscomponent-playerstatusea",
+    feature = "actorstatuscomponent-playerstatuspu",
+    feature = "actorstatuscomponent-powersuitstatus",
+    feature = "actorstatuscomponent-powersuitstatus_combat",
+    feature = "actorstatuscomponent-transportstatus",
+    feature = "aiwavecollection",
+    feature = "ammoparams",
+    feature = "areaservices",
+    feature = "autospawn",
+    feature = "cargomanifest",
+    feature = "commsnotifications",
+    feature = "communicationsystem",
+    feature = "contracts",
+    feature = "crafting",
+    feature = "crewmanifest",
+    feature = "entities-animatedcharacterstatue_kopion",
+    feature = "entities-animatedcharacterstatue_marok",
+    feature = "entities-animentity_character",
+    feature = "entities-area",
+    feature = "entities-audio",
+    feature = "entities-basebuilding",
+    feature = "entities-cinematiclabelwithvehicle",
+    feature = "entities-commodities",
+    feature = "entities-destruction",
+    feature = "entities-dev",
+    feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
+    feature = "entities-haulingentityclass",
+    feature = "entities-mineable",
+    feature = "entities-navpoint_dynamic_spawnedbarge",
+    feature = "entities-scitem-atc",
+    feature = "entities-scitem-cargo",
+    feature = "entities-scitem-carryables",
+    feature = "entities-scitem-characters",
+    feature = "entities-scitem-default_lensdisplay",
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "entities-scitem-gameplayinteractables",
+    feature = "entities-scitem-harvestables",
+    feature = "entities-scitem-human",
+    feature = "entities-scitem-itembanks",
+    feature = "entities-scitem-locations",
+    feature = "entities-scitem-lootables",
+    feature = "entities-scitem-mission_entities",
+    feature = "entities-scitem-missionstorage",
+    feature = "entities-scitem-ships",
+    feature = "entities-scitem-spawers",
+    feature = "entities-scitem-suit",
+    feature = "entities-scitem-usables",
+    feature = "entities-scitem-weapons",
+    feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
+    feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
+    feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
+    feature = "entities-spaceships",
+    feature = "entities-test",
+    feature = "entities-ui",
+    feature = "entitlementpolicies",
+    feature = "fuelparams",
+    feature = "gamemode",
+    feature = "globalcommsnotificationparams",
+    feature = "globallogoutparams",
+    feature = "globalshopparams",
+    feature = "harvestable",
+    feature = "instancedinterior",
+    feature = "interactionconditions",
+    feature = "inventorycontainers",
+    feature = "item",
+    feature = "itemresourcenetwork",
+    feature = "journalentry",
+    feature = "lawsystem",
+    feature = "level",
+    feature = "loadoutkits",
+    feature = "lootgeneration",
+    feature = "megamap",
+    feature = "mining",
+    feature = "missionbroker",
+    feature = "missiondata",
+    feature = "missiongiver",
+    feature = "missionscenarios",
+    feature = "npcpool",
+    feature = "player",
+    feature = "resourcetypedatabase",
+    feature = "sglobalsalvagerepairbeamparams",
+    feature = "ssolarsystem",
+    feature = "starmap",
+    feature = "ui-buildingblocks",
+    feature = "ui-graphs",
+    feature = "ui-mobiglas"
+))]
+pub struct InteractionConditionPickUpMissionItem {
+    /// `conditionDisplay` (StrongPointer)
+    pub condition_display: Option<Handle<ConditionDisplayParams>>,
+}
+
+#[cfg(any(
+    feature = "actor-actors",
+    feature = "actorstatuscomponent",
+    feature = "actorstatuscomponent-globalactorstatusparams",
+    feature = "actorstatuscomponent-medicaltieritemconfig",
+    feature = "actorstatuscomponent-playerstatus",
+    feature = "actorstatuscomponent-playerstatus_aiboss",
+    feature = "actorstatuscomponent-playerstatus_aibosselite",
+    feature = "actorstatuscomponent-playerstatusai",
+    feature = "actorstatuscomponent-playerstatusai_110",
+    feature = "actorstatuscomponent-playerstatusai_120",
+    feature = "actorstatuscomponent-playerstatusai_130",
+    feature = "actorstatuscomponent-playerstatusai_140",
+    feature = "actorstatuscomponent-playerstatusai_150",
+    feature = "actorstatuscomponent-playerstatusai_160",
+    feature = "actorstatuscomponent-playerstatusai_170",
+    feature = "actorstatuscomponent-playerstatusai_180",
+    feature = "actorstatuscomponent-playerstatusai_190",
+    feature = "actorstatuscomponent-playerstatusai_captain",
+    feature = "actorstatuscomponent-playerstatusai_elite",
+    feature = "actorstatuscomponent-playerstatusai_juggernaut",
+    feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
+    feature = "actorstatuscomponent-playerstatusai_vanduul",
+    feature = "actorstatuscomponent-playerstatusai_vlk_adult",
+    feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated",
+    feature = "actorstatuscomponent-playerstatusai_vlk_juvi",
+    feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated",
+    feature = "actorstatuscomponent-playerstatusai_vlkapex",
+    feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated",
+    feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker",
+    feature = "actorstatuscomponent-playerstatusai_yormandi",
+    feature = "actorstatuscomponent-playerstatuscorpse",
+    feature = "actorstatuscomponent-playerstatuscreature",
+    feature = "actorstatuscomponent-playerstatusea",
+    feature = "actorstatuscomponent-playerstatuspu",
+    feature = "actorstatuscomponent-powersuitstatus",
+    feature = "actorstatuscomponent-powersuitstatus_combat",
+    feature = "actorstatuscomponent-transportstatus",
+    feature = "aiwavecollection",
+    feature = "ammoparams",
+    feature = "areaservices",
+    feature = "autospawn",
+    feature = "cargomanifest",
+    feature = "commsnotifications",
+    feature = "communicationsystem",
+    feature = "contracts",
+    feature = "crafting",
+    feature = "crewmanifest",
+    feature = "entities-animatedcharacterstatue_kopion",
+    feature = "entities-animatedcharacterstatue_marok",
+    feature = "entities-animentity_character",
+    feature = "entities-area",
+    feature = "entities-audio",
+    feature = "entities-basebuilding",
+    feature = "entities-cinematiclabelwithvehicle",
+    feature = "entities-commodities",
+    feature = "entities-destruction",
+    feature = "entities-dev",
+    feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
+    feature = "entities-haulingentityclass",
+    feature = "entities-mineable",
+    feature = "entities-navpoint_dynamic_spawnedbarge",
+    feature = "entities-scitem-atc",
+    feature = "entities-scitem-cargo",
+    feature = "entities-scitem-carryables",
+    feature = "entities-scitem-characters",
+    feature = "entities-scitem-default_lensdisplay",
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "entities-scitem-gameplayinteractables",
+    feature = "entities-scitem-harvestables",
+    feature = "entities-scitem-human",
+    feature = "entities-scitem-itembanks",
+    feature = "entities-scitem-locations",
+    feature = "entities-scitem-lootables",
+    feature = "entities-scitem-mission_entities",
+    feature = "entities-scitem-missionstorage",
+    feature = "entities-scitem-ships",
+    feature = "entities-scitem-spawers",
+    feature = "entities-scitem-suit",
+    feature = "entities-scitem-usables",
+    feature = "entities-scitem-weapons",
+    feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
+    feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
+    feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
+    feature = "entities-spaceships",
+    feature = "entities-test",
+    feature = "entities-ui",
+    feature = "entitlementpolicies",
+    feature = "fuelparams",
+    feature = "gamemode",
+    feature = "globalcommsnotificationparams",
+    feature = "globallogoutparams",
+    feature = "globalshopparams",
+    feature = "harvestable",
+    feature = "instancedinterior",
+    feature = "interactionconditions",
+    feature = "inventorycontainers",
+    feature = "item",
+    feature = "itemresourcenetwork",
+    feature = "journalentry",
+    feature = "lawsystem",
+    feature = "level",
+    feature = "loadoutkits",
+    feature = "lootgeneration",
+    feature = "megamap",
+    feature = "mining",
+    feature = "missionbroker",
+    feature = "missiondata",
+    feature = "missiongiver",
+    feature = "missionscenarios",
+    feature = "npcpool",
+    feature = "player",
+    feature = "resourcetypedatabase",
+    feature = "sglobalsalvagerepairbeamparams",
+    feature = "ssolarsystem",
+    feature = "starmap",
+    feature = "ui-buildingblocks",
+    feature = "ui-graphs",
+    feature = "ui-mobiglas"
+))]
+impl Pooled for InteractionConditionPickUpMissionItem {
+    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
+        &pools
+            .multi_feature
+            .interaction_condition_pick_up_mission_item
+    }
+    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
+        &mut pools
+            .multi_feature
+            .interaction_condition_pick_up_mission_item
+    }
+}
+
+#[cfg(any(
+    feature = "actor-actors",
+    feature = "actorstatuscomponent",
+    feature = "actorstatuscomponent-globalactorstatusparams",
+    feature = "actorstatuscomponent-medicaltieritemconfig",
+    feature = "actorstatuscomponent-playerstatus",
+    feature = "actorstatuscomponent-playerstatus_aiboss",
+    feature = "actorstatuscomponent-playerstatus_aibosselite",
+    feature = "actorstatuscomponent-playerstatusai",
+    feature = "actorstatuscomponent-playerstatusai_110",
+    feature = "actorstatuscomponent-playerstatusai_120",
+    feature = "actorstatuscomponent-playerstatusai_130",
+    feature = "actorstatuscomponent-playerstatusai_140",
+    feature = "actorstatuscomponent-playerstatusai_150",
+    feature = "actorstatuscomponent-playerstatusai_160",
+    feature = "actorstatuscomponent-playerstatusai_170",
+    feature = "actorstatuscomponent-playerstatusai_180",
+    feature = "actorstatuscomponent-playerstatusai_190",
+    feature = "actorstatuscomponent-playerstatusai_captain",
+    feature = "actorstatuscomponent-playerstatusai_elite",
+    feature = "actorstatuscomponent-playerstatusai_juggernaut",
+    feature = "actorstatuscomponent-playerstatusai_unconscious_rescuemission",
+    feature = "actorstatuscomponent-playerstatusai_vanduul",
+    feature = "actorstatuscomponent-playerstatusai_vlk_adult",
+    feature = "actorstatuscomponent-playerstatusai_vlk_adult_irridatated",
+    feature = "actorstatuscomponent-playerstatusai_vlk_juvi",
+    feature = "actorstatuscomponent-playerstatusai_vlk_juvi_irridatated",
+    feature = "actorstatuscomponent-playerstatusai_vlkapex",
+    feature = "actorstatuscomponent-playerstatusai_vlkapex_irridatated",
+    feature = "actorstatuscomponent-playerstatusai_vlkapex_stormbreaker",
+    feature = "actorstatuscomponent-playerstatusai_yormandi",
+    feature = "actorstatuscomponent-playerstatuscorpse",
+    feature = "actorstatuscomponent-playerstatuscreature",
+    feature = "actorstatuscomponent-playerstatusea",
+    feature = "actorstatuscomponent-playerstatuspu",
+    feature = "actorstatuscomponent-powersuitstatus",
+    feature = "actorstatuscomponent-powersuitstatus_combat",
+    feature = "actorstatuscomponent-transportstatus",
+    feature = "aiwavecollection",
+    feature = "ammoparams",
+    feature = "areaservices",
+    feature = "autospawn",
+    feature = "cargomanifest",
+    feature = "commsnotifications",
+    feature = "communicationsystem",
+    feature = "contracts",
+    feature = "crafting",
+    feature = "crewmanifest",
+    feature = "entities-animatedcharacterstatue_kopion",
+    feature = "entities-animatedcharacterstatue_marok",
+    feature = "entities-animentity_character",
+    feature = "entities-area",
+    feature = "entities-audio",
+    feature = "entities-basebuilding",
+    feature = "entities-cinematiclabelwithvehicle",
+    feature = "entities-commodities",
+    feature = "entities-destruction",
+    feature = "entities-dev",
+    feature = "entities-entityspawners",
+    feature = "entities-groundvehicles",
+    feature = "entities-haulingentityclass",
+    feature = "entities-mineable",
+    feature = "entities-navpoint_dynamic_spawnedbarge",
+    feature = "entities-scitem-atc",
+    feature = "entities-scitem-cargo",
+    feature = "entities-scitem-carryables",
+    feature = "entities-scitem-characters",
+    feature = "entities-scitem-default_lensdisplay",
+    feature = "entities-scitem-default_lensdisplay_pu",
+    feature = "entities-scitem-gameplayinteractables",
+    feature = "entities-scitem-harvestables",
+    feature = "entities-scitem-human",
+    feature = "entities-scitem-itembanks",
+    feature = "entities-scitem-locations",
+    feature = "entities-scitem-lootables",
+    feature = "entities-scitem-mission_entities",
+    feature = "entities-scitem-missionstorage",
+    feature = "entities-scitem-ships",
+    feature = "entities-scitem-spawers",
+    feature = "entities-scitem-suit",
+    feature = "entities-scitem-usables",
+    feature = "entities-scitem-weapons",
+    feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
+    feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
+    feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a_extractonly",
+    feature = "entities-spaceships",
+    feature = "entities-test",
+    feature = "entities-ui",
+    feature = "entitlementpolicies",
+    feature = "fuelparams",
+    feature = "gamemode",
+    feature = "globalcommsnotificationparams",
+    feature = "globallogoutparams",
+    feature = "globalshopparams",
+    feature = "harvestable",
+    feature = "instancedinterior",
+    feature = "interactionconditions",
+    feature = "inventorycontainers",
+    feature = "item",
+    feature = "itemresourcenetwork",
+    feature = "journalentry",
+    feature = "lawsystem",
+    feature = "level",
+    feature = "loadoutkits",
+    feature = "lootgeneration",
+    feature = "megamap",
+    feature = "mining",
+    feature = "missionbroker",
+    feature = "missiondata",
+    feature = "missiongiver",
+    feature = "missionscenarios",
+    feature = "npcpool",
+    feature = "player",
+    feature = "resourcetypedatabase",
+    feature = "sglobalsalvagerepairbeamparams",
+    feature = "ssolarsystem",
+    feature = "starmap",
+    feature = "ui-buildingblocks",
+    feature = "ui-graphs",
+    feature = "ui-mobiglas"
+))]
+impl<'a> Extract<'a> for InteractionConditionPickUpMissionItem {
+    const TYPE_NAME: &'static str = "InteractionConditionPickUpMissionItem";
+    fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
+        Self {
+            condition_display: match inst.get("conditionDisplay") {
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(b.alloc_nested::<ConditionDisplayParams>(
+                        b.db.instance(r.struct_index, r.instance_index),
+                        true,
+                    ))
+                }
                 _ => None,
             },
         }
@@ -498712,7 +499355,7 @@ pub struct SLinkedInteractionStateChangedStateModifier {
     pub on_change_state_tag_states: Vec<Handle<SLinkedInteractionStateTags>>,
     /// `elseState` (WeakPointer)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub else_state: Option<Handle<SInteractionState>>,
     /// `nullEntityState` (WeakPointer)
     pub null_entity_state: Option<Handle<SInteractionState>>,
@@ -501208,6 +501851,7 @@ impl<'a> Extract<'a> for SItemExpiryStateModifier {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -501225,6 +501869,7 @@ pub struct CrafterStateModifier {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -501240,6 +501885,7 @@ impl Pooled for CrafterStateModifier {
 #[cfg(any(
     feature = "contracts",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-spaceships",
     feature = "entitlementpolicies"
 ))]
@@ -519770,7 +520416,7 @@ pub struct SItemPortDef {
     pub detach_direction: Option<Handle<Vec3>>,
     /// `attachAxesToAlign` (EnumChoice)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub attach_axes_to_align: EItemPortAttachRotationLimitAxis,
 }
 
@@ -560771,7 +561417,7 @@ impl<'a> Extract<'a> for AdvancedLootConstraints {
 pub struct LootConstraints {
     /// `themes` (Reference (array))
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub themes: Vec<CigGuid>,
     /// `poolFilter` (Reference)
     pub pool_filter: Option<CigGuid>,
@@ -562534,7 +563180,7 @@ pub struct LootV3SecondaryChoiceEntry {
     pub selector: Option<LootV3SecondaryChoiceEntrySelector_BasePtr>,
     /// `subThemeModifier` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub sub_theme_modifier: Option<LootSubThemeModifier_BasePtr>,
 }
 
@@ -562716,7 +563362,7 @@ impl<'a> Extract<'a> for LootV3SecondaryChoicesRecordRef_SingleLayer {
 
 /// DCB type: `LootV3SecondaryChoicesRecordRef_MultiLayer`
 /// Inherits from: `LootV3SecondaryChoicesRecordRef_Base`
-#[deprecated(note = "no record in 5.0.0-ptu.13381898 uses this type")]
+#[deprecated(note = "no record in 5.0.0-ptu.13461600 uses this type")]
 #[cfg(any(feature = "actor-actors", feature = "harvestable"))]
 pub struct LootV3SecondaryChoicesRecordRef_MultiLayer {
     /// `multiLayerRecord` (Reference)
@@ -562753,7 +563399,7 @@ impl<'a> Extract<'a> for LootV3SecondaryChoicesRecordRef_MultiLayer {
 /// DCB type: `LootV3SecondaryChoicesLayer`
 /// Inherits from: `LootV3SecondaryChoiceLayer_NoRef`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
@@ -562986,7 +563632,7 @@ impl<'a> Extract<'a> for QuantityRange_Linear {
 
 /// DCB type: `LootThemeRecord`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
@@ -563057,7 +563703,7 @@ impl<'a> Extract<'a> for LootThemeRecord {
 /// DCB type: `LootTheme_Manual`
 /// Inherits from: `LootTheme_NoRef`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "aiwavecollection",
@@ -563154,7 +563800,7 @@ impl<'a> Extract<'a> for LootTheme_Manual {
 /// DCB type: `LootThemeSelector_Tags`
 /// Inherits from: `LootThemeSelector_NoRef`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "harvestable",
     feature = "hcdgrouppreset",
@@ -563202,7 +563848,7 @@ impl<'a> Extract<'a> for LootThemeSelector_Tags {
 /// DCB type: `LootSubThemeModifier_Ignore`
 /// Inherits from: `LootSubThemeModifier_NoRef`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "harvestable",
     feature = "hcdgrouppreset",
@@ -566371,6 +567017,10 @@ pub struct Marker_Configuration {
     pub map_boxout_section_types: Vec<Marker_MapBoxoutSectionType>,
     /// `markerOffset` (Class)
     pub marker_offset: Option<Handle<Vec3>>,
+    /// `allowScreenSpaceGrouping` (Boolean)
+    ///
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
+    pub allow_screen_space_grouping: bool,
 }
 
 #[cfg(any(
@@ -566821,6 +567471,9 @@ impl<'a> Extract<'a> for Marker_Configuration {
                 )),
                 _ => None,
             },
+            allow_screen_space_grouping: inst
+                .get_bool("allowScreenSpaceGrouping")
+                .unwrap_or_default(),
         }
     }
 }
@@ -577488,7 +578141,7 @@ impl<'a> Extract<'a> for AIMeleeCombatConfig {
 
 /// DCB type: `NPCClassPoolEntry`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -577547,7 +578200,7 @@ impl<'a> Extract<'a> for NPCClassPoolEntry {
 
 /// DCB type: `NPCClassPool`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -577618,7 +578271,7 @@ impl<'a> Extract<'a> for NPCClassPool {
 
 /// DCB type: `NPCIdentityToArchetype`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -577689,7 +578342,7 @@ impl<'a> Extract<'a> for NPCIdentityToArchetype {
 
 /// DCB type: `NPCArchetype`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "aiwavecollection",
     feature = "autospawn",
@@ -577760,7 +578413,7 @@ impl<'a> Extract<'a> for NPCArchetype {
 
 /// DCB type: `NPCArchetypeWeight`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct NPCArchetypeWeight {
     /// `weight` (Single)
@@ -577796,7 +578449,7 @@ impl<'a> Extract<'a> for NPCArchetypeWeight {
 /// DCB type: `AutoSpawnArchetype`
 /// Inherits from: `AutoSpawnClass`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct AutoSpawnArchetype {
     /// `archetype` (Class (array))
@@ -577843,7 +578496,7 @@ impl<'a> Extract<'a> for AutoSpawnArchetype {
 
 /// DCB type: `OnSpawnAssignment`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct OnSpawnAssignment {
     /// `areaPositiveTags` (Class)
@@ -577887,7 +578540,7 @@ impl<'a> Extract<'a> for OnSpawnAssignment {
 
 /// DCB type: `AutoSpawnData`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct AutoSpawnData {
     /// `class` (StrongPointer)
@@ -577989,7 +578642,7 @@ impl<'a> Extract<'a> for AutoSpawnData {
 
 /// DCB type: `AutoSpawn`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct AutoSpawn {
     /// `autoSpawnData` (Class)
@@ -578025,7 +578678,7 @@ impl<'a> Extract<'a> for AutoSpawn {
 /// DCB type: `AutoSpawnsDataRef`
 /// Inherits from: `AutoSpawnsData`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct AutoSpawnsDataRef {
     /// `record` (Reference)
@@ -578057,7 +578710,7 @@ impl<'a> Extract<'a> for AutoSpawnsDataRef {
 
 /// DCB type: `AutoSpawns`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "autospawn", feature = "contracts"))]
 pub struct AutoSpawns {
     /// `autoSpawnData` (StrongPointer (array))
@@ -578340,10 +578993,10 @@ pub struct LocationMissionLimit {
     /// `maxMissionInstances` (Int32)
     pub max_mission_instances: i32,
     /// `dependentParentTags` (Class)
-    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
     pub dependent_parent_tags: Option<Handle<TagList>>,
     /// `dependentChildTags` (Class)
-    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
     pub dependent_child_tags: Option<Handle<TagList>>,
 }
 
@@ -578503,15 +579156,15 @@ impl<'a> Extract<'a> for SMissionLocationModule {
 pub struct MissionLocationData {
     /// `locationClass` (Reference)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub location_class: Option<CigGuid>,
     /// `locationSize` (Reference)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub location_size: Option<CigGuid>,
     /// `locationFunction` (Reference)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub location_function: Option<CigGuid>,
     /// `generalTags` (Class)
     pub general_tags: Option<Handle<MissionLocationTags>>,
@@ -578946,7 +579599,7 @@ impl<'a> Extract<'a> for MissionOrganization {
 
 /// DCB type: `MissionLocationClass`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "missiondata"))]
 pub struct MissionLocationClass {
     /// `scopesVisibleTo` (EnumChoice (array))
@@ -578981,7 +579634,7 @@ impl<'a> Extract<'a> for MissionLocationClass {
 
 /// DCB type: `MissionLocationSize`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "missiondata"))]
 pub struct MissionLocationSize {}
 
@@ -579005,7 +579658,7 @@ impl<'a> Extract<'a> for MissionLocationSize {
 
 /// DCB type: `MissionLocationFunction`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "missiondata"))]
 pub struct MissionLocationFunction {}
 
@@ -579151,7 +579804,7 @@ pub struct ContractAvailability {
     pub hide_in_mobi_glas: bool,
     /// `missionBoardAvailability` (EnumChoice)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub mission_board_availability: MissionBoardAvailability,
 }
 
@@ -579280,7 +579933,7 @@ impl<'a> Extract<'a> for ContractLifeTime {
 
 /// DCB type: `LocalContractGeneratorParams`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "servicebeacon"))]
 pub struct LocalContractGeneratorParams {
     /// `scope` (EnumChoice)
@@ -579342,7 +579995,7 @@ pub struct ContractGeneratorHandlerBase {
     pub debug_name: String,
     /// `localGeneratorParams` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub local_generator_params: Option<Handle<LocalContractGeneratorParams>>,
     /// `required_active_scenarios` (Reference (array))
     pub required_active_scenarios: Vec<CigGuid>,
@@ -580633,11 +581286,11 @@ impl<'a> Extract<'a> for BlueprintReward {
 pub struct BlueprintPoolRecord {
     /// `blueprintPoolDisplayName` (Locale)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub blueprint_pool_display_name: LocaleKey,
     /// `useFirstElementAsDisplayName` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub use_first_element_as_display_name: bool,
     /// `blueprintRewards` (Class (array))
     pub blueprint_rewards: Vec<Handle<BlueprintReward>>,
@@ -583152,7 +583805,7 @@ pub struct MissionPropertyValue_Location {
     /// `resourceTags` (Reference (array))
     pub resource_tags: Vec<CigGuid>,
     /// `logErrorOnSearchFail` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
     pub log_error_on_search_fail: bool,
 }
 
@@ -583514,7 +584167,7 @@ pub struct SpawnDescription_Ship {
     pub concurrent_amount: i32,
     /// `crewInheritsLocationFaction` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub crew_inherits_location_faction: bool,
     /// `includeLocationAISpawnTags` (Boolean)
     pub include_location_aispawn_tags: bool,
@@ -584564,10 +585217,10 @@ pub struct LocationResourceSlot {
     pub auto_consume_if_player_at_location: bool,
     /// `numberOfResourceSlotsPerEntity` (Int32)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub number_of_resource_slots_per_entity: i32,
     /// `resourceSlotTag` (Reference)
-    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
     pub resource_slot_tag: Option<CigGuid>,
 }
 
@@ -584803,7 +585456,7 @@ impl<'a> Extract<'a> for LocationEntityDeclaration {
 /// DCB type: `ModuleLocationEntitiesAcquiringStrategy_ExactCount`
 /// Inherits from: `ModuleLocationEntitiesAcquiringStrategy_Base`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "missiondata"))]
 pub struct ModuleLocationEntitiesAcquiringStrategy_ExactCount {
     /// `count` (Int32)
@@ -584837,7 +585490,7 @@ impl<'a> Extract<'a> for ModuleLocationEntitiesAcquiringStrategy_ExactCount {
 /// DCB type: `ModuleLocationEntitiesAcquiringStrategy_AllSuitable`
 /// Inherits from: `ModuleLocationEntitiesAcquiringStrategy_Base`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "contracts", feature = "missiondata"))]
 pub struct ModuleLocationEntitiesAcquiringStrategy_AllSuitable {
     /// `minCount` (Int32)
@@ -584886,7 +585539,7 @@ pub struct ModuleLocationEntities {
     pub optional: bool,
     /// `acquiringStrategy` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub acquiring_strategy: Option<ModuleLocationEntitiesAcquiringStrategy_BasePtr>,
 }
 
@@ -584941,7 +585594,7 @@ pub struct ModuleLocationEntities_Static {
     pub optional: bool,
     /// `acquiringStrategy` (StrongPointer)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub acquiring_strategy: Option<ModuleLocationEntitiesAcquiringStrategy_BasePtr>,
     /// `entityDeclarations` (Reference (array))
     pub entity_declarations: Vec<CigGuid>,
@@ -585256,7 +585909,7 @@ pub struct ModuleDeclaration {
     pub spawned_entities: Vec<ModuleSpawnedEntitiesPtr>,
     /// `declaredObjectives` (Class (array))
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub declared_objectives: Vec<Handle<MissionObjectiveTreeNode>>,
     /// `declaredVariables` (StrongPointer (array))
     pub declared_variables: Vec<VariableDeclaration_BasePtr>,
@@ -589755,7 +590408,7 @@ impl<'a> Extract<'a> for AbstractMissionInitParam {
 
 /// DCB type: `MissionObjectiveTreeNode`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "contracts",
     feature = "missiondata",
@@ -589960,6 +590613,7 @@ impl<'a> Extract<'a> for ARModeSettings {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -590120,6 +590774,7 @@ pub struct SARDataComponentParams {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -590256,6 +590911,7 @@ impl Pooled for SARDataComponentParams {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -621548,6 +622204,7 @@ impl<'a> Extract<'a> for QuantumMusicParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -621598,6 +622255,7 @@ pub struct WorldDisplayRadar {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -621640,6 +622298,7 @@ impl Pooled for WorldDisplayRadar {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -621737,6 +622396,7 @@ impl<'a> Extract<'a> for WorldDisplayRadar {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -621779,6 +622439,7 @@ pub struct WorldDisplayRadar_Icon {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -621821,6 +622482,7 @@ impl Pooled for WorldDisplayRadar_Icon {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -621874,6 +622536,7 @@ impl<'a> Extract<'a> for WorldDisplayRadar_Icon {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -621916,6 +622579,7 @@ pub struct WorldDisplayRadar_Line {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -621958,6 +622622,7 @@ impl Pooled for WorldDisplayRadar_Line {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -653132,7 +653797,7 @@ pub struct SReputationStandingParams {
     pub icon: String,
     /// `missionBoardIcon` (String)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub mission_board_icon: String,
     /// `minReputation` (Int64)
     pub min_reputation: i64,
@@ -664142,6 +664807,7 @@ impl<'a> Extract<'a> for SCActorRestrainableParams {
     feature = "entities-area",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-objectcontainers",
     feature = "entities-rastar",
     feature = "entities-roomsystem",
@@ -664191,6 +664857,7 @@ pub struct SEntityComponentRoomParams {
     feature = "entities-area",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-objectcontainers",
     feature = "entities-rastar",
     feature = "entities-roomsystem",
@@ -664234,6 +664901,7 @@ impl Pooled for SEntityComponentRoomParams {
     feature = "entities-area",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-objectcontainers",
     feature = "entities-rastar",
     feature = "entities-roomsystem",
@@ -664323,7 +664991,7 @@ pub struct SEntityComponentRoomConnectorParams {
     pub bounds_offset: Option<Handle<Vec3>>,
     /// `rotation` (Class)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub rotation: Option<Handle<Ang3>>,
     /// `orientationMode` (EnumChoice)
     pub orientation_mode: RoomConnectorOrientationMode,
@@ -664857,6 +665525,7 @@ impl<'a> Extract<'a> for EntityComponentRoomOccupantParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -664895,6 +665564,7 @@ pub struct SGasProducerConsumerEntryParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -664933,6 +665603,7 @@ impl Pooled for SGasProducerConsumerEntryParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -664977,6 +665648,7 @@ impl<'a> Extract<'a> for SGasProducerConsumerEntryParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -665013,6 +665685,7 @@ pub struct SGasPressureRangeParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -665051,6 +665724,7 @@ impl Pooled for SGasPressureRangeParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -665092,6 +665766,7 @@ impl<'a> Extract<'a> for SGasPressureRangeParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -665132,6 +665807,7 @@ pub struct SCItemGasProducerConsumerParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -665170,6 +665846,7 @@ impl Pooled for SCItemGasProducerConsumerParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
@@ -665241,6 +665918,7 @@ impl<'a> Extract<'a> for SCItemGasProducerConsumerParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -665287,6 +665965,7 @@ pub struct AtmosphereLifeSupportParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -665327,6 +666006,7 @@ impl Pooled for AtmosphereLifeSupportParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -665387,6 +666067,7 @@ impl<'a> Extract<'a> for AtmosphereLifeSupportParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -665431,6 +666112,7 @@ pub struct SEntityComponentAtmosphereContainerParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -665475,6 +666157,7 @@ impl Pooled for SEntityComponentAtmosphereContainerParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -665978,6 +666661,7 @@ impl<'a> Extract<'a> for GasParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666017,6 +666701,7 @@ pub struct SGasAtmosphereEntryParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666058,6 +666743,7 @@ impl Pooled for SGasAtmosphereEntryParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666105,6 +666791,7 @@ impl<'a> Extract<'a> for SGasAtmosphereEntryParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666142,6 +666829,7 @@ pub struct SAtmosphericCompositionParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666183,6 +666871,7 @@ impl Pooled for SAtmosphericCompositionParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666375,6 +667064,7 @@ impl<'a> Extract<'a> for Behavior_VehicleEffectParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666412,6 +667102,7 @@ pub struct Behavior_CustomVehicleEffectsPreset {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666453,6 +667144,7 @@ impl Pooled for Behavior_CustomVehicleEffectsPreset {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666756,6 +667448,7 @@ impl<'a> Extract<'a> for AtmosphereState {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666803,6 +667496,7 @@ pub struct AtmosphereStateTemplateInternal {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666844,6 +667538,7 @@ impl Pooled for AtmosphereStateTemplateInternal {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666897,6 +667592,7 @@ impl<'a> Extract<'a> for AtmosphereStateTemplateInternal {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666934,6 +667630,7 @@ pub struct AtmosphereStateTemplate {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -666975,6 +667672,7 @@ impl Pooled for AtmosphereStateTemplate {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667026,6 +667724,7 @@ impl<'a> Extract<'a> for AtmosphereStateTemplate {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667062,6 +667761,7 @@ pub struct AtmosphereStateRef {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667102,6 +667802,7 @@ impl Pooled for AtmosphereStateRef {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667228,6 +667929,7 @@ impl<'a> Extract<'a> for AtmosphereStateHumidityTemplate {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667262,6 +667964,7 @@ pub struct AerodynamicTrailCalculationDefault {}
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667303,6 +668006,7 @@ impl Pooled for AerodynamicTrailCalculationDefault {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667385,6 +668089,7 @@ impl<'a> Extract<'a> for AerodynamicTrailCalculationPropertyRange {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667428,6 +668133,7 @@ pub struct Behavior_AtmosphereVehicleEffectParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667473,6 +668179,7 @@ impl Pooled for Behavior_AtmosphereVehicleEffectParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667531,6 +668238,7 @@ impl<'a> Extract<'a> for Behavior_AtmosphereVehicleEffectParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667584,6 +668292,7 @@ pub struct AtmosphereBehavior {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667625,6 +668334,7 @@ impl Pooled for AtmosphereBehavior {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667724,6 +668434,7 @@ impl<'a> Extract<'a> for AtmosphereBehavior {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667765,6 +668476,7 @@ pub struct AtmosphereBehavior_TurbulenceParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667806,6 +668518,7 @@ impl Pooled for AtmosphereBehavior_TurbulenceParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667850,6 +668563,7 @@ impl<'a> Extract<'a> for AtmosphereBehavior_TurbulenceParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667893,6 +668607,7 @@ pub struct AtmosphereBehavior_WeatherParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -667934,6 +668649,7 @@ impl Pooled for AtmosphereBehavior_WeatherParams {
     feature = "crafting",
     feature = "entities-basebuilding",
     feature = "entities-environment",
+    feature = "entities-groundvehicles",
     feature = "entities-roomsystem",
     feature = "entities-scitem-airlocks",
     feature = "entities-scitem-characters",
@@ -677231,7 +677947,7 @@ pub struct SDetachItemGameplayTrigger {
     pub impulse_strength: f32,
     /// `impulseStrengthVariance` (Single)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub impulse_strength_variance: f32,
 }
 
@@ -677481,7 +678197,7 @@ impl<'a> Extract<'a> for SResetKeypadInputGameplayTrigger {
 /// DCB type: `RegenerateKeypadCodeGameplayTrigger`
 /// Inherits from: `SBaseInteractionGameplayTrigger`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "entities-scitem-controlpanels",
     feature = "entities-scitem-doors",
@@ -684609,7 +685325,7 @@ pub struct SItemDefinition {
     pub ignored_attach_axis: EItemPortAttachRotationLimitAxis,
     /// `attachAxesToAlign` (EnumChoice)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub attach_axes_to_align: EItemPortAttachRotationLimitAxis,
     /// `attachCheckCenterOfMass` (Boolean)
     pub attach_check_center_of_mass: bool,
@@ -687913,6 +688629,7 @@ impl<'a> Extract<'a> for SCItemClothingMeshChunkParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -687950,6 +688667,7 @@ pub struct ClothingTypeHeadWear {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -687989,6 +688707,7 @@ impl Pooled for ClothingTypeHeadWear {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -688785,6 +689504,7 @@ impl<'a> Extract<'a> for SCLensAnimationParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -688828,6 +689548,7 @@ pub struct SCItemVisorDisplayParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -688865,6 +689586,7 @@ impl Pooled for SCItemVisorDisplayParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -688911,6 +689633,7 @@ impl<'a> Extract<'a> for SCItemVisorDisplayParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -688946,6 +689669,7 @@ pub struct SCItemVisorDashboardConfig {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -688985,6 +689709,7 @@ impl Pooled for SCItemVisorDashboardConfig {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -689130,6 +689855,7 @@ impl<'a> Extract<'a> for SCItemVisorDashboardConfig {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -689272,6 +689998,7 @@ pub struct SCItemTutorialParams {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -689416,6 +690143,7 @@ impl Pooled for SCItemTutorialParams {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -689563,6 +690291,7 @@ impl<'a> Extract<'a> for SCItemTutorialParams {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -689725,6 +690454,7 @@ pub struct SCItemPurchasableParams {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -689869,6 +690599,7 @@ impl Pooled for SCItemPurchasableParams {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -690088,6 +690819,7 @@ impl<'a> Extract<'a> for SCItemPurchasableParams {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -690230,6 +690962,7 @@ pub struct DisabledLoadoutInteraction {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -690374,6 +691107,7 @@ impl Pooled for DisabledLoadoutInteraction {
     feature = "entities-scitem-starmarine",
     feature = "entities-scitem-suit",
     feature = "entities-scitem-usables",
+    feature = "entities-scitem-vehicles",
     feature = "entities-scitem-weapons",
     feature = "entities-softlock_terminal_standard_hightech_freightelevatorkiosk_1_a",
     feature = "entities-softlock_terminal_standard_lowtech_freightelevatorkiosk_1_a",
@@ -691732,6 +692466,7 @@ impl<'a> Extract<'a> for SCItemSuitThrusterPackParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -691792,6 +692527,7 @@ pub struct SFlashlightParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -691830,6 +692566,7 @@ impl Pooled for SFlashlightParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -691898,6 +692635,7 @@ impl<'a> Extract<'a> for SFlashlightParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -691966,6 +692704,7 @@ pub struct SFlashlightSplitParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -692004,6 +692743,7 @@ impl Pooled for SFlashlightSplitParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -692080,6 +692820,7 @@ impl<'a> Extract<'a> for SFlashlightSplitParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -692136,6 +692877,7 @@ pub struct SCItemFlashlightParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -692174,6 +692916,7 @@ impl Pooled for SCItemFlashlightParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -693444,6 +694187,7 @@ impl<'a> Extract<'a> for SCItemVehicleArmorParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -693484,6 +694228,7 @@ pub struct ItemSuitArmorSignatureParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -693522,6 +694267,7 @@ impl Pooled for ItemSuitArmorSignatureParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -693570,6 +694316,7 @@ impl<'a> Extract<'a> for ItemSuitArmorSignatureParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -693606,6 +694353,7 @@ pub struct MoveViewRestrictionPenalty {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -693644,6 +694392,7 @@ impl Pooled for MoveViewRestrictionPenalty {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -693685,6 +694434,7 @@ impl<'a> Extract<'a> for MoveViewRestrictionPenalty {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -693745,6 +694495,7 @@ pub struct SCItemSuitArmorParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -693783,6 +694534,7 @@ impl Pooled for SCItemSuitArmorParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -699515,6 +700267,7 @@ impl<'a> Extract<'a> for SInteractionStateDef {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -699554,6 +700307,7 @@ pub struct SCItemGasTankParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -699591,6 +700345,7 @@ impl Pooled for SCItemGasTankParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -711723,7 +712478,11 @@ impl<'a> Extract<'a> for SCItemFlightControllerParams {
 
 /// DCB type: `SCItemWheeledControllerParams`
 /// Inherits from: `DataForgeComponentParams`
-#[cfg(any(feature = "entities-groundvehicles", feature = "entities-scitem-ships"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "entities-groundvehicles",
+    feature = "entities-scitem-ships"
+))]
 pub struct SCItemWheeledControllerParams {
     /// `engineOnInteraction` (WeakPointer)
     pub engine_on_interaction: Option<Handle<SSharedInteractionParams>>,
@@ -711735,7 +712494,11 @@ pub struct SCItemWheeledControllerParams {
     pub intoxication_modifier_ref: Option<CigGuid>,
 }
 
-#[cfg(any(feature = "entities-groundvehicles", feature = "entities-scitem-ships"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "entities-groundvehicles",
+    feature = "entities-scitem-ships"
+))]
 impl Pooled for SCItemWheeledControllerParams {
     fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
         &pools.multi_feature.scitem_wheeled_controller_params
@@ -711745,7 +712508,11 @@ impl Pooled for SCItemWheeledControllerParams {
     }
 }
 
-#[cfg(any(feature = "entities-groundvehicles", feature = "entities-scitem-ships"))]
+#[cfg(any(
+    feature = "contracts",
+    feature = "entities-groundvehicles",
+    feature = "entities-scitem-ships"
+))]
 impl<'a> Extract<'a> for SCItemWheeledControllerParams {
     const TYPE_NAME: &'static str = "SCItemWheeledControllerParams";
     fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
@@ -712114,6 +712881,7 @@ impl<'a> Extract<'a> for SCItemFuelNozzleParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712159,6 +712927,7 @@ pub struct SCItemHoloDisplayParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712200,6 +712969,7 @@ impl Pooled for SCItemHoloDisplayParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712267,6 +713037,7 @@ impl<'a> Extract<'a> for SCItemHoloDisplayParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712310,6 +713081,7 @@ pub struct HoloDisplayBackgroundEffects {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712351,6 +713123,7 @@ impl Pooled for HoloDisplayBackgroundEffects {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712440,6 +713213,7 @@ impl<'a> Extract<'a> for StarMapDisplayProviderParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712489,6 +713263,7 @@ pub struct RadarDisplayProviderParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712530,6 +713305,7 @@ impl Pooled for RadarDisplayProviderParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712593,6 +713369,7 @@ impl<'a> Extract<'a> for RadarDisplayProviderParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712631,6 +713408,7 @@ pub struct WorldDisplayEnvironment {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712673,6 +713451,7 @@ impl Pooled for WorldDisplayEnvironment {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712727,6 +713506,7 @@ impl<'a> Extract<'a> for WorldDisplayEnvironment {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712767,6 +713547,7 @@ pub struct WorldDisplayEnvironmentBase {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712809,6 +713590,7 @@ impl Pooled for WorldDisplayEnvironmentBase {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712861,6 +713643,7 @@ impl<'a> Extract<'a> for WorldDisplayEnvironmentBase {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712901,6 +713684,7 @@ pub struct WorldDisplayEnvironmentColor_Manufacturer {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -712947,6 +713731,7 @@ impl Pooled for WorldDisplayEnvironmentColor_Manufacturer {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713026,6 +713811,7 @@ impl<'a> Extract<'a> for WorldDisplayEnvironmentColor_Custom {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713070,6 +713856,7 @@ pub struct WorldDisplay_2DLocalEntityEnvironment {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713116,6 +713903,7 @@ impl Pooled for WorldDisplay_2DLocalEntityEnvironment {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713265,6 +714053,7 @@ impl<'a> Extract<'a> for WorldDisplay_MeshEnvironment {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713309,6 +714098,7 @@ pub struct WorldDisplay_PlaneEnvironment {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713351,6 +714141,7 @@ impl Pooled for WorldDisplay_PlaneEnvironment {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713424,6 +714215,7 @@ impl<'a> Extract<'a> for WorldDisplay_PlaneEnvironment {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713476,6 +714268,7 @@ pub struct WorldDisplay_PlaneEnvironment_Ring {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713518,6 +714311,7 @@ impl Pooled for WorldDisplay_PlaneEnvironment_Ring {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713582,6 +714376,7 @@ impl<'a> Extract<'a> for WorldDisplay_PlaneEnvironment_Ring {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713626,6 +714421,7 @@ pub struct UvInset {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -713668,6 +714464,7 @@ impl Pooled for UvInset {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -736091,6 +736888,7 @@ impl<'a> Extract<'a> for SCItemShieldGeneratorParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -736127,6 +736925,7 @@ pub struct InteractableHelmetParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -736165,6 +736964,7 @@ impl Pooled for InteractableHelmetParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -736222,6 +737022,7 @@ impl<'a> Extract<'a> for InteractableHelmetParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -736312,6 +737113,7 @@ pub struct SCItemSuitHelmetParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -736350,6 +737152,7 @@ impl Pooled for SCItemSuitHelmetParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-doors",
     feature = "entities-scitem-itembanks",
@@ -741761,7 +742564,7 @@ pub struct SCItemTurretRemoteParams {
     pub turret_only_usable_in_remote_camera: bool,
     /// `allowVehiclePilot` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub allow_vehicle_pilot: bool,
 }
 
@@ -783422,7 +784225,7 @@ pub struct SSCRadarContactProperites {
     pub death_params: Option<Handle<SCSignatureDeathParams>>,
     /// `taggedEmissionModifierParams` (Class (array))
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub tagged_emission_modifier_params: Vec<Handle<SCSignatureTaggedEmissionModifier>>,
     /// `scanBounds` (StrongPointer)
     pub scan_bounds: Option<Handle<SSCSignatureSystemScanBounds>>,
@@ -785437,7 +786240,7 @@ impl<'a> Extract<'a> for SCSignatureDeathParams {
 
 /// DCB type: `SCSignatureTaggedEmissionModifier`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(
     feature = "actor-actors",
     feature = "actorstatuscomponent",
@@ -794360,7 +795163,7 @@ pub struct StarMapAmenityTypeEntry {
     pub icon: String,
     /// `requiredEntity` (Reference)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub required_entity: Option<CigGuid>,
 }
 
@@ -795362,7 +796165,7 @@ pub struct StarMapObject {
     pub override_permanent: StarmapBoolOverride,
     /// `skipCollisionCheckIfInArrivalRadius` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub skip_collision_check_if_in_arrival_radius: bool,
     /// `minimumDisplaySize` (Single)
     pub minimum_display_size: f32,
@@ -796156,7 +796959,7 @@ impl<'a> Extract<'a> for StarMapQuantumTravelDataParams {
 
 /// DCB type: `StarMapPresetVisibilitySettings`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "starmap", feature = "starmappreset"))]
 pub struct StarMapPresetVisibilitySettings {
     /// `hideInStarmap` (Boolean)
@@ -796201,7 +797004,7 @@ impl<'a> Extract<'a> for StarMapPresetVisibilitySettings {
 
 /// DCB type: `StarMapPresetDisplaySettings`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "starmap", feature = "starmappreset"))]
 pub struct StarMapPresetDisplaySettings {
     /// `description` (Locale)
@@ -796280,7 +797083,7 @@ impl<'a> Extract<'a> for StarMapPresetDisplaySettings {
 
 /// DCB type: `StarMapPresetRadarSettings`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "starmap", feature = "starmappreset"))]
 pub struct StarMapPresetRadarSettings {
     /// `isScannable` (Boolean)
@@ -796320,7 +797123,7 @@ impl<'a> Extract<'a> for StarMapPresetRadarSettings {
 
 /// DCB type: `StarMapPreset`
 ///
-/// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 #[cfg(any(feature = "starmap", feature = "starmappreset"))]
 pub struct StarMapPreset {
     /// `type` (Reference)
@@ -807241,6 +808044,7 @@ impl<'a> Extract<'a> for MarkerAR_ConfigDef {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -807287,6 +808091,7 @@ pub struct SimpleSpriteSheet {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -807333,6 +808138,7 @@ impl Pooled for SimpleSpriteSheet {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -807385,6 +808191,7 @@ impl<'a> Extract<'a> for SimpleSpriteSheet {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -807432,6 +808239,7 @@ pub struct SimpleSpriteSlot {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -807475,6 +808283,7 @@ impl Pooled for SimpleSpriteSlot {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -810005,6 +810814,7 @@ impl<'a> Extract<'a> for AnnunciatorProviderParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -810044,6 +810854,7 @@ pub struct UIElementSoundsRecord {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -810087,6 +810898,7 @@ impl Pooled for UIElementSoundsRecord {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -810149,6 +810961,7 @@ impl<'a> Extract<'a> for UIElementSoundsRecord {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -810190,6 +811003,7 @@ pub struct UIElementSoundEntry {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -810233,6 +811047,7 @@ impl Pooled for UIElementSoundEntry {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812402,6 +813217,7 @@ impl<'a> Extract<'a> for UIAudioDefinition {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812454,6 +813270,7 @@ pub struct UIGraph_Group {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812504,6 +813321,7 @@ impl Pooled for UIGraph_Group {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812575,6 +813393,7 @@ impl<'a> Extract<'a> for UIGraph_Group {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812621,6 +813440,7 @@ pub struct UIGraph_DockingGroup {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812665,6 +813485,7 @@ impl Pooled for UIGraph_DockingGroup {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812742,6 +813563,7 @@ impl<'a> Extract<'a> for UIGraph_DockingGroup {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812788,6 +813610,7 @@ pub struct UIGraph_ControllerComponent {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812838,6 +813661,7 @@ impl Pooled for UIGraph_ControllerComponent {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812890,6 +813714,7 @@ impl<'a> Extract<'a> for UIGraph_ControllerComponent {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812946,6 +813771,7 @@ pub struct UIGraph_Context {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -812996,6 +813822,7 @@ impl Pooled for UIGraph_Context {
     feature = "entities-fronthud_left",
     feature = "entities-fronthud_right",
     feature = "entities-fronthud_top",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -813088,6 +813915,7 @@ impl<'a> Extract<'a> for UIGraph_Context {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -813128,6 +813956,7 @@ pub struct UIGraph_SimpleComponent {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -813172,6 +814001,7 @@ impl Pooled for UIGraph_SimpleComponent {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -813218,6 +814048,7 @@ impl<'a> Extract<'a> for UIGraph_SimpleComponent {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -813258,6 +814089,7 @@ pub struct UIGraph_FlashDockingStationComponent {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -813302,6 +814134,7 @@ impl Pooled for UIGraph_FlashDockingStationComponent {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -815560,6 +816393,7 @@ impl<'a> Extract<'a> for UIWorldDisplay3DParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -815631,6 +816465,7 @@ pub struct UI3DDisplayInputParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -815682,6 +816517,7 @@ impl Pooled for UI3DDisplayInputParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -815766,6 +816602,7 @@ impl<'a> Extract<'a> for UI3DDisplayInputParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -815819,6 +816656,7 @@ pub struct UI3DDisplayInput {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -815870,6 +816708,7 @@ impl Pooled for UI3DDisplayInput {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -815925,6 +816764,7 @@ impl<'a> Extract<'a> for UI3DDisplayInput {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -815985,6 +816825,7 @@ pub struct UIWorldDisplayHolographicSettings {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816035,6 +816876,7 @@ impl Pooled for UIWorldDisplayHolographicSettings {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816117,6 +816959,7 @@ impl<'a> Extract<'a> for UIWorldDisplayHolographicSettings {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816173,6 +817016,7 @@ pub struct UIWorldDisplayRotationModeParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816223,6 +817067,7 @@ impl Pooled for UIWorldDisplayRotationModeParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816287,6 +817132,7 @@ impl<'a> Extract<'a> for UIWorldDisplayRotationModeParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816339,6 +817185,7 @@ pub struct UIWorldDisplayAutoRotationParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816389,6 +817236,7 @@ impl Pooled for UIWorldDisplayAutoRotationParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816447,6 +817295,7 @@ impl<'a> Extract<'a> for UIWorldDisplayAutoRotationParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816497,6 +817346,7 @@ pub struct UIWorldDisplaySoundParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816547,6 +817397,7 @@ impl Pooled for UIWorldDisplaySoundParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816626,6 +817477,7 @@ impl<'a> Extract<'a> for UIWorldDisplaySoundParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816676,6 +817528,7 @@ pub struct UIWorldDisplayInputSoundParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816726,6 +817579,7 @@ impl Pooled for UIWorldDisplayInputSoundParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816798,6 +817652,7 @@ impl<'a> Extract<'a> for UIWorldDisplayInputSoundParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816846,6 +817701,7 @@ pub struct UIWorldDisplayInputSoundRtpcParam {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816896,6 +817752,7 @@ impl Pooled for UIWorldDisplayInputSoundRtpcParam {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816954,6 +817811,7 @@ impl<'a> Extract<'a> for UIWorldDisplayInputSoundRtpcParam {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -816997,6 +817855,7 @@ pub struct UIDataBankDisplay3DSpaceDustParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817040,6 +817899,7 @@ impl Pooled for UIDataBankDisplay3DSpaceDustParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817086,6 +817946,7 @@ impl<'a> Extract<'a> for UIDataBankDisplay3DSpaceDustParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817129,6 +817990,7 @@ pub struct UIDataBankDisplay3DInterpolateParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817172,6 +818034,7 @@ impl Pooled for UIDataBankDisplay3DInterpolateParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817225,6 +818088,7 @@ impl<'a> Extract<'a> for UIDataBankDisplay3DInterpolateParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817336,6 +818200,7 @@ pub struct UIDataBankDisplay3DParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817379,6 +818244,7 @@ impl Pooled for UIDataBankDisplay3DParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817605,6 +818471,7 @@ impl<'a> Extract<'a> for UIDataBankDisplay3DParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817648,6 +818515,7 @@ pub struct UIWorldDisplayPathStateParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817691,6 +818559,7 @@ impl Pooled for UIWorldDisplayPathStateParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817751,6 +818620,7 @@ impl<'a> Extract<'a> for UIWorldDisplayPathStateParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817796,6 +818666,7 @@ pub struct UIWorldDisplayPathLineParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817839,6 +818710,7 @@ impl Pooled for UIWorldDisplayPathLineParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817900,6 +818772,7 @@ impl<'a> Extract<'a> for UIWorldDisplayPathLineParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817945,6 +818818,7 @@ pub struct UIWorldDisplayPathParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -817988,6 +818862,7 @@ impl Pooled for UIWorldDisplayPathParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -818059,6 +818934,7 @@ impl<'a> Extract<'a> for UIWorldDisplayPathParams {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -818100,6 +818976,7 @@ pub struct RadarDisplay3DPreset {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -818143,6 +819020,7 @@ impl Pooled for RadarDisplay3DPreset {
     feature = "contracts",
     feature = "crafting",
     feature = "entities-basebuilding",
+    feature = "entities-groundvehicles",
     feature = "entities-scitem-characters",
     feature = "entities-scitem-default_lensdisplay",
     feature = "entities-scitem-default_lensdisplay_pu",
@@ -823915,7 +824793,7 @@ pub struct SUsableEnterTransitionParams {
     pub holster_weapon: bool,
     /// `holsterAll` (Boolean)
     ///
-    /// New in 5.0.0-ptu.13381898; absent from 4.10.3-live.13220821.
+    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub holster_all: bool,
     /// `enterInteraction` (WeakPointer)
     pub enter_interaction: Option<Handle<SSharedInteractionParams>>,
@@ -844803,7 +845681,7 @@ pub struct WeatherEffects_Atmosphere_PropertyValue {
     /// `interpolationRange` (Class)
     pub interpolation_range: Option<Handle<Range>>,
     /// `causesPuddles` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
     pub causes_puddles: bool,
 }
 
@@ -845760,7 +846638,7 @@ impl<'a> Extract<'a> for SSCShipStatusAppParams {
 }
 
 /// DCB type: `SurfaceRaindrops_Occluder`
-#[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+#[deprecated(note = "absent from 5.0.0-ptu.13461600")]
 #[cfg(any(
     feature = "actor-actors",
     feature = "actorstatuscomponent",
@@ -846139,7 +847017,7 @@ impl<'a> Extract<'a> for SurfaceRaindrops_Occluder {
 }
 
 /// DCB type: `LootV3SecondaryChoicesMultiLayerRecord`
-#[deprecated(note = "absent from 5.0.0-ptu.13381898")]
+#[deprecated(note = "absent from 5.0.0-ptu.13461600")]
 #[cfg(any(
     feature = "actor-actors",
     feature = "harvestable",
