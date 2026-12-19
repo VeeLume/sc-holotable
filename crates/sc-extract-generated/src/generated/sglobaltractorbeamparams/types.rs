@@ -21,8 +21,6 @@ use super::super::*;
 /// DCB type: `STractorBeamHoloVisualParams`
 pub struct STractorBeamHoloVisualParams {
     /// `defaultAttachAxesToAlign` (EnumChoice)
-    ///
-    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub default_attach_axes_to_align: EItemPortAttachRotationLimitAxis,
     /// `minAlignmentValidHolo` (Single)
     pub min_alignment_valid_holo: f32,
@@ -154,8 +152,6 @@ pub struct SGlobalTractorBeamParams {
     /// `magLockedTag` (Reference)
     pub mag_locked_tag: Option<CigGuid>,
     /// `alwaysUnlockedPortTag` (Reference)
-    ///
-    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub always_unlocked_port_tag: Option<CigGuid>,
     /// `checkParentForIgnoreTag` (Boolean)
     pub check_parent_for_ignore_tag: bool,

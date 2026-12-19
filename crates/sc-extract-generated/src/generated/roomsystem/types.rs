@@ -1191,8 +1191,6 @@ impl<'a> Extract<'a> for LightningTargetMode {
 
 /// DCB type: `LightningTargetMode_InternalPlanet`
 /// Inherits from: `LightningTargetMode`
-///
-/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 pub struct LightningTargetMode_InternalPlanet {
     /// `enable` (Boolean)
     pub enable: bool,
@@ -1723,109 +1721,8 @@ impl<'a> Extract<'a> for RadiationBehavior_AsteroidInverseSquareSurfaceRadiation
     }
 }
 
-/// DCB type: `WeatherEffects_Atmosphere_Property`
-#[deprecated(note = "no record in 5.0.0-ptu.13461600 uses this type")]
-pub struct WeatherEffects_Atmosphere_Property {
-    /// `type` (EnumChoice)
-    pub r#type: AtmosphereStatePropertyType,
-    /// `interpolationRange` (Class)
-    pub interpolation_range: Option<Handle<Range>>,
-}
-
-impl Pooled for WeatherEffects_Atmosphere_Property {
-    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
-        &pools.roomsystem.weather_effects_atmosphere_property
-    }
-    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
-        &mut pools.roomsystem.weather_effects_atmosphere_property
-    }
-}
-
-impl<'a> Extract<'a> for WeatherEffects_Atmosphere_Property {
-    const TYPE_NAME: &'static str = "WeatherEffects_Atmosphere_Property";
-    fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
-        Self {
-            r#type: AtmosphereStatePropertyType::from_dcb_str(inst.get_str("type").unwrap_or("")),
-            interpolation_range: match inst.get("interpolationRange") {
-                Some(Value::Class { struct_index, data }) => Some(b.alloc_nested::<Range>(
-                    Instance::from_inline_data(b.db, struct_index, data),
-                    false,
-                )),
-                _ => None,
-            },
-        }
-    }
-}
-
-/// DCB type: `WeatherEffects_Atmosphere_MultiPropertyValue`
-/// Inherits from: `WeatherEffects_Atmosphere`
-#[deprecated(note = "no record in 5.0.0-ptu.13461600 uses this type")]
-pub struct WeatherEffects_Atmosphere_MultiPropertyValue {
-    /// `spaceLoopEffect` (Class)
-    pub space_loop_effect: Option<Handle<WeatherEffects_SpaceLoopEffect>>,
-    /// `properties` (Class (array))
-    pub properties: Vec<Handle<WeatherEffects_Atmosphere_Property>>,
-    /// `causesPuddles` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
-    pub causes_puddles: bool,
-}
-
-impl Pooled for WeatherEffects_Atmosphere_MultiPropertyValue {
-    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
-        &pools
-            .roomsystem
-            .weather_effects_atmosphere_multi_property_value
-    }
-    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
-        &mut pools
-            .roomsystem
-            .weather_effects_atmosphere_multi_property_value
-    }
-}
-
-impl<'a> Extract<'a> for WeatherEffects_Atmosphere_MultiPropertyValue {
-    const TYPE_NAME: &'static str = "WeatherEffects_Atmosphere_MultiPropertyValue";
-    fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
-        Self {
-            space_loop_effect: match inst.get("spaceLoopEffect") {
-                Some(Value::Class { struct_index, data }) => {
-                    Some(b.alloc_nested::<WeatherEffects_SpaceLoopEffect>(
-                        Instance::from_inline_data(b.db, struct_index, data),
-                        false,
-                    ))
-                }
-                _ => None,
-            },
-            properties: inst
-                .get_array("properties")
-                .map(|arr| {
-                    arr.filter_map(|v| match v {
-                        Value::Class { struct_index, data } => {
-                            Some(b.alloc_nested::<WeatherEffects_Atmosphere_Property>(
-                                Instance::from_inline_data(b.db, struct_index, data),
-                                false,
-                            ))
-                        }
-                        Value::ClassRef(r) => {
-                            Some(b.alloc_nested::<WeatherEffects_Atmosphere_Property>(
-                                b.db.instance(r.struct_index, r.instance_index),
-                                true,
-                            ))
-                        }
-                        _ => None,
-                    })
-                    .collect()
-                })
-                .unwrap_or_default(),
-            causes_puddles: inst.get_bool("causesPuddles").unwrap_or_default(),
-        }
-    }
-}
-
 /// DCB type: `WeatherEffects_Atmosphere_PlanetRain`
 /// Inherits from: `WeatherEffects_Atmosphere`
-///
-/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 pub struct WeatherEffects_Atmosphere_PlanetRain {
     /// `spaceLoopEffect` (Class)
     pub space_loop_effect: Option<Handle<WeatherEffects_SpaceLoopEffect>>,
@@ -1859,8 +1756,6 @@ impl<'a> Extract<'a> for WeatherEffects_Atmosphere_PlanetRain {
 
 /// DCB type: `WeatherEffects_Atmosphere_PlanetSnow`
 /// Inherits from: `WeatherEffects_Atmosphere`
-///
-/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 pub struct WeatherEffects_Atmosphere_PlanetSnow {
     /// `spaceLoopEffect` (Class)
     pub space_loop_effect: Option<Handle<WeatherEffects_SpaceLoopEffect>>,

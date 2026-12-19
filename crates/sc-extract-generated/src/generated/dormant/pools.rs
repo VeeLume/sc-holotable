@@ -619,6 +619,8 @@ pub struct DormantPools {
     pub spawn_with_v3_selector_no_ref: Vec<Option<SpawnWithV3Selector_NoRef>>,
     pub spawn_with_v3_selector_entity_classes: Vec<Option<SpawnWithV3Selector_EntityClasses>>,
     pub loot_table_optional_data_v3_no_ref: Vec<Option<LootTableOptionalDataV3_NoRef>>,
+    pub loot_v3_secondary_choices_record_ref_multi_layer:
+        Vec<Option<LootV3SecondaryChoicesRecordRef_MultiLayer>>,
     pub loot_v3_secondary_choice_layer_no_ref: Vec<Option<LootV3SecondaryChoiceLayer_NoRef>>,
     pub loot_v3_secondary_choice_layer_record_ref:
         Vec<Option<LootV3SecondaryChoiceLayer_RecordRef>>,
@@ -934,6 +936,7 @@ pub struct DormantPools {
     pub screen_effects_param_value_vec4: Vec<Option<ScreenEffects_ParamValue_Vec4>>,
     pub screen_effects_param_value_color: Vec<Option<ScreenEffects_ParamValue_Color>>,
     pub screen_effects_param_value_texture: Vec<Option<ScreenEffects_ParamValue_Texture>>,
+    pub security_clearance_token_data_instance: Vec<Option<SecurityClearanceTokenData_Instance>>,
     pub security_clearance_token_data_and: Vec<Option<SecurityClearanceTokenData_AND>>,
     pub security_clearance_token_data_or: Vec<Option<SecurityClearanceTokenData_OR>>,
     pub security_clearance_token_data_not: Vec<Option<SecurityClearanceTokenData_NOT>>,
@@ -997,6 +1000,9 @@ pub struct DormantPools {
     pub voice_chat_rx_params: Vec<Option<VoiceChatRxParams>>,
     pub weapon: Vec<Option<Weapon>>,
     pub weapon_procedural_clip_recoil: Vec<Option<WeaponProceduralClipRecoil>>,
+    pub weather_effects_atmosphere_property: Vec<Option<WeatherEffects_Atmosphere_Property>>,
+    pub weather_effects_atmosphere_multi_property_value:
+        Vec<Option<WeatherEffects_Atmosphere_MultiPropertyValue>>,
     pub weather_effects_atmosphere_water_depth: Vec<Option<WeatherEffects_Atmosphere_WaterDepth>>,
     pub planet_spawned_entity_params: Vec<Option<PlanetSpawnedEntityParams>>,
     pub crater_modifier_component_params: Vec<Option<CraterModifierComponentParams>>,

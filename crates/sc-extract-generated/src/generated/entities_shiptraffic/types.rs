@@ -20,8 +20,6 @@ use super::super::*;
 
 /// DCB type: `ShipTrafficComponentParams`
 /// Inherits from: `DataForgeComponentParams`
-///
-/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 pub struct ShipTrafficComponentParams {
     /// `Geometry` (Class)
     pub geometry: Option<Handle<GlobalResourceCGF>>,

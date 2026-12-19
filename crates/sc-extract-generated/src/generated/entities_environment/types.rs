@@ -1131,8 +1131,6 @@ impl<'a> Extract<'a> for SolarSystemComponentParams {
 
 /// DCB type: `SEntityComponentBlendedRectangleSmoothingTerrainModifierParams`
 /// Inherits from: `DataForgeComponentParams`
-///
-/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 pub struct SEntityComponentBlendedRectangleSmoothingTerrainModifierParams {
     /// `lengthX` (Single)
     pub length_x: f32,
@@ -1184,8 +1182,6 @@ impl<'a> Extract<'a> for SEntityComponentBlendedRectangleSmoothingTerrainModifie
 
 /// DCB type: `SEntityComponentBlendedSmoothingTerrainModifierParams`
 /// Inherits from: `DataForgeComponentParams`
-///
-/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 pub struct SEntityComponentBlendedSmoothingTerrainModifierParams {
     /// `innerRadius` (Single)
     pub inner_radius: f32,
@@ -2290,55 +2286,5 @@ impl<'a> Extract<'a> for RadiationState {
             ),
             hazardous_radiation_rate: inst.get_f32("hazardousRadiationRate").unwrap_or_default(),
         }
-    }
-}
-
-/// DCB type: `SEntityComponentManagedEntityRegionParams`
-/// Inherits from: `DataForgeComponentParams`
-#[deprecated(note = "absent from 5.0.0-ptu.13461600")]
-pub struct SEntityComponentManagedEntityRegionParams {}
-
-impl Pooled for SEntityComponentManagedEntityRegionParams {
-    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
-        &pools
-            .entities_environment
-            .sentity_component_managed_entity_region_params
-    }
-    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
-        &mut pools
-            .entities_environment
-            .sentity_component_managed_entity_region_params
-    }
-}
-
-impl<'a> Extract<'a> for SEntityComponentManagedEntityRegionParams {
-    const TYPE_NAME: &'static str = "SEntityComponentManagedEntityRegionParams";
-    fn extract(_inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
-        Self {}
-    }
-}
-
-/// DCB type: `SEntityComponentManagedEntityZoneParams`
-/// Inherits from: `DataForgeComponentParams`
-#[deprecated(note = "absent from 5.0.0-ptu.13461600")]
-pub struct SEntityComponentManagedEntityZoneParams {}
-
-impl Pooled for SEntityComponentManagedEntityZoneParams {
-    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
-        &pools
-            .entities_environment
-            .sentity_component_managed_entity_zone_params
-    }
-    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
-        &mut pools
-            .entities_environment
-            .sentity_component_managed_entity_zone_params
-    }
-}
-
-impl<'a> Extract<'a> for SEntityComponentManagedEntityZoneParams {
-    const TYPE_NAME: &'static str = "SEntityComponentManagedEntityZoneParams";
-    fn extract(_inst: &Instance<'a>, _b: &mut Builder<'a>) -> Self {
-        Self {}
     }
 }

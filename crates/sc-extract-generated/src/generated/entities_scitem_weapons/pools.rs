@@ -14,6 +14,8 @@ use super::super::*;
 /// Pool storage for the `entities-scitem-weapons` feature.
 #[derive(Default)]
 pub struct EntitiesScitemWeaponsPools {
+    pub ssensor_mine_component_params: Vec<Option<SSensorMineComponentParams>>,
+    pub ssensor_mine_laser_trigger: Vec<Option<SSensorMineLaserTrigger>>,
     pub ssensor_mine_proximity_trigger: Vec<Option<SSensorMineProximityTrigger>>,
     pub schange_holo_entity_state_modifier: Vec<Option<SChangeHoloEntityStateModifier>>,
     pub sweapon_aibeam_params: Vec<Option<SWeaponAIBeamParams>>,

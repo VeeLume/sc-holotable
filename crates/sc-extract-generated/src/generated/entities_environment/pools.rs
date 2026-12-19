@@ -65,8 +65,4 @@ pub struct EntitiesEnvironmentPools {
     pub asteroid_state_ref: Vec<Option<AsteroidStateRef>>,
     pub atmosphere_state_multi_ref: Vec<Option<AtmosphereStateMultiRef>>,
     pub radiation_state: Vec<Option<RadiationState>>,
-    pub sentity_component_managed_entity_region_params:
-        Vec<Option<SEntityComponentManagedEntityRegionParams>>,
-    pub sentity_component_managed_entity_zone_params:
-        Vec<Option<SEntityComponentManagedEntityZoneParams>>,
 }
