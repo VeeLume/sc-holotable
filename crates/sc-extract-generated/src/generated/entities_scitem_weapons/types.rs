@@ -18,6 +18,96 @@ use svarog_datacore::{Instance, Value};
 
 use super::super::*;
 
+/// DCB type: `SSensorMineComponentParams`
+/// Inherits from: `DataForgeComponentParams`
+pub struct SSensorMineComponentParams {
+    /// `FriendlyFire` (Boolean)
+    pub friendly_fire: bool,
+    /// `LaserVFX` (Class)
+    pub laser_vfx: Option<Handle<GlobalResourceParticle>>,
+    /// `TriggerType` (StrongPointer)
+    pub trigger_type: Option<SSensorMineTriggerTypePtr>,
+}
+
+impl Pooled for SSensorMineComponentParams {
+    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
+        &pools.entities_scitem_weapons.ssensor_mine_component_params
+    }
+    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
+        &mut pools.entities_scitem_weapons.ssensor_mine_component_params
+    }
+}
+
+impl<'a> Extract<'a> for SSensorMineComponentParams {
+    const TYPE_NAME: &'static str = "SSensorMineComponentParams";
+    fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
+        Self {
+            friendly_fire: inst.get_bool("FriendlyFire").unwrap_or_default(),
+            laser_vfx: match inst.get("LaserVFX") {
+                Some(Value::Class { struct_index, data }) => {
+                    Some(b.alloc_nested::<GlobalResourceParticle>(
+                        Instance::from_inline_data(b.db, struct_index, data),
+                        false,
+                    ))
+                }
+                _ => None,
+            },
+            trigger_type: match inst.get("TriggerType") {
+                Some(Value::StrongPointer(Some(r))) | Some(Value::WeakPointer(Some(r))) => {
+                    Some(SSensorMineTriggerTypePtr::from_ref(b, r))
+                }
+                _ => None,
+            },
+        }
+    }
+}
+
+/// DCB type: `SSensorMineLaserTrigger`
+/// Inherits from: `SSensorMineTriggerType`
+pub struct SSensorMineLaserTrigger {
+    /// `LaserLength` (Single)
+    pub laser_length: f32,
+    /// `LaserHitOffset` (Single)
+    pub laser_hit_offset: f32,
+    /// `MineFront` (Class)
+    pub mine_front: Option<Handle<Vec3>>,
+    /// `LaserOffset` (Class)
+    pub laser_offset: Option<Handle<Vec3>>,
+}
+
+impl Pooled for SSensorMineLaserTrigger {
+    fn pool(pools: &DataPools) -> &Vec<Option<Self>> {
+        &pools.entities_scitem_weapons.ssensor_mine_laser_trigger
+    }
+    fn pool_mut(pools: &mut DataPools) -> &mut Vec<Option<Self>> {
+        &mut pools.entities_scitem_weapons.ssensor_mine_laser_trigger
+    }
+}
+
+impl<'a> Extract<'a> for SSensorMineLaserTrigger {
+    const TYPE_NAME: &'static str = "SSensorMineLaserTrigger";
+    fn extract(inst: &Instance<'a>, b: &mut Builder<'a>) -> Self {
+        Self {
+            laser_length: inst.get_f32("LaserLength").unwrap_or_default(),
+            laser_hit_offset: inst.get_f32("LaserHitOffset").unwrap_or_default(),
+            mine_front: match inst.get("MineFront") {
+                Some(Value::Class { struct_index, data }) => Some(b.alloc_nested::<Vec3>(
+                    Instance::from_inline_data(b.db, struct_index, data),
+                    false,
+                )),
+                _ => None,
+            },
+            laser_offset: match inst.get("LaserOffset") {
+                Some(Value::Class { struct_index, data }) => Some(b.alloc_nested::<Vec3>(
+                    Instance::from_inline_data(b.db, struct_index, data),
+                    false,
+                )),
+                _ => None,
+            },
+        }
+    }
+}
+
 /// DCB type: `SSensorMineProximityTrigger`
 /// Inherits from: `SSensorMineTriggerType`
 pub struct SSensorMineProximityTrigger {

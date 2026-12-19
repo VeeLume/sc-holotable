@@ -296,8 +296,6 @@ impl<'a> Extract<'a> for TransportIconTypes {
 
 /// DCB type: `TransportVehicleAccessInterface`
 /// Inherits from: `TransportPermissionsInterface`
-///
-/// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
 pub struct TransportVehicleAccessInterface {}
 
 impl Pooled for TransportVehicleAccessInterface {
@@ -512,8 +510,6 @@ pub struct TransportManagerParams {
     /// `automated` (Boolean)
     pub automated: bool,
     /// `looping` (Boolean)
-    ///
-    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub looping: bool,
     /// `liveForever` (Boolean)
     pub live_forever: bool,
@@ -547,9 +543,6 @@ pub struct TransportManagerParams {
     pub departure_delay: f32,
     /// `holdDoorsDelay` (Single)
     pub hold_doors_delay: f32,
-    /// `reservationTime` (Single)
-    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
-    pub reservation_time: f32,
 }
 
 impl Pooled for TransportManagerParams {
@@ -610,7 +603,6 @@ impl<'a> Extract<'a> for TransportManagerParams {
             door_close_delay: inst.get_f32("doorCloseDelay").unwrap_or_default(),
             departure_delay: inst.get_f32("departureDelay").unwrap_or_default(),
             hold_doors_delay: inst.get_f32("holdDoorsDelay").unwrap_or_default(),
-            reservation_time: inst.get_f32("reservationTime").unwrap_or_default(),
         }
     }
 }
@@ -734,9 +726,6 @@ pub struct TransportNavSplineParams {
     pub reversible: bool,
     /// `invertForwardOnStart` (Boolean)
     pub invert_forward_on_start: bool,
-    /// `invertForward` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
-    pub invert_forward: bool,
 }
 
 impl Pooled for TransportNavSplineParams {
@@ -782,7 +771,6 @@ impl<'a> Extract<'a> for TransportNavSplineParams {
             },
             reversible: inst.get_bool("reversible").unwrap_or_default(),
             invert_forward_on_start: inst.get_bool("invertForwardOnStart").unwrap_or_default(),
-            invert_forward: inst.get_bool("invertForward").unwrap_or_default(),
         }
     }
 }
@@ -1076,12 +1064,6 @@ pub struct TransportCarriageParams {
     pub audio: Option<Handle<TransportCarriageAudio>>,
     /// `effects` (Class)
     pub effects: Option<Handle<TransportCarriageEffects>>,
-    /// `responsive` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
-    pub responsive: bool,
-    /// `reverseDirectionWithSpline` (Boolean)
-    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
-    pub reverse_direction_with_spline: bool,
 }
 
 impl Pooled for TransportCarriageParams {
@@ -1129,10 +1111,6 @@ impl<'a> Extract<'a> for TransportCarriageParams {
                 }
                 _ => None,
             },
-            responsive: inst.get_bool("responsive").unwrap_or_default(),
-            reverse_direction_with_spline: inst
-                .get_bool("reverseDirectionWithSpline")
-                .unwrap_or_default(),
         }
     }
 }

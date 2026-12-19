@@ -98,6 +98,8 @@ pub struct RecordIndex {
     pub forcefeedback_forcefeedbackeffects: super::forcefeedback_forcefeedbackeffects::Forcefeedback_forcefeedbackeffectsIndex,
     #[cfg(feature = "friendmanager")]
     pub friendmanager: super::friendmanager::FriendmanagerIndex,
+    #[cfg(feature = "fuelparams")]
+    pub fuelparams: super::fuelparams::FuelparamsIndex,
     #[cfg(feature = "gamemode")]
     pub gamemode: super::gamemode::GamemodeIndex,
     #[cfg(feature = "globalarmarkerparams")]
@@ -448,6 +450,10 @@ impl RecordIndex {
         #[cfg(feature = "friendmanager")]
         {
             n += self.friendmanager.len();
+        }
+        #[cfg(feature = "fuelparams")]
+        {
+            n += self.fuelparams.len();
         }
         #[cfg(feature = "gamemode")]
         {
