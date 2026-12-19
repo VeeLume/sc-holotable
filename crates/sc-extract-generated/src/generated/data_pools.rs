@@ -325,6 +325,8 @@ pub struct DataPools {
     pub forcefeedback_forcefeedbackeffects: super::forcefeedback_forcefeedbackeffects::Forcefeedback_forcefeedbackeffectsPools,
     #[cfg(feature = "friendmanager")]
     pub friendmanager: super::friendmanager::FriendmanagerPools,
+    #[cfg(feature = "fuelparams")]
+    pub fuelparams: super::fuelparams::FuelparamsPools,
     #[cfg(feature = "gamemode")]
     pub gamemode: super::gamemode::GamemodePools,
     #[cfg(feature = "globalarmarkerparams")]
@@ -375,6 +377,8 @@ pub struct DataPools {
     pub lawsystem: super::lawsystem::LawsystemPools,
     #[cfg(feature = "leangraph")]
     pub leangraph: super::leangraph::LeangraphPools,
+    #[cfg(feature = "loadoutkits")]
+    pub loadoutkits: super::loadoutkits::LoadoutkitsPools,
     #[cfg(feature = "longtermpersistence")]
     pub longtermpersistence: super::longtermpersistence::LongtermpersistencePools,
     #[cfg(feature = "lootgeneration")]

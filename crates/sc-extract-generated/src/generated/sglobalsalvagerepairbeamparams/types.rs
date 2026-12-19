@@ -234,9 +234,6 @@ pub struct SSalvageRepairCardParams {
     pub default_screen_pos: Option<Handle<Vec2>>,
     /// `maxDistScreenPosScale` (Single)
     pub max_dist_screen_pos_scale: f32,
-    /// `attachPointLerpSpeed` (Single)
-    #[deprecated(note = "absent from 5.0.0-ptu.13461600")]
-    pub attach_point_lerp_speed: f32,
 }
 
 impl Pooled for SSalvageRepairCardParams {
@@ -267,7 +264,6 @@ impl<'a> Extract<'a> for SSalvageRepairCardParams {
                 _ => None,
             },
             max_dist_screen_pos_scale: inst.get_f32("maxDistScreenPosScale").unwrap_or_default(),
-            attach_point_lerp_speed: inst.get_f32("attachPointLerpSpeed").unwrap_or_default(),
         }
     }
 }

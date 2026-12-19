@@ -313,12 +313,8 @@ pub struct MusicLogicConfig {
     /// `numHostilesOnRadar` (Reference)
     pub num_hostiles_on_radar: Option<CigGuid>,
     /// `debugSwitches` (Class (array))
-    ///
-    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub debug_switches: Vec<Handle<AudioSwitch>>,
     /// `isTrespassingParameter` (Reference)
-    ///
-    /// New in 5.0.0-ptu.13461600; absent from 4.10.3-live.13220821.
     pub is_trespassing_parameter: Option<CigGuid>,
 }
 

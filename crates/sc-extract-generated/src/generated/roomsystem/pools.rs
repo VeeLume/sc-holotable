@@ -49,9 +49,6 @@ pub struct RoomsystemPools {
         Vec<Option<RadiationBehavior_AsteroidDesignCurveSurfaceRadiationParams>>,
     pub radiation_behavior_asteroid_inverse_square_surface_radiation_params:
         Vec<Option<RadiationBehavior_AsteroidInverseSquareSurfaceRadiationParams>>,
-    pub weather_effects_atmosphere_property: Vec<Option<WeatherEffects_Atmosphere_Property>>,
-    pub weather_effects_atmosphere_multi_property_value:
-        Vec<Option<WeatherEffects_Atmosphere_MultiPropertyValue>>,
     pub weather_effects_atmosphere_planet_rain: Vec<Option<WeatherEffects_Atmosphere_PlanetRain>>,
     pub weather_effects_atmosphere_planet_snow: Vec<Option<WeatherEffects_Atmosphere_PlanetSnow>>,
     pub weather_effects_atmosphere_gas_cloud_optical_density:

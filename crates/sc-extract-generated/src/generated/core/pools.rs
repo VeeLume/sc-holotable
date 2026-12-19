@@ -159,7 +159,6 @@ pub struct CorePools {
     pub data_forge_component_params: Vec<Option<DataForgeComponentParams>>,
     pub entity_class_static_data_params: Vec<Option<EntityClassStaticDataParams>>,
     pub shazard_area_position_params: Vec<Option<SHazardAreaPositionParams>>,
-    pub shazard_area_shape_params: Vec<Option<SHazardAreaShapeParams>>,
     pub float_user_variable_task: Vec<Option<FloatUserVariableTask>>,
     pub int_user_variable_task: Vec<Option<IntUserVariableTask>>,
     pub bool_user_variable_task: Vec<Option<BoolUserVariableTask>>,
