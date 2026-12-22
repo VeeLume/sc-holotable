@@ -53,14 +53,17 @@
 //!   choices only weight the picks. Weights and chances are not weighed: a
 //!   pick of weight 0.001 counts.
 //!
-//! NPC spawns are not modelled yet; parts that only they supply read
-//! [`Status::Unknown`].
+//! - [`Source::NpcSpawn`]: in a port players can change ([`Mount::editable`])
+//!   of a ship some mission can spawn ([`ShipSpawns`], which has the
+//!   missions). Whether the parts of a given spawn can be taken is not
+//!   proven: [`SpawnSlot::ports_unlocked`] is the only sign in the data. A
+//!   vehicle docked on such a ship gets no source from it.
 //!
 //! LIVE 4.10: 298 vehicles are obtainable (221 base, 25 editions, 52
 //! rewards) and 849 variants unobtainable (`acquisitions_probe`).
 //!
 //! ```no_run
-//! use sc_acquisitions::{Acquisitions, RecordCollection, Status};
+//! use sc_acquisitions::{Acquisitions, RecordCollection, ShipSpawns, Status};
 //! use sc_crafting::Blueprints;
 //! use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore};
 //! use sc_items::Items;
@@ -80,8 +83,9 @@
 //! let missions = Missions::build(&datacore);
 //! let tables = LootTables::build(&datacore, &items, &Tags::build(datacore.records()));
 //! let lootables = Lootables::build(&datacore, &tables);
+//! let spawns = ShipSpawns::build(&missions, &vehicles);
 //! let acquisitions = Acquisitions::build(
-//!     &datacore, &vehicles, &containers, &blueprints, &missions, &tables, &lootables,
+//!     &datacore, &vehicles, &containers, &blueprints, &missions, &spawns, &tables, &lootables,
 //! );
 //! for guid in items.guids().take(5) {
 //!     if acquisitions.status(guid) == Status::Obtainable {
@@ -104,6 +108,10 @@ use sc_vehicles::{Mounted, Port, PortContainers, Vehicles, is_editable};
 use serde::{Deserialize, Serialize};
 use tracing::{debug, info};
 
+mod spawns;
+
+pub use spawns::{ShipSpawns, SpawnSlot};
+
 /// Why a record is obtainable.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Source {
@@ -120,6 +128,9 @@ pub enum Source {
     /// [`sc_loot::LootTables`]) of some lootable: one of what a config
     /// filling from it can yield ([`sc_loot::LootTables::drops`]).
     Loot { table: Guid },
+    /// In a changeable port of this vehicle, which some mission can spawn
+    /// ([`ShipSpawns::get`] has the missions).
+    NpcSpawn { vehicle: Guid },
 }
 
 /// What hands out a reward.
@@ -178,8 +189,7 @@ pub enum Status {
     /// An AI, mission or display vehicle ([`Listing::Variant`]) that no
     /// source supplies, such as a player ship's stock docking it.
     Unobtainable,
-    /// No source: nothing known either way. Shop-only parts read this, and
-    /// so do parts only NPC spawns supply, until those are modelled.
+    /// No source: nothing known either way. Shop-only parts read this.
     /// [`Acquisition::mounts`] is the evidence left.
     Unknown,
 }
@@ -229,13 +239,16 @@ impl Acquisitions {
     /// reward terminal (`datacore`'s `SRewardGeneratorComponentParams`)
     /// hands out gets a [`Source::Reward`]; every item a lootable's table
     /// can drop past its pool filter (`tables`, `lootables`) a
-    /// [`Source::Loot`].
+    /// [`Source::Loot`]; and every item in a changeable port of a vehicle
+    /// a mission can spawn (`spawns`) a [`Source::NpcSpawn`].
+    #[allow(clippy::too_many_arguments)] // One per source it joins.
     pub fn build(
         datacore: &Datacore,
         vehicles: &Vehicles,
         containers: &PortContainers,
         blueprints: &Blueprints,
         missions: &Missions,
+        spawns: &ShipSpawns,
         tables: &LootTables,
         lootables: &Lootables,
     ) -> Self {
@@ -243,6 +256,7 @@ impl Acquisitions {
         let mut undefined_ports = 0usize;
         for (&guid, vehicle) in vehicles.iter() {
             let player = vehicle.listing != Listing::Variant;
+            let spawned = spawns.contains(&guid);
             let own = by_guid.entry(guid).or_default();
             own.listing = Some(vehicle.listing);
             if player {
@@ -275,6 +289,14 @@ impl Acquisitions {
                 if player && !entry.sources.contains(&source) {
                     entry.sources.push(source);
                 }
+                let source = Source::NpcSpawn { vehicle: guid };
+                if spawned
+                    && editable
+                    && !vehicles.contains(&item)
+                    && !entry.sources.contains(&source)
+                {
+                    entry.sources.push(source);
+                }
                 let ports = ports_of(item, vehicles, containers);
                 for child in &m.children {
                     let mut chain = chain.clone();
@@ -305,6 +327,21 @@ impl Acquisitions {
         self.by_guid
             .get(guid)
             .map_or(Status::Unknown, Acquisition::status)
+    }
+
+    /// Everything `vehicle`'s stock carries, each record with where: the
+    /// other side of [`Acquisition::mounts`]. Walks the whole collection;
+    /// in no particular order.
+    pub fn mounted_on<'a>(
+        &'a self,
+        vehicle: &'a Guid,
+    ) -> impl Iterator<Item = (&'a Guid, &'a Mount)> + 'a {
+        self.by_guid.iter().flat_map(move |(guid, a)| {
+            a.mounts
+                .iter()
+                .filter(move |m| m.vehicle == *vehicle)
+                .map(move |m| (guid, m))
+        })
     }
 }
 
