@@ -204,15 +204,36 @@ pub struct Site {
     pub outermost: Option<PlacementId>,
 }
 
+/// One entity of a socpak's authored hierarchy: the `<Child>` tree of its main
+/// `.xml`. Nyx I nests its map this way (sector, cluster, location, tiles)
+/// without a `parentGUID` on the entities.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HierarchyNode {
+    /// The entity's `EntityCryGUID`, lowercase ([`Placement::entity_guid`]).
+    pub entity_guid: String,
+    /// The `HierarchicalContextualDataPresetRecord` it carries (the socpak's
+    /// member `hcd/<entity GUID>.xml`): the faction, tint, wear and loot
+    /// themes of everything below it. LIVE 5.0 has them on Nyx I only.
+    pub context: Option<Guid>,
+    /// Its parent's index in the socpak's list.
+    parent: Option<usize>,
+}
+
 /// The cooked placement graph. The [`crate::Universe`] and the place↔socpak /
 /// position indices are projected from it.
-/// Only `placements` is serialized; the indices are rebuilt on load (via a
+/// Only `placements` and `hierarchy` are serialized; the indices are rebuilt on load (via a
 /// private `ObjectContainersRepr` shadow), so a persisted graph re-`join`s into a
 /// [`crate::Universe`] cheaply without re-walking the socpaks.
 #[derive(Serialize, Deserialize)]
 #[serde(from = "ObjectContainersRepr")]
 pub struct ObjectContainers {
     pub(crate) placements: Vec<Placement>,
+    /// Socpak → the nodes of its `<Child>` tree, for those that nest or carry
+    /// a context.
+    pub(crate) hierarchy: HashMap<String, Vec<HierarchyNode>>,
+    /// `(socpak, entity GUID) → index in its hierarchy`.
+    #[serde(skip)]
+    by_node: HashMap<String, HashMap<String, usize>>,
     /// `(socpak, cry) → placement` — anchors the walk per-placement (CryGUIDs are
     /// reused across cloned stations, so bare-cry lookup is ambiguous).
     #[serde(skip)]
@@ -239,17 +260,21 @@ pub struct ObjectContainers {
     by_nests: HashMap<String, Vec<PlacementId>>,
 }
 
-/// Serialization shadow: only `placements` is persisted; indices are recomputed
+/// Serialization shadow: `placements` and `hierarchy` are persisted; indices are recomputed
 /// on the way back in via [`ObjectContainers::rebuild_indices`].
 #[derive(Serialize, Deserialize)]
 struct ObjectContainersRepr {
     placements: Vec<Placement>,
+    #[serde(default)]
+    hierarchy: HashMap<String, Vec<HierarchyNode>>,
 }
 
 impl From<ObjectContainersRepr> for ObjectContainers {
     fn from(repr: ObjectContainersRepr) -> Self {
         let mut g = ObjectContainers {
             placements: repr.placements,
+            hierarchy: repr.hierarchy,
+            by_node: HashMap::new(),
             by_sp_key: HashMap::new(),
             by_key: HashMap::new(),
             nest_owner: HashMap::new(),
@@ -272,6 +297,7 @@ fn is_object_container(name: &str) -> bool {
 /// What one socpak yields: its placements and what the visitor found.
 struct Harvested<T> {
     placements: Vec<Placement>,
+    hierarchy: Vec<HierarchyNode>,
     found: Vec<T>,
 }
 
@@ -302,8 +328,10 @@ fn harvest_socpak<T>(
     let is_system = sp_norm.ends_with("system.socpak");
     let mut out = Harvested {
         placements: Vec::new(),
+        hierarchy: Vec::new(),
         found: Vec::new(),
     };
+    let mut contexts: HashMap<String, Guid> = HashMap::new();
     let mut frames: HashMap<Key, [f64; 4]> = HashMap::new();
     for m in 0..pak.len() {
         let member = pak.name(m).unwrap_or_default();
@@ -321,13 +349,51 @@ fn harvest_socpak<T>(
         if is_system && lower.ends_with("system.xml") {
             system_frames(&root, None, &mut frames);
         }
+        match root.tag.as_str() {
+            // The main `.xml`; `<name>_editor.xml` repeats its tree.
+            "ObjectContainer" if out.hierarchy.is_empty() => {
+                hierarchy(&root, None, &mut out.hierarchy);
+            }
+            "HierarchicalContextData" => {
+                let file = lower.rsplit(['/', '\\']).next().unwrap_or_default();
+                let preset = root.attr("preset").and_then(|v| v.parse().ok());
+                if let (Some(id), Some(preset)) = (file.strip_suffix(".xml"), preset) {
+                    contexts.insert(id.to_string(), preset);
+                }
+            }
+            _ => {}
+        }
         harvest(&root, sp_norm, &mut out.placements);
         out.found.extend(visit(sp_norm, &member, &root));
     }
     for p in &mut out.placements {
         p.frame = frames.get(&p.key).copied();
     }
+    for node in &mut out.hierarchy {
+        node.context = contexts.get(&node.entity_guid).copied();
+    }
+    // A flat tree without contexts says nothing `nests` does not.
+    if (out.hierarchy.iter()).all(|n| n.parent.is_none() && n.context.is_none()) {
+        out.hierarchy.clear();
+    }
     Some(out)
+}
+
+/// List the `<Child>` tree below `node`, parents before their children.
+fn hierarchy(node: &XmlNode, parent: Option<usize>, out: &mut Vec<HierarchyNode>) {
+    for c in &node.children {
+        let guid = (c.tag == "Child").then(|| c.attr("guid")).flatten();
+        let Some(guid) = guid else {
+            hierarchy(c, parent, out);
+            continue;
+        };
+        out.push(HierarchyNode {
+            entity_guid: guid.to_ascii_lowercase(),
+            context: None,
+            parent,
+        });
+        hierarchy(c, Some(out.len() - 1), out);
+    }
 }
 
 /// Walk a `system.xml`'s `<Child>` tree: every child below a rotated
@@ -627,6 +693,11 @@ impl ObjectContainers {
                     }
                 }
                 graph.placements.extend(harvested.placements);
+                if !harvested.hierarchy.is_empty() {
+                    graph
+                        .hierarchy
+                        .insert((*sp).to_string(), harvested.hierarchy);
+                }
                 if !harvested.found.is_empty() {
                     found
                         .entry((*sp).to_string())
@@ -644,6 +715,8 @@ impl ObjectContainers {
     fn empty() -> Self {
         Self {
             placements: Vec::new(),
+            hierarchy: HashMap::new(),
+            by_node: HashMap::new(),
             by_sp_key: HashMap::new(),
             by_key: HashMap::new(),
             nest_owner: HashMap::new(),
@@ -654,9 +727,8 @@ impl ObjectContainers {
         }
     }
 
-    /// Build every lookup index from `self.placements`. Called after a fresh cook
-    /// and after deserialization (only `placements` is persisted; the indices are
-    /// derived). Order matters: the containment maps (`by_sp_key` / `by_key` /
+    /// Build every lookup index from `self.placements` and `self.hierarchy`. Called after a fresh cook
+    /// and after deserialization (the indices are derived, not persisted). Order matters: the containment maps (`by_sp_key` / `by_key` /
     /// `nest_owner`) must exist before the mission-CRC pass, which walks chains.
     fn rebuild_indices(&mut self) {
         self.by_sp_key.clear();
@@ -666,6 +738,13 @@ impl ObjectContainers {
         self.by_mission_crc.clear();
         self.by_realized_socpak.clear();
         self.by_nests.clear();
+        self.by_node = (self.hierarchy.iter())
+            .map(|(socpak, nodes)| {
+                let ids = nodes.iter().enumerate();
+                let ids = ids.map(|(i, n)| (n.entity_guid.clone(), i)).collect();
+                (socpak.clone(), ids)
+            })
+            .collect();
 
         for (i, p) in self.placements.iter().enumerate() {
             // containment (first-placement-wins, matching the harvest order).
@@ -827,6 +906,23 @@ impl ObjectContainers {
     /// `objectContainer`, named or not (1:many for reused templates).
     pub fn nesting(&self, socpak: &str) -> &[PlacementId] {
         self.by_nests.get(socpak).map(Vec::as_slice).unwrap_or(&[])
+    }
+    /// An entity of `socpak` (normalized) and the entities it nests under in
+    /// that socpak's authored hierarchy, itself first and outward. Empty when
+    /// the socpak nests nothing by itself (most); see [`HierarchyNode`].
+    pub fn enclosing(
+        &self,
+        socpak: &str,
+        entity_guid: &str,
+    ) -> impl Iterator<Item = &HierarchyNode> + '_ {
+        let nodes = self.hierarchy.get(socpak).map_or(&[][..], Vec::as_slice);
+        let start = self
+            .by_node
+            .get(socpak)
+            .and_then(|ids| ids.get(entity_guid));
+        std::iter::successors(start.map(|&i| &nodes[i]), move |n| {
+            n.parent.and_then(|p| nodes.get(p))
+        })
     }
     /// The `StarMapObject`s the content of `socpak` (normalized) belongs to,
     /// each with how many times the socpak is realized under it: from every
@@ -1048,6 +1144,43 @@ mod tests {
             "orbit": null,
             "is_leaf": starmap.is_some(),
         })
+    }
+
+    /// A main `.xml`'s tree keeps who nests under whom, whatever wraps the
+    /// children.
+    #[test]
+    fn hierarchy_keeps_the_nesting() {
+        let node = |tag: &str, guid: Option<&str>, children| XmlNode {
+            tag: tag.into(),
+            attrs: guid
+                .map(|g| ("guid".into(), g.into()))
+                .into_iter()
+                .collect(),
+            children,
+        };
+        let tile = node("Child", Some("CC"), vec![]);
+        let place = node(
+            "Child",
+            Some("BB"),
+            vec![node("ChildObjectContainers", None, vec![tile])],
+        );
+        let sector = node("Child", Some("AA"), vec![place]);
+        let root = node("ObjectContainer", None, vec![sector]);
+        let mut nodes = Vec::new();
+        hierarchy(&root, None, &mut nodes);
+        let mut g = ObjectContainers::empty();
+        g.hierarchy.insert("map.socpak".into(), nodes);
+        g.rebuild_indices();
+        let g: ObjectContainers =
+            serde_json::from_str(&serde_json::to_string(&g).unwrap()).unwrap();
+        let up = |id| -> Vec<&str> {
+            g.enclosing("map.socpak", id)
+                .map(|n| n.entity_guid.as_str())
+                .collect()
+        };
+        assert_eq!(up("cc"), ["cc", "bb", "aa"]);
+        assert_eq!(up("aa"), ["aa"]);
+        assert!(up("dd").is_empty());
     }
 
     /// A crate socpak placed twice in an unnamed outpost on a named moon

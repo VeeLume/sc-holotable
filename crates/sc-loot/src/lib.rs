@@ -63,9 +63,13 @@
 //! event) and those of the entry's slot config (often the rarity) apply to
 //! every loot config in it. That the slot config's own themes join the same
 //! list is INFERRED. Not modelled: the preset's themes on a spawned entity
-//! that brings its own loot config (weapon racks), and themes the game adds
-//! from the place at run time (`HierarchicalContextualDataPresetRecord`,
-//! Nyx I only).
+//! that brings its own loot config (weapon racks).
+//!
+//! A place adds themes as well: on Nyx I, sectors, clusters and locations
+//! carry a `HierarchicalContextualDataPresetRecord` ([`LootContext`]), whose
+//! themes (faction, wealth) apply to all loot below, unless an inner one
+//! ignores them. [`LootPlacement::themes`] says which apply where, and
+//! [`Lootables::config_at`] a config under them.
 //!
 //! A pick goes down a decision tree (`MakeArchetypeDecisionTree`): an entry
 //! of the archetype, then one entry of each secondary layer — a v2
@@ -214,14 +218,19 @@ impl SecondaryEntry {
     /// (client `FUN_144154940`).
     pub(crate) fn remaining<'a>(&self, rest: &[&'a SecondaryGroup]) -> Vec<&'a SecondaryGroup> {
         let ignored = |layer: &SecondaryGroup| {
-            !layer.theme_tags.is_empty()
-                && self.ignores.iter().any(|term| {
-                    term.positive.iter().all(|t| layer.theme_tags.contains(t))
-                        && !term.negative.iter().any(|t| layer.theme_tags.contains(t))
-                })
+            !layer.theme_tags.is_empty() && selects_theme(&self.ignores, &layer.theme_tags)
         };
         rest.iter().copied().filter(|l| !ignored(l)).collect()
     }
+}
+
+/// Whether a `LootThemeSelector_Tags` selects a theme with these tags: one
+/// of its terms does.
+fn selects_theme(terms: &[TagTerm], tags: &[Guid]) -> bool {
+    terms.iter().any(|term| {
+        term.positive.iter().all(|t| tags.contains(t))
+            && !term.negative.iter().any(|t| tags.contains(t))
+    })
 }
 
 /// A loot archetype: weighted entries (and, in v2, the weightings of their
@@ -331,6 +340,7 @@ impl LootTables {
             pools,
             v2_filled: HashSet::new(),
             theme_order: HashMap::new(),
+            themes: HashMap::new(),
         };
         let mut by_guid = HashMap::new();
         for (guid, h) in &store.records.multi_feature.loot_table {
@@ -671,12 +681,41 @@ pub struct PresetEntry {
     pub tags: Vec<Guid>,
 }
 
+/// What a `LootThemeRecord` does to a loot config it applies to.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct LootTheme {
+    /// Its tags: a category (faction, flavour, rarity, event) and more.
+    pub tags: Vec<Guid>,
+    /// What the pool must pass.
+    pub filter: Option<PoolFilter>,
+    /// The layers it adds to [`LootConfig::secondary`].
+    pub layers: Vec<SecondaryGroup>,
+    /// The places of its category tags in the client's order, then a value
+    /// past all of them (client `FUN_14415b940`; the sort is stable).
+    order: Vec<usize>,
+}
+
+/// The loot themes a place gives everything below it
+/// (`HierarchicalContextualDataPresetRecord`).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LootContext {
+    /// The `LootThemeRecord`s it adds.
+    pub themes: Vec<Guid>,
+    /// The themes of the places around it that it switches off, by theme
+    /// tags: any of the terms (`parentThemesToIgnore`).
+    pub ignores: Vec<TagTerm>,
+}
+
 /// Every record loot tables are attached to, keyed by its GUID (entity,
 /// `SubHarvestableConfigRecord` or `SubHarvestableMultiConfigRecord`).
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Lootables {
     by_guid: HashMap<Guid, Lootable>,
     by_table: HashMap<Guid, Vec<Guid>>,
+    #[serde(default)]
+    themes: HashMap<Guid, LootTheme>,
+    #[serde(default)]
+    contexts: HashMap<Guid, LootContext>,
 }
 
 impl Lootables {
@@ -691,7 +730,7 @@ impl Lootables {
     pub fn build(datacore: &Datacore, tables: &LootTables) -> Self {
         let store = datacore.records();
         let pools = &store.pools;
-        let reader = Reader {
+        let mut reader = Reader {
             datacore,
             store,
             pools,
@@ -701,7 +740,17 @@ impl Lootables {
                 .map(|(g, _)| *g)
                 .collect(),
             theme_order: theme_order(store),
+            themes: HashMap::new(),
         };
+        let records = &store.records.multi_feature.loot_theme_record;
+        reader.themes = (records.keys())
+            .filter_map(|guid| Some((*guid, reader.loot_theme(guid)?)))
+            .collect();
+        let contexts = (store.records.hcdgrouppreset)
+            .hierarchical_contextual_data_preset_record
+            .iter()
+            .filter_map(|(guid, h)| Some((*guid, reader.context(h.get(pools)?)?)))
+            .collect();
         let mut by_guid: HashMap<Guid, Lootable> = HashMap::new();
         for (guid, h) in &store.records.multi_feature.entity_class_definition {
             let Some(ecd) = h.get(pools) else { continue };
@@ -794,7 +843,79 @@ impl Lootables {
             }
         }
         info!(lootables = by_guid.len(), "lootables built");
-        Self { by_guid, by_table }
+        Self {
+            by_guid,
+            by_table,
+            themes: reader.themes,
+            contexts,
+        }
+    }
+
+    /// What a `LootThemeRecord` does.
+    pub fn theme(&self, theme: &Guid) -> Option<&LootTheme> {
+        self.themes.get(theme)
+    }
+
+    /// The loot themes a `HierarchicalContextualDataPresetRecord` adds; `None`
+    /// for one without any.
+    pub fn context(&self, preset: &Guid) -> Option<&LootContext> {
+        self.contexts.get(preset)
+    }
+
+    /// Every context preset that adds loot themes.
+    pub fn contexts(&self) -> impl Iterator<Item = (&Guid, &LootContext)> + '_ {
+        self.contexts.iter()
+    }
+
+    /// The themes that apply below nested places, given their context presets
+    /// from the outermost inwards: each place drops those around it that it
+    /// ignores, then adds its own (client `FUN_1405d1900`).
+    pub fn place_themes(&self, presets: &[Guid]) -> Vec<Guid> {
+        let mut out: Vec<Guid> = Vec::new();
+        for context in presets.iter().filter_map(|p| self.contexts.get(p)) {
+            out.retain(|g| {
+                let tags = self.themes.get(g).map_or(&[][..], |t| &t.tags);
+                !selects_theme(&context.ignores, tags)
+            });
+            out.extend(&context.themes);
+        }
+        let mut seen = HashSet::new();
+        out.retain(|g| seen.insert(*g));
+        out
+    }
+
+    /// `config` where `themes` apply on top of its own
+    /// ([`LootPlacement::themes`], [`DropSource::themes`]). One that fills
+    /// from its v2 table takes no themes and stays as it is.
+    pub fn config_at(
+        &self,
+        config: &LootConfig,
+        themes: &[Guid],
+        tables: &LootTables,
+    ) -> LootConfig {
+        let v2 = config.table.is_some() && config.table_used(tables) == config.table;
+        if v2 || themes.iter().all(|t| config.themes.contains(t)) {
+            return config.clone();
+        }
+        let layers = |themes: &[Guid]| -> Vec<SecondaryGroup> {
+            let known = themes.iter().filter_map(|g| self.themes.get(g));
+            known.flat_map(|t| t.layers.iter().cloned()).collect()
+        };
+        let own = layers(&config.themes).len();
+        let all = sorted_themes(&self.themes, themes.iter().chain(&config.themes));
+        let mut filters: Vec<PoolFilter> = (all.iter())
+            .filter(|g| !config.themes.contains(g))
+            .filter_map(|g| self.themes.get(g)?.filter.clone())
+            .collect();
+        filters.extend(config.pool_filter.clone());
+        let mut secondary = layers(&all);
+        secondary.extend(config.secondary.iter().skip(own).cloned());
+        LootConfig {
+            themes: all,
+            pool_filter: all_of(filters),
+            secondary,
+            ..config.clone()
+        }
     }
 
     /// The lootables whose configs name `table`.
@@ -828,6 +949,20 @@ struct Reader<'a> {
     v2_filled: HashSet<Guid>,
     /// Theme category tag → its place in the client's order.
     theme_order: HashMap<Guid, usize>,
+    /// Every loot theme.
+    themes: HashMap<Guid, LootTheme>,
+}
+
+/// `themes` without duplicates, in the client's order.
+fn sorted_themes<'a>(
+    known: &HashMap<Guid, LootTheme>,
+    themes: impl Iterator<Item = &'a Guid>,
+) -> Vec<Guid> {
+    let mut seen = HashSet::new();
+    let mut out: Vec<Guid> = themes.filter(|g| seen.insert(**g)).copied().collect();
+    let last = [usize::MAX];
+    out.sort_by_key(|g| known.get(g).map_or(&last[..], |t| t.order.as_slice()));
+    out
 }
 
 /// `LootGenerationGlobalParams.themeCategoryOrdering`.
@@ -1170,25 +1305,16 @@ impl Reader<'_> {
         if !c.loot_table.is_some_and(|t| self.v2_filled.contains(&t)) {
             themes.extend(context);
         }
-        let mut seen = HashSet::new();
-        themes.retain(|g| seen.insert(*g));
-        themes.sort_by_cached_key(|g| self.theme_rank(g));
+        let themes = sorted_themes(&self.themes, themes.iter());
         let mut filters: Vec<PoolFilter> = Vec::new();
         let mut secondary: Vec<SecondaryGroup> = Vec::new();
         for guid in &themes {
-            let Some(theme) = self.theme(guid) else {
+            let Some(theme) = self.themes.get(guid) else {
                 warn!(%guid, "loot theme not read");
                 continue;
             };
-            let steps = theme
-                .pool_filters
-                .and_then(|h| h.get(self.pools))
-                .map(|q| self.filter_steps(q, 0))
-                .unwrap_or_default();
-            if !steps.is_empty() {
-                filters.push(PoolFilter::Sequence(steps));
-            }
-            secondary.extend(self.theme_layers(guid, theme));
+            filters.extend(theme.filter.clone());
+            secondary.extend(theme.layers.iter().cloned());
         }
         filters.extend(pool_filter_record.and_then(|g| self.filter_record(g, 0)));
         secondary.extend(
@@ -1219,17 +1345,41 @@ impl Reader<'_> {
         }
     }
 
-    /// Where a theme sorts: the places of its category tags, then a value
-    /// past all of them (client `FUN_14415b940`; the sort is stable).
-    fn theme_rank(&self, guid: &Guid) -> Vec<usize> {
-        let tags = self.theme(guid).map_or(&[][..], |t| self.theme_tags(t));
-        let mut rank: Vec<usize> = tags
-            .iter()
+    fn loot_theme(&self, guid: &Guid) -> Option<LootTheme> {
+        let theme = self.theme(guid)?;
+        let steps = theme
+            .pool_filters
+            .and_then(|h| h.get(self.pools))
+            .map(|q| self.filter_steps(q, 0))
+            .unwrap_or_default();
+        let tags = self.theme_tags(theme).to_vec();
+        let mut order: Vec<usize> = (tags.iter())
             .filter_map(|t| self.theme_order.get(t).copied())
             .collect();
-        rank.push(usize::MAX);
-        rank.sort_unstable();
-        rank
+        order.push(usize::MAX);
+        order.sort_unstable();
+        Some(LootTheme {
+            filter: (!steps.is_empty()).then_some(PoolFilter::Sequence(steps)),
+            layers: self.theme_layers(guid, theme),
+            tags,
+            order,
+        })
+    }
+
+    /// The loot part of a place's contextual data.
+    fn context(&self, preset: &HierarchicalContextualDataPresetRecord) -> Option<LootContext> {
+        let loot = preset.hcds.iter().find_map(|d| match d {
+            HierarchicalContextualDataPtr::LocationLootGenerationContextData(h) => {
+                h.get(self.pools)
+            }
+            _ => None,
+        })?;
+        Some(LootContext {
+            themes: loot.themes.clone(),
+            ignores: (loot.parent_themes_to_ignore.as_ref())
+                .and_then(|s| self.theme_terms(s))
+                .unwrap_or_default(),
+        })
     }
 
     /// A slot preset's config, inline or by reference.
@@ -1389,7 +1539,10 @@ impl Reader<'_> {
         let LootSubThemeModifier_BasePtr::LootSubThemeModifier_Ignore(h) = modifier else {
             return None;
         };
-        let selector = h.get(self.pools)?.themes_to_ignore.as_ref()?;
+        self.theme_terms(h.get(self.pools)?.themes_to_ignore.as_ref()?)
+    }
+
+    fn theme_terms(&self, selector: &LootThemeSelector_BasePtr) -> Option<Vec<TagTerm>> {
         let LootThemeSelector_BasePtr::LootThemeSelector_Tags(h) = selector else {
             return None;
         };
@@ -1599,6 +1752,70 @@ mod tests {
 
     /// The entry with the most tags wins, the first of several; a point
     /// missing a tag of every entry gets the default config.
+    /// A location ignoring its sector's faction keeps the event around it;
+    /// its themes join a config's in order, before the config's own layers.
+    #[test]
+    fn a_place_replaces_the_themes_it_ignores() {
+        let id = |n: u8| guid(&format!("{n:08x}-0000-0000-0000-000000000000"));
+        let (faction, event) = (id(1), id(2));
+        let layer = |name: &str| SecondaryGroup {
+            name: name.into(),
+            entries: Vec::new(),
+            theme_tags: Vec::new(),
+        };
+        let theme = |tag: Guid, order: usize| LootTheme {
+            tags: vec![tag],
+            filter: Some(needs(A)),
+            layers: vec![layer(&order.to_string())],
+            order: vec![order, usize::MAX],
+        };
+        let (shubin, rayari, xmas, rare) = (id(11), id(12), id(13), id(14));
+        let mut l = Lootables::new();
+        l.themes = HashMap::from([
+            (shubin, theme(faction, 3)),
+            (rayari, theme(faction, 3)),
+            (xmas, theme(event, 1)),
+            (rare, theme(id(3), 2)),
+        ]);
+        let context = |themes: &[Guid]| LootContext {
+            themes: themes.to_vec(),
+            ignores: vec![TagTerm {
+                positive: vec![faction],
+                negative: Vec::new(),
+            }],
+        };
+        let (sector, location) = (id(21), id(22));
+        l.contexts = HashMap::from([
+            (sector, context(&[shubin, xmas])),
+            (location, context(&[rayari])),
+        ]);
+        assert_eq!(l.place_themes(&[sector]), [shubin, xmas]);
+        assert_eq!(l.place_themes(&[sector, location]), [xmas, rayari]);
+
+        let config = LootConfig {
+            table: None,
+            table_v3: None,
+            themes: vec![rare],
+            pool_filter: Some(needs(B)),
+            pool_filter_record: None,
+            chance_to_generate: 1.0,
+            total_results_limit: 0,
+            fullness: full(),
+            pruning: pruning_none(),
+            fullness_mode: stop_after_exceed(),
+            secondary: vec![layer("2"), layer("own")],
+            container: None,
+            slot: None,
+            entry: None,
+        };
+        let at = l.config_at(&config, &[rayari, xmas], &tables());
+        assert_eq!(at.themes, [xmas, rare, rayari]);
+        let names: Vec<&str> = at.secondary.iter().map(|s| s.name.as_str()).collect();
+        assert_eq!(names, ["1", "2", "3", "own"]);
+        assert_ne!(at.pool_filter, config.pool_filter);
+        assert_eq!(l.config_at(&config, &[], &tables()), config);
+    }
+
     #[test]
     fn a_point_picks_the_most_specific_entry() {
         let entry = |tags: &[&str]| PresetEntry {

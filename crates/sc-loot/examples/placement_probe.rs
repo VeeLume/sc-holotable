@@ -132,6 +132,32 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .filter(|(n, _)| n.starts_with("V3SlotPreset_DistributionCentres"))
         .fold((0, 0), |s, (_, a)| (s.0 + a.0, s.1 + a.1));
     assert!(centres.0 > 5_000 && centres.1 < 30, "{centres:?}");
+    // Nyx I's locations are areas of one preset whose points sit in the
+    // tiles below them in the map's hierarchy, each under a faction preset.
+    let theme = |g: &Guid| {
+        let n = name(g);
+        n.rsplit_once('_').map_or(n.clone(), |(_, n)| n.to_string())
+    };
+    let mut by_themes: BTreeMap<Vec<String>, (usize, usize)> = BTreeMap::new();
+    for (g, list) in placements.iter() {
+        let generic = name(g) == "V3SlotPreset_Loot_Generic_HCD";
+        for p in list.iter().filter(|p| generic || !p.themes.is_empty()) {
+            let t = by_themes
+                .entry(p.themes.iter().map(&theme).collect())
+                .or_default();
+            match p.placed {
+                Placed::Points { .. } => t.0 += p.count,
+                _ => t.1 += p.count,
+            }
+        }
+    }
+    println!("themes of places (area points, other loot):");
+    for (t, n) in &by_themes {
+        println!("  {n:?}  {}", t.join(", "));
+    }
+    let nyx: usize = by_themes.values().map(|n| n.0).sum();
+    println!("Nyx I: {nyx} points");
+    assert!(nyx > 30_000 && by_themes.len() > 5);
     let cave = db
         .all_records()
         .find(|r| r.name() == Some("EntityClassDefinition.Corpse_Male_Cave"))

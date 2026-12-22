@@ -27,6 +27,12 @@ pub struct DropSource {
     pub container: Option<Guid>,
     /// That container's capacity in SCU; `None` (unknown) fills unbounded.
     pub capacity: Option<f64>,
+    /// The `LootThemeRecord`s its places add
+    /// ([`LootPlacement::themes`](crate::LootPlacement::themes)); the odds
+    /// are those of the config under them
+    /// ([`Lootables::config_at`](crate::Lootables::config_at)).
+    #[serde(default)]
+    pub themes: Vec<Guid>,
     /// The `StarMapObject`s it sits at, each with how many such containers
     /// are placed there, most first. Empty when no placement reaches a
     /// place (NPC loot, mission and event content, underground facilities;
@@ -118,9 +124,10 @@ impl Drops {
         for (guid, lootable) in lootable_list {
             let placed = placements.get(guid).map_or(&[][..], Vec::as_slice);
             for (index, config) in lootable.configs.iter().enumerate() {
-                // Group the placements by the container they fill.
+                // Group the placements by the container they fill and the
+                // themes there.
                 type Places = (HashMap<Guid, usize>, Vec<Near>);
-                let mut groups: HashMap<Option<Guid>, Places> = HashMap::new();
+                let mut groups: HashMap<(Option<Guid>, Vec<Guid>), Places> = HashMap::new();
                 for p in placed {
                     // A preset's config fills where its entry spawns.
                     let host = match p.placed {
@@ -130,7 +137,9 @@ impl Drops {
                         Placed::Points { entry, .. } if entry == config.entry => None,
                         _ => continue,
                     };
-                    let (places, near) = groups.entry(config.container.or(host)).or_default();
+                    let (places, near) = groups
+                        .entry((config.container.or(host), p.themes.clone()))
+                        .or_default();
                     near.extend(&p.near);
                     for (place, n) in &p.places {
                         *places.entry(*place).or_default() += n * p.count;
@@ -140,11 +149,14 @@ impl Drops {
                     // Placed nowhere: the lootable fills itself when it is
                     // an entity with an inventory.
                     let own = capacity(guid).map(|_| *guid);
-                    groups.insert(config.container.or(own), Places::default());
+                    groups.insert((config.container.or(own), Vec::new()), Places::default());
                 }
                 let mut groups: Vec<_> = groups.into_iter().collect();
-                groups.sort_by_key(|(c, _)| c.map(|g| g.to_string()));
-                for (container, (places, near)) in groups {
+                groups.sort_by_cached_key(|((c, themes), _)| {
+                    let themes: Vec<String> = themes.iter().map(Guid::to_string).collect();
+                    (c.map(|g| g.to_string()), themes)
+                });
+                for ((container, themes), (places, near)) in groups {
                     let mut places: Vec<(Guid, usize)> = places.into_iter().collect();
                     places
                         .sort_by(|a, b| b.1.cmp(&a.1).then(a.0.to_string().cmp(&b.0.to_string())));
@@ -153,6 +165,7 @@ impl Drops {
                         config: index,
                         capacity: container.as_ref().and_then(capacity),
                         container,
+                        themes,
                         places,
                         near: merge_near(near),
                     });
@@ -174,7 +187,8 @@ impl Drops {
                                     .get(&s.lootable)
                                     .expect("source from lootables")
                                     .configs[s.config];
-                                tables.simulate(config, s.capacity, volume, runs, 42).drops
+                                let config = lootables.config_at(config, &s.themes, tables);
+                                tables.simulate(&config, s.capacity, volume, runs, 42).drops
                             })
                             .collect::<Vec<_>>()
                     })

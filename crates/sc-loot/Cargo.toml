@@ -11,12 +11,14 @@ rust-version.workspace = true
 #                                   secondary choices
 #   harvestable                     SubHarvestableConfigRecord slots (world
 #                                   containers with a loot config)
+#   hcdgrouppreset                  the loot themes of a place (Nyx I)
 #   actor-actors                    NPC actors with a loot component
 #   entities-scitem-mission_entities corpses with a loot component
 #   entities-scitem                 the items selectors pick (their tags)
 sc-extract = { workspace = true, features = [
     "lootgeneration",
     "harvestable",
+    "hcdgrouppreset",
     "actor-actors",
     "entities-scitem-mission_entities",
     "entities-scitem",

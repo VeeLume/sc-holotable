@@ -17,14 +17,18 @@ pinned. Both tag kinds are monotonic and immutable.
 
 - **Slot presets by area (`sc-loot`)**: `Lootable::entries` (`PresetEntry`: name and tags) lists what a slot preset can spawn, `Lootable::entry_for(&tags)` picks one as the client does, and `LootConfig::entry` says which entry a config belongs to.
 - **`ObjectContainers::SLOT_SPAWN_POINTS` (`sc-locations`)**: `walk` hands its visitor the socpak member that lists a container's cooked harvestable spawn points, too.
+- **Loot themes of a place (`sc-loot`)**: on Nyx I, sectors, clusters and locations add loot themes (faction, wealth, technology, lawfulness) to everything below them. `LootPlacement::themes` and `DropSource::themes` say which apply, so a lootable used under several factions has one placement and one source for each; `Lootables::config_at(config, themes, tables)` is the config under them, `Lootables::theme` / `LootTheme` what a theme does, and `Lootables::context(s)` / `LootContext` / `place_themes` the presets behind it. As the client combines the filters, the slot preset's safety net also removes each faction's own gear there; not checked in game.
+- **A map's authored hierarchy (`sc-locations`)**: `ObjectContainers::enclosing(socpak, entity_guid)` walks the entities an entity nests under in its socpak's own tree (`HierarchyNode`, with the `HierarchicalContextualDataPresetRecord` it carries). Nyx I nests its locations and their tiles only there. It is serialized with the graph; one persisted before loads without it, so cook again.
 
 ### Changed (breaking)
 
+- **`LootPlacement` and `DropSource` gain `themes`**; literals add them.
 - **`sc_loot::Placed` gains `Points`** (the spawn points of an area that pick one preset entry), so an exhaustive `match` needs an arm; **`LootConfig` gains `entry`**, **`Lootable` gains `entries`**, **`SecondaryGroup` gains `theme_tags`** and **`SecondaryEntry` gains `ignores`** (a faction theme's own gear skips the flavour weights); literals add them.
 - **`LootPlacements::compose` takes `Found`s and the `&Lootables`**.
 
 ### Fixed
 
+- **Loot on Nyx I (`sc-loot`)**: its locations counted as one unknown container each; now the spawn points of the tiles below them count, under the location's faction.
 - **Loot of an area (`sc-loot`)**: a slot preset's faction, wealth and event themes and its slots' rarity were ignored, and every entry of a preset counted at every place using it. Drops now carry those themes, sit only where spawn points pick their entry, and count the points, including those 5.0's rooms list in a cooked socpak member (distribution centres, Stormbreaker labs, Nyx stations). Loot configs of `SubHarvestableConfigRecord`s a preset names are listed under the preset as well. Themes are ordered by the client's category order.
 
 ## [v0.65.0] - 2026-12-22
