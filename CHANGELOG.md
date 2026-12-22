@@ -13,6 +13,12 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.65.0] - 2026-12-22
+
+### Bindings
+
+- Regenerated from SC 5.0.0-live.13468618 (`datacore/5.0.0-live.13468618`), since `datacore/4.10.3-live.13220821+5.0.0-ptu.13461600`. Record types removed: `LootV3SecondaryChoicesMultiLayerRecord`.
+
 ### Added
 
 - **Ships missions can spawn (`sc-acquisitions`)**: `ShipSpawns::build(&missions, &vehicles)` holds every vehicle a mission's ship slots can spawn, by `EntityClassDefinition` GUID, each with its `SpawnSlot`s (`mission`, `pool`: how many vehicles the slot chooses from, `ports_unlocked`: the slot carries the `ItemPortsUnlocked` spawn flag, whose effect is not verified in game); `by_mission` is the other side. `Source::NpcSpawn { vehicle }` marks every item in a changeable port of such a ship, and `Acquisitions::mounted_on(&vehicle)` lists what a vehicle's stock carries. The data says which ships are possible, not how likely each is. Example `npc_ship_sources_probe`.
