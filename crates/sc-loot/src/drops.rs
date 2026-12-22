@@ -122,9 +122,13 @@ impl Drops {
                 type Places = (HashMap<Guid, usize>, Vec<Near>);
                 let mut groups: HashMap<Option<Guid>, Places> = HashMap::new();
                 for p in placed {
+                    // A preset's config fills where its entry spawns.
                     let host = match p.placed {
                         Placed::Entity => Some(*guid),
-                        Placed::Container { entity } => entity,
+                        Placed::Container { entity } if config.entry.is_none() => entity,
+                        // The area itself holds nothing.
+                        Placed::Points { entry, .. } if entry == config.entry => None,
+                        _ => continue,
                     };
                     let (places, near) = groups.entry(config.container.or(host)).or_default();
                     near.extend(&p.near);
