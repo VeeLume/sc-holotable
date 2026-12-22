@@ -711,6 +711,7 @@ mod tests {
         LootConfig {
             table: (generation == Generation::V2).then_some(guid(100)),
             table_v3: (generation == Generation::V3).then_some(guid(100)),
+            themes: Vec::new(),
             pool_filter: None,
             pool_filter_record: None,
             chance_to_generate: 1.0,

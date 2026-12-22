@@ -43,11 +43,21 @@
 //! `excludedTags`.
 //!
 //! A pool filter ([`PoolFilter`]) narrows what a lootable's tables can pick.
-//! A sequence starts from the whole pool; a `Cumulative` step keeps the items
-//! it admits, an `Additive` step adds the items it admits back (the ASD
-//! delving filter drops faction and special-event items, then adds the
-//! location's event items). That reading comes from the filters' names and
-//! shapes (INFERRED): where the client applies them was not found.
+//! A sequence starts with what its first step admits; a `Cumulative` step
+//! keeps the items it admits, an `Additive` step adds the items it admits
+//! back (the ASD delving filter drops faction and special-event items, then
+//! adds the location's event items).
+//!
+//! Since 5.0 most of this comes from themes ([`LootConfig::themes`]): a
+//! `LootThemeRecord` bundles a pool filter with secondary layers, e.g. one
+//! per rarity and one per weapon type. The client (5.0.205) takes a v3
+//! config's themes, pool filter and secondary choices as one list: an item
+//! must pass every filter, and the layers follow each other in list order
+//! (themes first here; the order against `secondaryChoices` is INFERRED and
+//! touches 4 configs). Not modelled: themes the game adds from the place or
+//! faction at run time (`HierarchicalContextualDataPresetRecord`), and a
+//! layer entry that switches other themes off (`LootSubThemeModifier_Ignore`,
+//! only in faction themes, which no loot config names).
 //!
 //! A pick goes down a decision tree (`MakeArchetypeDecisionTree`): an entry
 //! of the archetype, then one entry of each secondary layer — a v2
@@ -95,7 +105,7 @@ pub use placement::{LootPlacement, LootPlacements, NEAR_RANGE, Near, Placed};
 pub use sc_extract::RecordCollection;
 use sc_extract::generated as dcb;
 use sc_extract::generated::*;
-use sc_extract::{DataPools, Datacore, Guid};
+use sc_extract::{DataPools, Datacore, Guid, Handle};
 use sc_tags::Tags;
 use serde::{Deserialize, Serialize};
 use tracing::{debug, info, warn};
@@ -389,13 +399,17 @@ impl LootTables {
     pub fn admits(&self, filter: &PoolFilter, item: &Guid) -> bool {
         match filter {
             PoolFilter::Tags(term) => self.selects(term, item),
-            PoolFilter::Sequence(steps) => steps.iter().fold(true, |admitted, step| {
-                let pass = self.admits(&step.filter, item);
-                match step.mode {
-                    Combine::Cumulative => admitted && pass,
-                    Combine::Additive => admitted || pass,
-                }
-            }),
+            PoolFilter::Sequence(steps) => steps
+                .iter()
+                .fold(None, |admitted, step| {
+                    let pass = self.admits(&step.filter, item);
+                    Some(match (admitted, step.mode) {
+                        (None, _) => pass,
+                        (Some(a), Combine::Cumulative) => a && pass,
+                        (Some(a), Combine::Additive) => a || pass,
+                    })
+                })
+                .unwrap_or(true),
             PoolFilter::Other { .. } => true,
         }
     }
@@ -475,9 +489,17 @@ pub struct LootConfig {
     /// ([`table_used`](Self::table_used)); on LIVE 4.10 one config of 3,402
     /// sets both.
     pub table_v3: Option<Guid>,
-    /// `lootConstraints.poolFilter`, resolved.
+    /// `lootConstraints.themes`: `LootThemeRecord`s, each a pool filter
+    /// and secondary layers (since 5.0; most v3 configs take their rarity
+    /// from one, e.g. `Theme_Rarity_Common`). Already part of
+    /// [`pool_filter`](Self::pool_filter) and [`secondary`](Self::secondary).
+    #[serde(default)]
+    pub themes: Vec<Guid>,
+    /// What the pool must pass: the filters of the [`themes`](Self::themes)
+    /// and `lootConstraints.poolFilter`, resolved. More than one are the
+    /// `Cumulative` steps of one sequence.
     pub pool_filter: Option<PoolFilter>,
-    /// The pool filter's record.
+    /// The record of `lootConstraints.poolFilter`.
     pub pool_filter_record: Option<Guid>,
     /// `lootConstraints.chanceToGenerate`.
     pub chance_to_generate: f32,
@@ -497,9 +519,9 @@ pub struct LootConfig {
     /// never passes the target.
     #[serde(with = "fullness_mode_serde", default = "stop_after_exceed")]
     pub fullness_mode: ELootFullnessMode,
-    /// `lootConstraints.secondaryChoices`: the layers a v3 table's picks
-    /// go through, in order (see [`SecondaryGroup`]); a v2 table does not
-    /// use them.
+    /// The layers a v3 table's picks go through, in order (see
+    /// [`SecondaryGroup`]): those of the [`themes`](Self::themes), then
+    /// `lootConstraints.secondaryChoices`. A v2 table does not use them.
     pub secondary: Vec<SecondaryGroup>,
     /// For a harvestable slot, the container entity it spawns
     /// (`harvestableEntityClass`, else its `harvestable` preset's
@@ -1016,10 +1038,35 @@ impl Reader<'_> {
         let advanced = constraints
             .and_then(|k| k.advanced)
             .and_then(|h| h.get(self.pools));
+        let themes = constraints.map(|k| k.themes.clone()).unwrap_or_default();
+        let mut filters: Vec<PoolFilter> = Vec::new();
+        let mut secondary: Vec<SecondaryGroup> = Vec::new();
+        for guid in &themes {
+            let Some(theme) = self.theme(guid) else {
+                warn!(%guid, "loot theme not read");
+                continue;
+            };
+            let steps = theme
+                .pool_filters
+                .and_then(|h| h.get(self.pools))
+                .map(|q| self.filter_steps(q, 0))
+                .unwrap_or_default();
+            if !steps.is_empty() {
+                filters.push(PoolFilter::Sequence(steps));
+            }
+            secondary.extend(self.theme_layers(guid, theme));
+        }
+        filters.extend(pool_filter_record.and_then(|g| self.filter_record(g, 0)));
+        secondary.extend(
+            constraints
+                .and_then(|k| k.secondary_choices.as_ref())
+                .and_then(|c| self.secondary_choices(c)),
+        );
         LootConfig {
             table: c.loot_table,
             table_v3: c.loot_table_v3,
-            pool_filter: pool_filter_record.and_then(|g| self.filter_record(g, 0)),
+            themes,
+            pool_filter: all_of(filters),
             pool_filter_record,
             chance_to_generate: constraints.map_or(1.0, |k| k.chance_to_generate),
             total_results_limit: constraints.map_or(0, |k| k.total_results_limit),
@@ -1031,10 +1078,7 @@ impl Reader<'_> {
             fullness_mode: advanced.map_or(ELootFullnessMode::stopAfterExceed, |a| {
                 a.fullness_mode.clone()
             }),
-            secondary: constraints
-                .and_then(|k| k.secondary_choices.as_ref())
-                .map(|s| self.secondary_choices(s))
-                .unwrap_or_default(),
+            secondary,
             container,
             slot: None,
         }
@@ -1092,42 +1136,7 @@ impl Reader<'_> {
                 self.term(h.get(self.pools).and_then(|t| t.tag_filter)),
             )),
             PoolFilter_NoRefPtr::PoolFilter_Sequence(h) => Some(PoolFilter::Sequence(
-                h.get(self.pools)?
-                    .filters
-                    .iter()
-                    .filter_map(|i| i.get(self.pools))
-                    .filter_map(|i| {
-                        let mode = match i.mode {
-                            EPoolFilterCombineMode::Cumulative => Combine::Cumulative,
-                            EPoolFilterCombineMode::Additive => Combine::Additive,
-                            EPoolFilterCombineMode::Unrecognized(ref s) => {
-                                warn!(mode = s, "unknown pool filter combine mode");
-                                return None;
-                            }
-                        };
-                        let filter = match i.filter.as_ref()? {
-                            PoolFilter_BasePtr::PoolFilter_Tags(h) => PoolFilter::Tags(
-                                self.term(h.get(self.pools).and_then(|t| t.tag_filter)),
-                            ),
-                            PoolFilter_BasePtr::PoolFilter_RecordRef(h) => {
-                                self.filter_record(h.get(self.pools)?.filter_record?, depth + 1)?
-                            }
-                            PoolFilter_BasePtr::Unknown { struct_index, .. } => PoolFilter::Other {
-                                type_name: format!("struct#{struct_index}"),
-                                struct_index: *struct_index,
-                            },
-                            _ => PoolFilter::Other {
-                                type_name: "PoolFilter".into(),
-                                struct_index: 0,
-                            },
-                        };
-                        Some(FilterStep {
-                            name: i.name.trim().to_string(),
-                            mode,
-                            filter,
-                        })
-                    })
-                    .collect(),
+                self.filter_steps(h.get(self.pools)?, depth),
             )),
             PoolFilter_NoRefPtr::Unknown { struct_index, .. } => Some(PoolFilter::Other {
                 type_name: format!("struct#{struct_index}"),
@@ -1140,73 +1149,156 @@ impl Reader<'_> {
         }
     }
 
-    fn secondary_choices(
-        &self,
-        s: &LootV3SecondaryChoicesRecordRef_BasePtr,
-    ) -> Vec<SecondaryGroup> {
-        let records = &self.store.records.multi_feature;
-        let layers: Vec<Guid> = match s {
-            LootV3SecondaryChoicesRecordRef_BasePtr::LootV3SecondaryChoicesRecordRef_SingleLayer(h) => {
-                h.get(self.pools)
-                    .and_then(|r| r.single_layer_record)
-                    .into_iter()
-                    .collect()
-            }
-            // 4.10 data only: 5.0 has no multi-layer records and builds its
-            // layers through `LootV3SecondaryChoicesLayer`, which this crate
-            // does not read yet. Kept while 4.10 is in the binding window.
-            #[allow(deprecated)]
-            LootV3SecondaryChoicesRecordRef_BasePtr::LootV3SecondaryChoicesRecordRef_MultiLayer(h) => {
-                h.get(self.pools)
-                    .and_then(|r| r.multi_layer_record)
-                    .and_then(|g| records.loot_v3_secondary_choices_multi_layer_record.get(&g))
-                    .and_then(|h| h.get(self.pools))
-                    .map(|m| m.layers.clone())
-                    .unwrap_or_default()
-            }
-            _ => Vec::new(),
-        };
-        layers
+    fn filter_steps(&self, sequence: &PoolFilter_Sequence, depth: usize) -> Vec<FilterStep> {
+        sequence
+            .filters
             .iter()
-            .filter_map(|g| {
-                let layer = records
-                    .loot_v3_secondary_choices_single_layer_record
-                    .get(g)?
-                    .get(self.pools)?;
-                let name = self
-                    .datacore
-                    .db()
-                    .record(g)
-                    .and_then(|r| r.name())
-                    .map(|n| n.split_once('.').map_or(n, |(_, n)| n).to_string())
-                    .unwrap_or_default();
-                Some(SecondaryGroup {
-                    name,
-                    entries: layer
-                        .choices
-                        .iter()
-                        .filter_map(|h| h.get(self.pools))
-                        .map(|c| {
-                            let selector = match c.selector.as_ref() {
-                                Some(
-                                    LootV3SecondaryChoiceEntrySelector_BasePtr::LootV3SecondaryChoiceEntrySelector_Tags(h),
-                                ) => Selector::Tags(self.term(h.get(self.pools).and_then(|t| t.tags))),
-                                _ => Selector::Other {
-                                    type_name: "LootV3SecondaryChoiceEntrySelector".into(),
-                                    struct_index: 0,
-                                },
-                            };
-                            SecondaryEntry {
-                                name: c.name.clone(),
-                                weight: c.weight,
-                                selector,
-                            }
-                        })
-                        .collect(),
+            .filter_map(|i| i.get(self.pools))
+            .filter_map(|i| {
+                let mode = match i.mode {
+                    EPoolFilterCombineMode::Cumulative => Combine::Cumulative,
+                    EPoolFilterCombineMode::Additive => Combine::Additive,
+                    EPoolFilterCombineMode::Unrecognized(ref s) => {
+                        warn!(mode = s, "unknown pool filter combine mode");
+                        return None;
+                    }
+                };
+                let filter = match i.filter.as_ref()? {
+                    PoolFilter_BasePtr::PoolFilter_Tags(h) => {
+                        PoolFilter::Tags(self.term(h.get(self.pools).and_then(|t| t.tag_filter)))
+                    }
+                    PoolFilter_BasePtr::PoolFilter_RecordRef(h) => {
+                        self.filter_record(h.get(self.pools)?.filter_record?, depth + 1)?
+                    }
+                    PoolFilter_BasePtr::Unknown { struct_index, .. } => PoolFilter::Other {
+                        type_name: format!("struct#{struct_index}"),
+                        struct_index: *struct_index,
+                    },
+                    _ => PoolFilter::Other {
+                        type_name: "PoolFilter".into(),
+                        struct_index: 0,
+                    },
+                };
+                Some(FilterStep {
+                    name: i.name.trim().to_string(),
+                    mode,
+                    filter,
                 })
             })
             .collect()
     }
+
+    fn theme(&self, guid: &Guid) -> Option<&LootTheme_Manual> {
+        let record = self
+            .store
+            .records
+            .multi_feature
+            .loot_theme_record
+            .get(guid)?
+            .get(self.pools)?;
+        match record.theme.as_ref()? {
+            LootTheme_NoRefPtr::LootTheme_Manual(h) => h.get(self.pools),
+            _ => None,
+        }
+    }
+
+    /// A theme's layers; one without a name of its own takes the theme's.
+    fn theme_layers(&self, guid: &Guid, theme: &LootTheme_Manual) -> Vec<SecondaryGroup> {
+        theme
+            .secondary_choices
+            .iter()
+            .filter_map(|l| {
+                let LootV3SecondaryChoiceLayer_BasePtr::LootV3SecondaryChoicesLayer(h) = l else {
+                    warn!(%guid, "loot theme layer of an unknown kind skipped");
+                    return None;
+                };
+                let layer = h.get(self.pools)?;
+                let name = match layer.name.trim() {
+                    "" => self.record_name(guid),
+                    name => name.to_string(),
+                };
+                Some(self.layer(name, &layer.choices))
+            })
+            .collect()
+    }
+
+    fn secondary_choices(
+        &self,
+        s: &LootV3SecondaryChoicesRecordRef_BasePtr,
+    ) -> Option<SecondaryGroup> {
+        let LootV3SecondaryChoicesRecordRef_BasePtr::LootV3SecondaryChoicesRecordRef_SingleLayer(h) =
+            s
+        else {
+            warn!("secondary choices of an unknown kind skipped");
+            return None;
+        };
+        let guid = h.get(self.pools)?.single_layer_record?;
+        let layer = self
+            .store
+            .records
+            .multi_feature
+            .loot_v3_secondary_choices_single_layer_record
+            .get(&guid)?
+            .get(self.pools)?;
+        Some(self.layer(self.record_name(&guid), &layer.choices))
+    }
+
+    fn record_name(&self, guid: &Guid) -> String {
+        self.datacore
+            .db()
+            .record(guid)
+            .and_then(|r| r.name())
+            .map(|n| n.split_once('.').map_or(n, |(_, n)| n).to_string())
+            .unwrap_or_default()
+    }
+
+    fn layer(
+        &self,
+        name: String,
+        choices: &[Handle<LootV3SecondaryChoiceEntry>],
+    ) -> SecondaryGroup {
+        let entries = choices
+            .iter()
+            .filter_map(|h| h.get(self.pools))
+            .map(|c| {
+                if c.sub_theme_modifier.is_some() {
+                    warn!(layer = name, entry = c.name, "sub-theme modifier not modelled");
+                }
+                let selector = match c.selector.as_ref() {
+                    Some(
+                        LootV3SecondaryChoiceEntrySelector_BasePtr::LootV3SecondaryChoiceEntrySelector_Tags(h),
+                    ) => Selector::Tags(self.term(h.get(self.pools).and_then(|t| t.tags))),
+                    _ => Selector::Other {
+                        type_name: "LootV3SecondaryChoiceEntrySelector".into(),
+                        struct_index: 0,
+                    },
+                };
+                SecondaryEntry {
+                    name: c.name.clone(),
+                    weight: c.weight,
+                    selector,
+                }
+            })
+            .collect();
+        SecondaryGroup { name, entries }
+    }
+}
+
+/// One filter that admits what every one of `filters` admits.
+fn all_of(mut filters: Vec<PoolFilter>) -> Option<PoolFilter> {
+    if filters.len() < 2 {
+        return filters.pop();
+    }
+    Some(PoolFilter::Sequence(
+        filters
+            .into_iter()
+            .map(|filter| FilterStep {
+                name: String::new(),
+                mode: Combine::Cumulative,
+                filter,
+            })
+            .collect(),
+    ))
 }
 
 fn full() -> (f32, f32) {
@@ -1244,5 +1336,69 @@ mod fullness_mode_serde {
     }
     pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<ELootFullnessMode, D::Error> {
         Ok(ELootFullnessMode::from_dcb_str(&String::deserialize(d)?))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const A: &str = "11111111-1111-1111-1111-111111111111";
+    const B: &str = "22222222-2222-2222-2222-222222222222";
+    const ITEM: &str = "33333333-3333-3333-3333-333333333333";
+
+    fn guid(s: &str) -> Guid {
+        s.parse().unwrap()
+    }
+
+    /// An item tagged `A` only.
+    fn tables() -> LootTables {
+        LootTables {
+            closures: HashMap::from([(guid(ITEM), [guid(A)].into_iter().collect())]),
+            ..Default::default()
+        }
+    }
+
+    fn needs(tag: &str) -> PoolFilter {
+        PoolFilter::Tags(TagTerm {
+            positive: vec![guid(tag)],
+            negative: Vec::new(),
+        })
+    }
+
+    fn sequence(steps: &[(Combine, &str)]) -> PoolFilter {
+        let step = |(mode, tag): &(Combine, &str)| FilterStep {
+            name: String::new(),
+            mode: *mode,
+            filter: needs(tag),
+        };
+        PoolFilter::Sequence(steps.iter().map(step).collect())
+    }
+
+    #[test]
+    fn a_sequence_starts_with_its_first_step() {
+        let t = tables();
+        let admits = |f: &PoolFilter| t.admits(f, &guid(ITEM));
+        assert!(!admits(&sequence(&[(Combine::Additive, B)])));
+        assert!(admits(&sequence(&[
+            (Combine::Cumulative, B),
+            (Combine::Additive, A)
+        ])));
+        assert!(!admits(&sequence(&[
+            (Combine::Additive, A),
+            (Combine::Cumulative, B)
+        ])));
+        assert!(admits(&PoolFilter::Sequence(Vec::new())));
+    }
+
+    #[test]
+    fn every_filter_of_a_config_must_pass() {
+        let t = tables();
+        assert_eq!(all_of(Vec::new()), None);
+        assert_eq!(all_of(vec![needs(A)]), Some(needs(A)));
+        let both = all_of(vec![needs(A), needs(B)]).unwrap();
+        assert!(!t.admits(&both, &guid(ITEM)));
+        let same = all_of(vec![needs(A), needs(A)]).unwrap();
+        assert!(t.admits(&same, &guid(ITEM)));
     }
 }
