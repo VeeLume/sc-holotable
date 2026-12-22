@@ -16,10 +16,13 @@ pinned. Both tag kinds are monotonic and immutable.
 ### Added
 
 - **Ships missions can spawn (`sc-acquisitions`)**: `ShipSpawns::build(&missions, &vehicles)` holds every vehicle a mission's ship slots can spawn, by `EntityClassDefinition` GUID, each with its `SpawnSlot`s (`mission`, `pool`: how many vehicles the slot chooses from, `ports_unlocked`: the slot carries the `ItemPortsUnlocked` spawn flag, whose effect is not verified in game); `by_mission` is the other side. `Source::NpcSpawn { vehicle }` marks every item in a changeable port of such a ship, and `Acquisitions::mounted_on(&vehicle)` lists what a vehicle's stock carries. The data says which ships are possible, not how likely each is. Example `npc_ship_sources_probe`.
+- **What loot sits in (`sc-loot`)**: `Holders::build(&datacore, &items, &tags, &lootables)` classifies every entity a loot config fills (`DropSource::container`) as a `Holder`: `HolderKind` (`Container` with its `ContainerKind` medical / military / unmarked / unspecified, `Corpse`, `Npc`, `Usable` (the weapon racks), `Carryable`, `Other`) and a container's `HolderSize`. From entity tags and the item type; weapons, armor or food contents stand only in record names and are not read. Example `loot_places_probe`.
+- **The nearest outpost to loot (`sc-loot`)**: `LootPlacement::near` and `DropSource::near` give, for loot that only reaches a planet or moon, the nearest named place on it with the distance (`Near`, up to `NEAR_RANGE`, 10 km). `ObjectContainers::sites_of` and `places_by_body` (`sc-locations`) are the walks behind it.
 - **`sc_missions::TagBag::item_ports_unlocked`** (and the tag's GUID, `ITEM_PORTS_UNLOCKED`).
 
 ### Changed (breaking)
 
+- **`sc_loot::LootPlacement` and `DropSource` gain `near`**; literals add it.
 - **`Acquisitions::build` takes `&ShipSpawns`** after `&Missions`: pass `&ShipSpawns::build(&missions, &vehicles)`. `Source` gains `NpcSpawn`, so an exhaustive `match` needs an arm, and an item only such ships carry now reads `Status::Obtainable` instead of `Unknown`.
 
 ## [v0.64.1] - 2026-12-18

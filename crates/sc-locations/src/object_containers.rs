@@ -192,6 +192,18 @@ impl Placement {
     }
 }
 
+/// One realization of a socpak under a named place
+/// ([`ObjectContainers::sites_of`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Site {
+    /// The nearest `StarMapObject` up its containment chain.
+    pub place: Guid,
+    /// The outermost placement below the place: what stands on it, whose
+    /// `Pos` is in the place's own frame. `None` when the place's own
+    /// placement includes the socpak.
+    pub outermost: Option<PlacementId>,
+}
+
 /// The cooked placement graph. The [`crate::Universe`] and the place↔socpak /
 /// position indices are projected from it.
 /// Only `placements` is serialized; the indices are rebuilt on load (via a
@@ -818,28 +830,60 @@ impl ObjectContainers {
     /// 2 there. Sorted by GUID; chains deeper than 64 hops are cut.
     pub fn places_of(&self, socpak: &str) -> Vec<(Guid, usize)> {
         let mut counts: HashMap<Guid, usize> = HashMap::new();
-        let mut stack: Vec<(PlacementId, usize)> =
-            self.nesting(socpak).iter().map(|&id| (id, 0)).collect();
-        while let Some((id, depth)) = stack.pop() {
+        for site in self.sites_of(socpak) {
+            *counts.entry(site.place).or_default() += 1;
+        }
+        let mut out: Vec<(Guid, usize)> = counts.into_iter().collect();
+        out.sort_by_key(|(g, _)| g.to_string());
+        out
+    }
+    /// Every realization of `socpak` (normalized) under a named place: what
+    /// [`places_of`](Self::places_of) counts, one by one, each with the
+    /// placement standing directly at the place.
+    pub fn sites_of(&self, socpak: &str) -> Vec<Site> {
+        let mut out = Vec::new();
+        let mut stack: Vec<(PlacementId, Option<PlacementId>, usize)> = self
+            .nesting(socpak)
+            .iter()
+            .map(|&id| (id, None, 0))
+            .collect();
+        while let Some((id, below, depth)) = stack.pop() {
             if depth >= 64 {
                 continue;
             }
             let placement = self.get(id);
             if let Some(place) = placement.starmap_guid() {
-                *counts.entry(place).or_default() += 1;
+                out.push(Site {
+                    place,
+                    outermost: below,
+                });
                 continue;
             }
             match self.parent_entity(id) {
-                Some(parent) => stack.push((parent, depth + 1)),
+                Some(parent) => stack.push((parent, Some(id), depth + 1)),
                 None => stack.extend(
                     self.nesting(placement.socpak())
                         .iter()
-                        .map(|&up| (up, depth + 1)),
+                        .map(|&up| (up, Some(id), depth + 1)),
                 ),
             }
         }
-        let mut out: Vec<(Guid, usize)> = counts.into_iter().collect();
-        out.sort_by_key(|(g, _)| g.to_string());
+        out
+    }
+    /// The named places standing on each named body: body → each
+    /// `StarMapObject` placed below it with its offset in the body's frame
+    /// ([`anchor_frame`](Self::anchor_frame)). Walks the whole graph; call
+    /// it once.
+    pub fn places_by_body(&self) -> HashMap<Guid, Vec<(Guid, [f64; 3])>> {
+        let mut out: HashMap<Guid, Vec<(Guid, [f64; 3])>> = HashMap::new();
+        for (id, placement) in self.iter() {
+            if let Some(place) = placement.starmap_guid()
+                && let Some((anchor, at)) = self.anchor_frame(id)
+                && let Some(body) = self.get(anchor).starmap_guid()
+            {
+                out.entry(body).or_default().push((place, at));
+            }
+        }
         out
     }
     /// The placement's `parentGUID` entity, preferring one in the same socpak;

@@ -14,7 +14,11 @@
 //!   [`LootConfig`]s (table, pool filter, chance to generate, secondary
 //!   choices, fullness).
 //! - [`LootPlacements`]: where lootables sit in the world (object
-//!   containers, live p4k) and the star-map places they belong to.
+//!   containers, live p4k) and the star-map places they belong to, with
+//!   the nearest named outpost for loot that only reaches a planet or moon
+//!   ([`Near`]).
+//! - [`Holders`]: what loot sits in, a container of some kind and size, a
+//!   corpse, an NPC.
 //! - Chances: [`LootTables::shares`] (an item's chance to be one pick, from
 //!   the weights) and [`LootTables::simulate`] (whole fills rolled as the
 //!   client fills a container; see [`Odds`] for the rules).
@@ -79,13 +83,15 @@
 
 mod chance;
 mod drops;
+mod holder;
 mod placement;
 
 use std::collections::{HashMap, HashSet};
 
 pub use chance::{DropChance, MAX_RESULTS, Odds};
 pub use drops::{Drop, DropSource, Drops};
-pub use placement::{LootPlacement, LootPlacements, Placed};
+pub use holder::{ContainerKind, Holder, HolderKind, HolderSize, Holders};
+pub use placement::{LootPlacement, LootPlacements, NEAR_RANGE, Near, Placed};
 pub use sc_extract::RecordCollection;
 use sc_extract::generated as dcb;
 use sc_extract::generated::*;

@@ -9,7 +9,8 @@ use sc_items::Items;
 use serde::{Deserialize, Serialize};
 use tracing::info;
 
-use crate::{LootPlacements, LootTables, Lootables, Placed};
+use crate::placement::merge_near;
+use crate::{LootPlacements, LootTables, Lootables, Near, Placed};
 
 /// One container fill: one config of one lootable, filling one kind of
 /// container. A config placed in containers of different sizes is one
@@ -31,6 +32,10 @@ pub struct DropSource {
     /// place (NPC loot, mission and event content, underground facilities;
     /// see [`LootPlacements`]).
     pub places: Vec<(Guid, usize)>,
+    /// The named places near those that only reach a planet or moon,
+    /// nearest first (see [`Near`]).
+    #[serde(default)]
+    pub near: Vec<Near>,
 }
 
 /// One way an item drops: a [`DropSource`] ([`Drops::source`]) and the
@@ -114,13 +119,15 @@ impl Drops {
             let placed = placements.get(guid).map_or(&[][..], Vec::as_slice);
             for (index, config) in lootable.configs.iter().enumerate() {
                 // Group the placements by the container they fill.
-                let mut groups: HashMap<Option<Guid>, HashMap<Guid, usize>> = HashMap::new();
+                type Places = (HashMap<Guid, usize>, Vec<Near>);
+                let mut groups: HashMap<Option<Guid>, Places> = HashMap::new();
                 for p in placed {
                     let host = match p.placed {
                         Placed::Entity => Some(*guid),
                         Placed::Container { entity } => entity,
                     };
-                    let places = groups.entry(config.container.or(host)).or_default();
+                    let (places, near) = groups.entry(config.container.or(host)).or_default();
+                    near.extend(&p.near);
                     for (place, n) in &p.places {
                         *places.entry(*place).or_default() += n * p.count;
                     }
@@ -129,11 +136,11 @@ impl Drops {
                     // Placed nowhere: the lootable fills itself when it is
                     // an entity with an inventory.
                     let own = capacity(guid).map(|_| *guid);
-                    groups.insert(config.container.or(own), HashMap::new());
+                    groups.insert(config.container.or(own), Places::default());
                 }
                 let mut groups: Vec<_> = groups.into_iter().collect();
                 groups.sort_by_key(|(c, _)| c.map(|g| g.to_string()));
-                for (container, places) in groups {
+                for (container, (places, near)) in groups {
                     let mut places: Vec<(Guid, usize)> = places.into_iter().collect();
                     places
                         .sort_by(|a, b| b.1.cmp(&a.1).then(a.0.to_string().cmp(&b.0.to_string())));
@@ -143,6 +150,7 @@ impl Drops {
                         capacity: container.as_ref().and_then(capacity),
                         container,
                         places,
+                        near: merge_near(near),
                     });
                 }
             }
