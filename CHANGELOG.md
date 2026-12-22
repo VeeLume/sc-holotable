@@ -28,6 +28,7 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ### Fixed
 
+- **MDC and Ursa Medivac are player vehicles again (`sc-vehicles`)**: on 5.0 they were listed as `Listing::Variant`, since they now explode from hull damage, which marked an AI template. It only does when the base vehicle does not explode as well.
 - **Loot themes (`sc-loot`)**: 5.0 moved rarity and weapon type out of the loot configs into themes (`LootThemeRecord`), which were ignored, so on 5.0 LIVE drops and chances came out as if every rarity were equally likely. `LootConfig::pool_filter` and `secondary` now include those of the config's `themes`, as the 5.0 client combines them. A pool filter sequence that starts with an `Additive` step starts from that step's items, not from the whole pool.
 
 ## [v0.64.1] - 2026-12-18

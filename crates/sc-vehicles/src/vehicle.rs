@@ -132,8 +132,9 @@ pub struct Vehicle {
 ///    only variant-to-base link) is a [`Base`](Self::Base), unless it is
 ///    not ready for inclusion and no loadout docks it;
 /// 4. otherwise, a record with its own `vehicleName`, no AI crew, ready
-///    for inclusion and not exploding from hull damage (the AI templates)
-///    is an [`Edition`](Self::Edition);
+///    for inclusion and not exploding from hull damage where its base does
+///    not (the AI templates; on LIVE 5.0 some base ground vehicles explode
+///    too) is an [`Edition`](Self::Edition);
 /// 5. the rest are variants.
 ///
 /// LIVE 4.10: 246 listed records (240 names), every one of erkul's 222
@@ -440,9 +441,10 @@ impl Vehicles {
             .flat_map(|v| carried(&v.stock))
             .filter(|g| by_guid.contains_key(g))
             .collect();
-        let names: HashMap<Guid, Option<LocaleKey>> = by_guid
+        // Name and hull-damage explosion of every possible base.
+        let base_of: HashMap<Guid, (Option<LocaleKey>, bool)> = by_guid
             .iter()
-            .map(|(g, v)| (*g, v.name_key.clone()))
+            .map(|(g, v)| (*g, (v.name_key.clone(), v.explodes_from_hull_damage)))
             .collect();
         for (guid, v) in &mut by_guid {
             v.reward = rewards.contains(guid);
@@ -457,11 +459,11 @@ impl Vehicles {
                     Listing::Variant
                 }
             } else {
-                let own_name = v
-                    .insured_as
-                    .and_then(|b| names.get(&b))
-                    .is_none_or(|base| *base != v.name_key);
-                if own_name && !v.ai_crew && v.ea_ready && !v.explodes_from_hull_damage {
+                let base = v.insured_as.and_then(|b| base_of.get(&b));
+                let own_name = base.is_none_or(|(name, _)| *name != v.name_key);
+                let ai_template =
+                    v.explodes_from_hull_damage && !base.is_some_and(|(_, explodes)| *explodes);
+                if own_name && !v.ai_crew && v.ea_ready && !ai_template {
                     Listing::Edition
                 } else {
                     Listing::Variant
