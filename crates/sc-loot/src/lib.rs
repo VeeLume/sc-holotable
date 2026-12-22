@@ -62,8 +62,11 @@
 //! ([`Lootable::entry_for`]); the preset's `lootThemes` (faction, wealth,
 //! event) and those of the entry's slot config (often the rarity) apply to
 //! every loot config in it. That the slot config's own themes join the same
-//! list is INFERRED. Not modelled: the preset's themes on a spawned entity
-//! that brings its own loot config (weapon racks).
+//! list is INFERRED. An entity with a loot config of its own takes only the
+//! themes of the place, not the preset's (client `FUN_14413b830`); on LIVE
+//! 5.0 no slot spawns one (`secondary_dig`). The weapon racks a slot spawns
+//! without a config hold a fixed weapon and no loot table, so they are not
+//! listed here.
 //!
 //! A place adds themes as well: on Nyx I, sectors, clusters and locations
 //! carry a `HierarchicalContextualDataPresetRecord` ([`LootContext`]), whose

@@ -85,7 +85,33 @@ pub struct LocaleMap {
     entries: HashMap<String, String>,
 }
 
+/// A [`LocaleMap`]'s text by the hash of its key ([`LocaleMap::hashes`]).
+#[derive(Debug, Clone, Default)]
+pub struct LocaleHashes<'a>(HashMap<u32, &'a str>);
+
+impl LocaleHashes<'_> {
+    /// The text whose key has this hash.
+    pub fn get(&self, hash: u32) -> Option<&str> {
+        self.0.get(&hash).copied()
+    }
+}
+
 impl LocaleMap {
+    /// The text by [`crc32_ieee`](crate::crc32_ieee) of the lowercase key
+    /// without `@`: how map files name the parts of a location's name. Hashes
+    /// every key, so build it once. The 94,907 keys of LIVE 5.0 have no
+    /// collision.
+    pub fn hashes(&self) -> LocaleHashes<'_> {
+        LocaleHashes(
+            self.iter()
+                .map(|(k, v)| {
+                    let key = k.trim_start_matches('@').to_ascii_lowercase();
+                    (crate::crc32_ieee(key.as_bytes()), v)
+                })
+                .collect(),
+        )
+    }
+
     /// Create an empty `LocaleMap`.
     pub fn new() -> Self {
         Self::default()
@@ -382,6 +408,20 @@ pub fn is_placeholder(text: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Map files hash the lowercase key without its `@`.
+    #[test]
+    fn hashes_find_text_by_key() {
+        let mut map = LocaleMap::new();
+        map.set("@Outpost_Name", "Shubin FOB");
+        map.set("other", "Cave");
+        let hashes = map.hashes();
+        assert_eq!(
+            hashes.get(crate::crc32_ieee(b"outpost_name")),
+            Some("Shubin FOB")
+        );
+        assert_eq!(hashes.get(1), None);
+    }
 
     #[test]
     fn parse_any_reads_both_encodings() {

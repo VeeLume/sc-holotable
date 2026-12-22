@@ -42,6 +42,11 @@ pub struct DropSource {
     /// nearest first (see [`Near`]).
     #[serde(default)]
     pub near: Vec<Near>,
+    /// The map locations it sits in ([`LootPlacements::marker`]), each with
+    /// how many of the containers counted in `places` are there, most
+    /// first; empty but on Nyx I.
+    #[serde(default)]
+    pub markers: Vec<(String, usize)>,
 }
 
 /// One way an item drops: a [`DropSource`] ([`Drops::source`]) and the
@@ -126,7 +131,7 @@ impl Drops {
             for (index, config) in lootable.configs.iter().enumerate() {
                 // Group the placements by the container they fill and the
                 // themes there.
-                type Places = (HashMap<Guid, usize>, Vec<Near>);
+                type Places<'a> = (HashMap<Guid, usize>, Vec<Near>, HashMap<&'a str, usize>);
                 let mut groups: HashMap<(Option<Guid>, Vec<Guid>), Places> = HashMap::new();
                 for p in placed {
                     // A preset's config fills where its entry spawns.
@@ -137,10 +142,13 @@ impl Drops {
                         Placed::Points { entry, .. } if entry == config.entry => None,
                         _ => continue,
                     };
-                    let (places, near) = groups
+                    let (places, near, markers) = groups
                         .entry((config.container.or(host), p.themes.clone()))
                         .or_default();
                     near.extend(&p.near);
+                    for (id, n) in &p.markers {
+                        *markers.entry(id).or_default() += n;
+                    }
                     for (place, n) in &p.places {
                         *places.entry(*place).or_default() += n * p.count;
                     }
@@ -156,10 +164,13 @@ impl Drops {
                     let themes: Vec<String> = themes.iter().map(Guid::to_string).collect();
                     (c.map(|g| g.to_string()), themes)
                 });
-                for ((container, themes), (places, near)) in groups {
+                for ((container, themes), (places, near, markers)) in groups {
                     let mut places: Vec<(Guid, usize)> = places.into_iter().collect();
                     places
                         .sort_by(|a, b| b.1.cmp(&a.1).then(a.0.to_string().cmp(&b.0.to_string())));
+                    let mut markers: Vec<(String, usize)> =
+                        markers.into_iter().map(|(id, n)| (id.into(), n)).collect();
+                    markers.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
                     sources.push(DropSource {
                         lootable: *guid,
                         config: index,
@@ -168,6 +179,7 @@ impl Drops {
                         themes,
                         places,
                         near: merge_near(near),
+                        markers,
                     });
                 }
             }

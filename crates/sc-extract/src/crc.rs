@@ -25,6 +25,20 @@ pub fn class_crc(guid: &Guid) -> u32 {
     svarog_common::crc::hash_bytes(guid.as_bytes())
 }
 
+/// Standard CRC-32 (IEEE, zlib). The game's maps hash with it: mission
+/// location ids, and the localization keys in a location's name
+/// ([`LocaleHashes`](crate::LocaleHashes)).
+pub fn crc32_ieee(data: &[u8]) -> u32 {
+    let mut c = 0xFFFF_FFFFu32;
+    for &b in data {
+        c ^= u32::from(b);
+        for _ in 0..8 {
+            c = (c >> 1) ^ (0xEDB8_8320 & (c & 1).wrapping_neg());
+        }
+    }
+    !c
+}
+
 /// Reverse index: EntityGraph wire [`class_crc`] → record GUID, over the whole
 /// DCB record set.
 ///
@@ -117,6 +131,11 @@ mod tests {
     use std::str::FromStr;
 
     use super::*;
+
+    #[test]
+    fn crc32_ieee_check_vector() {
+        assert_eq!(crc32_ieee(b"123456789"), 0xCBF4_3926);
+    }
 
     #[test]
     fn class_crc_matches_live_ground_truth() {

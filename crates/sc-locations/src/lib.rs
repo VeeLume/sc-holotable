@@ -51,7 +51,8 @@ pub use sc_extract::RecordCollection;
 
 mod object_containers;
 pub use object_containers::{
-    HierarchyNode, ObjectContainers, Orbit, Placement, PlacementId, Site, normalize_socpak_path,
+    HierarchyNode, MapMarker, ObjectContainers, Orbit, Placement, PlacementId, Site,
+    normalize_socpak_path,
 };
 mod universe;
 pub use universe::{Place, Universe};

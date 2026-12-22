@@ -23,12 +23,14 @@
 //! placements, one per [`LootPlacement::themes`].
 //!
 //! Where a socpak belongs comes from [`ObjectContainers::places_of`]: the
-//! nearest named place up its containment chain, which for modular content
-//! (outposts, caves) is usually the planet or moon, not the outpost. A
-//! socpak no placement includes belongs nowhere: on LIVE 4.10 that is event
-//! and mission content (Siege of Orison, the Fleet Week platforms, hijacked
-//! ships, derelicts spawned for missions) and the underground facility
-//! layouts (`loc/mod/ugf`), whose placement was not found. NPC actors
+//! nearest named place up its containment chain; a piece of an outpost or
+//! distribution centre goes to the one it was placed for. What stands by
+//! itself (caves, wrecks) only reaches the planet or moon. Nyx I's outposts
+//! are no places of their own on the star map, so its loot counts for the
+//! planet and [`LootPlacement::markers`] says which outpost it is in. A
+//! socpak no placement includes belongs nowhere: event and mission content
+//! (Siege of Orison, the Fleet Week platforms, hijacked ships, derelicts
+//! spawned for missions, most bunker layouts). NPC actors
 //! mostly spawn rather than being placed. The DCB itself names almost none
 //! of this (`where_dig`).
 //!
@@ -39,7 +41,7 @@ use std::collections::HashMap;
 
 use sc_extract::object_container::XmlNode;
 use sc_extract::{AssetSource, Guid, RecordCollection, Result};
-use sc_locations::{ObjectContainers, PlacementId, normalize_socpak_path};
+use sc_locations::{MapMarker, ObjectContainers, PlacementId, normalize_socpak_path};
 use serde::{Deserialize, Serialize};
 use tracing::info;
 
@@ -152,6 +154,11 @@ pub struct LootPlacement {
     /// first; a realization with none within [`NEAR_RANGE`] has no entry.
     #[serde(default)]
     pub near: Vec<Near>,
+    /// The map locations it sits in ([`LootPlacements::marker`]), each with
+    /// how many of the loot entities counted in `places` are there, sorted by
+    /// ID; empty but on Nyx I.
+    #[serde(default)]
+    pub markers: Vec<(String, usize)>,
 }
 
 impl LootPlacement {
@@ -171,6 +178,9 @@ pub struct LootPlacements {
     by_lootable: HashMap<Guid, Vec<LootPlacement>>,
     /// `StarMapObject` → the lootables placed there.
     by_place: HashMap<Guid, Vec<Guid>>,
+    /// The map locations that hold loot, by `EntityCryGUID`.
+    #[serde(default)]
+    markers: HashMap<String, MapMarker>,
 }
 
 impl LootPlacements {
@@ -210,7 +220,7 @@ impl LootPlacements {
             for found in list {
                 if let Found::Lootable(lootable, placed) = found {
                     *counts
-                        .entry((*lootable, socpak.clone(), *placed, Vec::new()))
+                        .entry((*lootable, socpak.clone(), *placed, Above::default()))
                         .or_default() += 1;
                 }
             }
@@ -218,19 +228,21 @@ impl LootPlacements {
         count_points(containers, hits, lootables, &mut counts);
         let by_body = containers.places_by_body();
         let mut sites: HashMap<String, Vec<Sites>> = HashMap::new();
-        // A placement without its count and what is near.
+        // A placement without its count, what is near and its markers.
         type Key = (Guid, String, Placed, Vec<Guid>, Vec<(Guid, usize)>);
-        let mut merged: HashMap<Key, (usize, Vec<Near>)> = HashMap::new();
-        for ((lootable, socpak, placed, contexts), count) in counts {
+        type Merged = (usize, Vec<Near>, HashMap<String, usize>);
+        let mut merged: HashMap<Key, Merged> = HashMap::new();
+        for ((lootable, socpak, placed, within), count) in counts {
             let sites = sites
                 .entry(socpak.clone())
                 .or_insert_with(|| sites_by_context(containers, &socpak, &by_body));
             // Realizations under the same themes are one placement.
-            type At = (HashMap<Guid, usize>, Vec<Near>);
+            type At = (HashMap<Guid, usize>, Vec<Near>, HashMap<String, usize>);
             let mut by_themes: HashMap<Vec<Guid>, At> = HashMap::new();
             for s in sites {
-                let above: Vec<Guid> = s.contexts.iter().chain(&contexts).copied().collect();
-                let (places, near) = by_themes.entry(lootables.place_themes(&above)).or_default();
+                let above: Vec<Guid> = s.contexts.iter().chain(&within.contexts).copied().collect();
+                let (places, near, markers) =
+                    by_themes.entry(lootables.place_themes(&above)).or_default();
                 for (place, n) in &s.places {
                     *places.entry(*place).or_default() += n;
                 }
@@ -238,8 +250,17 @@ impl LootPlacements {
                     count: n.count * count,
                     ..*n
                 }));
+                // The innermost location counts.
+                let times = s.places.values().sum::<usize>();
+                if let Some(id) = &within.marker {
+                    *markers.entry(id.clone()).or_default() += times * count;
+                } else {
+                    for (id, n) in &s.markers {
+                        *markers.entry(id.clone()).or_default() += n * count;
+                    }
+                }
             }
-            for (themes, (places, near)) in by_themes {
+            for (themes, (places, near, markers)) in by_themes {
                 let mut places: Vec<(Guid, usize)> = places.into_iter().collect();
                 places.sort_by_key(|(g, _)| g.to_string());
                 let m = merged
@@ -247,14 +268,30 @@ impl LootPlacements {
                     .or_default();
                 m.0 += count;
                 m.1.extend(near);
+                for (id, n) in markers {
+                    *m.2.entry(id).or_default() += n;
+                }
             }
         }
+        let marked: HashMap<&str, &MapMarker> = (containers.markers())
+            .filter_map(|(_, n)| Some((n.entity_guid.as_str(), n.marker.as_ref()?)))
+            .collect();
         let mut out = Self::default();
-        for ((lootable, socpak, placed, themes, places), (count, near)) in merged {
+        for ((lootable, socpak, placed, themes, places), (count, near, markers)) in merged {
             for (place, _) in &places {
                 let at = out.by_place.entry(*place).or_default();
                 if !at.contains(&lootable) {
                     at.push(lootable);
+                }
+            }
+            let mut markers: Vec<(String, usize)> =
+                markers.into_iter().filter(|(_, n)| *n > 0).collect();
+            markers.sort();
+            for (id, _) in &markers {
+                if !out.markers.contains_key(id)
+                    && let Some(marker) = marked.get(id.as_str())
+                {
+                    out.markers.insert(id.clone(), (*marker).clone());
                 }
             }
             out.by_lootable
@@ -267,6 +304,7 @@ impl LootPlacements {
                     themes,
                     places,
                     near: merge_near(near),
+                    markers,
                 });
         }
         // A stable order whatever order the socpaks were read in.
@@ -285,6 +323,18 @@ impl LootPlacements {
     /// The lootables placed at a `StarMapObject`.
     pub fn at(&self, place: &Guid) -> &[Guid] {
         self.by_place.get(place).map_or(&[], Vec::as_slice)
+    }
+
+    /// The map location with this ID ([`LootPlacement::markers`],
+    /// [`DropSource::markers`](crate::DropSource::markers)): its name and
+    /// where it is on the planet.
+    pub fn marker(&self, id: &str) -> Option<&MapMarker> {
+        self.markers.get(id)
+    }
+
+    /// Every map location that holds loot, by ID.
+    pub fn markers(&self) -> impl Iterator<Item = (&str, &MapMarker)> + '_ {
+        self.markers.iter().map(|(id, m)| (id.as_str(), m))
     }
 }
 
@@ -305,18 +355,31 @@ impl RecordCollection for LootPlacements {
 }
 
 /// How many entities or points place a lootable: by lootable, socpak, how,
-/// and the contexts above it within that socpak, outermost first.
-type Counts = HashMap<(Guid, String, Placed, Vec<Guid>), usize>;
+/// and what is above it within that socpak.
+type Counts = HashMap<(Guid, String, Placed, Above), usize>;
 
-/// The context presets of an entity and of what it nests under in its
-/// socpak, outermost first.
-fn contexts_of(containers: &ObjectContainers, socpak: &str, entity_guid: &str) -> Vec<Guid> {
-    let mut out: Vec<Guid> = containers
-        .enclosing(socpak, entity_guid)
-        .filter_map(|n| n.context)
-        .collect();
-    out.reverse();
-    out
+/// What an entity sits in, up its socpak's hierarchy.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
+struct Above {
+    /// The context presets, outermost first.
+    contexts: Vec<Guid>,
+    /// The innermost location with a map marker.
+    marker: Option<String>,
+}
+
+impl Above {
+    /// Of an entity and of what it nests under in its socpak.
+    fn of(containers: &ObjectContainers, socpak: &str, entity_guid: &str) -> Self {
+        let mut above = Self::default();
+        for node in containers.enclosing(socpak, entity_guid) {
+            above.contexts.extend(node.context);
+            if above.marker.is_none() && node.marker.is_some() {
+                above.marker = Some(node.entity_guid.clone());
+            }
+        }
+        above.contexts.reverse();
+        above
+    }
 }
 
 /// The realizations of a socpak under the same contexts.
@@ -327,6 +390,8 @@ struct Sites {
     /// The nearest named place of each that stands on a body, within
     /// [`NEAR_RANGE`].
     near: Vec<Near>,
+    /// How many of them each map location holds.
+    markers: HashMap<String, usize>,
 }
 
 /// Where `socpak` is realized, by the contexts above it; one without places
@@ -339,8 +404,8 @@ fn sites_by_context(
     let mut out: Vec<Sites> = Vec::new();
     for site in containers.sites_of(socpak) {
         let below = site.outermost.map(|id| containers.get(id));
-        let contexts = below.map_or_else(Vec::new, |p| {
-            contexts_of(containers, p.socpak(), p.entity_guid())
+        let Above { contexts, marker } = below.map_or_else(Above::default, |p| {
+            Above::of(containers, p.socpak(), p.entity_guid())
         });
         let i = out
             .iter()
@@ -353,6 +418,9 @@ fn sites_by_context(
                 out.len() - 1
             });
         *out[i].places.entry(site.place).or_default() += 1;
+        if let Some(id) = marker {
+            *out[i].markers.entry(id).or_default() += 1;
+        }
         out[i]
             .near
             .extend(below.and_then(|p| nearest(p.position()?, site.place, by_body)));
@@ -482,10 +550,10 @@ fn count_points(
         } else {
             &inside.cooked
         };
-        let contexts = contexts_of(containers, socpak, id);
+        let above = Above::of(containers, socpak, id);
         let mut add = |placed, n| {
             *counts
-                .entry((*preset, socpak.to_string(), placed, contexts.clone()))
+                .entry((*preset, socpak.to_string(), placed, above.clone()))
                 .or_default() += n;
         };
         if points.is_empty() {
@@ -739,8 +807,11 @@ mod tests {
         let guid = |s: &str| s.parse::<Guid>().unwrap();
         let id = |key: u8| format!("{key:08x}-0000-0000-0000-000000000000");
         let node = |key: u8, parent: Option<usize>, context: Option<u8>| {
+            let marker = context
+                .map(|_| serde_json::json!({ "starmap": MOON, "name": [key], "position": null }));
             serde_json::json!({
-                "entity_guid": id(key), "parent": parent, "context": context.map(id)
+                "entity_guid": id(key), "parent": parent,
+                "context": context.map(id), "marker": marker
             })
         };
         let g: ObjectContainers = serde_json::from_value(serde_json::json!({
@@ -798,6 +869,15 @@ mod tests {
         let both = |n| vec![(n, vec![guid(&id(220))]), (n, vec![guid(&id(221))])];
         assert_eq!(of(PRESET), both(2));
         assert_eq!(of(RACK), both(1));
+        // Each location holds its own: points directly, the rack by its tile.
+        let at = |lootable: &str| -> Vec<(String, usize)> {
+            let list = p.get(&guid(lootable)).unwrap().iter();
+            list.flat_map(|p| p.markers.clone()).collect()
+        };
+        assert_eq!(at(PRESET), [(id(20), 2), (id(21), 2)]);
+        assert_eq!(at(RACK), [(id(20), 1), (id(21), 1)]);
+        assert_eq!(p.marker(&id(21)).unwrap().name, [21]);
+        assert_eq!(p.markers().count(), 2);
     }
 
     /// Two racks in an outpost placed twice on a moon: 4 there; a corpse in

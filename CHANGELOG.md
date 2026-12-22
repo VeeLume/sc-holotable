@@ -19,15 +19,19 @@ pinned. Both tag kinds are monotonic and immutable.
 - **`ObjectContainers::SLOT_SPAWN_POINTS` (`sc-locations`)**: `walk` hands its visitor the socpak member that lists a container's cooked harvestable spawn points, too.
 - **Loot themes of a place (`sc-loot`)**: on Nyx I, sectors, clusters and locations add loot themes (faction, wealth, technology, lawfulness) to everything below them. `LootPlacement::themes` and `DropSource::themes` say which apply, so a lootable used under several factions has one placement and one source for each; `Lootables::config_at(config, themes, tables)` is the config under them, `Lootables::theme` / `LootTheme` what a theme does, and `Lootables::context(s)` / `LootContext` / `place_themes` the presets behind it. As the client combines the filters, the slot preset's safety net also removes each faction's own gear there; not checked in game.
 - **A map's authored hierarchy (`sc-locations`)**: `ObjectContainers::enclosing(socpak, entity_guid)` walks the entities an entity nests under in its socpak's own tree (`HierarchyNode`, with the `HierarchicalContextualDataPresetRecord` it carries). Nyx I nests its locations and their tiles only there. It is serialized with the graph; one persisted before loads without it, so cook again.
+- **Loot per outpost on Nyx I (`sc-loot`, `sc-locations`)**: its outposts share one generic `StarMapObject`, so they are read from the map itself. `HierarchyNode::marker` / `ObjectContainers::markers()` give each location's `MapMarker` (name, position on the planet), `LootPlacement::markers` and `DropSource::markers` say how many of the loot entities are at each, and `LootPlacements::marker(id)` / `markers()` resolve them. `MapMarker::display_name(&locale.hashes())` reads the name ("Covalex Colony N9MT49"); names repeat, the ID does not.
+- **`LocaleMap::hashes`, `crc32_ieee` (`sc-extract`)**: text by the hash of its key, as the map files store it.
+- **`ObjectContainers::owner_of` (`sc-locations`)**: the outpost, distribution centre or other site a base piece was placed for.
 
 ### Changed (breaking)
 
-- **`LootPlacement` and `DropSource` gain `themes`**; literals add them.
+- **`LootPlacement` and `DropSource` gain `themes` and `markers`**; literals add them.
 - **`sc_loot::Placed` gains `Points`** (the spawn points of an area that pick one preset entry), so an exhaustive `match` needs an arm; **`LootConfig` gains `entry`**, **`Lootable` gains `entries`**, **`SecondaryGroup` gains `theme_tags`** and **`SecondaryEntry` gains `ignores`** (a faction theme's own gear skips the flavour weights); literals add them.
 - **`LootPlacements::compose` takes `Found`s and the `&Lootables`**.
 
 ### Fixed
 
+- **Places of outposts and distribution centres (`sc-locations`)**: `places_of` / `sites_of` gave a piece of an outpost to the planet or moon it stands on, and the distribution centres' layouts to nothing. Both now reach the named outpost or centre, so their loot (`sc-loot`), mining providers and refineries (`sc-gathering`, `sc-refining`) do as well, and `near` is left for loot that stands by itself. A planet or moon that Arena Commander's maps include as well counts once, not up to four times. Persisted graphs need a new cook.
 - **Loot on Nyx I (`sc-loot`)**: its locations counted as one unknown container each; now the spawn points of the tiles below them count, under the location's faction.
 - **Loot of an area (`sc-loot`)**: a slot preset's faction, wealth and event themes and its slots' rarity were ignored, and every entry of a preset counted at every place using it. Drops now carry those themes, sit only where spawn points pick their entry, and count the points, including those 5.0's rooms list in a cooked socpak member (distribution centres, Stormbreaker labs, Nyx stations). Loot configs of `SubHarvestableConfigRecord`s a preset names are listed under the preset as well. Themes are ordered by the client's category order.
 

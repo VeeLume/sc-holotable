@@ -33,7 +33,7 @@ use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use sc_extract::object_container::{Socpak, XmlNode, decode};
-use sc_extract::{AssetSource, Guid, Result};
+use sc_extract::{AssetSource, Guid, LocaleHashes, Result, crc32_ieee};
 use serde::{Deserialize, Serialize};
 use tracing::{debug, warn};
 
@@ -71,17 +71,6 @@ pub(crate) fn std_key(s: &str) -> Option<Key> {
         d[3], d[2], d[1], d[0], d[5], d[4], d[7], d[6], d[8], d[9], d[10], d[11], d[12], d[13],
         d[14], d[15],
     ])
-}
-/// Standard CRC-32 (IEEE / zlib): init+xorout `0xFFFFFFFF`, reflected poly.
-pub(crate) fn crc32_ieee(data: &[u8]) -> u32 {
-    let mut c = 0xFFFF_FFFFu32;
-    for &b in data {
-        c ^= b as u32;
-        for _ in 0..8 {
-            c = (c >> 1) ^ (0xEDB8_8320 & (c & 1).wrapping_neg());
-        }
-    }
-    !c
 }
 /// First non-empty value of `attr` on `e` or any descendant.
 pub(crate) fn first_attr<'a>(e: &'a XmlNode, attr: &str) -> Option<&'a str> {
@@ -135,7 +124,12 @@ pub struct Placement {
     pub(crate) socpak: String,
     /// `parentGUID` storage key (the entity-graph orbital parent), if any.
     pub(crate) parent: Option<Key>,
-    /// `objectContainer` this entity realizes (normalized socpak), if any.
+    /// The place it belongs to (`LocationOwner`, a storage key), if any.
+    #[serde(default)]
+    pub(crate) owner: Option<Key>,
+    /// The socpak this entity realizes (normalized), if any: its
+    /// `objectContainer`, else what the main `.xml`'s `<Child>` with its GUID
+    /// names (on LIVE 5.0 the only link to the distribution centres).
     pub(crate) nests: Option<String>,
     /// `starmapRecord` (raw string, brace/`.NET` form kept), if any.
     pub(crate) starmap: Option<String>,
@@ -196,7 +190,8 @@ impl Placement {
 /// ([`ObjectContainers::sites_of`]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Site {
-    /// The nearest `StarMapObject` up its containment chain.
+    /// The nearest `StarMapObject` up its containment chain, or the one its
+    /// `LocationOwner` belongs to.
     pub place: Guid,
     /// The outermost placement below the place: what stands on it, whose
     /// `Pos` is in the place's own frame. `None` when the place's own
@@ -207,7 +202,7 @@ pub struct Site {
 /// One entity of a socpak's authored hierarchy: the `<Child>` tree of its main
 /// `.xml`. Nyx I nests its map this way (sector, cluster, location, tiles)
 /// without a `parentGUID` on the entities.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct HierarchyNode {
     /// The entity's `EntityCryGUID`, lowercase ([`Placement::entity_guid`]).
     pub entity_guid: String,
@@ -215,8 +210,35 @@ pub struct HierarchyNode {
     /// member `hcd/<entity GUID>.xml`): the faction, tint, wear and loot
     /// themes of everything below it. LIVE 5.0 has them on Nyx I only.
     pub context: Option<Guid>,
+    /// Its map marker, when it is a location of its own.
+    #[serde(default)]
+    pub marker: Option<MapMarker>,
     /// Its parent's index in the socpak's list.
     parent: Option<usize>,
+}
+
+/// The map marker of a location that only its map file knows (the entity's
+/// member `metadata/<id>/entitycomponentnavpointmetadata.xml`). LIVE 5.0 has
+/// 1,446, all on Nyx I: its outposts share one generic `StarMapObject`, so
+/// the entity's GUID is what tells them apart.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MapMarker {
+    /// The `StarMapObject` it looks like.
+    pub starmap: Guid,
+    /// The parts of its name, as hashes of their localization keys
+    /// ([`LocaleHashes`]); empty for one without a name.
+    pub name: Vec<u32>,
+    /// The entity's `Pos`, in the frame of the body the map belongs to, m.
+    pub position: Option<[f64; 3]>,
+}
+
+impl MapMarker {
+    /// Its name (`Covalex Colony N9MT49`); `None` without one, or when a part
+    /// is not in the localization. Names repeat (`Campsite`).
+    pub fn display_name(&self, locale: &LocaleHashes<'_>) -> Option<String> {
+        let parts: Option<Vec<&str>> = self.name.iter().map(|h| locale.get(*h)).collect();
+        parts.filter(|p| !p.is_empty()).map(|p| p.join(" "))
+    }
 }
 
 /// The cooked placement graph. The [`crate::Universe`] and the place↔socpak /
@@ -331,6 +353,27 @@ fn harvest_socpak<T>(
         hierarchy: Vec::new(),
         found: Vec::new(),
     };
+    // The main `.xml` first: its tree names the socpak of entities that do
+    // not (`<name>_editor.xml` repeats it).
+    let main = sp_norm.rsplit('/').next().unwrap_or_default();
+    let main = main.trim_end_matches(".socpak").to_string() + ".xml";
+    let is_main = |m: usize| (pak.name(m)).is_some_and(|n| n.eq_ignore_ascii_case(&main));
+    let main = (0..pak.len()).find(|&m| is_main(m));
+    let mut children: HashMap<String, String> = HashMap::new();
+    if let Some(Ok(Some(root))) = main.map(|m| pak.read(m).and_then(|b| decode(&b))) {
+        for child in root.find_all("Child") {
+            if let (Some(guid), Some(name)) = (child.attr("guid"), child.attr("name"))
+                && name.to_ascii_lowercase().ends_with(".socpak")
+            {
+                children.insert(guid.to_ascii_lowercase(), normalize_socpak_path(name));
+            }
+        }
+        if allow_xml {
+            hierarchy(&root, None, &mut out.hierarchy);
+        }
+    }
+    let mut markers: HashMap<String, MapMarker> = HashMap::new();
+    let mut positions: HashMap<String, [f64; 3]> = HashMap::new();
     let mut contexts: HashMap<String, Guid> = HashMap::new();
     let mut frames: HashMap<Key, [f64; 4]> = HashMap::new();
     for m in 0..pak.len() {
@@ -350,10 +393,7 @@ fn harvest_socpak<T>(
             system_frames(&root, None, &mut frames);
         }
         match root.tag.as_str() {
-            // The main `.xml`; `<name>_editor.xml` repeats its tree.
-            "ObjectContainer" if out.hierarchy.is_empty() => {
-                hierarchy(&root, None, &mut out.hierarchy);
-            }
+            "EntityComponentNavPointMetadata" => markers.extend(map_marker(&root)),
             "HierarchicalContextData" => {
                 let file = lower.rsplit(['/', '\\']).next().unwrap_or_default();
                 let preset = root.attr("preset").and_then(|v| v.parse().ok());
@@ -363,7 +403,13 @@ fn harvest_socpak<T>(
             }
             _ => {}
         }
-        harvest(&root, sp_norm, &mut out.placements);
+        if allow_xml && !out.hierarchy.is_empty() {
+            positions.extend(root.find_all("Entity").filter_map(|e| {
+                let id = e.attr("EntityCryGUID")?.to_ascii_lowercase();
+                Some((id, vec3(e.attr("Pos")?)?))
+            }));
+        }
+        harvest(&root, sp_norm, &children, &mut out.placements);
         out.found.extend(visit(sp_norm, &member, &root));
     }
     for p in &mut out.placements {
@@ -371,6 +417,10 @@ fn harvest_socpak<T>(
     }
     for node in &mut out.hierarchy {
         node.context = contexts.get(&node.entity_guid).copied();
+        node.marker = markers.remove(&node.entity_guid).map(|m| MapMarker {
+            position: positions.get(&node.entity_guid).copied(),
+            ..m
+        });
     }
     // A flat tree without contexts says nothing `nests` does not.
     if (out.hierarchy.iter()).all(|n| n.parent.is_none() && n.context.is_none()) {
@@ -390,10 +440,25 @@ fn hierarchy(node: &XmlNode, parent: Option<usize>, out: &mut Vec<HierarchyNode>
         out.push(HierarchyNode {
             entity_guid: guid.to_ascii_lowercase(),
             context: None,
+            marker: None,
             parent,
         });
         hierarchy(c, Some(out.len() - 1), out);
     }
+}
+
+/// An entity's map marker by its `EntityCryGUID`, still without a position.
+fn map_marker(root: &XmlNode) -> Option<(String, MapMarker)> {
+    let entity = root.find_all("Entity").next()?;
+    let point = entity.find_all("NavPoint").next()?;
+    let marker = MapMarker {
+        starmap: point.attr("StarMapRecordGUID")?.parse().ok()?,
+        name: (point.find_all("name"))
+            .filter_map(|n| n.attr("hash")?.parse().ok())
+            .collect(),
+        position: None,
+    };
+    Some((entity.attr("CryGUID")?.to_ascii_lowercase(), marker))
 }
 
 /// Walk a `system.xml`'s `<Child>` tree: every child below a rotated
@@ -461,8 +526,14 @@ fn rotate(q: [f64; 4], v: [f64; 3]) -> [f64; 3] {
     ]
 }
 
-/// Index every placement entity in one decoded member tree into `out`.
-fn harvest(root: &XmlNode, sp_norm: &str, out: &mut Vec<Placement>) {
+/// Index every placement entity in one decoded member tree into `out`;
+/// `children` is what the socpak's main `.xml` nests, by entity GUID.
+fn harvest(
+    root: &XmlNode,
+    sp_norm: &str,
+    children: &HashMap<String, String>,
+    out: &mut Vec<Placement>,
+) {
     for e in root.find_all("Entity") {
         let class = e.attr("EntityClass").unwrap_or("");
         let Some(disp) = e.attr("EntityCryGUID") else {
@@ -485,7 +556,13 @@ fn harvest(root: &XmlNode, sp_norm: &str, out: &mut Vec<Placement>) {
             .find_all("EntityComponentObjectContainer")
             .next()
             .and_then(|c| c.attr("objectContainer"))
-            .map(normalize_socpak_path);
+            .map(normalize_socpak_path)
+            .or_else(|| children.get(&disp).cloned());
+        let owner = e
+            .find_all("EntityComponentBaseBuilding")
+            .next()
+            .and_then(|c| cry_key(c.attr("LocationOwner")?))
+            .filter(|k| *k != Key::default());
 
         // Selection: object-container placements (by class or by an object
         // container component: a Lorville building nests its interior so)
@@ -515,6 +592,7 @@ fn harvest(root: &XmlNode, sp_norm: &str, out: &mut Vec<Placement>) {
             disp,
             socpak: sp_norm.to_string(),
             parent,
+            owner,
             nests,
             is_leaf: starmap.is_some() || has_mission,
             starmap,
@@ -924,12 +1002,23 @@ impl ObjectContainers {
             n.parent.and_then(|p| nodes.get(p))
         })
     }
+    /// Every location with a [`MapMarker`]: the socpak of its map and its
+    /// node there.
+    pub fn markers(&self) -> impl Iterator<Item = (&str, &HierarchyNode)> + '_ {
+        (self.hierarchy.iter()).flat_map(|(socpak, nodes)| {
+            let marked = nodes.iter().filter(|n| n.marker.is_some());
+            marked.map(move |n| (socpak.as_str(), n))
+        })
+    }
     /// The `StarMapObject`s the content of `socpak` (normalized) belongs to,
     /// each with how many times the socpak is realized under it: from every
     /// placement that includes it, up through `parentGUID` (else every
     /// placement including the socpak it sits in) to the nearest placement
-    /// that names one. A socpak included twice on the way to a place counts
-    /// 2 there. Sorted by GUID; chains deeper than 64 hops are cut.
+    /// that names one. A piece of an outpost goes to the outpost
+    /// ([`owner_of`](Self::owner_of)), not to the body it stands on. A socpak included twice on the way to a place counts
+    /// 2 there, a planet that several maps include (Arena Commander's reuse
+    /// the universe's) once. Sorted by GUID; chains deeper than 64 hops are
+    /// cut.
     pub fn places_of(&self, socpak: &str) -> Vec<(Guid, usize)> {
         let mut counts: HashMap<Guid, usize> = HashMap::new();
         for site in self.sites_of(socpak) {
@@ -944,11 +1033,8 @@ impl ObjectContainers {
     /// placement standing directly at the place.
     pub fn sites_of(&self, socpak: &str) -> Vec<Site> {
         let mut out = Vec::new();
-        let mut stack: Vec<(PlacementId, Option<PlacementId>, usize)> = self
-            .nesting(socpak)
-            .iter()
-            .map(|&id| (id, None, 0))
-            .collect();
+        let mut stack: Vec<(PlacementId, Option<PlacementId>, usize)> =
+            self.included(socpak).map(|id| (id, None, 0)).collect();
         while let Some((id, below, depth)) = stack.pop() {
             if depth >= 64 {
                 continue;
@@ -961,16 +1047,24 @@ impl ObjectContainers {
                 });
                 continue;
             }
-            match self.parent_entity(id) {
+            match self.owner_of(id).or_else(|| self.parent_entity(id)) {
                 Some(parent) => stack.push((parent, Some(id), depth + 1)),
                 None => stack.extend(
-                    self.nesting(placement.socpak())
-                        .iter()
-                        .map(|&up| (up, Some(id), depth + 1)),
+                    self.included(placement.socpak())
+                        .map(|up| (up, Some(id), depth + 1)),
                 ),
             }
         }
         out
+    }
+    /// [`nesting`](Self::nesting), with the same named entity in several
+    /// socpaks once.
+    fn included(&self, socpak: &str) -> impl Iterator<Item = PlacementId> + '_ {
+        let mut seen: HashSet<(Key, Guid)> = HashSet::new();
+        self.nesting(socpak).iter().copied().filter(move |&id| {
+            let p = self.get(id);
+            p.starmap_guid.is_none_or(|g| seen.insert((p.key, g)))
+        })
     }
     /// The named places standing on each named body: body → each
     /// `StarMapObject` placed below it with its offset in the body's frame
@@ -987,6 +1081,15 @@ impl ObjectContainers {
             }
         }
         out
+    }
+    /// The place a base-building piece belongs to (`LocationOwner` of its
+    /// `EntityComponentBaseBuilding`): the outpost, distribution centre or
+    /// other site it was placed for, in the same socpak. `None` without one
+    /// or when it names no harvested placement.
+    pub fn owner_of(&self, id: PlacementId) -> Option<PlacementId> {
+        let p = &self.placements[id.0];
+        let owner = self.by_sp_key.get(&(p.socpak.clone(), p.owner?))?;
+        Some(PlacementId(*owner)).filter(|o| *o != id)
     }
     /// The placement's `parentGUID` entity, preferring one in the same socpak;
     /// `None` without a `parentGUID` or when it names no harvested placement.
@@ -1108,12 +1211,6 @@ mod tests {
         assert_eq!(cry, std);
     }
 
-    // CRC-32/IEEE check vector.
-    #[test]
-    fn crc32_check_vector() {
-        assert_eq!(crc32_ieee(b"123456789"), 0xCBF4_3926);
-    }
-
     /// A placement graph as the cook would harvest it, built through serde.
     fn graph(placements: serde_json::Value) -> ObjectContainers {
         serde_json::from_value(serde_json::json!({ "placements": placements })).unwrap()
@@ -1199,5 +1296,96 @@ mod tests {
         assert_eq!(g.places_of("crate.socpak"), [(moon, 2)]);
         assert_eq!(g.places_of("outpost.socpak"), [(moon, 1)]);
         assert!(g.places_of("lost.socpak").is_empty());
+        // The same moon entity in an arena's map is no second moon.
+        let g = graph(serde_json::json!([
+            placement(1, "sys.socpak", "moon.socpak", Some(MOON), None),
+            placement(1, "arena.socpak", "moon.socpak", Some(MOON), None),
+            placement(2, "moon.socpak", "outpost.socpak", None, None),
+        ]));
+        assert_eq!(g.places_of("moon.socpak"), [(moon, 1)]);
+        assert_eq!(g.places_of("outpost.socpak"), [(moon, 1)]);
+    }
+
+    /// A base piece on a moon belongs to the outpost that owns it, though its
+    /// parent is the moon; the mission chain keeps to the parent. One whose
+    /// owner was not harvested stays with the moon.
+    #[test]
+    fn a_piece_belongs_to_its_owner() {
+        const MOON: &str = "11111111-1111-1111-1111-111111111111";
+        const OUTPOST: &str = "22222222-2222-2222-2222-222222222222";
+        let owned = |key: u8, owner: u8| {
+            let mut k = [0u8; 16];
+            k[0] = owner;
+            let mut p = placement(key, "moon.socpak", "store.socpak", None, None);
+            p["owner"] = serde_json::json!(k);
+            p
+        };
+        let g = graph(serde_json::json!([
+            placement(1, "sys.socpak", "moon.socpak", Some(MOON), None),
+            placement(2, "moon.socpak", "", Some(OUTPOST), None),
+            owned(3, 2),
+            owned(4, 9),
+        ]));
+        let [moon, outpost]: [Guid; 2] = [MOON, OUTPOST].map(|g| g.parse().unwrap());
+        assert_eq!(g.places_of("store.socpak"), [(moon, 1), (outpost, 1)]);
+        let piece = g.nesting("store.socpak")[0];
+        assert_eq!(g.owner_of(piece), Some(PlacementId(1)));
+        assert_eq!(g.chain_of(piece), [PlacementId(0), piece]);
+    }
+
+    /// An entity without an `objectContainer` nests what the main `.xml`
+    /// names for it.
+    #[test]
+    fn the_child_list_names_a_container() {
+        let guid = "46f554e2-0000-0000-0000-000000000000";
+        let node = |tag: &str, attrs: &[(&str, &str)], children| XmlNode {
+            tag: tag.into(),
+            attrs: (attrs.iter())
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect(),
+            children,
+        };
+        let base = node(
+            "EntityComponentBaseBuilding",
+            &[("LocationOwner", "4102112b-0000-0000-0000-000000000000")],
+            vec![],
+        );
+        let root = node(
+            "Entities",
+            &[],
+            vec![node("Entity", &[("EntityCryGUID", guid)], vec![base])],
+        );
+        let children = HashMap::from([(guid.to_string(), "centre.socpak".to_string())]);
+        let mut out = Vec::new();
+        harvest(&root, "moon.socpak", &children, &mut out);
+        assert_eq!(out.len(), 1);
+        assert_eq!(out[0].nests.as_deref(), Some("centre.socpak"));
+        assert_eq!(
+            out[0].owner,
+            cry_key("4102112b-0000-0000-0000-000000000000")
+        );
+        out.clear();
+        harvest(&root, "moon.socpak", &HashMap::new(), &mut out);
+        assert!(out.is_empty());
+    }
+
+    /// A marker's name is its parts' text; one unknown part and it has none.
+    #[test]
+    fn a_marker_reads_its_name() {
+        let mut map = sc_extract::LocaleMap::new();
+        map.set("colony", "Covalex Colony");
+        map.set("n9", "N9MT49");
+        let marker = |name: &[&str]| MapMarker {
+            starmap: Guid::default(),
+            name: name.iter().map(|n| crc32_ieee(n.as_bytes())).collect(),
+            position: None,
+        };
+        let names = map.hashes();
+        assert_eq!(
+            marker(&["colony", "n9"]).display_name(&names).as_deref(),
+            Some("Covalex Colony N9MT49")
+        );
+        assert_eq!(marker(&["colony", "gone"]).display_name(&names), None);
+        assert_eq!(marker(&[]).display_name(&names), None);
     }
 }
