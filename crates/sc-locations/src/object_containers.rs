@@ -311,6 +311,7 @@ fn harvest_socpak<T>(
         let ok = lower.ends_with(".soc")
             || lower.ends_with(".pla")
             || lower.ends_with(".entxml")
+            || lower.ends_with(ObjectContainers::SLOT_SPAWN_POINTS)
             || (allow_xml && lower.ends_with(".xml"));
         if !ok {
             continue;
@@ -501,6 +502,11 @@ fn parallel_map<I: Sync, R: Send>(items: &[I], f: impl Fn(&I) -> R + Sync) -> Ve
 }
 
 impl ObjectContainers {
+    /// The socpak member (lower-case suffix) listing a container's cooked
+    /// harvestable spawn points (`CryGUID`, `tags`, `relativeTransform`);
+    /// [`walk`](Self::walk) hands it to its visitor.
+    pub const SLOT_SPAWN_POINTS: &str = "metadata/entitycomponentslotspawnpoint.xml";
+
     /// Cook from a **live** p4k: scan every `objectcontainers/*.socpak`, index
     /// every placement entity. Returns an empty graph for a snapshot-backed
     /// [`AssetSource`] (entry enumeration is live-only).

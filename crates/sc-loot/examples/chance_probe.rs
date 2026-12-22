@@ -100,7 +100,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .flatten()
         .filter_map(|p| match p.placed {
             Placed::Container { entity } => entity,
-            Placed::Entity => None,
+            // An area holds no loot itself.
+            Placed::Entity | Placed::Points { .. } => None,
         })
         .collect();
     hosts.sort_by_key(Guid::to_string);

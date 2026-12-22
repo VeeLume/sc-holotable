@@ -1,11 +1,12 @@
-//! Where lootables sit (LIVE 4.10): every object container walked for the
+//! Where lootables sit (LIVE 5.0): every object container walked for the
 //! entities that place a lootable — corpses by their class, containers by
 //! the harvestable slot config a `looseSubConfigBase` names — and each
 //! socpak joined to the star-map places it belongs to. Prints the
 //! placements by kind, how many reach a place, and the places with the
 //! most loot entities. Asserts that at least 100 lootables are placed,
-//! cave corpses (`Corpse_Male_Cave`) among them, and that most container
-//! placements reach a place.
+//! cave corpses (`Corpse_Male_Cave`) among them, that the distribution
+//! centres' areas get their spawn points, and that most container placements
+//! reach a place.
 //!
 //! ```bash
 //! cargo run -p sc-loot --release --example placement_probe
@@ -45,6 +46,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let kind = match p.placed {
                 Placed::Entity => "entity",
                 Placed::Container { .. } => "container",
+                Placed::Points { entry: Some(_), .. } => "points (entry)",
+                Placed::Points { entry: None, .. } => "points (default)",
             };
             let k = kinds.entry(kind).or_default();
             k.0 += 1;
@@ -108,6 +111,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("  {n:>5}  {d}");
     }
     assert!(placements.len() >= 100);
+    // LIVE 5.0's rooms list their spawn points in a cooked member; without
+    // it the distribution centres' areas have none.
+    let mut areas: BTreeMap<String, (usize, usize)> = BTreeMap::new();
+    for (g, list) in placements.iter() {
+        if lootables.get(g).is_none_or(|l| l.entries.is_empty()) {
+            continue;
+        }
+        let a = areas.entry(name(g)).or_default();
+        for p in list {
+            match p.placed {
+                Placed::Points { .. } => a.0 += p.count,
+                _ => a.1 += p.count,
+            }
+        }
+    }
+    println!("slot presets (spawn points, areas without any): {areas:?}");
+    let centres = areas
+        .iter()
+        .filter(|(n, _)| n.starts_with("V3SlotPreset_DistributionCentres"))
+        .fold((0, 0), |s, (_, a)| (s.0 + a.0, s.1 + a.1));
+    assert!(centres.0 > 5_000 && centres.1 < 30, "{centres:?}");
     let cave = db
         .all_records()
         .find(|r| r.name() == Some("EntityClassDefinition.Corpse_Male_Cave"))

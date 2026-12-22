@@ -105,7 +105,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("lootables (kind: records, configs): {kinds:?}");
     println!("tables no record has, and who names them: {dangling:?}");
     assert_eq!(kinds.get("Entity"), Some(&(458, 458)));
-    assert_eq!(kinds.get("Harvestable"), Some(&(139, 2201)));
+    assert_eq!(kinds.get("Harvestable"), Some(&(140, 2211)));
     assert_eq!(
         dangling.values().flatten().collect::<Vec<_>>(),
         ["Corpse_Male_Gravity_Lootable_TEST"]
@@ -163,7 +163,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .collect();
     println!("v3 secondary layers: {layers:?}");
     assert!(layers.iter().all(|n| {
-        n.starts_with("V3ManufacturerWeights_") || n.starts_with("Theme_Rarity_") || *n == "Flavour"
+        n.starts_with("V3ManufacturerWeights_")
+            || n.starts_with("Theme_Rarity_")
+            || *n == "Flavour"
+            || *n == "Specified faction"
     }));
 
     // Droppable items: tables named by some lootable.

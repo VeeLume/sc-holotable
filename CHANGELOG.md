@@ -13,6 +13,20 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **Slot presets by area (`sc-loot`)**: `Lootable::entries` (`PresetEntry`: name and tags) lists what a slot preset can spawn, `Lootable::entry_for(&tags)` picks one as the client does, and `LootConfig::entry` says which entry a config belongs to.
+- **`ObjectContainers::SLOT_SPAWN_POINTS` (`sc-locations`)**: `walk` hands its visitor the socpak member that lists a container's cooked harvestable spawn points, too.
+
+### Changed (breaking)
+
+- **`sc_loot::Placed` gains `Points`** (the spawn points of an area that pick one preset entry), so an exhaustive `match` needs an arm; **`LootConfig` gains `entry`**, **`Lootable` gains `entries`**, **`SecondaryGroup` gains `theme_tags`** and **`SecondaryEntry` gains `ignores`** (a faction theme's own gear skips the flavour weights); literals add them.
+- **`LootPlacements::compose` takes `Found`s and the `&Lootables`**.
+
+### Fixed
+
+- **Loot of an area (`sc-loot`)**: a slot preset's faction, wealth and event themes and its slots' rarity were ignored, and every entry of a preset counted at every place using it. Drops now carry those themes, sit only where spawn points pick their entry, and count the points, including those 5.0's rooms list in a cooked socpak member (distribution centres, Stormbreaker labs, Nyx stations). Loot configs of `SubHarvestableConfigRecord`s a preset names are listed under the preset as well. Themes are ordered by the client's category order.
+
 ## [v0.65.0] - 2026-12-22
 
 ### Bindings

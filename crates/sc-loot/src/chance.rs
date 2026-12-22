@@ -237,10 +237,11 @@ impl Plan {
                 Generation::V2 => &ta.archetype.secondary,
                 Generation::V3 => &config.secondary,
             };
+            let layers: Vec<&SecondaryGroup> = layers.iter().collect();
             let mut entries = Vec::new();
             for entry in &ta.archetype.entries {
                 let items: Vec<&Guid> = entry.items.iter().filter(|i| pooled(i)).collect();
-                let Some(root) = plan.branch(tables, &items, layers, &mut intern) else {
+                let Some(root) = plan.branch(tables, &items, &layers, &mut intern) else {
                     continue;
                 };
                 plan.nodes[root].weight = f64::from(entry.weight.max(0.0));
@@ -297,7 +298,7 @@ impl Plan {
         &mut self,
         tables: &LootTables,
         items: &[&Guid],
-        layers: &[SecondaryGroup],
+        layers: &[&SecondaryGroup],
         intern: &mut impl FnMut(&mut Self, &Guid) -> u32,
     ) -> Option<usize> {
         if items.is_empty() {
@@ -328,7 +329,7 @@ impl Plan {
             if e.weight <= 0.0 {
                 continue;
             }
-            if let Some(child) = self.branch(tables, &kept, rest, intern) {
+            if let Some(child) = self.branch(tables, &kept, &e.remaining(rest), intern) {
                 self.nodes[child].weight = f64::from(e.weight);
                 children.push(child);
             }
@@ -659,7 +660,7 @@ impl Rng {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{Archetype, LootEntry, LootTable, TableArchetype};
+    use crate::{Archetype, LootEntry, LootTable, SecondaryEntry, TableArchetype, TagTerm};
 
     fn guid(n: u8) -> Guid {
         format!("{n:08x}-0000-0000-0000-000000000000")
@@ -722,6 +723,7 @@ mod tests {
             secondary: Vec::new(),
             container: None,
             slot: None,
+            entry: None,
         }
     }
 
@@ -751,6 +753,46 @@ mod tests {
         let odds = t.simulate(&c, None, |_| Some(0.0), 20_000, 7);
         assert!((odds.generated - 0.5).abs() < 0.02);
         assert!((odds_of(&odds, 1).0 - 0.375).abs() < 0.02);
+    }
+
+    /// A faction entry skips the flavour layer, which would only pass the
+    /// other item: both faction and flavoured items keep their weight.
+    #[test]
+    fn an_entry_skips_the_themes_it_ignores() {
+        let flavour = guid(50);
+        let pick = |item: u8, ignores: &[Guid]| SecondaryEntry {
+            name: String::new(),
+            weight: 1.0,
+            selector: Selector::Entities(vec![guid(item)]),
+            ignores: ignores
+                .iter()
+                .map(|t| TagTerm {
+                    positive: vec![*t],
+                    negative: Vec::new(),
+                })
+                .collect(),
+        };
+        let layer = |entries, theme_tags| SecondaryGroup {
+            name: String::new(),
+            entries,
+            theme_tags,
+        };
+        let mut both = entry(1, 1.0, None);
+        both.items.push(guid(2));
+        let t = tables(Generation::V3, vec![arch(1.0, vec![both])]);
+        let mut c = config(Generation::V3, 1);
+        let flavours = layer(vec![pick(2, &[])], vec![flavour]);
+        c.secondary = vec![
+            layer(vec![pick(1, &[flavour]), pick(2, &[])], Vec::new()),
+            flavours.clone(),
+        ];
+        let shares: HashMap<Guid, f64> = t.shares(&c).into_iter().collect();
+        assert_eq!(shares, HashMap::from([(guid(1), 0.5), (guid(2), 0.5)]));
+        assert_eq!(t.drops(&c), [guid(1), guid(2)]);
+        // Without the modifier the flavour layer drops item 1.
+        c.secondary[0] = layer(vec![pick(1, &[]), pick(2, &[])], Vec::new());
+        assert_eq!(t.drops(&c), [guid(2)]);
+        assert_eq!(t.shares(&c), [(guid(2), 1.0)]);
     }
 
     /// A v2 archetype's minimum is met before the weighted draws.
