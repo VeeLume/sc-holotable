@@ -5,8 +5,9 @@
 //! placements by kind, how many reach a place, and the places with the
 //! most loot entities. Asserts that at least 100 lootables are placed,
 //! cave corpses (`Corpse_Male_Cave`) among them, that the distribution
-//! centres' areas get their spawn points, and that most container placements
-//! reach a place.
+//! centres' areas get their spawn points, that every centre's layout reaches
+//! the centre, that Nyx I's loot is split over its named outposts, and that
+//! most container placements reach a place.
 //!
 //! ```bash
 //! cargo run -p sc-loot --release --example placement_probe
@@ -158,6 +159,50 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let nyx: usize = by_themes.values().map(|n| n.0).sum();
     println!("Nyx I: {nyx} points");
     assert!(nyx > 30_000 && by_themes.len() > 5);
+    // The finished layout of a distribution centre is included by an entity
+    // that belongs to the centre, which is on the star map.
+    let mut centres: BTreeMap<&str, Vec<String>> = BTreeMap::new();
+    for (_, list) in placements.iter() {
+        for p in list.iter().filter(|p| p.socpak.contains("/dc_interiors/")) {
+            let at = p.places.iter().map(|(g, n)| format!("{} x{n}", name(g)));
+            centres.insert(&p.socpak, at.collect());
+        }
+    }
+    println!("distribution centre interiors:");
+    for (socpak, at) in &centres {
+        println!(
+            "  {} -> {at:?}",
+            socpak.rsplit('/').next().unwrap_or(socpak)
+        );
+    }
+    let reached = centres.values().filter(|at| !at.is_empty()).count();
+    assert!(reached >= 13, "{reached} centres reach a place");
+    // Nyx I's outposts are map markers; every loot entity there is in one.
+    let text = data.locale.hashes();
+    let mut outposts: HashMap<&str, usize> = HashMap::new();
+    let (mut marked, mut themed) = (0, 0);
+    for (_, list) in placements.iter() {
+        for p in list.iter().filter(|p| !p.themes.is_empty()) {
+            themed += p.count * p.places.iter().map(|(_, n)| n).sum::<usize>();
+            marked += p.markers.iter().map(|(_, n)| n).sum::<usize>();
+            for (id, n) in &p.markers {
+                *outposts.entry(id).or_default() += n;
+            }
+        }
+    }
+    let mut top: Vec<(&str, usize)> = outposts.into_iter().collect();
+    top.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
+    let title = |id: &str| placements.marker(id)?.display_name(&text);
+    let named = top.iter().filter(|(id, _)| title(id).is_some()).count();
+    println!(
+        "Nyx I: {marked} of {themed} loot entities in {} locations, {named} with a name; the most:",
+        top.len()
+    );
+    for (id, n) in top.iter().take(12) {
+        let at = placements.marker(id).and_then(|m| m.position);
+        println!("  {n:>6}  {:?} at {at:.0?}", title(id));
+    }
+    assert!(marked * 10 > themed * 9 && named > 500);
     let cave = db
         .all_records()
         .find(|r| r.name() == Some("EntityClassDefinition.Corpse_Male_Cave"))

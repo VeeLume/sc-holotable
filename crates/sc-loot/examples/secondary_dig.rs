@@ -4,8 +4,10 @@
 //! entry (no positive tag), and how many picks survive all layers, testing
 //! entries against the item's tags with ancestors and without. Asserts:
 //! only the rarity layers lack a catch-all (so only they drop items), no v2
-//! config carries layers or themes, ancestors change nothing, and (LIVE 5.0)
-//! nearly every v3 config gets its layers and filters from themes.
+//! config carries layers or themes, ancestors change nothing, (LIVE 5.0)
+//! nearly every v3 config gets its layers and filters from themes, and no
+//! slot without a loot config spawns an entity that reaches a loot table (it
+//! would take other themes than the slot's).
 //!
 //! ```bash
 //! cargo run -p sc-loot --release --example secondary_dig
@@ -13,7 +15,9 @@
 
 use std::collections::{BTreeMap, HashSet};
 
-use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore, Guid, RecordCollection};
+use sc_extract::{
+    AssetConfig, AssetData, AssetSource, Datacore, Guid, RecordCollection, ReferenceGraph,
+};
 use sc_items::Items;
 use sc_loot::{Generation, LootTables, Lootables, Selector};
 use sc_tags::Tags;
@@ -120,5 +124,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert_eq!(v2_with_layers, 0, "a v2 config carries layers: unused");
     assert!(after_closure < before);
     assert_eq!(after_closure, after_own);
+    // What the slots without a loot config spawn, by any reference.
+    let pools = &store.pools;
+    let graph = ReferenceGraph::from_database(datacore.db());
+    let bears = |g: &Guid| lootables.contains(g) || tables.contains(g);
+    let mut plain: HashSet<Guid> = HashSet::new();
+    for slot in pools.multi_feature.sub_harvestable_slot.iter().flatten() {
+        let class = slot.harvestable_entity_class.or_else(|| {
+            let presets = &store.records.multi_feature.harvestable_preset;
+            presets.get(&slot.harvestable?)?.get(pools)?.entity_class
+        });
+        plain.extend(class.filter(|_| slot.loot_config.is_none()));
+    }
+    let own = |g: &&Guid| bears(g) || graph.outgoing(g).iter().any(bears);
+    let looting = plain.iter().filter(own).count();
+    let classes = &store.records.multi_feature.entity_class_definition;
+    let control = classes.keys().filter(own).count();
+    println!(
+        "{} classes spawned without a loot config, {looting} with loot of their own \
+         ({control} of all classes have some)",
+        plain.len()
+    );
+    assert!(plain.len() > 100 && control > 100 && looting == 0);
     Ok(())
 }
