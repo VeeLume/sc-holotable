@@ -3,9 +3,9 @@
 //! `MakeArchetypeDecisionTree`): per layer, whether it has a catch-all
 //! entry (no positive tag), and how many picks survive all layers, testing
 //! entries against the item's tags with ancestors and without. Asserts:
-//! only the `V3SecondaryChoices_Rarity_*` layers lack a catch-all (so only
-//! they drop items), no v2 config carries layers, and ancestors change
-//! nothing.
+//! only the rarity layers lack a catch-all (so only they drop items), no v2
+//! config carries layers or themes, ancestors change nothing, and (LIVE 5.0)
+//! nearly every v3 config gets its layers and filters from themes.
 //!
 //! ```bash
 //! cargo run -p sc-loot --release --example secondary_dig
@@ -41,8 +41,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut layers: BTreeMap<String, (bool, usize)> = BTreeMap::new();
     let (mut configs, mut before, mut after_closure, mut after_own) = (0, 0usize, 0usize, 0usize);
     let mut v2_with_layers = 0;
+    let (mut v3, mut themed) = (0, 0);
     for (_, l) in lootables.iter() {
         for c in &l.configs {
+            match c.table_used(&tables).and_then(|t| tables.get(&t)) {
+                Some(t) if t.generation == Generation::V2 => assert!(c.themes.is_empty()),
+                Some(_) => {
+                    v3 += 1;
+                    themed += usize::from(!c.themes.is_empty());
+                    assert!(
+                        c.themes.is_empty() || c.pool_filter.is_some() || !c.secondary.is_empty()
+                    );
+                }
+                None => {}
+            }
             if c.secondary.is_empty() {
                 continue;
             }
@@ -86,6 +98,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             after_own += picks.iter().filter(|i| survives(i, false)).count();
         }
     }
+    println!("{themed} of {v3} v3 configs name themes");
+    assert!(themed * 10 > v3 * 9);
     println!("layers (catch-all, entries):");
     for (n, (c, e)) in &layers {
         println!("  {n:<45} catch-all {c:<5} {e} entries");
@@ -102,11 +116,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .map(|(n, _)| n)
         .collect();
     assert!(!filtering.is_empty());
-    assert!(
-        filtering
-            .iter()
-            .all(|n| n.starts_with("V3SecondaryChoices_Rarity_"))
-    );
+    assert!(filtering.iter().all(|n| n.starts_with("Theme_Rarity_")));
     assert_eq!(v2_with_layers, 0, "a v2 config carries layers: unused");
     assert!(after_closure < before);
     assert_eq!(after_closure, after_own);

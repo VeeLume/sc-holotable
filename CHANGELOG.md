@@ -22,8 +22,13 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ### Changed (breaking)
 
-- **`sc_loot::LootPlacement` and `DropSource` gain `near`**; literals add it.
+- **`sc_loot::LootPlacement` and `DropSource` gain `near`**, **`LootConfig` gains `themes`**; literals add them.
+- **`sc-loot` no longer reads 4.10's multi-layer secondary choices**: 5.0 has none, and the bindings dropped the type.
 - **`Acquisitions::build` takes `&ShipSpawns`** after `&Missions`: pass `&ShipSpawns::build(&missions, &vehicles)`. `Source` gains `NpcSpawn`, so an exhaustive `match` needs an arm, and an item only such ships carry now reads `Status::Obtainable` instead of `Unknown`.
+
+### Fixed
+
+- **Loot themes (`sc-loot`)**: 5.0 moved rarity and weapon type out of the loot configs into themes (`LootThemeRecord`), which were ignored, so on 5.0 LIVE drops and chances came out as if every rarity were equally likely. `LootConfig::pool_filter` and `secondary` now include those of the config's `themes`, as the 5.0 client combines them. A pool filter sequence that starts with an `Additive` step starts from that step's items, not from the whole pool.
 
 ## [v0.64.1] - 2026-12-18
 
