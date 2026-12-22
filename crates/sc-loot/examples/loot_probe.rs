@@ -1,6 +1,6 @@
-//! Re-proves the loot model on LIVE 4.10.
+//! Re-proves the loot model on LIVE 5.0.
 //!
-//! - Both generations: 161 v2 `LootTable`s and 59 `LootTableV3Record`s.
+//! - Both generations: 161 v2 `LootTable`s and 64 `LootTableV3Record`s.
 //! - Only items tagged `LootGeneration.CanGenerateAsLoot` can be picked: the
 //!   "Antiques" v3 archetype picks 20 collectibles tagged below it, and not
 //!   the 12 chess pieces that carry its tag but not the loot one.
@@ -9,7 +9,7 @@
 //! - Entries whose selector picks no item, by generation.
 //! - Secondary groups add no items: v2 ones are rarity bands (the picks are
 //!   narrowed to items in one band of each), v3 lootable layers
-//!   manufacturer, rarity and faction weights.
+//!   manufacturer weights and the themes' rarity and flavour.
 //! - The generic pool filter (no faction, no special-event items) narrows
 //!   what the tables can drop.
 //!
@@ -53,7 +53,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     println!("tables: {generations:?}");
     assert_eq!(generations.get("V2"), Some(&161));
-    assert_eq!(generations.get("V3"), Some(&59));
+    assert_eq!(generations.get("V3"), Some(&64));
 
     // The Antiques archetype: medals, Hadesian fragments, currency bars and
     // physical scrip carry tags below it. The 12 chess pieces carry the tag
@@ -104,8 +104,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     println!("lootables (kind: records, configs): {kinds:?}");
     println!("tables no record has, and who names them: {dangling:?}");
-    assert_eq!(kinds.get("Entity"), Some(&(140, 140)));
-    assert_eq!(kinds.get("Harvestable"), Some(&(136, 2088)));
+    assert_eq!(kinds.get("Entity"), Some(&(458, 458)));
+    assert_eq!(kinds.get("Harvestable"), Some(&(139, 2201)));
     assert_eq!(
         dangling.values().flatten().collect::<Vec<_>>(),
         ["Corpse_Male_Gravity_Lootable_TEST"]
@@ -163,7 +163,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .collect();
     println!("v3 secondary layers: {layers:?}");
     assert!(layers.iter().all(|n| {
-        n.starts_with("V3ManufacturerWeights_") || n.starts_with("V3SecondaryChoices_")
+        n.starts_with("V3ManufacturerWeights_") || n.starts_with("Theme_Rarity_") || *n == "Flavour"
     }));
 
     // Droppable items: tables named by some lootable.

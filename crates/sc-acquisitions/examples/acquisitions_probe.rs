@@ -1,4 +1,4 @@
-//! Re-proves the acquisition rules on LIVE 4.10: the vehicle listing, stock
+//! Re-proves the acquisition rules on LIVE 5.0: the vehicle listing, stock
 //! on player vehicles with mount evidence, crafting and rewards.
 //!
 //! - The Centaurus is listed, and its stock CF-557 guns are obtainable from it.
@@ -125,10 +125,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         );
     }
     let count = |l: &str, s: &str| ships.get(&(l.into(), s.into())).copied();
-    assert_eq!(count("Base", "Obtainable"), Some(221));
+    assert_eq!(count("Base", "Obtainable"), Some(218));
     assert_eq!(count("Edition", "Obtainable"), Some(25));
-    assert_eq!(count("Reward", "Obtainable"), Some(52));
-    assert_eq!(count("Variant", "Unobtainable"), Some(849));
+    assert_eq!(count("Reward", "Obtainable"), Some(58));
+    assert_eq!(count("Variant", "Unobtainable"), Some(817));
 
     // Locked-only is a hint: the Bengal Slayer and the M4A alike sit only in
     // locked ports, yet a mission blueprint makes the M4A (shops sell it too).
