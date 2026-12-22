@@ -238,6 +238,20 @@ impl TagBag {
         self.contains_name("AvailableToSalvage")
     }
 
+    /// GUID of the tag `AI ▸ Ship ▸ SpawnFlags ▸ ItemPortsUnlocked`.
+    pub const ITEM_PORTS_UNLOCKED: &str = "2ab4dfdc-92ad-4370-8825-5b5dccb609ed";
+
+    /// True if the `ItemPortsUnlocked` spawn flag
+    /// ([`Self::ITEM_PORTS_UNLOCKED`]) is present: by its name, the ship
+    /// spawns with item ports a player can take parts from. Not verified
+    /// in game.
+    pub fn item_ports_unlocked(&self) -> bool {
+        let tag: Guid = Self::ITEM_PORTS_UNLOCKED
+            .parse()
+            .expect("a valid GUID literal");
+        self.guids.contains(&tag)
+    }
+
     // ── Internal helpers ───────────────────────────────────────────────────
 
     /// Iterate names whose tag-tree path matches `(root, Some(category))`

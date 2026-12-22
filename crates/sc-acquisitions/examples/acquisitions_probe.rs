@@ -28,7 +28,9 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use sc_acquisitions::{Acquisitions, Grant, Listing, RecordCollection, Source, Status, Unlock};
+use sc_acquisitions::{
+    Acquisitions, Grant, Listing, RecordCollection, ShipSpawns, Source, Status, Unlock,
+};
 use sc_crafting::{Blueprints, GlobalParams};
 use sc_extract::generated::{DataForgeComponentParamsPtr, EItemType};
 use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore, Guid};
@@ -58,6 +60,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         &containers,
         &blueprints,
         &missions,
+        &ShipSpawns::build(&missions, &vehicles),
         &tables,
         &lootables,
     );

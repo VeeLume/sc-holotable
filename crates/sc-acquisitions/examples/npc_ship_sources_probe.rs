@@ -9,7 +9,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
-use sc_acquisitions::{Acquisitions, RecordCollection, Status};
+use sc_acquisitions::{Acquisitions, RecordCollection, ShipSpawns, Source};
 use sc_crafting::Blueprints;
 use sc_extract::generated::EItemType;
 use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore, Guid};
@@ -42,12 +42,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let missions = Missions::build(&datacore);
     let tables = LootTables::build(&datacore, &items, &tags);
     let lootables = Lootables::build(&datacore, &tables);
+    let spawns = ShipSpawns::build(&missions, &vehicles);
     let acq = Acquisitions::build(
         &datacore,
         &vehicles,
         &containers,
         &blueprints,
         &missions,
+        &spawns,
         &tables,
         &lootables,
     );
@@ -251,13 +253,63 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .collect();
             let new = of
                 .iter()
-                .filter(|i| acq.status(i) == Status::Unknown)
+                .filter(|i| {
+                    acq.get(i).is_some_and(|a| {
+                        a.sources
+                            .iter()
+                            .all(|s| matches!(s, Source::NpcSpawn { .. }))
+                    })
+                })
                 .count();
             println!(
-                "  {kind_label:<14} {:>4} parts, {new:>3} with no source today",
+                "  {kind_label:<14} {:>4} parts, {new:>3} with no other source",
                 of.len()
             );
         }
     }
+
+    // ShipSpawns and Source::NpcSpawn agree with the walk above.
+    let flag: Guid = sc_missions::TagBag::ITEM_PORTS_UNLOCKED.parse()?;
+    assert_eq!(
+        tags.path(&flag),
+        ["AI", "Ship", "SpawnFlags", "ItemPortsUnlocked"]
+    );
+    assert_eq!(spawns.guids().copied().collect::<HashSet<_>>(), ships);
+    let tagged = |unlocked_only: bool| -> HashSet<Guid> {
+        spawns
+            .iter()
+            .filter(|(_, s)| !unlocked_only || s.iter().any(|s| s.ports_unlocked))
+            .map(|(g, _)| *g)
+            .collect()
+    };
+    let walked: HashSet<Guid> = slots
+        .iter()
+        .filter(|(_, s)| unlocked(s))
+        .flat_map(|(_, s)| s.candidates.iter().map(|c| c.entity_guid))
+        .filter(|g| ships.contains(g))
+        .collect();
+    assert_eq!(tagged(true), walked);
+    let sourced: HashSet<Guid> = acq
+        .iter()
+        .filter(|(_, a)| {
+            a.sources
+                .iter()
+                .any(|s| matches!(s, Source::NpcSpawn { .. }))
+        })
+        .map(|(g, _)| *g)
+        .collect();
+    let expected: HashSet<Guid> = mounts
+        .values()
+        .flatten()
+        .filter(|(i, e)| *e && !vehicles.contains(i))
+        .map(|(i, _)| *i)
+        .collect();
+    assert_eq!(sourced, expected);
+    let entries: usize = spawns.values().map(Vec::len).sum();
+    println!(
+        "ShipSpawns: {} vehicles, {entries} slot entries; {} items with an NpcSpawn source",
+        spawns.len(),
+        sourced.len()
+    );
     Ok(())
 }

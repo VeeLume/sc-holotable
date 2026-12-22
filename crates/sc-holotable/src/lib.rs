@@ -263,7 +263,7 @@ pub use foundations::{Foundations, HOLOTABLE_COOK_VERSION, HolotableSnapshot, bu
 /// The common types in one `use sc_holotable::prelude::*`.
 pub mod prelude {
     #[cfg(feature = "acquisitions")]
-    pub use sc_acquisitions::{Acquisition, Acquisitions, Status as AcquisitionStatus};
+    pub use sc_acquisitions::{Acquisition, Acquisitions, ShipSpawns, Status as AcquisitionStatus};
     #[cfg(feature = "crafting")]
     pub use sc_crafting::{
         Blueprint, Blueprints, Categories, Category, CompositionInclusion, Cost, CostContext,

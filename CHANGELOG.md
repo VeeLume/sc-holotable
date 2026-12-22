@@ -13,6 +13,15 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **Ships missions can spawn (`sc-acquisitions`)**: `ShipSpawns::build(&missions, &vehicles)` holds every vehicle a mission's ship slots can spawn, by `EntityClassDefinition` GUID, each with its `SpawnSlot`s (`mission`, `pool`: how many vehicles the slot chooses from, `ports_unlocked`: the slot carries the `ItemPortsUnlocked` spawn flag, whose effect is not verified in game); `by_mission` is the other side. `Source::NpcSpawn { vehicle }` marks every item in a changeable port of such a ship, and `Acquisitions::mounted_on(&vehicle)` lists what a vehicle's stock carries. The data says which ships are possible, not how likely each is. Example `npc_ship_sources_probe`.
+- **`sc_missions::TagBag::item_ports_unlocked`** (and the tag's GUID, `ITEM_PORTS_UNLOCKED`).
+
+### Changed (breaking)
+
+- **`Acquisitions::build` takes `&ShipSpawns`** after `&Missions`: pass `&ShipSpawns::build(&missions, &vehicles)`. `Source` gains `NpcSpawn`, so an exhaustive `match` needs an arm, and an item only such ships carry now reads `Status::Obtainable` instead of `Unknown`.
+
 ## [v0.64.1] - 2026-12-18
 
 ### Bindings
