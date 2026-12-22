@@ -32,6 +32,46 @@ use tracing::info;
 
 use crate::Lootables;
 
+/// The farthest a [`Near`] place is reported, m. On LIVE 5.0 the loot of an
+/// outpost's own structures sits within about 600 m of it, and what stands
+/// by itself up to here is still "near" it; most of the rest is over 50 km
+/// from any named place.
+pub const NEAR_RANGE: f64 = 10_000.0;
+
+/// The named place nearest to loot that itself only belongs to a planet or
+/// moon (LIVE 5.0: always an outpost). It is a matter of distance, not a
+/// link in the data: under about 600 m the loot is part of the outpost,
+/// farther out it is something else near it.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct Near {
+    /// The nearest `StarMapObject` on the same body.
+    pub place: Guid,
+    /// The planet or moon, as in [`LootPlacement::places`].
+    pub body: Guid,
+    /// Straight-line distance from the structure holding the loot to the
+    /// place, m, at most [`NEAR_RANGE`].
+    pub distance: f64,
+    /// How many of the loot entities counted at `body` this is.
+    pub count: usize,
+}
+
+/// Merge equal entries, nearest first.
+pub(crate) fn merge_near(mut near: Vec<Near>) -> Vec<Near> {
+    near.sort_by(|a, b| {
+        (a.distance.total_cmp(&b.distance))
+            .then_with(|| a.place.to_string().cmp(&b.place.to_string()))
+            .then_with(|| a.body.to_string().cmp(&b.body.to_string()))
+    });
+    near.dedup_by(|b, a| {
+        let same = a.place == b.place && a.body == b.body && a.distance == b.distance;
+        if same {
+            a.count += b.count;
+        }
+        same
+    });
+    near
+}
+
 /// How a [`LootPlacement`] places its lootable.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Placed {
@@ -54,6 +94,10 @@ pub struct LootPlacement {
     /// the socpak is realized there ([`ObjectContainers::places_of`]);
     /// empty when nothing includes it.
     pub places: Vec<(Guid, usize)>,
+    /// The named places near its realizations on a planet or moon, nearest
+    /// first; a realization with none within [`NEAR_RANGE`] has no entry.
+    #[serde(default)]
+    pub near: Vec<Near>,
 }
 
 impl LootPlacement {
@@ -114,12 +158,21 @@ impl LootPlacements {
             }
         }
         let mut out = Self::default();
-        let mut places_of: HashMap<String, Vec<(Guid, usize)>> = HashMap::new();
+        let by_body = containers.places_by_body();
+        // Socpak → its places and, per realization, what is near.
+        type At = (Vec<(Guid, usize)>, Vec<Near>);
+        let mut places_of: HashMap<String, At> = HashMap::new();
         for ((lootable, socpak, placed), count) in counts {
-            let places = places_of
+            let (places, mut near) = places_of
                 .entry(socpak.clone())
-                .or_insert_with(|| containers.places_of(&socpak))
+                .or_insert_with(|| {
+                    let near = near_sites(containers, &socpak, &by_body);
+                    (containers.places_of(&socpak), near)
+                })
                 .clone();
+            for n in &mut near {
+                n.count *= count;
+            }
             for (place, _) in &places {
                 let at = out.by_place.entry(*place).or_default();
                 if !at.contains(&lootable) {
@@ -134,6 +187,7 @@ impl LootPlacements {
                     placed,
                     count,
                     places,
+                    near,
                 });
         }
         // A stable order whatever order the socpaks were read in.
@@ -166,6 +220,35 @@ impl RecordCollection for LootPlacements {
     fn iter(&self) -> impl Iterator<Item = (&Guid, &Vec<LootPlacement>)> + '_ {
         self.by_lootable.iter()
     }
+}
+
+/// The nearest named place of every realization of `socpak` that stands on a
+/// body, within [`NEAR_RANGE`].
+fn near_sites(
+    containers: &ObjectContainers,
+    socpak: &str,
+    by_body: &HashMap<Guid, Vec<(Guid, [f64; 3])>>,
+) -> Vec<Near> {
+    let near = containers.sites_of(socpak).into_iter().filter_map(|site| {
+        let at = containers.get(site.outermost?).position()?;
+        let (place, distance) = by_body
+            .get(&site.place)?
+            .iter()
+            .map(|(place, p)| {
+                let d = (0..3)
+                    .map(|i| (p[i] - at[i]).powi(2))
+                    .fold(0.0, |a, b| a + b);
+                (*place, d.sqrt())
+            })
+            .min_by(|a, b| a.1.total_cmp(&b.1))?;
+        (distance <= NEAR_RANGE).then_some(Near {
+            place,
+            body: site.place,
+            distance,
+            count: 1,
+        })
+    });
+    merge_near(near.collect())
 }
 
 /// The lootables a socpak member's entities place.
@@ -231,6 +314,50 @@ mod tests {
     const MOON: &str = "11111111-1111-1111-1111-111111111111";
     const RACK: &str = "22222222-2222-2222-2222-222222222222";
     const CORPSE: &str = "33333333-3333-3333-3333-333333333333";
+
+    /// A bunker 300 m from a named outpost is near it, its twin 50 km away
+    /// is near nothing; both count on the moon.
+    #[test]
+    fn compose_finds_the_nearest_named_place() {
+        const OUTPOST: &str = "44444444-4444-4444-4444-444444444444";
+        let at = |mut p: serde_json::Value, pos: [f64; 3]| {
+            p["pos"] = serde_json::json!(pos);
+            p
+        };
+        let g = graph(serde_json::json!([
+            at(
+                placement(1, "teststantonsystem.socpak", "moon.socpak", Some(MOON)),
+                [9.0e9, 0.0, 0.0]
+            ),
+            at(
+                placement(2, "moon.socpak", "outpost.socpak", Some(OUTPOST)),
+                [1_000.0, 0.0, 0.0]
+            ),
+            at(
+                placement(3, "moon.socpak", "bunker.socpak", None),
+                [1_300.0, 0.0, 0.0]
+            ),
+            at(
+                placement(4, "moon.socpak", "bunker.socpak", None),
+                [51_000.0, 0.0, 0.0]
+            ),
+        ]));
+        let guid = |s: &str| s.parse::<Guid>().unwrap();
+        let rack = (guid(RACK), Placed::Container { entity: None });
+        let hits = HashMap::from([("bunker.socpak".to_string(), vec![rack, rack])]);
+        let p = LootPlacements::compose(&g, &hits);
+        let racks = &p.get(&guid(RACK)).unwrap()[0];
+        assert_eq!(racks.at(&guid(MOON)), 4);
+        assert_eq!(
+            racks.near,
+            [Near {
+                place: guid(OUTPOST),
+                body: guid(MOON),
+                distance: 300.0,
+                count: 2
+            }]
+        );
+    }
 
     /// Two racks in an outpost placed twice on a moon: 4 there; a corpse in
     /// a socpak nothing includes belongs nowhere.

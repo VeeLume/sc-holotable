@@ -51,7 +51,7 @@ pub use sc_extract::RecordCollection;
 
 mod object_containers;
 pub use object_containers::{
-    ObjectContainers, Orbit, Placement, PlacementId, normalize_socpak_path,
+    ObjectContainers, Orbit, Placement, PlacementId, Site, normalize_socpak_path,
 };
 mod universe;
 pub use universe::{Place, Universe};

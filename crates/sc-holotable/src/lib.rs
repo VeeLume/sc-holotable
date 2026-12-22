@@ -307,7 +307,8 @@ pub mod prelude {
     };
     #[cfg(feature = "loot")]
     pub use sc_loot::{
-        Drop, DropSource, Drops, LootPlacements, LootTable, LootTables, Lootable, Lootables,
+        Drop, DropSource, Drops, Holder, HolderKind, Holders, LootPlacements, LootTable,
+        LootTables, Lootable, Lootables,
     };
     #[cfg(feature = "manufacturers")]
     pub use sc_manufacturers::{Manufacturer, Manufacturers};
