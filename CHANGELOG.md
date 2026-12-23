@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.68.0] - 2026-12-23
+
 ### Added
 
 - **What stands inside a location (`sc-locations`)**: `LocationInterior::read` takes a location's socpaks (`InteriorRoot`) and gives, in one frame in metres, every nested container with its parent, every placed part with the collision shapes of its geometry (also of geometry packed in a socpak), every entity with its class, model, palette, area and links (which button calls which lift, which relay opens which door), and the walkable floors. One location is read at a time and owns its data; a root that cannot be read is an error.
