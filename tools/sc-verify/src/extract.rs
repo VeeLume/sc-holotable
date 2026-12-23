@@ -5,8 +5,8 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use sc_extract::generated::{EItemType, ELightType};
 use sc_extract::object_container::{self, included_objects};
 use sc_extract::{
-    ContainerLights, Error, IncludedObjects, Material, Mesh, MeshGeometry, PhysicsProxies,
-    ProxyKind, ProxyShape, RecordCollection, Skeleton, VehicleDefinition, XmlNode,
+    AnimationClips, ContainerLights, Error, IncludedObjects, Material, Mesh, MeshGeometry,
+    PhysicsProxies, ProxyKind, ProxyShape, RecordCollection, Skeleton, VehicleDefinition, XmlNode,
 };
 
 use crate::world::World;
@@ -21,6 +21,7 @@ pub const CHECKS: &[Check] = &[
     ("extract::mesh_shape_read", mesh_shape_read),
     ("extract::physics_proxies", physics_proxies),
     ("extract::vehicle_xml", vehicle_xml),
+    ("extract::clip_names", clip_names),
     ("extract::record_paths", record_paths),
 ];
 
@@ -382,6 +383,26 @@ fn vehicle_xml(w: &World) -> Outcome {
     Ok(format!(
         "the Centaurus matches, {read} vehicles have parts, {absent} without a file"
     ))
+}
+
+/// Every clip of every `.dba` is named by the path of a `.caf`, which a wrong
+/// table offset breaks for the first clip or for all of them.
+fn clip_names(w: &World) -> Outcome {
+    let is_dba = |n: &str| n.to_ascii_lowercase().ends_with(".dba");
+    let files: Vec<String> = (w.assets.find(is_dba))
+        .map(|e| e.name.to_string())
+        .collect();
+    let mut clips = 0;
+    for file in &files {
+        for clip in AnimationClips::read(&w.assets, file)?.clips {
+            let name = clip.name.to_ascii_lowercase();
+            let whole = name.starts_with("animations") && name.ends_with(".caf");
+            assert!(whole, "{file}: {:?}", clip.name);
+            clips += 1;
+        }
+    }
+    assert!(clips > 10_000, "only {clips} clips");
+    Ok(format!("{clips} clips in {} files", files.len()))
 }
 
 /// Every record is found again at its path.
