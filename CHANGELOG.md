@@ -13,6 +13,17 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **What stands inside a location (`sc-locations`)**: `LocationInterior::read` takes a location's socpaks (`InteriorRoot`) and gives, in one frame in metres, every nested container with its parent, every placed part with the collision shapes of its geometry (also of geometry packed in a socpak), every entity with its class, model, palette area and links (which button calls which lift, which relay opens which door), and the walkable floors. One location is read at a time and owns its data; a root that cannot be read is an error.
+- **The socpaks of a place (`sc-locations`)**: `ObjectContainers::interior_roots` lists the pieces a surface site is built from, in the site's own frame, ready for `LocationInterior::read`. `Placement::rotation` and `Placement::nested_socpak` are new with it; a persisted graph loads without rotations, so cook again.
+- **Navigation meshes (`sc-extract`)**: `NavigationMesh::read_all` reads the walkable floor a `.soc` carries, per area and agent type, with its islands.
+- **`MeshGeometry::bounds` (`sc-extract`)**: the box around what a geometry file draws, for the width of a door. A door placed without a model has it on its class: `GeometryPaths` in `sc-vehicles`.
+
+### Changed (breaking)
+
+- **`ProxyShape` gains `Sphere`, `Cylinder` and `Capsule` (`sc-extract`)**, which were `Other` before; `triangles` gives them 16 sides. It and `ProxyKind` can be serialized now.
+
 ## [v0.67.1] - 2026-12-23
 
 ### Fixed

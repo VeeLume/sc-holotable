@@ -54,6 +54,12 @@ pub use object_containers::{
     HierarchyNode, MapMarker, ObjectContainers, Orbit, Placement, PlacementId, Site,
     normalize_socpak_path,
 };
+mod interior;
+pub use interior::{
+    AreaShape, CollisionShape, IDENTITY, InteriorArea, InteriorBrush, InteriorContainer,
+    InteriorEntity, InteriorFloor, InteriorGeometry, InteriorLink, InteriorRoot, LinkKind,
+    LocationInterior, Transform,
+};
 mod universe;
 pub use universe::{Place, Universe};
 mod waypoints;

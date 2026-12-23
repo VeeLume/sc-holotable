@@ -37,6 +37,8 @@ use sc_extract::{AssetSource, Guid, LocaleHashes, Result, crc32_ieee};
 use serde::{Deserialize, Serialize};
 use tracing::{debug, warn};
 
+use crate::interior::{self, InteriorRoot};
+
 // ── GUID canonicalization + CRC (shared by the projections) ─────────────────
 
 /// Canonical 16-byte GUID storage key (rendering-independent).
@@ -90,7 +92,7 @@ pub fn normalize_socpak_path(raw: &str) -> String {
     s.strip_prefix("data/").unwrap_or(&s).to_string()
 }
 /// Parse a `Pos`-style attribute (`"x,y,z"`, comma/space separated).
-fn vec3(raw: &str) -> Option<[f64; 3]> {
+pub(crate) fn vec3(raw: &str) -> Option<[f64; 3]> {
     let p: Vec<f64> = raw
         .split([',', ' '])
         .filter_map(|s| s.trim().parse().ok())
@@ -140,6 +142,9 @@ pub struct Placement {
     /// Entity `Pos` — system-global for system-OC placements, body-local for
     /// sub-body placements.
     pub(crate) pos: Option<[f64; 3]>,
+    /// Entity `Rotate` `(w, x, y, z)`, in the frame of `pos`.
+    #[serde(default)]
+    pub(crate) rot: Option<[f64; 4]>,
     pub(crate) orbit: Option<Orbit>,
     /// A chain **leaf**: has a `starmapRecord` or a mission template.
     pub(crate) is_leaf: bool,
@@ -160,6 +165,16 @@ impl Placement {
     /// placements, body-local for sub-body ones). No parent substitution.
     pub fn position(&self) -> Option<[f64; 3]> {
         self.pos
+    }
+    /// Entity `Rotate` as a quaternion `(w, x, y, z)`, in the frame of
+    /// [`position`](Self::position); `None` for one that is not turned, and
+    /// in a graph persisted before this was read.
+    pub fn rotation(&self) -> Option<[f64; 4]> {
+        self.rot
+    }
+    /// The socpak it places ([`normalize_socpak_path`]), if any.
+    pub fn nested_socpak(&self) -> Option<&str> {
+        self.nests.as_deref()
     }
     pub fn orbit(&self) -> Option<Orbit> {
         self.orbit
@@ -499,7 +514,7 @@ fn system_frames(node: &XmlNode, top: Option<[f64; 4]>, out: &mut HashMap<Key, [
 }
 
 /// A `rot` attribute, `w,x,y,z`.
-fn quat(raw: &str) -> Option<[f64; 4]> {
+pub(crate) fn quat(raw: &str) -> Option<[f64; 4]> {
     let q: Vec<f64> = raw
         .split(',')
         .filter_map(|v| v.trim().parse().ok())
@@ -578,6 +593,7 @@ fn harvest(
 
         let parent = first_attr(e, "parentGUID").and_then(std_key);
         let pos = e.attr("Pos").and_then(vec3);
+        let rot = e.attr("Rotate").and_then(quat);
         let orbit = e.find_all("EntityComponentOrbit").next().and_then(|o| {
             let r = o.attr("OrbitalRadius").and_then(|v| v.trim().parse().ok());
             let a = o.attr("OrbitalAngle").and_then(|v| v.trim().parse().ok());
@@ -599,6 +615,7 @@ fn harvest(
             starmap_guid,
             name: e.attr("Name").unwrap_or("").to_string(),
             pos,
+            rot,
             orbit,
             frame: None,
         });
@@ -607,7 +624,7 @@ fn harvest(
 
 /// `f` over `items` on every core, results in input order. Workers get the
 /// main thread's 8 MB stack: decoding deep XML trees recurses.
-fn parallel_map<I: Sync, R: Send>(items: &[I], f: impl Fn(&I) -> R + Sync) -> Vec<R> {
+pub(crate) fn parallel_map<I: Sync, R: Send>(items: &[I], f: impl Fn(&I) -> R + Sync) -> Vec<R> {
     let workers = std::thread::available_parallelism()
         .map_or(1, std::num::NonZeroUsize::get)
         .min(items.len());
@@ -1090,6 +1107,53 @@ impl ObjectContainers {
         let p = &self.placements[id.0];
         let owner = self.by_sp_key.get(&(p.socpak.clone(), p.owner?))?;
         Some(PlacementId(*owner)).filter(|o| *o != id)
+    }
+    /// The socpaks a place consists of, in the place's own frame, for
+    /// [`LocationInterior::read`](crate::LocationInterior::read): its own
+    /// and those of every piece that names it as its owner
+    /// ([`owner_of`](Self::owner_of)) or nests under it in the socpak's
+    /// hierarchy ([`enclosing`](Self::enclosing)). Empty for a place without
+    /// any.
+    ///
+    /// The place's frame is its [`position`](Placement::position) and
+    /// [`rotation`](Placement::rotation).
+    pub fn interior_roots(&self, id: PlacementId) -> Vec<InteriorRoot> {
+        let place = self.get(id);
+        let at = |p: &Placement| {
+            interior::transform(
+                p.pos.unwrap_or_default(),
+                p.rot.unwrap_or([1.0, 0.0, 0.0, 0.0]),
+                [1.0; 3],
+            )
+        };
+        let back = interior::invert(&at(place));
+        let own = place.nests.iter().map(|socpak| InteriorRoot {
+            name: place.name.clone(),
+            ..InteriorRoot::new(socpak)
+        });
+        let nodes = self
+            .hierarchy
+            .get(&place.socpak)
+            .map_or(&[][..], Vec::as_slice);
+        // Parents come before their children.
+        let mut below: HashSet<&str> = HashSet::from([place.disp.as_str()]);
+        for node in nodes {
+            if (node.parent).is_some_and(|p| below.contains(nodes[p].entity_guid.as_str())) {
+                below.insert(&node.entity_guid);
+            }
+        }
+        let pieces = (self.placements.iter())
+            .filter(|p| p.socpak == place.socpak)
+            .filter(|p| p.owner == Some(place.key) || below.contains(p.disp.as_str()))
+            .filter(|p| p.key != place.key)
+            .filter_map(|p| {
+                Some(InteriorRoot {
+                    socpak: p.nests.clone()?,
+                    name: p.name.clone(),
+                    transform: interior::compose(&back, &at(p)),
+                })
+            });
+        own.chain(pieces).collect()
     }
     /// The placement's `parentGUID` entity, preferring one in the same socpak;
     /// `None` without a `parentGUID` or when it names no harvested placement.
