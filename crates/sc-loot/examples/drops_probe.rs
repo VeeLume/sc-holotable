@@ -4,9 +4,6 @@
 //! name; the library joins by GUID). The second argument is the number of
 //! fills per config (default 2,000).
 //!
-//! Asserts that chances are in (0, 1], that a fill's expected count is at
-//! least its chance, and that every list is sorted most likely first.
-//!
 //! ```bash
 //! cargo run -p sc-loot --release --example drops_probe -- "P4-AR" 2000
 //! ```
@@ -54,16 +51,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         start.elapsed().as_secs_f64(),
         serde_json::to_vec(&drops)?.len() / 1024
     );
-    for list in drops.values() {
-        for d in list {
-            assert!(d.chance > 0.0 && d.chance <= 1.0, "chance in (0, 1]");
-            assert!(d.expected + 1e-9 >= d.chance, "expected >= chance");
-        }
-        assert!(
-            list.windows(2).all(|w| w[0].chance >= w[1].chance),
-            "most likely first"
-        );
-    }
     let placed_items = drops
         .values()
         .filter(|l| l.iter().any(|d| !drops.source(d).places.is_empty()))
@@ -122,7 +109,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     factions.sort();
     factions.dedup();
     println!("items each faction calls its own: {factions:?}");
-    assert!(!themed.is_empty(), "Nyx I's places add themes");
 
     let mut matches: Vec<(Guid, String)> = items
         .iter()

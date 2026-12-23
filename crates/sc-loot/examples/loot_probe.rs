@@ -1,4 +1,4 @@
-//! Re-proves the loot model on LIVE 5.0.
+//! The loot model at a glance (LIVE 5.0; `just verify loot` checks it).
 //!
 //! - Both generations: 161 v2 `LootTable`s and 64 `LootTableV3Record`s.
 //! - Only items tagged `LootGeneration.CanGenerateAsLoot` can be picked: the
@@ -52,8 +52,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .or_default() += 1;
     }
     println!("tables: {generations:?}");
-    assert_eq!(generations.get("V2"), Some(&161));
-    assert_eq!(generations.get("V3"), Some(&64));
 
     // The Antiques archetype: medals, Hadesian fragments, currency bars and
     // physical scrip carry tags below it. The 12 chess pieces carry the tag
@@ -79,12 +77,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "Antiques picks {} items, {pieces} chess pieces",
         antiques.len()
     );
-    assert_eq!((pieces, antiques.len()), (0, 20));
-    assert!(
-        antiques
-            .iter()
-            .all(|g| name(g).starts_with("Carryable_1H_"))
-    );
 
     // Lootables by kind, and the tables they name.
     let mut kinds: BTreeMap<String, (usize, usize)> = BTreeMap::new();
@@ -104,12 +96,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     println!("lootables (kind: records, configs): {kinds:?}");
     println!("tables no record has, and who names them: {dangling:?}");
-    assert_eq!(kinds.get("Entity"), Some(&(458, 458)));
-    assert_eq!(kinds.get("Harvestable"), Some(&(140, 2211)));
-    assert_eq!(
-        dangling.values().flatten().collect::<Vec<_>>(),
-        ["Corpse_Male_Gravity_Lootable_TEST"]
-    );
     let unnamed = tables.guids().filter(|g| !named.contains(g)).count();
     println!(
         "{} tables named by a lootable, {unnamed} by none",
@@ -133,28 +119,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     println!("entries (generation selector, outcome): {outcomes:?}");
 
-    // Secondary groups weight the picks; they are no drops.
-    let rarity = tags
-        .by_name("LootRarity")
-        .first()
-        .copied()
-        .ok_or("no LootRarity tag")?;
-    for t in tables.values() {
-        for g in t.archetypes.iter().flat_map(|a| &a.archetype.secondary) {
-            for e in &g.entries {
-                let Selector::Tags(term) = &e.selector else {
-                    panic!("v2 secondary {} has no tag selector", g.name);
-                };
-                assert!(
-                    term.positive
-                        .iter()
-                        .all(|p| tags.is_descendant_of(p, &rarity)),
-                    "v2 secondary {} is not a rarity band",
-                    g.name
-                );
-            }
-        }
-    }
     let layers: HashSet<&str> = lootables
         .values()
         .flat_map(|l| &l.configs)
@@ -162,12 +126,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .map(|g| g.name.as_str())
         .collect();
     println!("v3 secondary layers: {layers:?}");
-    assert!(layers.iter().all(|n| {
-        n.starts_with("V3ManufacturerWeights_")
-            || n.starts_with("Theme_Rarity_")
-            || *n == "Flavour"
-            || *n == "Specified faction"
-    }));
 
     // Droppable items: tables named by some lootable.
     let droppable: HashSet<&Guid> = named
@@ -186,7 +144,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let generic = filters
         .get("V3PoolFilter_Generic")
         .ok_or("no lootable uses V3PoolFilter_Generic")?;
-    assert!(matches!(generic, PoolFilter::Sequence(_)));
     let kept = droppable
         .iter()
         .filter(|g| tables.admits(generic, g))
@@ -195,7 +152,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "V3PoolFilter_Generic keeps {kept} of {} droppable items",
         droppable.len()
     );
-    assert!(0 < kept && kept < droppable.len());
 
     // `--who <record>`: where a record is picked.
     if let Some(who) = std::env::args().skip_while(|a| a != "--who").nth(1) {

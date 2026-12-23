@@ -31,7 +31,7 @@ pub struct SpawnSlot {
 ///
 /// Spawn queries also match records that are no vehicles (armor pieces,
 /// NPCs); those are left out, and do not count towards
-/// [`SpawnSlot::pool`]. LIVE 5.0: 684 vehicles (`npc_ship_sources_probe`).
+/// [`SpawnSlot::pool`]. LIVE 5.0: 684 vehicles (`just verify ship_spawns`).
 ///
 /// The parts of a spawned ship are the
 /// [`Mount`](crate::Mount)s of its stock:

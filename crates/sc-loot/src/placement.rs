@@ -2,7 +2,7 @@
 //! place them, and the star-map places those belong to.
 //!
 //! A socpak's `entdata` entity places a lootable in one of two ways (LIVE
-//! 4.10, `placement_probe`):
+//! 4.10, `just verify loot`):
 //! - its `EntityClassGUID` is a lootable entity (corpses, lootable
 //!   carryables, a few placed NPCs);
 //! - a `looseSubConfigBase` in it names a harvestable slot config

@@ -1,9 +1,9 @@
 //! Find where a location's GUID lives in the socpaks — to diff positioned vs
 //! missing places and identify placeholder records.
 //!
-//!   cargo run -p sc-locations --example placement_probe --release
+//!   cargo run -p sc-locations --example guid_placement_probe --release
 //!       → dump occurrences for the hardcoded "investigate" targets.
-//!   cargo run -p sc-locations --example placement_probe --release -- --placeholders
+//!   cargo run -p sc-locations --example guid_placement_probe --release -- --placeholders
 //!       → list PLACEHOLDER/UNINITIALIZED/unnamed locations with their raw
 //!         name-key + any socpak entity Name/path (spot legit sub-locations).
 //!

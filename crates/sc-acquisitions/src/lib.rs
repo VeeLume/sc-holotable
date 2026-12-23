@@ -21,7 +21,7 @@
 //! shops sell and whose only stock mounts are orbital sentry turrets. And
 //! `SCItemPurchasableParams` sits on NPC-only guns too (all 13 Bengal,
 //! Vanduul and sentry guns on LIVE 4.10), so it marks no shop item
-//! (`acquisitions_probe`).
+//! (`just verify acquisitions`).
 //!
 //! # Sources
 //!
@@ -60,7 +60,7 @@
 //!   vehicle docked on such a ship gets no source from it.
 //!
 //! LIVE 4.10: 298 vehicles are obtainable (221 base, 25 editions, 52
-//! rewards) and 849 variants unobtainable (`acquisitions_probe`).
+//! rewards) and 849 variants unobtainable (`just verify acquisitions`).
 //!
 //! ```no_run
 //! use sc_acquisitions::{Acquisitions, RecordCollection, ShipSpawns, Status};

@@ -9,7 +9,7 @@ Shared Rust utility workspace for Star Citizen tooling: install discovery, DataC
 | Kind | Home |
 |---|---|
 | Project state, decisions + rationale, open work, known issues | **Firefly** (MCP server `firefly`), project slug `sc-holotable`. `describe` once, then `list` per kind with `{"project_id": …}`. Update the existing record (with its version); don't add a parallel one. |
-| Game-data findings (where data lives, verified field paths, reference numbers) | Firefly **notes** — plus a committed probe under `crates/*/examples/` that re-proves the claim |
+| Game-data findings (where data lives, verified field paths, reference numbers) | Firefly **notes** — plus a check in `tools/sc-verify` that re-proves the claim (`just verify`) |
 | API contracts, usage, behaviour, format notes | **rustdoc**, next to the code, with `no_run` doctests so drift is a compile error |
 | Release history of the public surface | `CHANGELOG.md` |
 | Orientation + rules for working in this repo | this file |
@@ -35,7 +35,7 @@ Load-bearing; deviating is a deliberate decision, not an accident. Rationale for
 - **Foundational** (build from `&RecordStore`): `sc-items`, `sc-tags`, `sc-manufacturers`, `sc-resources`, `sc-law`, `sc-locations`, `sc-gathering`.
 - **Domain** (build from `&Datacore` + indices): `sc-crafting`, `sc-items-{fps-weapons,armor,ship-components,ship-weapons}`, `sc-missions`, `sc-travel`, `sc-weapons` (legacy; still the only home of DPS maths).
 - **Umbrella**: `sc-holotable` — the recommended consumer dependency (features, `prelude`, `build_foundations`, `HolotableSnapshot`).
-- **Tools**: `sc-generator` (DCB schema → Rust), `sc-bench`, `sc-explorer` (TUI), `sc-cargo-viewer` (3D cargo-grid viewer), `sc-regen` (bindings watcher), `bench/bench.ps1`.
+- **Tools**: `sc-generator` (DCB schema → Rust), `sc-bench`, `sc-explorer` (TUI), `sc-cargo-viewer` (3D cargo-grid viewer), `sc-regen` (bindings watcher), `sc-verify` (checks against the installed game), `bench/bench.ps1`.
 
 **Never depend on `sc-extract-generated` directly** from another crate — go through `sc-extract`. Consumers never name svarog.
 
@@ -100,12 +100,23 @@ cargo clippy -p <crate> --all-targets -- -D warnings
 just check                                   # what CI runs
 just doc-check                               # rustdoc with broken intra-doc links as errors
 
+# Checks against the installed game: one parse, shared indices, all in one program
+just verify loot                             # while working: only the crate you changed
+just verify                                  # everything, once before a release
+
+# Probes (examples) are for looking at data, from any crate
+just probes placement_probe drops_probe      # builds only these, runs 3 at a time, output in target/probes/
+
 # Smoke runs — always --release (a debug DCB parse is tens of times slower)
 cargo run -p sc-extract --release --features full --example parse_real_p4k
 cargo run -p sc-missions --release --example encounter_analytics   # encounter-graph regression baseline
 cargo run -p sc-crafting --release --example product_stats         # scmdb reference reproduction
 cargo run -p sc-explorer --release
 ```
+
+**Don't vary the `-p` set of release builds.** Cargo unifies features over the selected crates, so each new set recompiles the generated bindings and every crate above them. `just verify` and `just probes` share one fixed set and the `probe` profile (no LTO, incremental); build only the examples you need, never `--examples`. Example names must be unique across the workspace.
+
+**A probe explores, a check verifies.** What must stay true about the data is a function in `tools/sc-verify` (one module per crate), never an assert in a probe: every probe parses the game again. Crates without a module there still have asserting probes; move those when the crate next changes.
 
 `cargo check --all-targets` at the root uses the umbrella's **empty** default features, so umbrella targets needing features never compile there.
 
