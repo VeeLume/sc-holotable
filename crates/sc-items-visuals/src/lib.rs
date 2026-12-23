@@ -37,6 +37,7 @@
 //! ```
 
 mod garments;
+mod headwear;
 mod inventory;
 mod palette;
 mod scene;
@@ -58,6 +59,7 @@ use tracing::{debug, warn};
 pub use garments::{
     Garment, GarmentZone, Garments, Outfit, PortCondition, ZoneCondition, ZoneState,
 };
+pub use headwear::Headwear;
 pub use inventory::{InventoryView, LightRig, RigLight};
 pub use palette::{Palette, PaletteEntry, Palettes};
 pub use sc_extract::RecordCollection;
@@ -95,6 +97,9 @@ pub struct Visual {
     /// What a seat tells the character sitting in it; `None` for items
     /// that are not seats.
     pub seat: Option<Seat>,
+    /// What headgear does to the hair under it; `None` for everything else.
+    #[serde(default)]
+    pub headwear: Option<Headwear>,
 }
 
 /// A seat's `SCItemSeatParams`, with the Mannequin tag its item carries.
@@ -395,6 +400,7 @@ fn visual(
     let mut animation_database = None;
     let mut seat: Option<Seat> = None;
     let mut class_tag = String::new();
+    let mut headwear = None;
     for c in &ecd.components {
         match c {
             DataForgeComponentParamsPtr::SGeometryResourceParams(h) => {
@@ -444,6 +450,9 @@ fn visual(
                     });
                 }
             }
+            DataForgeComponentParamsPtr::SCItemClothingParams(h) => {
+                headwear = headwear.or_else(|| Headwear::read(h.get(pools)?, pools));
+            }
             DataForgeComponentParamsPtr::SAnimationControllerParams(h) => {
                 animation_database = animation_database
                     .or_else(|| h.get(pools).and_then(|a| non_empty(&a.animation_database)));
@@ -465,6 +474,7 @@ fn visual(
         grid,
         animation_database,
         seat,
+        headwear,
     })
 }
 
@@ -692,6 +702,7 @@ mod tests {
             grid: None,
             animation_database: None,
             seat: None,
+            headwear: None,
         }
     }
 
