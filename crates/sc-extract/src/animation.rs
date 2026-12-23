@@ -38,6 +38,7 @@ const CAF_DATA: u32 = 0xA949_6CB5;
 const ANIM_INFO: u32 = 0x4733_C6ED;
 
 const CONTROLLER_SIZE: usize = 24;
+const CATALOGUE_HEADER_SIZE: usize = 8;
 const CATALOGUE_ENTRY_SIZE: usize = 48;
 const DEFAULT_FPS: u16 = 30;
 const ADDITIVE_FLAG: u32 = 1;
@@ -203,27 +204,27 @@ fn parse_caf(file: &[u8]) -> Result<AnimationClips> {
     Ok(AnimationClips { clips })
 }
 
-/// Count, 48-byte entries, padding NULs, then one NUL-terminated path each.
+/// Count, a zero word, 48-byte entries (flags +0, fps +4, controllers +6,
+/// frames +16), then one NUL-terminated path each and nothing after them.
 fn parse_catalogue(d: &[u8]) -> Result<Vec<CatalogueEntry>> {
     let count = u32_at(d, 0)? as usize;
     let names_from = count
         .checked_mul(CATALOGUE_ENTRY_SIZE)
-        .and_then(|n| n.checked_add(4))
+        .and_then(|n| n.checked_add(CATALOGUE_HEADER_SIZE))
         .filter(|&end| end <= d.len())
         .ok_or_else(|| bad("catalogue larger than its chunk"))?;
-    let mut names = d[names_from..]
-        .split(|&b| b == 0)
-        .filter(|s| !s.is_empty())
-        .map(|s| String::from_utf8_lossy(s).into_owned());
+    let mut names = d[names_from..].split(|&b| b == 0);
     (0..count)
         .map(|i| {
-            let e = 4 + i * CATALOGUE_ENTRY_SIZE;
+            let e = CATALOGUE_HEADER_SIZE + i * CATALOGUE_ENTRY_SIZE;
+            let name = (names.next().filter(|n| !n.is_empty()))
+                .ok_or_else(|| bad("fewer names than clips"))?;
             Ok(CatalogueEntry {
-                name: names.next().ok_or_else(|| bad("fewer names than clips"))?,
-                fps: u16_at(d, e + 8)?,
-                controllers: u16_at(d, e + 10)?,
-                frames: u32_at(d, e + 20)?,
-                additive: u32_at(d, e + 4)? & ADDITIVE_FLAG != 0,
+                name: String::from_utf8_lossy(name).into_owned(),
+                fps: u16_at(d, e + 4)?,
+                controllers: u16_at(d, e + 6)?,
+                frames: u32_at(d, e + 16)?,
+                additive: u32_at(d, e)? & ADDITIVE_FLAG != 0,
             })
         })
         .collect()
@@ -484,6 +485,28 @@ mod tests {
                 assert!((v - want).abs() < 1e-3, "slot {slot}: {q:?}");
             }
         }
+    }
+
+    #[test]
+    fn catalogue_names_start_after_the_last_entry() {
+        let mut d = 2u32.to_le_bytes().to_vec();
+        d.extend([0; 4]);
+        for frames in [10u32, 20] {
+            let mut e = [0u8; CATALOGUE_ENTRY_SIZE];
+            e[0] = 1;
+            e[4] = 30;
+            e[6] = 5;
+            e[16..20].copy_from_slice(&frames.to_le_bytes());
+            // The last field may hold any byte, zeros between others too.
+            e[44..].copy_from_slice(&[0x7C, 0, 0x37, 0xA3]);
+            d.extend(e);
+        }
+        d.extend(b"a/one.caf\0a/two.caf\0");
+        let read: Vec<_> = (parse_catalogue(&d).unwrap().into_iter())
+            .map(|e| (e.name, e.fps, e.controllers, e.frames, e.additive))
+            .collect();
+        let want = |name: &str, frames| (name.to_string(), 30, 5, frames, true);
+        assert_eq!(read, [want("a/one.caf", 10), want("a/two.caf", 20)]);
     }
 
     #[test]

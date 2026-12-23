@@ -13,6 +13,10 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Wrong clip names from some `.dba` files (`sc-extract`)**: the clip table was read 4 bytes off, so the first `AnimationClip::name` of many files began with stray bytes, and in a few (Freelancer, Cutter and Sabre animations among them) every clip had its neighbour's name.
+
 ## [v0.67.0] - 2026-12-23
 
 ### Added
