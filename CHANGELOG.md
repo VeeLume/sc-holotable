@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.67.0] - 2026-12-23
+
 ### Added
 
 - **Hair under headgear (`sc-items-visuals`)**: `Visuals::scene` draws the hair, beard and stubble variants the worn headgear asks for (a cap under a helmet, `hatHair` under a hat). `Visual::headwear` / `Headwear` say what an item asks, `Headwear::tags` gives the tags for `Visual::look`. Persisted visuals load without it, so cook again.
