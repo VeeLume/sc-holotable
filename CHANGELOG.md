@@ -32,6 +32,7 @@ pinned. Both tag kinds are monotonic and immutable.
 ### Fixed
 
 - **Places of outposts and distribution centres (`sc-locations`)**: `places_of` / `sites_of` gave a piece of an outpost to the planet or moon it stands on, and the distribution centres' layouts to nothing. Both now reach the named outpost or centre, so their loot (`sc-loot`), mining providers and refineries (`sc-gathering`, `sc-refining`) do as well, and `near` is left for loot that stands by itself. A planet or moon that Arena Commander's maps include as well counts once, not up to four times. Persisted graphs need a new cook.
+- **`LootTables::build` (`sc-loot`)** took about 25 s in a release build; it looks items up by tag now and takes under a second. `drops` and `shares` are faster too, with the same results.
 - **Loot on Nyx I (`sc-loot`)**: its locations counted as one unknown container each; now the spawn points of the tiles below them count, under the location's faction.
 - **Loot of an area (`sc-loot`)**: a slot preset's faction, wealth and event themes and its slots' rarity were ignored, and every entry of a preset counted at every place using it. Drops now carry those themes, sit only where spawn points pick their entry, and count the points, including those 5.0's rooms list in a cooked socpak member (distribution centres, Stormbreaker labs, Nyx stations). Loot configs of `SubHarvestableConfigRecord`s a preset names are listed under the preset as well. Themes are ordered by the client's category order.
 

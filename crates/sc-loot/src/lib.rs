@@ -64,7 +64,7 @@
 //! every loot config in it. That the slot config's own themes join the same
 //! list is INFERRED. An entity with a loot config of its own takes only the
 //! themes of the place, not the preset's (client `FUN_14413b830`); on LIVE
-//! 5.0 no slot spawns one (`secondary_dig`). The weapon racks a slot spawns
+//! 5.0 no slot spawns one (`just verify loot`). The weapon racks a slot spawns
 //! without a config hold a fixed weapon and no loot table, so they are not
 //! listed here.
 //!
@@ -344,6 +344,7 @@ impl LootTables {
             v2_filled: HashSet::new(),
             theme_order: HashMap::new(),
             themes: HashMap::new(),
+            pickable: Pickable::new(&tables.closures),
         };
         let mut by_guid = HashMap::new();
         for (guid, h) in &store.records.multi_feature.loot_table {
@@ -424,7 +425,7 @@ impl LootTables {
                     .filter(|i| pooled(i)),
             );
         }
-        out.sort_by_key(|g| g.to_string());
+        out.sort_by_cached_key(Guid::to_string);
         out.dedup();
         out
     }
@@ -475,21 +476,46 @@ impl LootTables {
         }
     }
 
-    fn resolve(&self, selector: &Selector) -> Vec<Guid> {
+    /// What `selector` picks; a tag term's items in the order of `pickable`.
+    fn resolve(&self, selector: &Selector, pickable: &Pickable) -> Vec<Guid> {
         match selector {
-            Selector::Tags(term) => {
-                let mut items: Vec<Guid> = self
-                    .closures
-                    .keys()
-                    .filter(|g| self.selects(term, g))
-                    .copied()
-                    .collect();
-                items.sort_by_key(|g| g.to_string());
-                items
-            }
+            Selector::Tags(term) => (pickable.candidates(term).iter())
+                .filter(|g| self.selects(term, g))
+                .copied()
+                .collect(),
             Selector::Entities(list) => list.clone(),
             Selector::Other { .. } => Vec::new(),
         }
+    }
+}
+
+/// The items a tag term can pick, by tag, so resolving a selector does not
+/// test every item. Each list is sorted by GUID text.
+#[derive(Default)]
+struct Pickable {
+    all: Vec<Guid>,
+    by_tag: HashMap<Guid, Vec<Guid>>,
+}
+
+impl Pickable {
+    fn new(closures: &HashMap<Guid, HashSet<Guid>>) -> Self {
+        let mut all: Vec<Guid> = closures.keys().copied().collect();
+        all.sort_by_cached_key(Guid::to_string);
+        let mut by_tag: HashMap<Guid, Vec<Guid>> = HashMap::new();
+        for item in &all {
+            for tag in &closures[item] {
+                by_tag.entry(*tag).or_default().push(*item);
+            }
+        }
+        Self { all, by_tag }
+    }
+
+    /// A list that holds everything `term` picks: the items of its rarest
+    /// positive tag.
+    fn candidates(&self, term: &TagTerm) -> &[Guid] {
+        let of = |tag| self.by_tag.get(tag).map_or(&[][..], Vec::as_slice);
+        let lists = term.positive.iter().map(of);
+        lists.min_by_key(|l| l.len()).unwrap_or(&self.all)
     }
 }
 
@@ -744,6 +770,7 @@ impl Lootables {
                 .collect(),
             theme_order: theme_order(store),
             themes: HashMap::new(),
+            pickable: Pickable::default(),
         };
         let records = &store.records.multi_feature.loot_theme_record;
         reader.themes = (records.keys())
@@ -954,6 +981,8 @@ struct Reader<'a> {
     theme_order: HashMap<Guid, usize>,
     /// Every loot theme.
     themes: HashMap<Guid, LootTheme>,
+    /// What the table selectors pick from; empty where only configs are read.
+    pickable: Pickable,
 }
 
 /// `themes` without duplicates, in the client's order.
@@ -1093,7 +1122,7 @@ impl Reader<'_> {
                 LootEntry {
                     name: e.name.clone(),
                     weight: e.weight,
-                    items: tables.resolve(&selector),
+                    items: tables.resolve(&selector, &self.pickable),
                     selector,
                     stack,
                     spawn_with: Vec::new(),
@@ -1135,7 +1164,7 @@ impl Reader<'_> {
             let allowed: HashSet<Guid> = group
                 .entries
                 .iter()
-                .flat_map(|e| tables.resolve(&e.selector))
+                .flat_map(|e| tables.resolve(&e.selector, &self.pickable))
                 .collect();
             for e in &mut entries {
                 e.items.retain(|i| allowed.contains(i));
@@ -1223,7 +1252,7 @@ impl Reader<'_> {
                 let mut entry = LootEntry {
                     name: e.name.clone(),
                     weight: e.weight,
-                    items: tables.resolve(&selector),
+                    items: tables.resolve(&selector, &self.pickable),
                     selector,
                     stack: None,
                     spawn_with: Vec::new(),
@@ -1258,7 +1287,7 @@ impl Reader<'_> {
                                 name: s.name.clone(),
                                 chance: s.chance_to_spawn_with,
                                 amount: self.range(s.amount_to_spawn.as_ref()),
-                                items: tables.resolve(&selector),
+                                items: tables.resolve(&selector, &self.pickable),
                                 selector,
                             });
                         }
