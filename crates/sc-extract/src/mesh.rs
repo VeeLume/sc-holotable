@@ -288,6 +288,45 @@ impl MeshGeometry {
         Self::parse_detail(&geometry, streams.as_deref(), detail)
     }
 
+    /// The corners (lowest, highest) of the box around everything it draws,
+    /// in the file's frame: how large the thing is. `None` without
+    /// triangles. A skinned mesh is measured in its rest pose.
+    ///
+    /// ```no_run
+    /// let install = sc_discovery::discover_primary()?;
+    /// let assets = sc_extract::AssetSource::from_install(&install)?;
+    /// let path = "objects/spaceships/power_plants/small_component/aegs/powr_aegs_s01_pl03.cga";
+    /// if let Some([low, high]) = sc_extract::MeshGeometry::read_shape(&assets, path)?.bounds() {
+    ///     println!("{:.2} m wide", high[0] - low[0]);
+    /// }
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    pub fn bounds(&self) -> Option<[[f32; 3]; 2]> {
+        let mut bounds: Option<[[f32; 3]; 2]> = None;
+        for s in &self.submeshes {
+            let first = s.first_index as usize;
+            let used = self.indices.get(first..first + s.index_count as usize)?;
+            let node = s.node.and_then(|n| self.nodes.get(n));
+            let chain: Vec<&MeshNode> =
+                std::iter::successors(node, |n| n.parent.and_then(|p| self.nodes.get(p))).collect();
+            for &i in used {
+                let mut p = *self.positions.get(i as usize)?;
+                for n in &chain {
+                    let m = &n.transform;
+                    p = std::array::from_fn(|r| {
+                        m[r][3] + (0..3).map(|k| m[r][k] * p[k]).sum::<f32>()
+                    });
+                }
+                let [low, high] = bounds.get_or_insert([p, p]);
+                for k in 0..3 {
+                    low[k] = low[k].min(p[k]);
+                    high[k] = high[k].max(p[k]);
+                }
+            }
+        }
+        bounds
+    }
+
     /// Parse a geometry file and, if it has one, its companion streams file.
     /// A file with neither a companion nor its own `IvoSkin2` chunk is
     /// helpers only (a seat-access point, a `$proxy_dummy`): its nodes, no
