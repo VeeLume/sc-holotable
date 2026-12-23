@@ -302,8 +302,8 @@ pub mod prelude {
     pub use sc_law::{ControlledSubstanceClass, Jurisdiction, Jurisdictions};
     #[cfg(feature = "locations")]
     pub use sc_locations::{
-        Bodies, Body, JumpLink, JumpLinks, Location, LocationKind, Locations, ObjectContainers,
-        Place, Placement, PlacementId, Universe, Waypoint, Waypoints,
+        Bodies, Body, InteriorRoot, JumpLink, JumpLinks, Location, LocationInterior, LocationKind,
+        Locations, ObjectContainers, Place, Placement, PlacementId, Universe, Waypoint, Waypoints,
     };
     #[cfg(feature = "loot")]
     pub use sc_loot::{

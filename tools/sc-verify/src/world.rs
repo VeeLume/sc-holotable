@@ -45,6 +45,7 @@ pub struct World {
     acquisitions: OnceLock<Acquisitions>,
     providers: OnceLock<ProviderLocations>,
     bodies: OnceLock<Bodies>,
+    universe: OnceLock<Universe>,
     waypoints: OnceLock<Waypoints>,
     visuals: OnceLock<Visuals>,
 }
@@ -93,6 +94,7 @@ impl World {
             acquisitions: OnceLock::new(),
             providers: OnceLock::new(),
             bodies: OnceLock::new(),
+            universe: OnceLock::new(),
             waypoints: OnceLock::new(),
             visuals: OnceLock::new(),
         };
@@ -188,10 +190,14 @@ impl World {
     );
     index!(visuals: Visuals, |w| Visuals::build(&w.datacore, w.items()));
     index!(bodies: Bodies, |w| Bodies::build(&w.assets, w.locations()).expect("the maps read"));
-    index!(waypoints: Waypoints, |w| {
-        let systems = ObjectContainers::systems(&w.assets, 1).expect("the maps read");
-        Waypoints::build(&Universe::join(w.locations().clone(), systems))
-    });
+    index!(
+        /// The star map on the solar systems, one level deep.
+        universe: Universe, |w| {
+            let systems = ObjectContainers::systems(&w.assets, 1).expect("the maps read");
+            Universe::join(w.locations().clone(), systems)
+        }
+    );
+    index!(waypoints: Waypoints, |w| Waypoints::build(w.universe()));
 
     pub fn locale(&self) -> &LocaleMap {
         &self.data.locale
