@@ -17,10 +17,12 @@
 //! data first.
 
 mod acquisitions;
+mod extract;
 mod gathering;
 mod locations;
 mod loot;
 mod refining;
+mod visuals;
 mod world;
 
 use std::cell::RefCell;
@@ -57,6 +59,8 @@ fn main() -> ExitCode {
         acquisitions::CHECKS,
         gathering::CHECKS,
         refining::CHECKS,
+        extract::CHECKS,
+        visuals::CHECKS,
     ]
     .concat()
     .into_iter()
