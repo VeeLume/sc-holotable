@@ -96,7 +96,7 @@ impl LootTables {
             .collect();
         out.sort_by(|a, b| {
             b.1.total_cmp(&a.1)
-                .then(a.0.to_string().cmp(&b.0.to_string()))
+                .then_with(|| a.0.to_string().cmp(&b.0.to_string()))
         });
         out
     }
@@ -155,7 +155,7 @@ impl LootTables {
         odds.drops.sort_by(|a, b| {
             b.chance
                 .total_cmp(&a.chance)
-                .then(a.item.to_string().cmp(&b.item.to_string()))
+                .then_with(|| a.item.to_string().cmp(&b.item.to_string()))
         });
         odds
     }
