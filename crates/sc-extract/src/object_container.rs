@@ -222,18 +222,21 @@ const INCLUDED_OBJECTS: u16 = 0x0010;
 /// Constellation Mk V interiors by `sc-vehicles`' `interior_probe`): 4 bytes
 /// padding, `u32` geometry count and that many 256-byte NUL-padded paths,
 /// `u16` material and `u16` palette counts and their 256-byte paths, 28
-/// bytes, then a `u32` byte length of the object records. A record starts
-/// with its `u32` type: type 1 is a placement (168 bytes, 184 when the `u64`
-/// at +160 is 0) with the geometry index `u16` at +60 and a row-major 3 × 4
-/// `f64` transform at +64 (container frame), its tint-palette index the
-/// `u16` at +172 of the long form (`0xFFFF`: none); type 7 is 152 bytes and
-/// type `0x10` 136 (meaning not read); zero words between records are
-/// padding; an unknown type is skipped 4 bytes at a time.
+/// bytes (a `u32` version, then a bounding box), then a `u32` byte length of
+/// the object records. A record starts with its `u32` type: type 1 is a
+/// placement with the geometry index `u16` at +60 and a row-major 3 × 4 `f64`
+/// transform at +64 (container frame). The version gives its size, 176 bytes
+/// for 8 to 11 and 184, 192, 200, 208 for 12 to 15. The material index is the
+/// `u16` at +164 up to version 11; from 12 on it is at +170, followed by the
+/// tint-palette index at +172 (`0xFFFF`: none). Type 7 is 152 bytes, type 9
+/// 360, type `0x10`, a projected decal, 136 and type `0x1a` 188 (none of
+/// them read); zero words between records are padding. Every chunk of LIVE
+/// 5.0 ends exactly where these sizes put it.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct IncludedObjects {
     /// Geometry paths (`.cgf` / `.cga`), as written.
     pub geometry: Vec<String>,
-    /// Material paths.
+    /// Material paths, mostly without the `.mtl`.
     pub materials: Vec<String>,
     /// Tint palette paths.
     pub palettes: Vec<String>,
@@ -247,7 +250,11 @@ pub struct IncludedObject {
     pub geometry: usize,
     /// Placement in the container's frame, 3 × 4 row-major.
     pub transform: [[f32; 4]; 3],
-    /// Index into [`IncludedObjects::palettes`].
+    /// Index into [`IncludedObjects::materials`]: the material drawn instead
+    /// of the geometry's own.
+    pub material: Option<usize>,
+    /// Index into [`IncludedObjects::palettes`]. Not known for the oldest
+    /// chunks (version 11 and below), where it is `None`.
     pub palette: Option<usize>,
 }
 
@@ -265,9 +272,12 @@ pub fn included_objects(soc: &[u8]) -> Result<Vec<IncludedObjects>> {
 }
 
 impl IncludedObjects {
-    /// Parse one `IncludedObjects` chunk payload.
+    /// Parse one `IncludedObjects` chunk payload. A placement that names no
+    /// geometry is left out; a chunk version or record type this does not know
+    /// is an error, since what follows cannot be found.
     pub fn parse(d: &[u8]) -> Result<Self> {
         const PATH: usize = 256;
+        const NONE: u16 = 0xFFFF;
         let bad = |what: &str| Error::ChunkContainer(format!("IncludedObjects: {what}"));
         let u16_at = |p: usize| -> Result<u16> {
             d.get(p..p + 2)
@@ -307,6 +317,15 @@ impl IncludedObjects {
         at += 4;
         let materials = paths(&mut at, n_materials)?;
         let palettes = paths(&mut at, n_palettes)?;
+        let version = u32_at(at)?;
+        let size = match version {
+            8..=11 => 176,
+            12 => 184,
+            13 => 192,
+            14 => 200,
+            15 => 208,
+            _ => return Err(bad(&format!("unknown version {version}"))),
+        };
         at += 28;
         let len = u32_at(at)? as usize;
         at += 4;
@@ -315,36 +334,44 @@ impl IncludedObjects {
             return Err(bad("objects past chunk end"));
         }
 
+        // Without a list, a palette index of 0 says none, too.
+        let listed = !palettes.is_empty();
         let mut objects = Vec::new();
         while at + 4 <= end {
+            let index = |p: usize| -> Result<Option<usize>> {
+                Ok(Some(u16_at(p)?).filter(|&i| i != NONE).map(usize::from))
+            };
             match u32_at(at)? {
+                0 => at += 4,
                 1 => {
-                    let short = u64_at(at + 160)? != 0;
-                    let size = if short { 168 } else { 184 };
-                    if at + size > end {
-                        break;
-                    }
+                    let Some(placed) = index(at + 60)? else {
+                        at += size;
+                        continue;
+                    };
                     let mut transform = [[0.0f32; 4]; 3];
                     for (r, row) in transform.iter_mut().enumerate() {
                         for (c, v) in row.iter_mut().enumerate() {
                             *v = f64_at(at + 64 + (r * 4 + c) * 8)? as f32;
                         }
                     }
-                    let palette = if short {
-                        None
+                    let (material, palette) = if version < 12 {
+                        (index(at + 164)?, None)
                     } else {
-                        Some(u16_at(at + 172)?).filter(|&i| i != 0xFFFF)
+                        (index(at + 170)?, index(at + 172)?.filter(|_| listed))
                     };
                     objects.push(IncludedObject {
-                        geometry: u16_at(at + 60)? as usize,
+                        geometry: placed,
                         transform,
-                        palette: palette.map(usize::from),
+                        material,
+                        palette,
                     });
                     at += size;
                 }
                 7 => at += 152,
+                9 => at += 360,
                 0x10 => at += 136,
-                _ => at += 4,
+                0x1a => at += 188,
+                other => return Err(bad(&format!("unknown record type {other:#x}"))),
             }
         }
         Ok(Self {
@@ -476,42 +503,82 @@ mod tests {
         assert_eq!(presets, ["abc-123"]);
     }
 
-    /// One geometry path, no materials or palettes, one long-form placement
-    /// (a 90 degree turn about z, moved to (5, 10, 15), palette 4) and a
-    /// zero padding word.
-    #[test]
-    fn reads_an_included_objects_chunk() {
+    /// A chunk of `version` with one geometry path, so many palettes and the
+    /// given placement records: geometry index, then the bytes from +160 on.
+    fn chunk(version: u32, palettes: u16, records: &[(u16, Vec<u8>)]) -> Vec<u8> {
         let mut d = vec![0u8; 4];
         d.extend(1u32.to_le_bytes());
         let mut path = b"objects/test.cgf".to_vec();
         path.resize(256, 0);
         d.extend(path);
-        d.extend([0u8; 4]);
-        d.extend([0u8; 28]);
+        d.extend(0u16.to_le_bytes());
+        d.extend(palettes.to_le_bytes());
+        d.extend(vec![0u8; 256 * usize::from(palettes)]);
+        d.extend(version.to_le_bytes());
+        d.extend([0u8; 24]);
         let mut obj = Vec::new();
-        obj.extend(1u32.to_le_bytes());
-        obj.extend([0u8; 56]);
-        obj.extend(0u16.to_le_bytes());
-        obj.extend(0u16.to_le_bytes());
-        for v in [
-            0.0, -1.0, 0.0, 5.0, 1.0, 0.0, 0.0, 10.0, 0.0, 0.0, 1.0, 15.0f64,
-        ] {
-            obj.extend(v.to_le_bytes());
+        for (geometry, tail) in records {
+            obj.extend(1u32.to_le_bytes());
+            obj.extend([0u8; 56]);
+            obj.extend(geometry.to_le_bytes());
+            obj.extend(0u16.to_le_bytes());
+            // A 90 degree turn about z, moved to (5, 10, 15).
+            for v in [
+                0.0, -1.0, 0.0, 5.0, 1.0, 0.0, 0.0, 10.0, 0.0, 0.0, 1.0, 15.0f64,
+            ] {
+                obj.extend(v.to_le_bytes());
+            }
+            obj.extend(tail);
+            obj.extend([0u8; 4]);
         }
-        obj.extend(0u64.to_le_bytes());
-        let mut tail = [0u8; 16];
-        tail[4..6].copy_from_slice(&4u16.to_le_bytes());
-        obj.extend(tail);
-        obj.extend([0u8; 4]);
         d.extend((obj.len() as u32).to_le_bytes());
         d.extend(obj);
+        d
+    }
+
+    /// `len` zero bytes with these `u16`s at these offsets.
+    fn tail(len: usize, words: &[(usize, u16)]) -> Vec<u8> {
+        let mut t = vec![0u8; len];
+        for &(at, v) in words {
+            t[at..at + 2].copy_from_slice(&v.to_le_bytes());
+        }
+        t
+    }
+
+    #[test]
+    fn reads_placements_with_material_and_palette() {
+        let set = tail(48, &[(10, 2), (12, 4)]);
+        let unset = tail(48, &[(10, 0xFFFF), (12, 0xFFFF)]);
+        let records = [(0, set), (0xFFFF, unset.clone()), (0, unset)];
+        let d = chunk(15, 5, &records);
         let io = IncludedObjects::parse(&d).unwrap();
         assert_eq!(io.geometry, ["objects/test.cgf"]);
-        assert_eq!(io.objects.len(), 1);
+        assert_eq!(io.objects.len(), 2, "one record names no geometry");
         let o = io.objects[0];
-        assert_eq!((o.geometry, o.palette), (0, Some(4)));
+        assert_eq!((o.geometry, o.material, o.palette), (0, Some(2), Some(4)));
         assert_eq!(o.transform[0], [0.0, -1.0, 0.0, 5.0]);
         assert_eq!(o.transform[2][3], 15.0);
+        assert_eq!(
+            (io.objects[1].material, io.objects[1].palette),
+            (None, None)
+        );
+    }
+
+    /// The old layout: bytes +160 to +168 are all zero when flags, material
+    /// and palette are, which must not change the record's size.
+    #[test]
+    fn old_placements_keep_their_size() {
+        let records = [
+            (0, tail(16, &[])),
+            (0, tail(16, &[(4, 1)])),
+            (0, tail(16, &[(4, 0xFFFF)])),
+        ];
+        let io = IncludedObjects::parse(&chunk(8, 0, &records)).unwrap();
+        let materials: Vec<_> = io.objects.iter().map(|o| o.material).collect();
+        assert_eq!(materials, [Some(0), Some(1), None]);
+        assert!(IncludedObjects::parse(&chunk(16, 0, &records)).is_err());
+        // Read by another version's size, the walk lands inside a record.
+        assert!(IncludedObjects::parse(&chunk(15, 0, &records)).is_err());
     }
 
     #[test]

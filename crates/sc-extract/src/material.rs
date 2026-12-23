@@ -53,6 +53,9 @@ pub struct SubMaterial {
     pub diffuse: [f32; 3],
     pub specular: [f32; 3],
     pub emissive: [f32; 3],
+    /// `Glow`: strength of the emissive colour. `None` when the file does
+    /// not say, which it also leaves out on materials with an emissive colour.
+    pub glow: Option<f32>,
     pub opacity: f32,
     /// 0..255.
     pub shininess: f32,
@@ -201,6 +204,7 @@ impl SubMaterial {
             diffuse: rgb(n.attr("Diffuse"), [1.0; 3]),
             specular: rgb(n.attr("Specular"), [0.04; 3]),
             emissive: rgb(n.attr("Emissive"), [0.0; 3]),
+            glow: n.attr("Glow").and_then(|v| v.trim().parse().ok()),
             opacity: num(n.attr("Opacity"), 1.0),
             shininess: num(n.attr("Shininess"), 0.0),
             alpha_test: num(n.attr("AlphaTest"), 0.0),

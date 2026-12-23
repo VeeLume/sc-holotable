@@ -13,6 +13,23 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **Hair under headgear (`sc-items-visuals`)**: `Visuals::scene` draws the hair, beard and stubble variants the worn headgear asks for (a cap under a helmet, `hatHair` under a hat). `Visual::headwear` / `Headwear` say what an item asks, `Headwear::tags` gives the tags for `Visual::look`. Persisted visuals load without it, so cook again.
+- **Lamps and probes of an object container (`sc-extract`)**: `ContainerLights::read` lists every `Lamp` and reflection `Probe` a `.soc` places, single or baked into a light group, with its position, turn and authored values.
+- **`MeshGeometry::uvs2` (`sc-extract`)**: a mesh's second UV set, which ship markings and macro maps read; empty when it has none and on shape reads.
+- **`SubMaterial::glow` (`sc-extract`)**: the strength of the emissive colour, `None` when the material does not say.
+- **The material of a placed brush**: `IncludedObject::material` (`sc-extract`) and `Brush::material` (`sc-vehicles`) name the material an object container draws a piece with instead of its own. Persisted interiors load without it.
+
+### Changed (breaking)
+
+- **`Visual`, `MeshGeometry`, `SubMaterial`, `IncludedObject` and `Brush` gain the fields above**; literals add them.
+- **`IncludedObjects::parse` fails on a chunk version or record type it does not know** instead of guessing its way past it.
+
+### Fixed
+
+- **Pieces missing from the oldest object containers (`sc-extract`)**: placement records were sized by a guess that failed on some of them (landing pads, surface outposts, derelicts), which lost the pieces that followed. The chunk's version gives the size now, and the record types behind a few garbage pieces in Orison, Levski and rest stops are known. A placement without a geometry is no longer listed.
+
 ## [v0.66.0] - 2026-12-23
 
 ### Added

@@ -19,8 +19,9 @@
 //!
 //! Render streams ([`MeshGeometry`]): each vertex also carries a BGRA colour
 //! and a half-float UV pair (bytes 8..16 of a quantised vertex, 12..20 of a
-//! float one). Normals come from `0x38A581FE` (`f32 × 3`, when 12 bytes wide),
-//! else `0x9CF3F615` (one `u32`, 15-15-1-1 packed unit vector), else from the
+//! float one). `0x38A581FE` holds normals when 12 bytes wide (`f32 × 3`) and
+//! the second UV pair (half floats) when 4 wide. Without those normals come
+//! from `0x9CF3F615` (one `u32`, 15-15-1-1 packed unit vector), else from the
 //! tangent frame: `0xB95E9A1B` is an SNorm `i16 × 4` quaternion (normal =
 //! column 2, negated when `w < 0`), `0xEE057252` two packed unit vectors
 //! (tangent, bitangent; bit 31 of the first is the bitangent sign). A
@@ -113,6 +114,10 @@ pub struct MeshGeometry {
     /// Unit tangent plus bitangent sign in `w`; empty when the file has none.
     pub tangents: Vec<[f32; 4]>,
     pub uvs: Vec<[f32; 2]>,
+    /// The second UV set, which materials with `UseUV2ForStencil` or
+    /// `USE_UV2_FOR_MACRO_MAPS` read; empty when the file has none. Often
+    /// a box projection at one unit per centimetre, so values reach ±1000.
+    pub uvs2: Vec<[f32; 2]>,
     /// RGBA vertex colours; empty when the file has none.
     pub colors: Vec<[u8; 4]>,
     /// Skinning weights, one per vertex; empty for unskinned geometry.
@@ -215,7 +220,7 @@ impl MeshGeometry {
 
     /// [`read`](Self::read) for drawing without textures: positions, normals,
     /// indices, submeshes, nodes and the material name. `tangents`, `uvs`,
-    /// `colors` and `bone_weights` stay empty, which saves about a tenth of
+    /// `uvs2`, `colors` and `bone_weights` stay empty, which saves about a tenth of
     /// the read on a capital ship's hull (most of it is decompression).
     ///
     /// ```no_run
@@ -681,6 +686,7 @@ fn parse_render_streams(file: &[u8], detail: Detail) -> Result<MeshGeometry> {
         normals: Vec::new(),
         tangents: Vec::new(),
         uvs: Vec::new(),
+        uvs2: Vec::new(),
         colors: Vec::new(),
         bone_weights: Vec::new(),
         indices: Vec::new(),
@@ -789,6 +795,9 @@ fn parse_render_streams(file: &[u8], detail: Detail) -> Result<MeshGeometry> {
                         }))
                     })
                     .collect()
+            }
+            (NORMALS_FLOAT, 4) if full => {
+                g.uvs2 = s.as_chunks::<4>().0.iter().map(|v| half2(v)).collect();
             }
             (NORMALS_PACKED, 4) => {
                 packed_normals = Some(
@@ -1029,6 +1038,7 @@ mod tests {
             normals: Vec::new(),
             tangents: Vec::new(),
             uvs: Vec::new(),
+            uvs2: Vec::new(),
             colors: Vec::new(),
             bone_weights: Vec::new(),
             indices: Vec::new(),
