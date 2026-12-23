@@ -1,6 +1,7 @@
 //! The installed game, loaded once for every check.
 
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::Instant;
 
@@ -8,9 +9,11 @@ use sc_acquisitions::{Acquisitions, ShipSpawns};
 use sc_crafting::Blueprints;
 use sc_extract::{
     AssetConfig, AssetData, AssetSource, Datacore, Guid, LocaleMap, RecordPaths, ReferenceGraph,
+    Socpak,
 };
 use sc_gathering::ProviderLocations;
 use sc_items::Items;
+use sc_items_visuals::Visuals;
 use sc_locations::{Bodies, Locations, ObjectContainers, Universe, Waypoints};
 use sc_loot::{Drops, LootPlacements, LootTables, Lootables};
 use sc_missions::Missions;
@@ -43,6 +46,7 @@ pub struct World {
     providers: OnceLock<ProviderLocations>,
     bodies: OnceLock<Bodies>,
     waypoints: OnceLock<Waypoints>,
+    visuals: OnceLock<Visuals>,
 }
 
 /// An index of the [`World`], built when first asked for; checks that need
@@ -90,6 +94,7 @@ impl World {
             providers: OnceLock::new(),
             bodies: OnceLock::new(),
             waypoints: OnceLock::new(),
+            visuals: OnceLock::new(),
         };
         world.note("parse", t);
         Ok(world)
@@ -181,6 +186,7 @@ impl World {
                 .expect("the maps read")
         }
     );
+    index!(visuals: Visuals, |w| Visuals::build(&w.datacore, w.items()));
     index!(bodies: Bodies, |w| Bodies::build(&w.assets, w.locations()).expect("the maps read"));
     index!(waypoints: Waypoints, |w| {
         let systems = ObjectContainers::systems(&w.assets, 1).expect("the maps read");
@@ -204,6 +210,49 @@ impl World {
     pub fn entity(&self, name: &str) -> Result<Guid, String> {
         (self.names().get(&name.to_ascii_lowercase()).copied())
             .ok_or_else(|| format!("no entity class {name}"))
+    }
+
+    /// The `.soc` members of one object container.
+    pub fn socs(&self, path: &str) -> sc_extract::Result<Vec<Vec<u8>>> {
+        let mut pak = Socpak::open(self.assets.read_data(path)?)?;
+        let is_soc = |n: String| n.to_ascii_lowercase().ends_with(".soc");
+        (0..pak.len())
+            .filter(|&i| pak.name(i).is_some_and(is_soc))
+            .collect::<Vec<_>>()
+            .into_iter()
+            .map(|i| pak.read(i))
+            .collect()
+    }
+
+    /// What `read` gives for each `.soc` of every `step`th object container,
+    /// or the first thing it finds wrong.
+    pub fn each_soc<T: Send>(
+        &self,
+        what: &'static str,
+        step: usize,
+        read: impl Fn(&[u8]) -> Result<T, String> + Sync,
+    ) -> Result<Vec<T>, String> {
+        let paths: Vec<String> = self.socpaks().into_iter().step_by(step).collect();
+        let next = AtomicUsize::new(0);
+        let work = || {
+            let mut out = Vec::new();
+            while let Some(path) = paths.get(next.fetch_add(1, Ordering::Relaxed)) {
+                for soc in self.socs(path).unwrap_or_default() {
+                    out.push(read(&soc).map_err(|e| format!("{path}: {e}"))?);
+                }
+            }
+            Ok::<_, String>(out)
+        };
+        self.walk(what, || {
+            std::thread::scope(|s| {
+                let workers: Vec<_> = (0..8).map(|_| s.spawn(work)).collect();
+                let mut all = Vec::new();
+                for worker in workers {
+                    all.extend(worker.join().map_err(|_| "a reader panicked")??);
+                }
+                Ok(all)
+            })
+        })
     }
 
     /// Every object container's path.

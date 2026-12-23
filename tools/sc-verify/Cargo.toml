@@ -16,6 +16,7 @@ sc-discovery = { workspace = true }
 sc-extract = { workspace = true, features = ["entities-basebuilding"] }
 sc-gathering = { workspace = true }
 sc-items = { workspace = true }
+sc-items-visuals = { workspace = true }
 sc-locations = { workspace = true }
 sc-loot = { workspace = true }
 sc-missions = { workspace = true }
