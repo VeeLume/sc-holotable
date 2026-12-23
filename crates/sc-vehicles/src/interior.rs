@@ -77,6 +77,10 @@ pub struct Brush {
     pub geometry: String,
     /// Ship frame.
     pub transform: Transform,
+    /// The material the container draws it with instead of the geometry's
+    /// own, as a path (mostly without the `.mtl`).
+    #[serde(default)]
+    pub material: Option<String>,
     /// The container's tint palette for it, as a path.
     pub palette: Option<String>,
 }
@@ -161,6 +165,7 @@ impl Interior {
                             container: index,
                             geometry: geometry.clone(),
                             transform: mul(&base, &o.transform),
+                            material: o.material.and_then(|m| set.materials.get(m)).cloned(),
                             palette: o.palette.and_then(|p| set.palettes.get(p)).cloned(),
                         });
                     }
