@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.66.0] - 2026-12-23
+
 ### Added
 
 - **Slot presets by area (`sc-loot`)**: `Lootable::entries` (`PresetEntry`: name and tags) lists what a slot preset can spawn, `Lootable::entry_for(&tags)` picks one as the client does, and `LootConfig::entry` says which entry a config belongs to.
