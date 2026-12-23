@@ -6,7 +6,8 @@ use sc_extract::generated::{EItemType, ELightType};
 use sc_extract::object_container::{self, included_objects};
 use sc_extract::{
     AnimationClips, ContainerLights, Error, IncludedObjects, Material, Mesh, MeshGeometry,
-    PhysicsProxies, ProxyKind, ProxyShape, RecordCollection, Skeleton, VehicleDefinition, XmlNode,
+    NavigationMesh, PhysicsProxies, ProxyKind, ProxyShape, RecordCollection, Skeleton,
+    VehicleDefinition, XmlNode,
 };
 
 use crate::world::World;
@@ -20,6 +21,7 @@ pub const CHECKS: &[Check] = &[
     ("extract::mesh_levels", mesh_levels),
     ("extract::mesh_shape_read", mesh_shape_read),
     ("extract::physics_proxies", physics_proxies),
+    ("extract::navigation", navigation),
     ("extract::vehicle_xml", vehicle_xml),
     ("extract::clip_names", clip_names),
     ("extract::record_paths", record_paths),
@@ -285,7 +287,7 @@ fn physics_proxies(w: &World) -> Outcome {
                 let volume = 8.0 * half[0] * half[1] * half[2];
                 assert!((volume - p.volume).abs() <= 1e-3, "{name}: volume");
             }
-            ProxyShape::Other { .. } => other += 1,
+            _ => other += 1,
         }
     }
     assert_eq!((meshes, boxes, other), (22, 14, 0), "LIVE 4.10's hull");
@@ -412,4 +414,32 @@ fn record_paths(w: &World) -> Outcome {
         assert!(paths.at(&r.path).contains(&r.guid), "{}", r.path);
     }
     Ok(format!("{} records", paths.len()))
+}
+
+/// Every navigation chunk of a third of the containers ends where its counts say, whichever of its
+/// versions it is, and every triangle has corners of its own.
+fn navigation(w: &World) -> Outcome {
+    let found = w.each_soc("navigation", 3, |soc| {
+        let meshes = NavigationMesh::read_all(soc).map_err(|e| e.to_string())?;
+        let mut n = [meshes.len(), 0, 0];
+        for m in &meshes {
+            for t in &m.triangles {
+                let [a, b, c] = t.vertices;
+                if a.max(b).max(c) as usize >= m.positions.len() {
+                    return Err("a corner that is not there".to_string());
+                }
+                n[1] += 1;
+                n[2] += usize::from(a != b && b != c && a != c);
+            }
+        }
+        Ok(n)
+    })?;
+    let mut sum = [0usize; 3];
+    for n in &found {
+        (0..3).for_each(|i| sum[i] += n[i]);
+    }
+    let [meshes, triangles, whole] = sum;
+    assert!(meshes > 1_000, "only {meshes} meshes");
+    assert_eq!(whole, triangles, "a triangle without three corners");
+    Ok(format!("{meshes} meshes, {triangles} triangles"))
 }

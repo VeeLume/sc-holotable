@@ -22,7 +22,10 @@
 //! - trimesh (1): `i32` vertex / triangle counts, valency, flags, map
 //!   count, `u8` has-foreign-ids, has-ids, then the `u16` map, optional
 //!   `u16` foreign ids and `u8` material ids per triangle, vertices
-//!   (`f32 × 3`, absent with flag 1) and `u16` indices (absent with flag 2).
+//!   (`f32 × 3`, absent with flag 1) and `u16` indices (absent with flag 2);
+//! - sphere (4): centre, radius;
+//! - cylinder (5) and capsule (6): centre, axis, radius, half height (a
+//!   capsule's without its round ends).
 //!
 //! ```no_run
 //! let install = sc_discovery::discover_primary()?;
@@ -34,6 +37,8 @@
 //! }
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
+
+use serde::{Deserialize, Serialize};
 
 use crate::mesh::{chunk, parse_nodes, read_data};
 use crate::{AssetSource, Error, Result};
@@ -61,7 +66,7 @@ pub struct PhysicsProxy {
 }
 
 /// The physics slot a proxy sits in, which decides what it collides with.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ProxyKind {
     /// Slot 0: collides with everything, rays included.
     Default,
@@ -82,7 +87,7 @@ impl ProxyKind {
 }
 
 /// A proxy's geometry.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum ProxyShape {
     /// A box: `centre + Σ s_i × half[i] × axes[i]` for `s_i` in ±1.
     Box {
@@ -95,14 +100,37 @@ pub enum ProxyShape {
         positions: Vec<[f32; 3]>,
         indices: Vec<u32>,
     },
-    /// A shape this reader does not decode (sphere, cylinder, capsule, …,
-    /// or a mesh whose vertices live elsewhere).
-    Other { geometry_type: i32 },
+    Sphere {
+        centre: [f32; 3],
+        radius: f32,
+    },
+    /// `half_height` each way from `centre` along `axis`, a unit vector.
+    Cylinder {
+        centre: [f32; 3],
+        axis: [f32; 3],
+        radius: f32,
+        half_height: f32,
+    },
+    /// A [`Cylinder`](Self::Cylinder) with a half sphere on either end, on
+    /// top of `half_height`.
+    Capsule {
+        centre: [f32; 3],
+        axis: [f32; 3],
+        radius: f32,
+        half_height: f32,
+    },
+    /// A shape this reader does not decode (a mesh whose vertices live
+    /// elsewhere, or a type it does not know).
+    Other {
+        geometry_type: i32,
+    },
 }
 
 impl ProxyShape {
-    /// The shape as a triangle list (a box as 12 triangles); empty for
-    /// [`ProxyShape::Other`].
+    /// The shape as a closed triangle list, facing outward (a box as 12
+    /// triangles); empty for [`ProxyShape::Other`]. Round shapes have 16
+    /// sides with their corners on the surface, so they come out up to 2 %
+    /// of the radius too small.
     pub fn triangles(&self) -> (Vec<[f32; 3]>, Vec<u32>) {
         match self {
             ProxyShape::Box { axes, centre, half } => {
@@ -133,9 +161,93 @@ impl ProxyShape {
                 (positions, indices)
             }
             ProxyShape::Mesh { positions, indices } => (positions.clone(), indices.clone()),
+            &ProxyShape::Sphere { centre, radius } => {
+                lathe(centre, [0.0, 0.0, 1.0], &round_profile(radius, 0.0))
+            }
+            &ProxyShape::Cylinder {
+                centre,
+                axis,
+                radius,
+                half_height: h,
+            } => lathe(
+                centre,
+                axis,
+                &[(0.0, -h), (radius, -h), (radius, h), (0.0, h)],
+            ),
+            &ProxyShape::Capsule {
+                centre,
+                axis,
+                radius,
+                half_height,
+            } => lathe(centre, axis, &round_profile(radius, half_height)),
             ProxyShape::Other { .. } => (Vec::new(), Vec::new()),
         }
     }
+}
+
+/// Sides of a round shape's triangles.
+const SIDES: usize = 16;
+
+/// The outline of a sphere, or of a capsule with that half height: (radius,
+/// height) from the bottom pole to the top one.
+fn round_profile(radius: f32, half_height: f32) -> Vec<(f32, f32)> {
+    let arc = |i: usize| {
+        let (sin, cos) = (std::f32::consts::PI * i as f32 / SIDES as f32).sin_cos();
+        (radius * sin, -radius * cos)
+    };
+    let half = SIDES / 2;
+    let mut out: Vec<_> = (0..=half)
+        .map(|i| (arc(i).0, arc(i).1 - half_height))
+        .collect();
+    let top = if half_height > 0.0 { half } else { half + 1 };
+    out.extend((top..=SIDES).map(|i| (arc(i).0, arc(i).1 + half_height)));
+    out
+}
+
+/// `profile` (radius, height along `axis`; its ends on the axis) turned
+/// around `axis` through `centre`.
+fn lathe(centre: [f32; 3], axis: [f32; 3], profile: &[(f32, f32)]) -> (Vec<[f32; 3]>, Vec<u32>) {
+    let cross = |a: [f32; 3], b: [f32; 3]| {
+        [
+            a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0],
+        ]
+    };
+    // Any direction not along the axis gives the first side.
+    let other = if axis[0].abs() < 0.8 {
+        [1.0, 0.0, 0.0]
+    } else {
+        [0.0, 1.0, 0.0]
+    };
+    let u = cross(other, axis);
+    let length = u.iter().map(|x| x * x).sum::<f32>().sqrt();
+    let u = u.map(|x| x / length);
+    let v = cross(axis, u);
+    let at = |radius: f32, height: f32, side: usize| -> [f32; 3] {
+        let (sin, cos) = (std::f32::consts::TAU * side as f32 / SIDES as f32).sin_cos();
+        std::array::from_fn(|k| centre[k] + height * axis[k] + radius * (cos * u[k] + sin * v[k]))
+    };
+    let rings = &profile[1..profile.len() - 1];
+    let mut positions = vec![at(0.0, profile[0].1, 0)];
+    for &(radius, height) in rings {
+        positions.extend((0..SIDES).map(|s| at(radius, height, s)));
+    }
+    let top = positions.len() as u32;
+    positions.push(at(0.0, profile[profile.len() - 1].1, 0));
+    let ring = |r: usize, s: usize| (1 + r * SIDES + s % SIDES) as u32;
+    let mut indices = Vec::new();
+    for s in 0..SIDES {
+        indices.extend([0, ring(0, s + 1), ring(0, s)]);
+        for r in 1..rings.len() {
+            let (a, b) = (ring(r - 1, s), ring(r - 1, s + 1));
+            let (c, d) = (ring(r, s), ring(r, s + 1));
+            indices.extend([a, b, d, a, d, c]);
+        }
+        let last = rings.len() - 1;
+        indices.extend([top, ring(last, s), ring(last, s + 1)]);
+    }
+    (positions, indices)
 }
 
 impl PhysicsProxies {
@@ -201,17 +313,15 @@ fn geometry_block(b: &[u8]) -> Result<Option<(ProxyShape, f32)>> {
     let volume = f32_at(b, 48)?;
     let geometry_type = u32_at(b, 68)? as i32;
     let q = 72;
+    let v3 = |p: usize| -> Result<[f32; 3]> {
+        Ok([f32_at(b, p)?, f32_at(b, p + 4)?, f32_at(b, p + 8)?])
+    };
     let shape = match geometry_type {
-        0 => {
-            let v3 = |p: usize| -> Result<[f32; 3]> {
-                Ok([f32_at(b, p)?, f32_at(b, p + 4)?, f32_at(b, p + 8)?])
-            };
-            ProxyShape::Box {
-                axes: [v3(q)?, v3(q + 12)?, v3(q + 24)?],
-                centre: v3(q + 40)?,
-                half: v3(q + 52)?,
-            }
-        }
+        0 => ProxyShape::Box {
+            axes: [v3(q)?, v3(q + 12)?, v3(q + 24)?],
+            centre: v3(q + 40)?,
+            half: v3(q + 52)?,
+        },
         1 => {
             let n_verts = u32_at(b, q)? as usize;
             let n_tris = u32_at(b, q + 4)? as usize;
@@ -247,6 +357,22 @@ fn geometry_block(b: &[u8]) -> Result<Option<(ProxyShape, f32)>> {
                 .collect::<Result<Vec<_>>>()?;
             ProxyShape::Mesh { positions, indices }
         }
+        4 => ProxyShape::Sphere {
+            centre: v3(q)?,
+            radius: f32_at(b, q + 12)?,
+        },
+        5 => ProxyShape::Cylinder {
+            centre: v3(q)?,
+            axis: v3(q + 12)?,
+            radius: f32_at(b, q + 24)?,
+            half_height: f32_at(b, q + 28)?,
+        },
+        6 => ProxyShape::Capsule {
+            centre: v3(q)?,
+            axis: v3(q + 12)?,
+            radius: f32_at(b, q + 24)?,
+            half_height: f32_at(b, q + 28)?,
+        },
         _ => ProxyShape::Other { geometry_type },
     };
     Ok(Some((shape, volume)))
@@ -298,6 +424,52 @@ mod tests {
         let (p, i) = s.triangles();
         assert_eq!((p.len(), i.len()), (8, 36));
         assert!((volume(&p, &i) - 8.0).abs() < 1e-4, "{}", volume(&p, &i));
+    }
+
+    #[test]
+    fn round_shapes_are_closed_and_outward() {
+        let (centre, axis) = ([1.0, 2.0, 3.0], [0.6, 0.0, 0.8]);
+        let (radius, half_height) = (0.5f32, 1.5f32);
+        let pi = std::f32::consts::PI;
+        let ball = 4.0 / 3.0 * pi * radius.powi(3);
+        let tube = pi * radius * radius * 2.0 * half_height;
+        let shapes = [
+            (ProxyShape::Sphere { centre, radius }, ball),
+            (
+                ProxyShape::Cylinder {
+                    centre,
+                    axis,
+                    radius,
+                    half_height,
+                },
+                tube,
+            ),
+            (
+                ProxyShape::Capsule {
+                    centre,
+                    axis,
+                    radius,
+                    half_height,
+                },
+                tube + ball,
+            ),
+        ];
+        for (shape, exact) in shapes {
+            let (p, i) = shape.triangles();
+            let mut edges: Vec<(u32, u32)> = (i.chunks(3))
+                .flat_map(|t| [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])])
+                .collect();
+            edges.sort_unstable();
+            assert!(edges.windows(2).all(|w| w[0] != w[1]), "{shape:?}");
+            for &(a, b) in &edges {
+                assert!(edges.binary_search(&(b, a)).is_ok(), "{shape:?} is open");
+            }
+            let got = volume(&p, &i);
+            assert!(
+                got < exact && got > 0.93 * exact,
+                "{shape:?}: {got} of {exact}"
+            );
+        }
     }
 
     #[test]

@@ -68,6 +68,7 @@ mod locale;
 mod mannequin;
 mod material;
 mod mesh;
+mod navigation;
 pub mod object_container;
 mod physics;
 mod pose;
@@ -101,6 +102,7 @@ pub use locale::{LocaleHashes, LocaleKey, LocaleMap, is_placeholder, strip_local
 pub use mannequin::{AnimationDatabase, ChrClip, ChrParams, Fragment, FragmentClip, SubDatabase};
 pub use material::{Material, MaterialLayer, MaterialTexture, SubMaterial};
 pub use mesh::{BoneWeights, Mesh, MeshGeometry, MeshNode, Submesh, zone_hash};
+pub use navigation::{NavigationMesh, NavigationTriangle};
 pub use object_container::{IncludedObject, IncludedObjects, Socpak, XmlNode};
 pub use physics::{PhysicsProxies, PhysicsProxy, ProxyKind, ProxyShape};
 pub use pose::{BoneTransform, Pose};

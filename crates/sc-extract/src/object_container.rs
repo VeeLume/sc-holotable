@@ -261,14 +261,19 @@ pub struct IncludedObject {
 /// The `IncludedObjects` of a `.soc` (CrCh) file, one per chunk; empty for
 /// a container without static geometry.
 pub fn included_objects(soc: &[u8]) -> Result<Vec<IncludedObjects>> {
-    if soc.get(..4) != Some(CRCH_MAGIC.as_slice()) {
+    chunks_of(soc, INCLUDED_OBJECTS)?
+        .into_iter()
+        .map(IncludedObjects::parse)
+        .collect()
+}
+
+/// The payloads of a CrCh file's chunks of one type; none for another file.
+pub(crate) fn chunks_of(file: &[u8], ty: u16) -> Result<Vec<&[u8]>> {
+    if file.get(..4) != Some(CRCH_MAGIC.as_slice()) {
         return Ok(Vec::new());
     }
-    crch_chunks(soc)?
-        .into_iter()
-        .filter(|(ty, _)| *ty == INCLUDED_OBJECTS)
-        .map(|(_, payload)| IncludedObjects::parse(payload))
-        .collect()
+    let chunks = crch_chunks(file)?.into_iter();
+    Ok(chunks.filter(|c| c.0 == ty).map(|c| c.1).collect())
 }
 
 impl IncludedObjects {
