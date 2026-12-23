@@ -10,11 +10,17 @@
 //! - an item worn on a body, directly or through a parent, is the
 //!   body-fitted variant (`<Body>` only);
 //! - the parent port's `Flags` are variant tags too (a player head's
-//!   `Eyes_ItemPort` says `Protos_Head`, picking the eyes' head variant).
+//!   `Eyes_ItemPort` says `Protos_Head`, picking the eyes' head variant);
+//! - worn headgear picks the hair and beard that fit under it, wherever on
+//!   the character it sits ([`Headwear`](crate::Headwear)). A hair variant
+//!   that names no geometry (some `hatHair` ones) keeps the hair as
+//!   it is; whether the game hides it instead is not known.
 //!
 //! Reading `.cdf` files is the caller's (a closure over
 //! `sc_extract::CharacterDefinition::read`), so this stays free of I/O;
 //! what cannot be resolved is reported as [`SceneNote`]s, not errors.
+
+use std::borrow::Cow;
 
 use sc_extract::{AttachmentKind, CharacterDefinition, Guid, RecordCollection};
 use serde::{Deserialize, Serialize};
@@ -164,16 +170,21 @@ struct Fit<'a> {
     body: Body,
     worn: bool,
     port_flags: &'a str,
+    /// The tags of the character's headgear, space-separated.
+    headwear: &'a str,
 }
 
 impl<'a> Fit<'a> {
     /// The variant tags: the stored prop on its own, the body-fitted
-    /// variant when worn, plus the port's flags.
+    /// variant when worn (with what the headgear asks for), plus the port's
+    /// flags.
     fn tags(self) -> Vec<&'a str> {
         let mut tags = vec![self.body.tag()];
-        if !self.worn {
-            tags.push("inventoryStoredEntity");
-        }
+        tags.push(if self.worn {
+            self.headwear
+        } else {
+            "inventoryStoredEntity"
+        });
         tags.push(self.port_flags);
         tags
     }
@@ -215,10 +226,14 @@ impl Visuals {
         mut read_cdf: impl FnMut(&str) -> Result<CharacterDefinition, String>,
     ) -> Option<Scene> {
         let mut notes = Vec::new();
+        let mut headwear = Vec::new();
+        self.headwear_tags(item, attached, false, 0, &mut headwear);
+        let headwear = headwear.join(" ");
         let fit = Fit {
             body,
             worn: false,
             port_flags: "",
+            headwear: &headwear,
         };
         let mut b = Assembly {
             visuals: self,
@@ -252,6 +267,7 @@ impl Visuals {
             body: Body::default(),
             worn: true,
             port_flags: "",
+            headwear: "",
         };
         let mut b = Assembly {
             visuals: self,
@@ -262,6 +278,31 @@ impl Visuals {
         let mut root = b.part(item, Some(attached), fit, 0, extra_ports)?;
         share_skeleton(&mut root, None);
         Some(Scene { root, notes })
+    }
+
+    /// The hair and beard tags of the headgear worn below `item`, walked as
+    /// [`Assembly::part`] does.
+    fn headwear_tags<'a>(
+        &'a self,
+        item: &Guid,
+        attached: Option<&[Attached]>,
+        worn: bool,
+        depth: usize,
+        tags: &mut Vec<&'a str>,
+    ) {
+        let Some(visual) = self.get(item) else { return };
+        if worn {
+            tags.extend(visual.headwear.iter().flat_map(|h| h.tags()));
+        }
+        if depth >= MAX_DEPTH {
+            return;
+        }
+        for c in children(visual, attached).iter() {
+            if let Some((port, _)) = attach_point(visual, &[], &c.port) {
+                let worn = worn || port.skinned;
+                self.headwear_tags(&c.item, c.children.as_deref(), worn, depth + 1, tags);
+            }
+        }
     }
 }
 
@@ -316,15 +357,7 @@ impl<F: FnMut(&str) -> Result<CharacterDefinition, String>> Assembly<'_, F> {
             self.notes.push(SceneNote::TooDeep { item: *guid });
             return Some(part);
         }
-        let defaults;
-        let children = match attached {
-            Some(c) => c,
-            None => {
-                defaults = default_attached(&visual.default_loadout);
-                &defaults
-            }
-        };
-        for c in children {
+        for c in children(visual, attached).iter() {
             // Items without geometry (sensors, controllers) are not drawn.
             if self.visuals.get(&c.item).is_none() {
                 continue;
@@ -456,6 +489,14 @@ fn share_skeleton(part: &mut Part, inherited: Option<&str>) {
     }
 }
 
+/// What sits in an item's ports: `attached`, or its default loadout.
+fn children<'a>(visual: &Visual, attached: Option<&'a [Attached]>) -> Cow<'a, [Attached]> {
+    match attached {
+        Some(a) => Cow::Borrowed(a),
+        None => Cow::Owned(default_attached(&visual.default_loadout)),
+    }
+}
+
 fn default_attached(loadout: &[LoadoutEntry]) -> Vec<Attached> {
     loadout
         .iter()
@@ -494,7 +535,12 @@ fn parent_folder(path: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+    use std::collections::HashMap;
+
+    use sc_extract::generated::EHeadWearHair;
+
     use super::*;
+    use crate::{GeometryNode, Headwear, Port, Transform};
 
     #[test]
     fn stored_items_ask_for_the_prop_worn_ones_for_the_body_variant() {
@@ -502,6 +548,7 @@ mod tests {
             body: Body::Male,
             worn: false,
             port_flags: "",
+            headwear: "snoopy_cap",
         };
         assert_eq!(fit.tags(), ["Male", "inventoryStoredEntity", ""]);
         let worn = Fit {
@@ -509,7 +556,7 @@ mod tests {
             port_flags: "Protos_Head",
             ..fit
         };
-        assert_eq!(worn.tags(), ["Male", "Protos_Head"]);
+        assert_eq!(worn.tags(), ["Male", "snoopy_cap", "Protos_Head"]);
     }
 
     #[test]
@@ -529,6 +576,89 @@ mod tests {
             parent_folder("objects/weapons/p4ar_mat.mtl")
         );
         assert_eq!(parent_folder("file.mtl"), "");
+    }
+
+    fn guid(n: u8) -> Guid {
+        Guid::from_bytes([n; 16])
+    }
+
+    /// An item with these skinned ports, and a variant per tag.
+    fn item(name: &str, variants: &[&str], ports: &[&str], headwear: Option<Headwear>) -> Visual {
+        let node = |tags: &str, variants| GeometryNode {
+            tags: tags.into(),
+            geometry: Some(format!("{name}{tags}.skin")),
+            material: None,
+            palette: None,
+            variants,
+        };
+        Visual {
+            tags: Vec::new(),
+            geometry: Some(node(
+                "",
+                variants.iter().map(|t| node(t, Vec::new())).collect(),
+            )),
+            material: None,
+            geometry_tags: String::new(),
+            ports: ports
+                .iter()
+                .map(|p| Port {
+                    name: p.to_string(),
+                    helper: None,
+                    offset: Transform::default(),
+                    item_offset_helper: None,
+                    skinned: true,
+                    flags: String::new(),
+                })
+                .collect(),
+            default_loadout: Vec::new(),
+            grid: None,
+            animation_database: None,
+            seat: None,
+            headwear,
+        }
+    }
+
+    /// The helmet hangs on the suit, the hair on the head: the tags still
+    /// reach it.
+    #[test]
+    fn worn_headgear_picks_the_hair_and_beard_under_it() {
+        let helmet = Headwear {
+            hair: EHeadWearHair::snoopy_cap,
+            masks_facial_hair: true,
+        };
+        let (body, head, hair, beard, suit, hat) =
+            (guid(1), guid(2), guid(3), guid(4), guid(5), guid(6));
+        let visuals = Visuals {
+            by_guid: HashMap::from([
+                (body, item("body", &[], &["head", "suit"], None)),
+                (head, item("head", &[], &["hair", "beard"], None)),
+                (hair, item("hair", &["hatHair", "snoopy_cap"], &[], None)),
+                (beard, item("beard", &["maskFacialHair"], &[], None)),
+                (suit, item("suit", &[], &["helmet"], None)),
+                (hat, item("hat", &[], &[], Some(helmet))),
+            ]),
+        };
+        let on = |port: &str, item, children| Attached {
+            port: port.into(),
+            item,
+            children: Some(children),
+        };
+        let drawn = |hats: Vec<Attached>| {
+            let face = vec![on("hair", hair, vec![]), on("beard", beard, vec![])];
+            let worn = [on("head", head, face), on("suit", suit, hats)];
+            let scene = visuals
+                .scene(&Palettes::default(), &body, Some(&worn), Body::Male, |_| {
+                    Err("no files".into())
+                })
+                .unwrap();
+            let face = &scene.root.attachments[0].part.attachments;
+            [0, 1].map(|i| face[i].part.pieces[0].geometry.clone())
+        };
+        assert_eq!(drawn(vec![]), ["hair.skin", "beard.skin"]);
+        assert_eq!(
+            drawn(vec![on("helmet", hat, vec![])]),
+            ["hairsnoopy_cap.skin", "beardmaskFacialHair.skin"]
+        );
     }
 
     fn part(skeleton: Option<&str>, attachments: Vec<Attachment>) -> Part {
