@@ -268,48 +268,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
 
-    // ShipSpawns and Source::NpcSpawn agree with the walk above.
-    let flag: Guid = sc_missions::TagBag::ITEM_PORTS_UNLOCKED.parse()?;
-    assert_eq!(
-        tags.path(&flag),
-        ["AI", "Ship", "SpawnFlags", "ItemPortsUnlocked"]
-    );
-    assert_eq!(spawns.guids().copied().collect::<HashSet<_>>(), ships);
-    let tagged = |unlocked_only: bool| -> HashSet<Guid> {
-        spawns
-            .iter()
-            .filter(|(_, s)| !unlocked_only || s.iter().any(|s| s.ports_unlocked))
-            .map(|(g, _)| *g)
-            .collect()
-    };
-    let walked: HashSet<Guid> = slots
-        .iter()
-        .filter(|(_, s)| unlocked(s))
-        .flat_map(|(_, s)| s.candidates.iter().map(|c| c.entity_guid))
-        .filter(|g| ships.contains(g))
-        .collect();
-    assert_eq!(tagged(true), walked);
-    let sourced: HashSet<Guid> = acq
-        .iter()
-        .filter(|(_, a)| {
-            a.sources
-                .iter()
-                .any(|s| matches!(s, Source::NpcSpawn { .. }))
-        })
-        .map(|(g, _)| *g)
-        .collect();
-    let expected: HashSet<Guid> = mounts
-        .values()
-        .flatten()
-        .filter(|(i, e)| *e && !vehicles.contains(i))
-        .map(|(i, _)| *i)
-        .collect();
-    assert_eq!(sourced, expected);
     let entries: usize = spawns.values().map(Vec::len).sum();
     println!(
-        "ShipSpawns: {} vehicles, {entries} slot entries; {} items with an NpcSpawn source",
-        spawns.len(),
-        sourced.len()
+        "ShipSpawns: {} vehicles, {entries} slot entries",
+        spawns.len()
     );
     Ok(())
 }

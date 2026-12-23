@@ -24,7 +24,7 @@ serde = { workspace = true }
 tracing = { workspace = true }
 
 [dev-dependencies]
-# provider_locations_probe: the live install.
+# dump_provider: the live install.
 sc-discovery = { workspace = true }
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 # Tier-3 join demo: gathering exposes resource GUIDs; quality lives on

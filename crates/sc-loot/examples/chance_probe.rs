@@ -3,9 +3,6 @@
 //! slot configs name a container whose capacity is known. Then, for one
 //! lootable (`--who <record name>`, default an outlaw outpost slot preset),
 //! each config's pick shares and 20,000 simulated fills into its container.
-//! Asserts that every config's shares add up to its chance to generate,
-//! that every droppable item has a volume, that a known container capacity
-//! bounds a fill, and that no item's chance exceeds its expected count.
 //!
 //! ```bash
 //! cargo run -p sc-loot --release --example chance_probe -- --who LootGeneration_SlotPreset_ColonialOutpost_Outlaw_Small
@@ -15,7 +12,7 @@ use std::collections::HashSet;
 
 use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore, Guid, RecordCollection};
 use sc_items::Items;
-use sc_loot::{LootPlacements, LootTables, Lootables, MAX_RESULTS, Placed};
+use sc_loot::{LootPlacements, LootTables, Lootables, Placed};
 use sc_tags::Tags;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -57,14 +54,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "{} droppable items, {sized} with an occupancy volume",
         droppable.len()
     );
-    assert_eq!(sized, droppable.len());
     let capacity = |c: &Option<Guid>| {
         c.and_then(|g| items.get(&g))
             .and_then(|i| i.inventory.as_ref())
             .and_then(|inv| inv.scu())
     };
     let (mut slots, mut known) = (0, 0);
-    let mut sums_ok = true;
     for l in lootables.values() {
         for c in &l.configs {
             if c.container.is_some() {
@@ -73,14 +68,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     known += 1;
                 }
             }
-            let sum: f64 = tables.shares(c).iter().map(|(_, p)| p).sum();
-            if sum > 0.0 && (sum - f64::from(c.chance_to_generate.clamp(0.0, 1.0))).abs() > 1e-6 {
-                sums_ok = false;
-            }
         }
     }
     println!("{slots} slot configs name a container, {known} with a known capacity");
-    assert!(sums_ok, "shares add up to the chance to generate");
 
     // One lootable in detail.
     let who = std::env::args()
@@ -137,12 +127,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             odds.results,
             odds.drops.len()
         );
-        if cap.is_some() {
-            assert!(
-                odds.results < f64::from(MAX_RESULTS),
-                "a known capacity bounds the fill"
-            );
-        }
         for d in odds.drops.iter().take(5) {
             println!(
                 "    {:>6.2} % per fill, {:.3} each  {}",
@@ -150,7 +134,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 d.expected,
                 display(&d.item)
             );
-            assert!(d.expected + 1e-9 >= d.chance && d.chance <= 1.0);
         }
     }
     Ok(())

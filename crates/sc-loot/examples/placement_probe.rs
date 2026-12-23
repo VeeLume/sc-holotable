@@ -3,11 +3,8 @@
 //! the harvestable slot config a `looseSubConfigBase` names — and each
 //! socpak joined to the star-map places it belongs to. Prints the
 //! placements by kind, how many reach a place, and the places with the
-//! most loot entities. Asserts that at least 100 lootables are placed,
-//! cave corpses (`Corpse_Male_Cave`) among them, that the distribution
-//! centres' areas get their spawn points, that every centre's layout reaches
-//! the centre, that Nyx I's loot is split over its named outposts, and that
-//! most container placements reach a place.
+//! most loot entities. `--socpak <text>` lists what one places,
+//! `--unreached` what reaches no place.
 //!
 //! ```bash
 //! cargo run -p sc-loot --release --example placement_probe
@@ -111,7 +108,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     for (d, n) in &unreached {
         println!("  {n:>5}  {d}");
     }
-    assert!(placements.len() >= 100);
     // LIVE 5.0's rooms list their spawn points in a cooked member; without
     // it the distribution centres' areas have none.
     let mut areas: BTreeMap<String, (usize, usize)> = BTreeMap::new();
@@ -128,11 +124,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     println!("slot presets (spawn points, areas without any): {areas:?}");
-    let centres = areas
-        .iter()
-        .filter(|(n, _)| n.starts_with("V3SlotPreset_DistributionCentres"))
-        .fold((0, 0), |s, (_, a)| (s.0 + a.0, s.1 + a.1));
-    assert!(centres.0 > 5_000 && centres.1 < 30, "{centres:?}");
     // Nyx I's locations are areas of one preset whose points sit in the
     // tiles below them in the map's hierarchy, each under a faction preset.
     let theme = |g: &Guid| {
@@ -158,7 +149,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     let nyx: usize = by_themes.values().map(|n| n.0).sum();
     println!("Nyx I: {nyx} points");
-    assert!(nyx > 30_000 && by_themes.len() > 5);
     // The finished layout of a distribution centre is included by an entity
     // that belongs to the centre, which is on the star map.
     let mut centres: BTreeMap<&str, Vec<String>> = BTreeMap::new();
@@ -175,8 +165,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             socpak.rsplit('/').next().unwrap_or(socpak)
         );
     }
-    let reached = centres.values().filter(|at| !at.is_empty()).count();
-    assert!(reached >= 13, "{reached} centres reach a place");
     // Nyx I's outposts are map markers; every loot entity there is in one.
     let text = data.locale.hashes();
     let mut outposts: HashMap<&str, usize> = HashMap::new();
@@ -202,17 +190,5 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let at = placements.marker(id).and_then(|m| m.position);
         println!("  {n:>6}  {:?} at {at:.0?}", title(id));
     }
-    assert!(marked * 10 > themed * 9 && named > 500);
-    let cave = db
-        .all_records()
-        .find(|r| r.name() == Some("EntityClassDefinition.Corpse_Male_Cave"))
-        .map(|r| r.id())
-        .ok_or("no Corpse_Male_Cave")?;
-    assert!(placements.contains(&cave), "cave corpses are placed");
-    let (socpaks, _, placed) = kinds.get("container").copied().unwrap_or_default();
-    assert!(
-        placed * 2 > socpaks,
-        "most container placements reach a place"
-    );
     Ok(())
 }

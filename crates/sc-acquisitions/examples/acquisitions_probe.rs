@@ -1,15 +1,14 @@
-//! Re-proves the acquisition rules on LIVE 5.0: the vehicle listing, stock
-//! on player vehicles with mount evidence, crafting and rewards.
+//! The acquisition rules at a glance (`just verify acquisitions` checks
+//! them): the vehicle listing, stock on player vehicles with mount evidence,
+//! crafting and rewards.
 //!
 //! - The Centaurus is listed, and its stock CF-557 guns are obtainable from it.
-//! - Vehicles: 221 base, 25 editions and 52 rewards obtainable, 849 variants
-//!   unobtainable.
+//! - Vehicles by listing and status.
 //! - Locked-only mounts are no proof: the Bengal turret's Slayer cannon (Size
 //!   5 despite "S8") and the M4A, which shops sell, both sit only in locked
 //!   ports; the Slayer reads unknown, the M4A obtainable by crafting.
 //! - `SCItemPurchasableParams` is on every NPC-only gun too, so it marks no
 //!   shop item.
-//! - The Tempest CitCon missile sits in no stock loadout at all: unknown.
 //! - Crafting: every item a starting blueprint makes reads Craft / Default;
 //!   mission blueprint pools add more.
 //! - Loot: items only loot supplies, by type; the Bengal Slayer and the
@@ -88,7 +87,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let c = acquisitions
         .get(&centaurus)
         .ok_or("Centaurus not classified")?;
-    assert_eq!(c.status(), Status::Obtainable);
     println!("Centaurus: {:?} {:?}", c.listing, c.sources);
     let carried: Vec<&Guid> = acquisitions
         .iter()
@@ -97,12 +95,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .collect();
     println!("  carries {} distinct records as stock", carried.len());
     // CF-557 is Klaus & Werner's S5 laser repeater.
-    assert!(
-        carried
-            .iter()
-            .any(|g| name(g).eq_ignore_ascii_case("KLWE_LaserRepeater_S5")),
-        "the Centaurus's stock CF-557 guns"
-    );
 
     // Vehicles by listing and status.
     let mut ships: BTreeMap<(String, String), usize> = BTreeMap::new();
@@ -124,18 +116,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             &a.sources[..a.sources.len().min(3)]
         );
     }
-    let count = |l: &str, s: &str| ships.get(&(l.into(), s.into())).copied();
-    assert_eq!(count("Base", "Obtainable"), Some(218));
-    assert_eq!(count("Edition", "Obtainable"), Some(25));
-    assert_eq!(count("Reward", "Obtainable"), Some(58));
-    assert_eq!(count("Variant", "Unobtainable"), Some(817));
 
     // Locked-only is a hint: the Bengal Slayer and the M4A alike sit only in
     // locked ports, yet a mission blueprint makes the M4A (shops sell it too).
-    for (n, status) in [
-        ("Bengal_Turret_BallisticCannon_S8", Status::Unknown),
-        ("BEHR_LaserCannon_S2", Status::Obtainable),
-    ] {
+    for n in ["Bengal_Turret_BallisticCannon_S8", "BEHR_LaserCannon_S2"] {
         let a = by_name(n)
             .and_then(|g| acquisitions.get(&g))
             .ok_or(format!("{n} carried by no stock"))?;
@@ -147,8 +131,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             name(&a.mounts[0].vehicle),
             a.mounts[0].path,
         );
-        assert_eq!(a.status(), status);
-        assert!(a.locked_only());
         for s in &a.sources {
             if let Source::Craft { blueprint, unlock } = s {
                 let missions = match unlock {
@@ -159,11 +141,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
     }
-
-    // The Tempest CitCon: in no stock loadout.
-    let citcon = by_name("MISL_S02_CS_FSKI_Tempest_CitCon").ok_or("no Tempest CitCon")?;
-    assert!(acquisitions.get(&citcon).is_none());
-    assert_eq!(acquisitions.status(&citcon), Status::Unknown);
 
     // SCItemPurchasableParams on guns, by status and locked-only.
     let store = datacore.records();
@@ -190,11 +167,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("guns (status, locked only, purchasable): {guns:?}");
     // Every locked-only gun without a source (Bengal, Vanduul, sentries)
     // carries it, so it marks no shop item.
-    assert!(
-        guns.get(&("Unknown".into(), true, true))
-            .is_some_and(|&n| n > 0)
-    );
-    assert_eq!(guns.get(&("Unknown".into(), true, false)), None);
 
     // Crafting: every whitelisted blueprint's item reads Craft / Default.
     let defaults = &crafting.default_blueprint_whitelist;
@@ -209,14 +181,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("  default: {bp} creates no item");
             continue;
         };
-        let a = acquisitions
-            .get(&made)
-            .ok_or("whitelisted item unclassified")?;
         println!("  default: {}", name(&made));
-        assert!(a.sources.contains(&Source::Craft {
-            blueprint: *bp,
-            unlock: Unlock::Default
-        }));
     }
     let mut crafts: BTreeMap<&str, usize> = BTreeMap::new();
     let mut only_craft = 0;
@@ -248,7 +213,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "{creating} blueprints create an item; {} of them neither start unlocked nor are in a mission reward pool",
         creating - unlocked
     );
-    assert!(crafts.get("missions").is_some_and(|&n| n > 0));
 
     // Rewards: what every reward struct instance hands out, raw layer.
     let db = datacore.db();
@@ -302,11 +266,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .iter()
                 .filter(|r| award_records.contains_key(r))
                 .collect();
-            assert!(
-                !holders.is_empty() && holders.iter().all(|r| graph.incoming(r).is_empty()),
-                "{} is handed out by something not modelled",
-                name(g)
-            );
             for r in holders {
                 let n = db.record(r).and_then(|r| r.name().map(String::from));
                 dead.extend(n);
@@ -343,8 +302,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     println!("reward sources by grant: {grants:?}");
-    assert!(grants.get("missions").is_some_and(|&n| n > 0));
-    assert!(grants.get("generator").is_some_and(|&n| n > 0));
 
     // `--find <text>`: items whose record or display name contains it.
     if let Some(find) = std::env::args().skip_while(|a| a != "--find").nth(1) {
@@ -397,12 +354,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     ] {
         let g = by_name(n).ok_or(n)?;
         println!("{n}: {:?}", acquisitions.status(&g));
-        assert!(
-            !acquisitions
-                .get(&g)
-                .is_some_and(|a| a.sources.iter().any(|s| matches!(s, Source::Loot { .. }))),
-            "{n} drops as loot"
-        );
     }
 
     // Every item record by status.

@@ -33,6 +33,7 @@ members = [
     "tools/sc-bench",
     "tools/sc-explorer",
     "tools/sc-cargo-viewer",
+    "tools/sc-verify",
 ]
 
 [workspace.package]
@@ -120,6 +121,14 @@ lto = "thin"
 
 [profile.release.package.sc-extract-generated]
 opt-level = 1
+
+# `just verify` and `just probes`: release without cross-crate LTO, which
+# optimises the generated bindings again for every binary, mostly on one core,
+# and incremental, since both follow small edits.
+[profile.probe]
+inherits = "release"
+lto = false
+incremental = true
 
 [profile.release-max]
 inherits = "release"

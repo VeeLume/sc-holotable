@@ -3483,6 +3483,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "sc-verify"
+version = "0.0.0"
+dependencies = [
+ "sc-acquisitions",
+ "sc-crafting",
+ "sc-discovery",
+ "sc-extract",
+ "sc-gathering",
+ "sc-items",
+ "sc-locations",
+ "sc-loot",
+ "sc-missions",
+ "sc-refining",
+ "sc-tags",
+ "sc-vehicles",
+]
+
+[[package]]
 name = "sc-weapons"
 version = "0.0.0"
 dependencies = [

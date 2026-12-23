@@ -1,0 +1,24 @@
+[package]
+name = "sc-verify"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "sc-verify"
+path = "src/main.rs"
+
+[dependencies]
+sc-acquisitions = { workspace = true }
+sc-crafting = { workspace = true }
+sc-discovery = { workspace = true }
+# entities-basebuilding: the crafter classes (item fabricators, benches).
+sc-extract = { workspace = true, features = ["entities-basebuilding"] }
+sc-gathering = { workspace = true }
+sc-items = { workspace = true }
+sc-locations = { workspace = true }
+sc-loot = { workspace = true }
+sc-missions = { workspace = true }
+sc-refining = { workspace = true }
+sc-tags = { workspace = true }
+sc-vehicles = { workspace = true }
