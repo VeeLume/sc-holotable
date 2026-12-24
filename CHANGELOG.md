@@ -13,6 +13,12 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.68.1] - 2026-12-24
+
+### Bindings
+
+- Regenerated from SC 5.0.0-live.13486822 (`datacore/5.0.0-live.13486822`), since `datacore/5.0.0-live.13468618`.
+
 ## [v0.68.0] - 2026-12-23
 
 ### Added
