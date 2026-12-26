@@ -57,9 +57,11 @@ pub use object_containers::{
 mod interior;
 pub use interior::{
     AreaShape, CollisionShape, IDENTITY, InteriorArea, InteriorBrush, InteriorContainer,
-    InteriorEntity, InteriorFloor, InteriorGeometry, InteriorLink, InteriorRoot, LinkKind,
-    LocationInterior, Transform,
+    InteriorEntity, InteriorFloor, InteriorGeometry, InteriorLink, InteriorRoot,
+    InteriorSpawnPoint, LinkKind, LocationInterior, Transform,
 };
+mod spawn_points;
+pub use spawn_points::{SpawnPoint, slot_config};
 mod universe;
 pub use universe::{Place, Universe};
 mod waypoints;

@@ -43,7 +43,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         for p in list {
             let kind = match p.placed {
                 Placed::Entity => "entity",
-                Placed::Container { .. } => "container",
                 Placed::Points { entry: Some(_), .. } => "points (entry)",
                 Placed::Points { entry: None, .. } => "points (default)",
             };

@@ -1,7 +1,7 @@
 //! What stands inside a location ([`LocationInterior`]): the parts its
 //! object containers place with their collision shapes, the entities (doors,
-//! lifts, terminals, item spawners, rooms) and the walkable floor, all in
-//! one frame, in metres.
+//! lifts, terminals, item spawners, rooms), the points where loot boxes and
+//! plants spawn and the walkable floor, all in one frame, in metres.
 //!
 //! A `.socpak` places brushes and entities in its own frame and nests other
 //! socpaks through the `<ChildObjectContainers>` list of its main `.xml`,
@@ -45,7 +45,8 @@ use sc_extract::{
 use serde::{Deserialize, Serialize};
 use tracing::{debug, warn};
 
-use crate::object_containers::{normalize_socpak_path, parallel_map, quat, vec3};
+use crate::object_containers::{ObjectContainers, normalize_socpak_path, parallel_map, quat, vec3};
+use crate::spawn_points::{SpawnPoint, slot_config};
 
 /// A placement, 3 × 4 row-major: rotation and scale in the first three
 /// columns, the position (m) in the fourth.
@@ -66,6 +67,11 @@ pub struct InteriorRoot {
     /// In any rendering ([`normalize_socpak_path`]).
     pub socpak: String,
     pub name: String,
+    /// The slot config of the area around it
+    /// ([`InteriorContainer::slots`]), which no file of its own names.
+    /// [`ObjectContainers::interior_roots`] sets it; for a socpak read by
+    /// its path `LootPlacements::around` in `sc-loot` knows it.
+    pub slots: Option<Guid>,
     pub transform: Transform,
 }
 
@@ -75,6 +81,7 @@ impl InteriorRoot {
         Self {
             socpak: socpak.into(),
             name: String::new(),
+            slots: None,
             transform: IDENTITY,
         }
     }
@@ -93,6 +100,11 @@ pub struct LocationInterior {
     pub brushes: Vec<InteriorBrush>,
     pub entities: Vec<InteriorEntity>,
     pub floors: Vec<InteriorFloor>,
+    /// Every point where something spawns. What comes there is the slot
+    /// config of the nearest container around it that has one
+    /// ([`InteriorContainer::slots`]); `Lootables::spots` in `sc-loot`
+    /// joins the two.
+    pub spawn_points: Vec<InteriorSpawnPoint>,
     /// Files that could not be read (path, reason); what they hold is
     /// missing here.
     pub unread: Vec<(String, String)>,
@@ -109,6 +121,10 @@ pub struct InteriorContainer {
     pub name: String,
     /// Its `EntityCryGUID`; `None` for a root.
     pub entity: Option<Guid>,
+    /// What spawns at the points in it ([`slot_config`]), for a root as its
+    /// [`InteriorRoot`] says; `None` for most, whose points belong to the
+    /// container they are nested in.
+    pub slots: Option<Guid>,
     /// The container it is nested in; `None` for a root.
     pub parent: Option<usize>,
     pub transform: Transform,
@@ -157,6 +173,14 @@ pub struct InteriorBrush {
     /// Index into [`LocationInterior::containers`].
     pub container: usize,
     pub transform: Transform,
+}
+
+/// One [`SpawnPoint`] of a location, its transform in the site's frame.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct InteriorSpawnPoint {
+    /// Index into [`LocationInterior::containers`].
+    pub container: usize,
+    pub point: SpawnPoint,
 }
 
 /// One placed entity. Those that place a container are
@@ -294,6 +318,7 @@ impl LocationInterior {
                 socpak: Some(normalize_socpak_path(&root.socpak)),
                 name: root.name.clone(),
                 entity: None,
+                slots: root.slots,
                 parent: None,
                 transform: root.transform,
             });
@@ -337,6 +362,7 @@ impl LocationInterior {
             entities = out.entities.len(),
             geometry = out.geometry.len(),
             floors = out.floors.len(),
+            spawn_points = out.spawn_points.len(),
             unread = out.unread.len(),
             "location interior"
         );
@@ -367,6 +393,15 @@ impl LocationInterior {
                 geometry,
                 container,
                 transform: compose(&base, transform),
+            });
+        }
+        for point in &found.spawn_points {
+            self.spawn_points.push(InteriorSpawnPoint {
+                container,
+                point: SpawnPoint {
+                    transform: compose(&base, &point.transform),
+                    ..point.clone()
+                },
             });
         }
         let first = self.entities.len();
@@ -434,6 +469,7 @@ impl LocationInterior {
                 socpak: child.socpak.clone(),
                 name: child.name.clone(),
                 entity: child.entity,
+                slots: child.slots,
                 parent: Some(parent),
                 transform,
             });
@@ -488,6 +524,7 @@ struct Contents {
     entities: Vec<InteriorEntity>,
     /// With the index of the `NavigationArea`.
     floors: Vec<(usize, NavigationMesh)>,
+    spawn_points: Vec<SpawnPoint>,
     /// The shapes of the geometry files packed in it, by brush path.
     packed: HashMap<String, Vec<CollisionShape>>,
 }
@@ -496,6 +533,7 @@ struct Child {
     socpak: Option<String>,
     name: String,
     entity: Option<Guid>,
+    slots: Option<Guid>,
     /// Index into [`Contents::children`].
     parent: Option<usize>,
     transform: Transform,
@@ -518,7 +556,9 @@ impl Contents {
             let is_main = member == main;
             let is_geometry = member.ends_with(".cgf") || member.ends_with(".cga");
             let is_soc = member.ends_with(".soc");
-            if !(is_main || is_geometry || is_soc || member.ends_with(".entxml")) {
+            let is_cooked = member.ends_with(ObjectContainers::SLOT_SPAWN_POINTS);
+            let is_known = is_main || is_geometry || is_soc || is_cooked;
+            if !(is_known || member.ends_with(".entxml")) {
                 continue;
             }
             let mut read = || -> Result<()> {
@@ -533,6 +573,12 @@ impl Contents {
                     if let Some(list) = tree.as_ref().and_then(list) {
                         out.list(&list, None);
                     }
+                    return Ok(());
+                }
+                for entity in tree.iter().flat_map(|t| t.find_all("Entity")) {
+                    out.spawn_points.extend(SpawnPoint::of(&member, entity));
+                }
+                if is_cooked {
                     return Ok(());
                 }
                 trees.extend(tree);
@@ -580,6 +626,7 @@ impl Contents {
                 socpak: (!file.is_empty()).then(|| normalize_socpak_path(file)),
                 name: c.attr("entityName").unwrap_or_default().to_string(),
                 entity: guid(c.attr("guid")),
+                slots: None,
                 parent,
                 transform: placed(c.attr("pos"), c.attr("rot"), None),
             });
@@ -591,13 +638,23 @@ impl Contents {
 
     /// Add the entities of `trees`; returns where each `EntityCryGUID` went.
     fn add_entities(&mut self, trees: &[XmlNode]) -> HashMap<Guid, usize> {
-        let nested: HashSet<Guid> = self.children.iter().filter_map(|c| c.entity).collect();
+        let mut nested: HashMap<Guid, Option<Guid>> = (self.children.iter())
+            .filter_map(|c| Some((c.entity?, None)))
+            .collect();
+        for e in trees.iter().flat_map(|t| t.find_all("Entity")) {
+            if let Some(slots) = guid(e.attr("EntityCryGUID")).and_then(|id| nested.get_mut(&id)) {
+                *slots = slots.or_else(|| slot_config(e));
+            }
+        }
+        for c in &mut self.children {
+            c.slots = c.entity.and_then(|id| *nested.get(&id)?);
+        }
         // An area's list of entities holds `Entity` nodes, too: only those
         // with a class are placed.
         let nodes: Vec<(&XmlNode, &str, Option<Guid>)> = (trees.iter())
             .flat_map(|t| t.find_all("Entity"))
             .filter_map(|e| Some((e, e.attr("EntityClass")?, guid(e.attr("EntityCryGUID")))))
-            .filter(|(_, _, id)| id.is_none_or(|id| !nested.contains(&id)))
+            .filter(|(_, _, id)| id.is_none_or(|id| !nested.contains_key(&id)))
             .collect();
         let mut ids = HashMap::new();
         for (i, (_, _, id)) in nodes.iter().enumerate() {
@@ -784,18 +841,21 @@ fn area(e: &XmlNode, ids: &HashMap<Guid, usize>) -> Option<InteriorArea> {
 
 /// The triangles of a `Trimesh` segment in the entity's frame.
 fn segment_triangles(segment: &XmlNode) -> Vec<[[f64; 3]; 3]> {
-    // `Q : w,x,y,z | T : x,y,z`
-    let part = |key: &str| {
-        let parts = segment.attr("transform_ls")?.split('|');
-        let mut values = parts.filter_map(|p| p.trim().strip_prefix(key));
-        values.next().map(|v| v.trim_start_matches([' ', ':']))
-    };
-    let transform = placed(part("T"), part("Q"), None);
+    let transform = spelled_transform(segment.attr("transform_ls").unwrap_or_default());
     let points: Vec<[f64; 3]> = (segment.children_named("Point"))
         .filter_map(|p| vec3(p.attr("pos")?))
         .map(|p| apply(&transform, p))
         .collect();
     points.as_chunks().0.to_vec()
+}
+
+/// `Q : w,x,y,z | T : x,y,z`
+pub(crate) fn spelled_transform(raw: &str) -> Transform {
+    let part = |key: &str| {
+        let mut values = raw.split('|').filter_map(|p| p.trim().strip_prefix(key));
+        values.next().map(|v| v.trim_start_matches([' ', ':']))
+    };
+    placed(part("T"), part("Q"), None)
 }
 
 fn guid(raw: Option<&str>) -> Option<Guid> {
@@ -804,7 +864,11 @@ fn guid(raw: Option<&str>) -> Option<Guid> {
 }
 
 /// A position, a quaternion `w,x,y,z` and a scale, as attributes write them.
-fn placed(position: Option<&str>, rotation: Option<&str>, scale: Option<&str>) -> Transform {
+pub(crate) fn placed(
+    position: Option<&str>,
+    rotation: Option<&str>,
+    scale: Option<&str>,
+) -> Transform {
     transform(
         position.and_then(vec3).unwrap_or_default(),
         rotation.and_then(quat).unwrap_or([1.0, 0.0, 0.0, 0.0]),

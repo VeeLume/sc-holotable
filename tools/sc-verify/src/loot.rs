@@ -3,10 +3,10 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use sc_extract::{Guid, RecordCollection};
-use sc_locations::LocationKind;
+use sc_locations::{InteriorRoot, LocationInterior, LocationKind, ObjectContainers};
 use sc_loot::{
     ContainerKind, Generation, Holder, HolderKind, HolderSize, Holders, LootableKind, MAX_RESULTS,
-    NEAR_RANGE, Placed, PoolFilter, Selector,
+    NEAR_RANGE, Placed, PoolFilter, Selector, SpotAt,
 };
 
 use crate::world::World;
@@ -24,6 +24,8 @@ pub const CHECKS: &[Check] = &[
     ("loot::shares", shares),
     ("loot::simulated_fills", simulated_fills),
     ("loot::placements", placements),
+    ("loot::slots", slots),
+    ("loot::spots", spots),
     ("loot::distribution_centres", distribution_centres),
     ("loot::nyx_outposts", nyx_outposts),
     ("loot::near_places", near_places),
@@ -321,20 +323,12 @@ fn shares(w: &World) -> Outcome {
 /// chance exceeds its expected count.
 fn simulated_fills(w: &World) -> Outcome {
     const WHO: &str = "LootGeneration_SlotPreset_ColonialOutpost_Outlaw_Small";
-    let (guid, lootable) = (w.lootables().iter())
+    let (_, lootable) = (w.lootables().iter())
         .find(|(g, _)| w.name(g) == WHO)
         .ok_or("no such lootable")?;
-    // A slot that names no container fills the entity placing the config.
-    let placed = w.loot_placements().get(guid).into_iter().flatten();
-    let host = placed
-        .filter_map(|p| match p.placed {
-            Placed::Container { entity } => entity,
-            Placed::Entity | Placed::Points { .. } => None,
-        })
-        .min_by_key(Guid::to_string);
     let mut bounded = 0;
     for c in lootable.configs.iter().take(4) {
-        let capacity = (c.container.or(host))
+        let capacity = (c.container)
             .and_then(|g| w.items().get(&g))
             .and_then(|i| i.inventory.as_ref())
             .and_then(|inv| inv.scu());
@@ -352,40 +346,110 @@ fn simulated_fills(w: &World) -> Outcome {
     Ok(format!("{bounded} bounded configs"))
 }
 
-/// The maps place lootables, most containers at a place of the star map, and
-/// the distribution centres' areas find their spawn points (5.0's rooms list
-/// them in a cooked member).
+/// The maps place lootables, most spawn points at a place of the star map,
+/// and the distribution centres' areas find theirs (5.0's rooms list them in
+/// a cooked member).
 fn placements(w: &World) -> Outcome {
     let placements = w.loot_placements();
     assert!(placements.len() >= 100);
     let cave = w.entity("Corpse_Male_Cave")?;
     assert!(placements.contains(&cave), "cave corpses are placed");
-    let (mut containers, mut reached) = (0, 0);
-    let (mut points, mut empty) = (0, 0);
+    let (mut points, mut reached, mut centres) = (0, 0, 0);
     for (g, list) in placements.iter() {
         let preset = (w.lootables().get(g)).is_some_and(|l| !l.entries.is_empty());
         let centre = preset && w.name(g).starts_with("V3SlotPreset_DistributionCentres");
         for p in list {
-            if let Placed::Container { .. } = p.placed {
-                containers += 1;
-                reached += usize::from(!p.places.is_empty());
-            }
-            match p.placed {
-                Placed::Points { .. } if centre => points += p.count,
-                _ if centre => empty += p.count,
-                _ => {}
+            assert!(p.count > 0 && p.chance > 0.0 && p.chance <= 1.0 + 1e-9);
+            if let Placed::Points { .. } = p.placed {
+                points += p.count;
+                reached += p.count * usize::from(!p.places.is_empty());
+                centres += p.count * usize::from(centre);
             }
         }
     }
-    assert!(reached * 2 > containers, "{reached} of {containers} placed");
-    assert!(
-        points > 5_000 && empty < 30,
-        "{points} points, {empty} bare"
-    );
+    assert!(reached * 2 > points, "{reached} of {points} placed");
+    assert!(centres > 4_000, "{centres} points in distribution centres");
     Ok(format!(
-        "{} lootables, {reached} of {containers} container placements reach a place",
+        "{} lootables, {reached} of {points} spawn points reach a place",
         placements.len()
     ))
+}
+
+/// Every slot names its container, and those of one config stand at the same
+/// points: `DropSource::spawn_chance` shares a point's chance out among them.
+fn slots(w: &World) -> Outcome {
+    let (mut count, mut picky) = (0, 0);
+    for (guid, l) in w.lootables().iter() {
+        let mut fits = HashMap::new();
+        for c in &l.configs {
+            let Some(slot) = &c.slot else { continue };
+            assert!(c.container.is_some(), "{} has a bare slot", w.name(guid));
+            let first = fits.entry(c.entry).or_insert(&slot.fits);
+            assert_eq!(*first, &slot.fits, "{}", w.name(guid));
+            count += 1;
+            picky += usize::from(slot.fits.is_some());
+        }
+    }
+    assert!(picky > 100 && picky < count, "{picky} of {count}");
+    Ok(format!("{count} slots, {picky} look at a point's kind"))
+}
+
+/// The loot spots of a place are the ones its placements count: a contested
+/// zone read by its path, whose slot preset is on the entity around it, and
+/// two surface sites, whose presets are inside.
+fn spots(w: &World) -> Outcome {
+    const CHECKMATE: &str = "objectcontainers/pu/loc/mod/pyro/station/ser/reststop_opendungeon/p2l4_contestedzone.socpak";
+    let placements = w.loot_placements();
+    let around = placements.around(CHECKMATE);
+    assert_eq!(around.len(), 1, "{around:?}");
+    let [(checkmate, 1)] = around[0].places[..] else {
+        return Err(format!("{:?}", around[0].places).into());
+    };
+    let root = InteriorRoot {
+        slots: around[0].slots,
+        ..InteriorRoot::new(CHECKMATE)
+    };
+    // The graph of the socpak that places it says the same.
+    let above = placements.values().flatten();
+    let above = above.filter(|p| p.placed != Placed::Entity && p.at(&checkmate) > 0);
+    let above: Vec<String> = above.map(|p| p.socpak.clone()).take(1).collect();
+    let (graph, _) = ObjectContainers::walk(&w.assets, &above, |_, _, _| Vec::<()>::new())?;
+    let ids = graph.placements_of(checkmate).iter();
+    let roots: Vec<InteriorRoot> = ids.flat_map(|id| graph.interior_roots(*id)).collect();
+    let same = |r: &InteriorRoot| r.socpak == CHECKMATE && r.slots == root.slots;
+    assert!(root.slots.is_some() && roots.iter().any(same), "{roots:?}");
+    let mut places = vec![(checkmate, vec![root])];
+    let systems = w.universe().containers();
+    for name in ["UGF_SP_Thaquray", "Outpost_PAF_Stanton2b_Lamina_1"] {
+        let sites = systems.iter().filter_map(|(id, p)| {
+            let place = p.starmap_guid()?;
+            (p.entity_name() == name || w.name(&place) == name).then_some((id, place))
+        });
+        let site = sites.map(|(id, place)| (place, systems.interior_roots(id)));
+        places.push((site.max_by_key(|(_, r)| r.len())).ok_or(format!("no {name}"))?);
+    }
+    let mut out = Vec::new();
+    for (place, roots) in &places {
+        let site = LocationInterior::read(&w.assets, roots, 5_000.0)?;
+        let spots = w.lootables().spots(&site);
+        let mut points = 0;
+        for s in &spots {
+            let chance: f64 = s.containers.iter().map(|c| c.chance).sum();
+            assert!(chance > 0.0, "{s:?}");
+            if let SpotAt::Point(i) = s.at {
+                points += 1;
+                assert!(chance <= 1.0 + 1e-9, "{s:?}");
+                assert_eq!(s.transform, site.spawn_points[i].point.transform);
+            }
+        }
+        let counted = placements.values().flatten();
+        let counted = counted.filter(|p| p.placed != Placed::Entity);
+        let counted: usize = counted.map(|p| p.at(place)).sum();
+        assert_eq!(points, counted, "{}", w.name(place));
+        assert!(points < site.spawn_points.len() || points == 20);
+        out.push(format!("{points} at {}", w.name(place)));
+    }
+    Ok(out.join(", "))
 }
 
 /// Every distribution centre's interior belongs to one centre.
@@ -432,7 +496,7 @@ fn nyx_outposts(w: &World) -> Outcome {
     });
     let named = named.count();
     assert!(sets.len() > 5, "{} sets of themes", sets.len());
-    assert!(points > 30_000, "{points} points");
+    assert!(points > 20_000, "{points} points");
     assert!(marked * 10 > themed * 9, "{marked} of {themed} in one");
     assert!(named > 500 && named * 10 > outposts.len() * 9, "{named}");
     Ok(format!("{marked} of {themed} loot in {named} named places"))

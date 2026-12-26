@@ -74,6 +74,10 @@
 //! ignores them. [`LootPlacement::themes`] says which apply where, and
 //! [`Lootables::config_at`] a config under them.
 //!
+//! [`LootPlacements`] counts what stands at each place;
+//! [`Lootables::spots`] says where in a place it stands and with which
+//! chance.
+//!
 //! A pick goes down a decision tree (`MakeArchetypeDecisionTree`): an entry
 //! of the archetype, then one entry of each secondary layer — a v2
 //! archetype's own groups, or for a v3 table the lootable's
@@ -110,19 +114,21 @@ mod chance;
 mod drops;
 mod holder;
 mod placement;
+mod spots;
 
 use std::collections::{HashMap, HashSet};
 
 pub use chance::{DropChance, MAX_RESULTS, Odds};
 pub use drops::{Drop, DropSource, Drops};
 pub use holder::{ContainerKind, Holder, HolderKind, HolderSize, Holders};
-pub use placement::{Found, LootPlacement, LootPlacements, NEAR_RANGE, Near, Placed};
+pub use placement::{Found, LootPlacement, LootPlacements, NEAR_RANGE, Near, Placed, Surroundings};
 pub use sc_extract::RecordCollection;
 use sc_extract::generated as dcb;
 use sc_extract::generated::*;
 use sc_extract::{DataPools, Datacore, Guid, Handle};
 use sc_tags::Tags;
 use serde::{Deserialize, Serialize};
+pub use spots::{LootSpot, SpotAt};
 use tracing::{debug, info, warn};
 
 /// A `TagsDNFTerm`: every positive tag, no negative one. See the crate docs
@@ -344,6 +350,7 @@ impl LootTables {
             v2_filled: HashSet::new(),
             theme_order: HashMap::new(),
             themes: HashMap::new(),
+            tag_names: HashMap::new(),
             pickable: Pickable::new(&tables.closures),
         };
         let mut by_guid = HashMap::new();
@@ -637,7 +644,8 @@ pub struct LootConfig {
     /// ```
     #[serde(default)]
     pub geometry_tags: Vec<Guid>,
-    /// For a harvestable slot, its spawn weights.
+    /// For a harvestable slot, how likely it is to be drawn; what a point
+    /// spawns is [`Lootable::spawns`].
     #[serde(default)]
     pub slot: Option<SlotWeights>,
     /// For a slot preset, which of its [`Lootable::entries`] the config
@@ -646,17 +654,57 @@ pub struct LootConfig {
     pub entry: Option<usize>,
 }
 
-/// A harvestable slot's spawn weights, as authored. How the harvestable
-/// spawner rolls them was not read.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+/// A harvestable slot's spawn weights, as authored ([`Lootable::spawns`]
+/// turns them into chances).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SlotWeights {
-    /// The slot's `relativeProbability`.
+    /// The slot's `relativeProbability`, against the other slots of its
+    /// config that a point can spawn.
     pub weight: f32,
-    /// The `relativeProbability` of every slot of its config, summed (loot
-    /// or not).
-    pub total: f32,
-    /// Its config's `initialSlotsProbability`.
+    /// Its config's `initialSlotsProbability`: the chance that a point
+    /// spawns anything.
     pub initial: f32,
+    /// The tags a point may carry for this slot to spawn there, those its
+    /// container is attached with (`AttachDef.Tags`): a point tagged
+    /// `Mineral` takes no loot box. `None` for a slot of a preset's tagged
+    /// config, which spawns at every point the config's tags pick.
+    #[serde(default)]
+    pub fits: Option<Vec<Guid>>,
+}
+
+impl SlotWeights {
+    /// Whether a point with these tags can spawn it.
+    fn fits(&self, tags: &[Guid]) -> bool {
+        (self.fits.as_ref()).is_none_or(|fits| tags.iter().all(|t| fits.contains(t)))
+    }
+}
+
+/// What a spawn point spawns ([`Lootable::spawns`]).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct Spawns {
+    /// The entry of the slot preset its tags picked, an index into
+    /// [`Lootable::entries`]; `None` for the default config and for a
+    /// lootable that is no preset.
+    pub entry: Option<usize>,
+    /// Every loot container that can stand there, in slot order.
+    pub containers: Vec<Spawn>,
+}
+
+impl Spawns {
+    /// The chance that a loot container stands there.
+    pub fn chance(&self) -> f64 {
+        self.containers.iter().map(|c| c.chance).sum()
+    }
+}
+
+/// One loot container of a spawn point.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct Spawn {
+    /// The container and its loot, an index into [`Lootable::configs`].
+    pub config: usize,
+    /// The chance that it is the one standing there. A point holds one
+    /// container at most.
+    pub chance: f64,
 }
 
 impl LootConfig {
@@ -698,9 +746,76 @@ pub struct Lootable {
     /// or no config). Empty for any other lootable.
     #[serde(default)]
     pub entries: Vec<PresetEntry>,
+    /// The slots that spawn something without loot (plants, minerals), each
+    /// with its config's entry: they take part in the draw.
+    #[serde(default)]
+    other_slots: Vec<(Option<usize>, SlotWeights)>,
 }
 
 impl Lootable {
+    /// What a spawn point of an area with this slot config spawns, by the
+    /// point's `tags`
+    /// ([`SpawnPoint::tags`](sc_locations::SpawnPoint::tags)).
+    /// Its containers are empty for a point that spawns no loot.
+    ///
+    /// The client rolls the config's
+    /// [`initial`](SlotWeights::initial) once per point, then draws one of
+    /// the slots that fit there by [`weight`](SlotWeights::weight)
+    /// (client 5.0: `HarvestableHelpers::InitialFillSlots`,
+    /// `GetRandomValidHarvestableForSlot`, `IsHarvestableValidForSlot`).
+    /// That is the first fill; how respawning draws was not read. The client
+    /// also scales the first roll by the `slotsProbabilityScale` a location
+    /// can carry (`LocationHarvestableHostContextData`), which no record of
+    /// LIVE 5.0 and no location of Nyx I does.
+    pub fn spawns(&self, tags: &[Guid]) -> Spawns {
+        self.draw(self.entry_for(tags), tags)
+    }
+
+    /// What the config of one entry spawns at a point with these tags.
+    fn draw(&self, entry: Option<usize>, tags: &[Guid]) -> Spawns {
+        let fitting = |of: Option<usize>, slot: &SlotWeights| of == entry && slot.fits(tags);
+        let slots: Vec<(usize, &SlotWeights)> = (self.configs.iter().enumerate())
+            .filter_map(|(i, c)| Some((i, c.slot.as_ref().filter(|s| fitting(c.entry, s))?)))
+            .collect();
+        let others = self.other_slots.iter().filter(|(of, s)| fitting(*of, s));
+        let weight = |s: &SlotWeights| f64::from(s.weight.max(0.0));
+        let total: f64 = (slots.iter().map(|(_, s)| weight(s)))
+            .chain(others.map(|(_, s)| weight(s)))
+            .sum();
+        let containers = (slots.into_iter())
+            .map(|(config, s)| Spawn {
+                config,
+                chance: f64::from(s.initial.clamp(0.0, 1.0)) * weight(s) / total,
+            })
+            .filter(|s| s.chance > 0.0)
+            .collect();
+        Spawns { entry, containers }
+    }
+
+    /// The chance that a config's container stands at a point only it and its
+    /// like can be at; 1 for one that is no slot.
+    fn chance_of(&self, config: usize) -> f64 {
+        let of = &self.configs[config];
+        let Some(slot) = &of.slot else { return 1.0 };
+        let tags = slot.fits.as_deref().unwrap_or_default();
+        let spawns = self.draw(of.entry, tags).containers;
+        let own = spawns.iter().find(|s| s.config == config);
+        own.map_or(0.0, |s| s.chance)
+    }
+
+    /// How often a config's container is the one, where one of the loot
+    /// containers of its entry stands.
+    fn share(&self, config: usize) -> f64 {
+        let weight = |c: &LootConfig| {
+            let slot = c.slot.as_ref();
+            slot.map_or(1.0, |s| f64::from(s.weight.max(0.0)))
+        };
+        let of = &self.configs[config];
+        let all = self.configs.iter().filter(|c| c.entry == of.entry);
+        let total: f64 = all.map(weight).sum();
+        if total > 0.0 { weight(of) / total } else { 0.0 }
+    }
+
     /// The entry a tag point with `tags` spawns: of those whose tags the
     /// point all carries (exactly, no ancestors), the one with the most
     /// tags, and the first of several. `None` is the preset's default
@@ -788,6 +903,7 @@ impl Lootables {
                 .collect(),
             theme_order: theme_order(store),
             themes: HashMap::new(),
+            tag_names: tag_names(store),
             pickable: Pickable::default(),
         };
         let records = &store.records.multi_feature.loot_theme_record;
@@ -820,11 +936,12 @@ impl Lootables {
                         kind: LootableKind::Entity,
                         configs,
                         entries: Vec::new(),
+                        other_slots: Vec::new(),
                     },
                 );
             }
         }
-        let mut harvestable = |guid: &Guid, configs: Vec<LootConfig>, entries| {
+        let mut harvestable = |guid: &Guid, configs: Vec<LootConfig>, entries, other_slots| {
             if !configs.is_empty() {
                 by_guid.insert(
                     *guid,
@@ -832,6 +949,7 @@ impl Lootables {
                         kind: LootableKind::Harvestable,
                         configs,
                         entries,
+                        other_slots,
                     },
                 );
             }
@@ -840,7 +958,9 @@ impl Lootables {
             let Some(config) = h.get(pools).and_then(|r| r.sub_config?.get(pools)) else {
                 continue;
             };
-            harvestable(guid, reader.slots(config, &[]), Vec::new());
+            let (loot, others) = reader.slots(config, &[], true);
+            let others = others.into_iter().map(|s| (None, s)).collect();
+            harvestable(guid, loot, Vec::new(), others);
         }
         // A slot preset's default and tagged configs, inline or a
         // SubHarvestableConfigRecord, under the preset's themes.
@@ -854,8 +974,11 @@ impl Lootables {
             };
             let mut entries: Vec<PresetEntry> = Vec::new();
             let mut configs: Vec<LootConfig> = Vec::new();
+            let mut other_slots: Vec<(Option<usize>, SlotWeights)> = Vec::new();
             if let Some(config) = multi.default_config.as_ref().and_then(|c| reader.single(c)) {
-                configs.extend(reader.slots(config, &multi.loot_themes));
+                let (loot, others) = reader.slots(config, &multi.loot_themes, true);
+                configs.extend(loot);
+                other_slots.extend(others.into_iter().map(|s| (None, s)));
             }
             for tagged in multi.tagged_configs.iter().filter_map(|t| t.get(pools)) {
                 let tags = reader.tag_list(tagged.tag_list.as_ref());
@@ -864,17 +987,17 @@ impl Lootables {
                 let Some(config) = config.filter(|_| !tags.is_empty()) else {
                     continue;
                 };
-                let slots = reader.slots(config, &multi.loot_themes);
-                configs.extend(slots.into_iter().map(|c| LootConfig {
-                    entry: Some(entries.len()),
-                    ..c
-                }));
+                let picky = !multi.ignore_attachable_tags_for_tagged_configs;
+                let entry = Some(entries.len());
+                let (loot, others) = reader.slots(config, &multi.loot_themes, picky);
+                configs.extend(loot.into_iter().map(|c| LootConfig { entry, ..c }));
+                other_slots.extend(others.into_iter().map(|s| (entry, s)));
                 entries.push(PresetEntry {
                     name: tagged.name.trim().to_string(),
                     tags,
                 });
             }
-            harvestable(guid, configs, entries);
+            harvestable(guid, configs, entries, other_slots);
         }
         let mut by_table: HashMap<Guid, Vec<Guid>> = HashMap::new();
         let mut sorted: Vec<(&Guid, &Lootable)> = by_guid.iter().collect();
@@ -999,8 +1122,21 @@ struct Reader<'a> {
     theme_order: HashMap<Guid, usize>,
     /// Every loot theme.
     themes: HashMap<Guid, LootTheme>,
+    /// Every tag by its name; empty where no slots are read.
+    tag_names: HashMap<&'a str, Vec<Guid>>,
     /// What the table selectors pick from; empty where only configs are read.
     pickable: Pickable,
+}
+
+/// The tags by their name.
+fn tag_names(store: &sc_extract::RecordStore) -> HashMap<&str, Vec<Guid>> {
+    let mut out: HashMap<&str, Vec<Guid>> = HashMap::new();
+    for (guid, tag) in &store.records.multi_feature.tag {
+        if let Some(tag) = tag.get(&store.pools) {
+            out.entry(tag.tag_name.as_str()).or_default().push(*guid);
+        }
+    }
+    out
 }
 
 /// `themes` without duplicates, in the client's order.
@@ -1462,42 +1598,79 @@ impl Reader<'_> {
     }
 
     /// The loot configs of a sub-harvestable config's slots that name a
-    /// table.
-    fn slots(&self, config: &SubHarvestableConfig, preset: &[Guid]) -> Vec<LootConfig> {
+    /// table, and the weights of its other slots. When `picky`, a slot only
+    /// spawns at points whose tags its entity is attached with.
+    fn slots(
+        &self,
+        config: &SubHarvestableConfig,
+        preset: &[Guid],
+        picky: bool,
+    ) -> (Vec<LootConfig>, Vec<SlotWeights>) {
         let context: Vec<Guid> = [preset, &config.loot_themes].concat();
-        let slots: Vec<&SubHarvestableSlot> = config
-            .sub_harvestables
-            .iter()
-            .filter_map(|s| s.get(self.pools))
-            .collect();
-        let total: f32 = slots.iter().map(|s| s.relative_probability.max(0.0)).sum();
-        slots
-            .iter()
-            .filter_map(|slot| {
-                let c = slot.loot_config?.get(self.pools)?;
-                let container = slot.harvestable_entity_class.or_else(|| {
-                    let preset = self
-                        .store
-                        .records
-                        .multi_feature
-                        .harvestable_preset
-                        .get(&slot.harvestable?)?
-                        .get(self.pools)?;
-                    preset.entity_class
-                });
-                let mut loot = self.config(c, container, &context);
-                loot.geometry_tags = (slot.geometries.iter())
+        let (mut loot, mut others) = (Vec::new(), Vec::new());
+        for slot in config.sub_harvestables.iter() {
+            let Some(slot) = slot.get(self.pools) else {
+                continue;
+            };
+            let container = slot.harvestable_entity_class.or_else(|| {
+                let presets = &self.store.records.multi_feature.harvestable_preset;
+                presets
+                    .get(&slot.harvestable?)?
+                    .get(self.pools)?
+                    .entity_class
+            });
+            // Without an entity, or one that can be attached where its tags
+            // are asked for, it spawns nowhere.
+            let Some(entity) = container else { continue };
+            let fits = picky.then(|| self.attach_tags(&entity));
+            if fits == Some(None) {
+                continue;
+            }
+            let weights = SlotWeights {
+                weight: slot.relative_probability,
+                initial: config.initial_slots_probability,
+                fits: fits.flatten(),
+            };
+            let own = (slot.loot_config.and_then(|c| c.get(self.pools)))
+                .map(|c| self.config(c, container, &context))
+                .filter(|c| c.tables().next().is_some());
+            let Some(own) = own else {
+                others.push(weights);
+                continue;
+            };
+            loot.push(LootConfig {
+                geometry_tags: (slot.geometries.iter())
                     .filter_map(|g| g.get(self.pools)?.tag)
-                    .collect();
-                loot.slot = Some(SlotWeights {
-                    weight: slot.relative_probability,
-                    total,
-                    initial: config.initial_slots_probability,
-                });
-                Some(loot)
-            })
-            .filter(|c| c.tables().next().is_some())
-            .collect()
+                    .collect(),
+                slot: Some(weights),
+                ..own
+            });
+        }
+        (loot, others)
+    }
+
+    /// The tags an entity is attached with; `None` for one that cannot be.
+    /// They are written as names (`LootableContainer`) and the client
+    /// compares those with the names of a point's tags, so there is no typed
+    /// link: this returns every tag that has one of the names.
+    fn attach_tags(&self, entity: &Guid) -> Option<Vec<Guid>> {
+        let records = &self.store.records.multi_feature;
+        let entity = records
+            .entity_class_definition
+            .get(entity)?
+            .get(self.pools)?;
+        let names = entity.components.iter().find_map(|c| match c {
+            DataForgeComponentParamsPtr::SAttachableComponentParams(h) => {
+                Some(&h.get(self.pools)?.attach_def?.get(self.pools)?.tags)
+            }
+            _ => None,
+        })?;
+        let tags = names.split_whitespace();
+        Some(tags.flat_map(|n| self.tags_named(n)).copied().collect())
+    }
+
+    fn tags_named(&self, name: &str) -> &[Guid] {
+        self.tag_names.get(name).map_or(&[], Vec::as_slice)
     }
 
     fn filter_record(&self, guid: Guid, depth: usize) -> Option<PoolFilter> {
@@ -1764,6 +1937,27 @@ mod tests {
         s.parse().unwrap()
     }
 
+    /// A config that fills nothing.
+    pub(crate) fn config() -> LootConfig {
+        LootConfig {
+            table: None,
+            table_v3: None,
+            themes: Vec::new(),
+            pool_filter: None,
+            pool_filter_record: None,
+            chance_to_generate: 1.0,
+            total_results_limit: 0,
+            fullness: full(),
+            pruning: pruning_none(),
+            fullness_mode: stop_after_exceed(),
+            secondary: Vec::new(),
+            container: None,
+            geometry_tags: Vec::new(),
+            slot: None,
+            entry: None,
+        }
+    }
+
     /// An item tagged `A` only.
     fn tables() -> LootTables {
         LootTables {
@@ -1847,21 +2041,10 @@ mod tests {
         assert_eq!(l.place_themes(&[sector, location]), [xmas, rayari]);
 
         let config = LootConfig {
-            table: None,
-            table_v3: None,
             themes: vec![rare],
             pool_filter: Some(needs(B)),
-            pool_filter_record: None,
-            chance_to_generate: 1.0,
-            total_results_limit: 0,
-            fullness: full(),
-            pruning: pruning_none(),
-            fullness_mode: stop_after_exceed(),
             secondary: vec![layer("2"), layer("own")],
-            container: None,
-            geometry_tags: Vec::new(),
-            slot: None,
-            entry: None,
+            ..config()
         };
         let at = l.config_at(&config, &[rayari, xmas], &tables());
         assert_eq!(at.themes, [xmas, rare, rayari]);
@@ -1881,11 +2064,44 @@ mod tests {
             kind: LootableKind::Harvestable,
             configs: Vec::new(),
             entries: vec![entry(&[A]), entry(&[A, B]), entry(&[B, A])],
+            other_slots: Vec::new(),
         };
         assert_eq!(preset.entry_for(&[guid(A), guid(ITEM)]), Some(0));
         assert_eq!(preset.entry_for(&[guid(B), guid(A)]), Some(1));
         assert_eq!(preset.entry_for(&[guid(B)]), None);
         assert_eq!(preset.entry_for(&[]), None);
+    }
+
+    /// A point draws among the slots that fit its tags, one without loot
+    /// included.
+    #[test]
+    fn a_point_draws_one_of_the_slots_that_fit() {
+        let weights = |weight, fits: &str| SlotWeights {
+            weight,
+            initial: 0.5,
+            fits: Some(vec![guid(fits)]),
+        };
+        let slot = |weight, fits| LootConfig {
+            slot: Some(weights(weight, fits)),
+            ..config()
+        };
+        let plain = Lootable {
+            kind: LootableKind::Harvestable,
+            configs: vec![slot(1.0, A), slot(2.0, A), slot(0.0, A)],
+            entries: Vec::new(),
+            other_slots: vec![(None, weights(1.0, B)), (Some(0), weights(9.0, A))],
+        };
+        let at = |tags: &[&str]| -> Vec<(usize, f64)> {
+            let tags: Vec<Guid> = tags.iter().map(|t| guid(t)).collect();
+            let spawns = plain.spawns(&tags).containers;
+            spawns.iter().map(|s| (s.config, s.chance)).collect()
+        };
+        assert_eq!(at(&[A]), [(0, 0.5 / 3.0), (1, 1.0 / 3.0)]);
+        assert_eq!(at(&[]), [(0, 0.125), (1, 0.25)]);
+        assert_eq!(at(&[B]), []);
+        assert_eq!(at(&[A, B]), []);
+        assert_eq!(plain.spawns(&[guid(A)]).chance(), 0.5);
+        assert_eq!(plain.share(1), 2.0 / 3.0);
     }
 
     #[test]

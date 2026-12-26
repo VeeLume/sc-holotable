@@ -38,6 +38,7 @@ use serde::{Deserialize, Serialize};
 use tracing::{debug, warn};
 
 use crate::interior::{self, InteriorRoot};
+use crate::spawn_points::slot_config;
 
 // ── GUID canonicalization + CRC (shared by the projections) ─────────────────
 
@@ -129,6 +130,9 @@ pub struct Placement {
     /// The place it belongs to (`LocationOwner`, a storage key), if any.
     #[serde(default)]
     pub(crate) owner: Option<Key>,
+    /// What spawns at the points in it ([`slot_config`]), if it says so.
+    #[serde(default)]
+    pub(crate) slots: Option<Guid>,
     /// The socpak this entity realizes (normalized), if any: its
     /// `objectContainer`, else what the main `.xml`'s `<Child>` with its GUID
     /// names (on LIVE 5.0 the only link to the distribution centres).
@@ -176,6 +180,10 @@ impl Placement {
     pub fn nested_socpak(&self) -> Option<&str> {
         self.nests.as_deref()
     }
+    /// What spawns at the points in it ([`slot_config`]); `None` for most.
+    pub fn slots(&self) -> Option<Guid> {
+        self.slots
+    }
     pub fn orbit(&self) -> Option<Orbit> {
         self.orbit
     }
@@ -203,7 +211,7 @@ impl Placement {
 
 /// One realization of a socpak under a named place
 /// ([`ObjectContainers::sites_of`]).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Site {
     /// The nearest `StarMapObject` up its containment chain, or the one its
     /// `LocationOwner` belongs to.
@@ -212,6 +220,9 @@ pub struct Site {
     /// `Pos` is in the place's own frame. `None` when the place's own
     /// placement includes the socpak.
     pub outermost: Option<PlacementId>,
+    /// The placements it is in, from the one that includes the socpak out
+    /// to the place's own.
+    pub path: Vec<PlacementId>,
 }
 
 /// One entity of a socpak's authored hierarchy: the `<Child>` tree of its main
@@ -609,6 +620,7 @@ fn harvest(
             socpak: sp_norm.to_string(),
             parent,
             owner,
+            slots: slot_config(e),
             nests,
             is_leaf: starmap.is_some() || has_mission,
             starmap,
@@ -1050,26 +1062,30 @@ impl ObjectContainers {
     /// placement standing directly at the place.
     pub fn sites_of(&self, socpak: &str) -> Vec<Site> {
         let mut out = Vec::new();
-        let mut stack: Vec<(PlacementId, Option<PlacementId>, usize)> =
-            self.included(socpak).map(|id| (id, None, 0)).collect();
-        while let Some((id, below, depth)) = stack.pop() {
+        // Depth first, so the path to the one at hand is what is left of
+        // the last one's.
+        let mut path: Vec<PlacementId> = Vec::new();
+        let mut stack: Vec<(PlacementId, usize)> =
+            self.included(socpak).map(|id| (id, 0)).collect();
+        while let Some((id, depth)) = stack.pop() {
             if depth >= 64 {
                 continue;
             }
+            path.truncate(depth);
+            let below = path.last().copied();
+            path.push(id);
             let placement = self.get(id);
             if let Some(place) = placement.starmap_guid() {
                 out.push(Site {
                     place,
                     outermost: below,
+                    path: path.clone(),
                 });
                 continue;
             }
             match self.owner_of(id).or_else(|| self.parent_entity(id)) {
-                Some(parent) => stack.push((parent, Some(id), depth + 1)),
-                None => stack.extend(
-                    self.included(placement.socpak())
-                        .map(|up| (up, Some(id), depth + 1)),
-                ),
+                Some(parent) => stack.push((parent, depth + 1)),
+                None => stack.extend(self.included(placement.socpak()).map(|up| (up, depth + 1))),
             }
         }
         out
@@ -1129,6 +1145,7 @@ impl ObjectContainers {
         let back = interior::invert(&at(place));
         let own = place.nests.iter().map(|socpak| InteriorRoot {
             name: place.name.clone(),
+            slots: self.slots_around(place),
             ..InteriorRoot::new(socpak)
         });
         let nodes = self
@@ -1150,10 +1167,23 @@ impl ObjectContainers {
                 Some(InteriorRoot {
                     socpak: p.nests.clone()?,
                     name: p.name.clone(),
+                    slots: self.slots_around(p),
                     transform: interior::compose(&back, &at(p)),
                 })
             });
         own.chain(pieces).collect()
+    }
+    /// The slot config of the nearest placement around `placement` in its
+    /// socpak's hierarchy, itself first.
+    fn slots_around(&self, placement: &Placement) -> Option<Guid> {
+        let around = self.enclosing(&placement.socpak, &placement.disp);
+        placement.slots.or_else(|| {
+            around.skip(1).find_map(|node| {
+                let key = cry_key(&node.entity_guid)?;
+                let id = self.by_sp_key.get(&(placement.socpak.clone(), key))?;
+                self.placements[*id].slots
+            })
+        })
     }
     /// The placement's `parentGUID` entity, preferring one in the same socpak;
     /// `None` without a `parentGUID` or when it names no harvested placement.

@@ -12,7 +12,7 @@ use std::collections::HashSet;
 
 use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore, Guid, RecordCollection};
 use sc_items::Items;
-use sc_loot::{LootPlacements, LootTables, Lootables, Placed};
+use sc_loot::{LootTables, Lootables};
 use sc_tags::Tags;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -82,26 +82,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .find(|(g, _)| name(g) == who)
         .ok_or("no such lootable")?;
     println!("\n{who} ({guid}): {} configs", lootable.configs.len());
-    // A slot that names no container fills the entity placing the config.
-    let placements = LootPlacements::cook(&assets, &lootables)?;
-    let mut hosts: Vec<Guid> = placements
-        .get(guid)
-        .into_iter()
-        .flatten()
-        .filter_map(|p| match p.placed {
-            Placed::Container { entity } => entity,
-            // An area holds no loot itself.
-            Placed::Entity | Placed::Points { .. } => None,
-        })
-        .collect();
-    hosts.sort_by_key(Guid::to_string);
-    hosts.dedup();
-    for h in &hosts {
-        println!("  placed in {} ({:?} SCU)", name(h), capacity(&Some(*h)));
-    }
-    let host = hosts.first().copied();
     for (n, c) in lootable.configs.iter().enumerate().take(4) {
-        let cap = capacity(&c.container.or(host));
+        let cap = capacity(&c.container);
         println!(
             "config {n}: container {} ({cap:?} SCU), generate {:.2}, limit {}, fullness {:?}, {:?} / {:?}",
             c.container.as_ref().map_or_else(|| "-".into(), name),
