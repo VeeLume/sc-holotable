@@ -1,6 +1,6 @@
 //! Item ports: what a port takes and whether it can be changed.
 
-use sc_extract::generated::EItemSubType;
+use sc_extract::generated::{EItemSubType, EItemType};
 use sc_extract::{Guid, LocaleKey, PortType, PriorityGroup, VehiclePort};
 use sc_items::Item;
 use serde::{Deserialize, Serialize};
@@ -91,10 +91,10 @@ pub enum Misfit {
 /// [`Vehicle::offered_tags`](crate::Vehicle::offered_tags)).
 ///
 /// The rule is inferred from the data; the client check was not decompiled.
-/// On LIVE 4.10's non-AI vehicles it rejects 1.3 % of the 13,493 stock
-/// attachments on ports the player can change ([`is_editable`]), and 3.5 %
-/// of all 49,495, the rest on locked ports, which the game fills by force
-/// (`vehicles_probe`). The rule:
+/// On the vehicles LIVE 5.0 offers players it rejects 1.2 % of the stock
+/// attachments on ports the player can change ([`is_editable`]) and 4.1 % of
+/// those on locked ports, which the game fills by force (`just verify
+/// stock_fits`). The rule:
 /// the item's type is one of the port's, and its sub-type one of that
 /// type's listed sub-types (any when none is listed, and an `UNDEFINED`
 /// sub-type passes; a port that lists no types at all is not judged on
@@ -171,8 +171,28 @@ pub fn has_flag(chain: &[&Port], flag: &str) -> bool {
             .any(|p| p.flags.iter().any(|f| !f.starts_with('$') && matches(f)))
 }
 
-/// Whether the last port of `chain` can be changed by the player: it is not
-/// [`has_flag`] `uneditable`, and it lists at least one type.
+/// Whether the last port of `chain` can be changed by the player: it lists
+/// at least one type, and it is not [`has_flag`] `uneditable`, unless only an
+/// ancestor locks it and it says `editable` itself.
+///
+/// That exception is for ports the player changes by hand, not on the
+/// loadout screen: the client's port check there (LIVE 4.10) looks for
+/// `uneditable` alone, but the data writes `editable` below a locked port
+/// exactly where players do swap parts (a relay's fuses, the Fortune's
+/// salvage modules in its fixed head, the 100i's missiles). It opens that
+/// port only, not those below it. Inferred from the data.
+///
+/// A port that takes nothing but salvage heads is locked too, whatever its
+/// flags say: the Fortune's is `uneditable`, the Vulture's and the MOTH's
+/// `editable`, the Reclaimer's neither. The head is part of the ship, which
+/// tunes it with an item of its own (`Salvage_Buff_Modifier_Reclaimer`:
+/// speed, radius, efficiency); the player changes the modules in it. Players
+/// and spviewer say so, no field does. The data agrees where it lists what a
+/// player owns: insurance (`GlobalItemRecovery`), persistence and the shops'
+/// buying list name `SalvageModifier` and not `SalvageHead`, while mining has
+/// both its head and its modules there. The loadout screen's settings do list
+/// the head. (Tractor beams of size 3 are `SalvageHead` items too; no offered
+/// ship has a mount for them alone.)
 ///
 /// A port that lists no types offers the player nothing to choose: on LIVE
 /// 4.10's listed vehicles such ports hold fixed systems (life support,
@@ -181,13 +201,20 @@ pub fn has_flag(chain: &[&Port], flag: &str) -> bool {
 /// carry an `editable` flag. Inferred from the data; the client's loadout
 /// screen was not decompiled.
 pub fn is_editable(chain: &[&Port]) -> bool {
-    chain.last().is_some_and(|p| !p.types.is_empty()) && !has_flag(chain, "uneditable")
+    let Some(port) = chain.last() else {
+        return false;
+    };
+    let head = |t: &PortType| t.item_type == EItemType::SalvageHead;
+    if port.types.iter().all(head) {
+        // No type at all included.
+        return false;
+    }
+    let own = |flag| has_flag(&[*port], flag);
+    !own("uneditable") && (own("editable") || !has_flag(chain, "uneditable"))
 }
 
 #[cfg(test)]
 mod tests {
-    use sc_extract::generated::EItemType;
-
     use super::*;
 
     fn port(flags: &[&str]) -> Port {
@@ -286,15 +313,30 @@ mod tests {
         let locked_tree = port(&["uneditable"]);
         let locked_port = port(&["$uneditable"]);
         let free = port(&["editable"]);
+        let plain = port(&[]);
         // `uneditable` locks the subtree, `$uneditable` only its port.
         assert!(!is_editable(&[&locked_tree]));
-        assert!(!is_editable(&[&locked_tree, &free]));
+        assert!(!is_editable(&[&locked_tree, &plain]));
+        // A port's own `editable` opens it (the Fortune's salvage modules),
+        // but not what hangs below, and not against its own `uneditable`.
+        assert!(is_editable(&[&locked_tree, &free]));
+        assert!(!is_editable(&[&locked_tree, &free, &plain]));
+        assert!(!is_editable(&[&port(&["editable", "uneditable"])]));
         assert!(!is_editable(&[&locked_port]));
         assert!(is_editable(&[&locked_port, &free]));
         assert!(is_editable(&[&free]));
         // Case and the `$` do not matter on the port itself.
         assert!(has_flag(&[&port(&["$UnEditable"])], "uneditable"));
         assert!(!has_flag(&[], "uneditable"));
+    }
+
+    #[test]
+    fn salvage_head_is_fixed() {
+        // Vulture: the head's port is `editable`, its modules' too.
+        let mut head = port(&["editable"]);
+        head.types[0].item_type = EItemType::SalvageHead;
+        assert!(!is_editable(&[&head]));
+        assert!(is_editable(&[&head, &port(&["editable"])]));
     }
 
     #[test]

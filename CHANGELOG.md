@@ -13,6 +13,15 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **Which records are the same ship (`sc-vehicles`)**: `Vehicle::same_ship_as` names the record this one is an edition of, `None` for a ship of its own. Records are one ship when they agree on what no player can change: hull, career, role, crew and the items in locked ports. The Golem OX, the Fortune and the Freelancer MAX are ships of their own; insurance (`insured_as`) put them under the Golem, the Prospector and the Freelancer. Persisted `Vehicles` name nothing until they are built again.
+
+### Changed
+
+- **`is_editable` follows a port's own `editable` (`sc-vehicles`)**: such a port can be changed even below a locked one, which opens the Fortune's salvage modules, the 100i's missiles, relay fuses, fire extinguishers and weapon racks. `Loadout::check` and `candidates`, and `Mount::editable` in `sc-acquisitions`, follow it.
+- **Salvage heads are locked (`sc-vehicles`)**: a port that takes nothing but salvage heads cannot be changed, whatever its flags say. The modules in the head can.
+
 ## [v0.70.0] - 2026-12-26
 
 ### Added
