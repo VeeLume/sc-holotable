@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.71.0] - 2026-12-26
+
 ### Added
 
 - **Which records are the same ship (`sc-vehicles`)**: `Vehicle::same_ship_as` names the record this one is an edition of, `None` for a ship of its own. Records are one ship when they agree on what no player can change: hull, career, role, crew and the items in locked ports. The Golem OX, the Fortune and the Freelancer MAX are ships of their own; insurance (`insured_as`) put them under the Golem, the Prospector and the Freelancer. Persisted `Vehicles` name nothing until they are built again.
