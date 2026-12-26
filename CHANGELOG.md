@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.70.0] - 2026-12-26
+
 ### Added
 
 - **The loot spots of a place (`sc-loot`)**: `Lootables::spots` takes a `LocationInterior` and gives every spot where loot stands or can stand (`LootSpot`): its position in the interior's frame, the lootable, and each container that can stand there with its chance. `Lootable::spawns` does the same for one point's tags, by the rules of the 5.0 client: a point is filled with its config's `initial` chance, and then gets one of the slots that fit its tags, by weight.
