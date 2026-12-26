@@ -722,6 +722,7 @@ mod tests {
             fullness_mode: ELootFullnessMode::stopAfterExceed,
             secondary: Vec::new(),
             container: None,
+            geometry_tags: Vec::new(),
             slot: None,
             entry: None,
         }

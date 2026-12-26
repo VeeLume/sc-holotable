@@ -619,6 +619,24 @@ pub struct LootConfig {
     /// (`harvestableEntityClass`, else its `harvestable` preset's
     /// `entityClass`).
     pub container: Option<Guid>,
+    /// For a harvestable slot, the tags it draws its
+    /// [`container`](Self::container) with (`geometries[].tag`): each names
+    /// a geometry variant of that entity, which brings its own paint. The
+    /// same loot box is a medical, weapons or armour box by this tag alone.
+    /// Empty for a slot that leaves the entity as its record has it.
+    ///
+    /// The tag's name is what `Visual::look` in `sc-items-visuals` takes:
+    ///
+    /// ```no_run
+    /// # use sc_loot::RecordCollection;
+    /// # fn f(config: &sc_loot::LootConfig, tags: &sc_tags::Tags) {
+    /// for tag in config.geometry_tags.iter().filter_map(|t| tags.get(t)) {
+    ///     println!("{}", tag.name); // `Armour_Common`
+    /// }
+    /// # }
+    /// ```
+    #[serde(default)]
+    pub geometry_tags: Vec<Guid>,
     /// For a harvestable slot, its spawn weights.
     #[serde(default)]
     pub slot: Option<SlotWeights>,
@@ -1372,6 +1390,7 @@ impl Reader<'_> {
             }),
             secondary,
             container,
+            geometry_tags: Vec::new(),
             slot: None,
             entry: None,
         }
@@ -1467,6 +1486,9 @@ impl Reader<'_> {
                     preset.entity_class
                 });
                 let mut loot = self.config(c, container, &context);
+                loot.geometry_tags = (slot.geometries.iter())
+                    .filter_map(|g| g.get(self.pools)?.tag)
+                    .collect();
                 loot.slot = Some(SlotWeights {
                     weight: slot.relative_probability,
                     total,
@@ -1837,6 +1859,7 @@ mod tests {
             fullness_mode: stop_after_exceed(),
             secondary: vec![layer("2"), layer("own")],
             container: None,
+            geometry_tags: Vec::new(),
             slot: None,
             entry: None,
         };
