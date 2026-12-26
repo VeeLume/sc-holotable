@@ -288,7 +288,7 @@ fn heat_rate_from_fire_action(wp: &SCItemWeaponComponentParams, pools: &DataPool
         }
         SWeaponActionParamsPtr::SWeaponActionSequenceParams(h) => {
             let t = crate::fire_action::sequence_timing(h.get(pools)?, pools)?;
-            (t.heat_per_shot > 0.0).then(|| t.heat_per_shot * t.rpm / 60.0)
+            (t.heat_per_shot > 0.0).then_some(t.heat_per_shot * t.rpm / 60.0)
         }
         _ => None,
     }

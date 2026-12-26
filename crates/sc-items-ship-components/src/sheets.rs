@@ -296,7 +296,7 @@ impl Afterburner {
         let scaling = curve(&self.angular_scaling);
         Boost {
             regen_s: self.capacitor_max / regen + self.regen_delay,
-            deplete_s: (drain > 0.0).then(|| self.capacitor_max / drain),
+            deplete_s: (drain > 0.0).then_some(self.capacitor_max / drain),
             angular_velocity_multiplier: self
                 .angular_velocity_multiplier
                 .map(|m| 1.0 + (m - 1.0) * scaling),

@@ -185,7 +185,7 @@ impl Readout {
     /// The cooling bar: coolant asked for over coolant made (above 1 the
     /// items heat up); `None` without coolers.
     pub fn cooling(&self) -> Option<f64> {
-        (self.coolant_made > 0.0).then(|| self.coolant_asked / self.coolant_made)
+        (self.coolant_made > 0.0).then_some(self.coolant_asked / self.coolant_made)
     }
 }
 
