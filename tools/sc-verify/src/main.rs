@@ -22,6 +22,7 @@ mod gathering;
 mod locations;
 mod loot;
 mod refining;
+mod vehicles;
 mod visuals;
 mod world;
 
@@ -60,6 +61,7 @@ fn main() -> ExitCode {
         gathering::CHECKS,
         refining::CHECKS,
         extract::CHECKS,
+        vehicles::CHECKS,
         visuals::CHECKS,
     ]
     .concat()

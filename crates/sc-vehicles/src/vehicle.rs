@@ -106,6 +106,34 @@ pub struct Vehicle {
     /// What a calculator should list it as.
     #[serde(default)]
     pub listing: Listing,
+    /// The record this one is the same ship as: another paint, name or set
+    /// of changeable parts of it. `None` for a ship of its own, and for
+    /// every [`Listing::Variant`]. The named record is never itself the same
+    /// ship as a third.
+    ///
+    /// Two records are the same ship when they agree on what no player can
+    /// change: the hull XML and what it resolves to (ports, mass, hit
+    /// points, geometry, bounding box), career, role, crew and the items in
+    /// locked ports. Doors, seats, displays and the like do not count, as an
+    /// edition has its own. Records that share a `vehicleName` are one ship
+    /// too, and so is a reward with another ship's hull and modification.
+    ///
+    /// The rule is inferred; no field says it.
+    /// [`insured_as`](Self::insured_as) does not either: it names what a
+    /// claim is modelled on, the Golem for the Golem OX and the Prospector
+    /// for the Fortune.
+    ///
+    /// ```no_run
+    /// # fn f(vehicles: sc_vehicles::Vehicles) {
+    /// use sc_vehicles::{Listing, RecordCollection};
+    /// let ships = vehicles
+    ///     .iter()
+    ///     .filter(|(_, v)| v.listing != Listing::Variant && v.same_ship_as.is_none());
+    /// println!("{} ships", ships.count());
+    /// # }
+    /// ```
+    #[serde(default)]
+    pub same_ship_as: Option<Guid>,
     /// How penetrating hits treat its components.
     #[serde(default)]
     pub penetration: PenetrationRules,
@@ -404,6 +432,7 @@ impl Vehicles {
                             .is_none_or(|o| o.penetration_can_damage_power_plants),
                     },
                     listing: Listing::Variant,
+                    same_ship_as: None,
                     hull: hull.as_ref().map(|h| h.parts.clone()).unwrap_or_default(),
                     item_port_tags: hull
                         .as_ref()
@@ -469,6 +498,11 @@ impl Vehicles {
                     Listing::Variant
                 }
             };
+        }
+        for (guid, ship) in crate::model::same_ships(&by_guid, items, containers) {
+            if let Some(v) = by_guid.get_mut(&guid) {
+                v.same_ship_as = Some(ship);
+            }
         }
         Self { by_guid }
     }

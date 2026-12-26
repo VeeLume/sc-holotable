@@ -17,7 +17,7 @@
 //! loadout of the item's own ports; an entry without nesting leaves the
 //! item's own default loadout in place, a port without an entry holds its
 //! `defaultItem`. The RSI Constellation Mk V Centaurus resolves to every
-//! line spviewer lists (`vehicles_probe`).
+//! line spviewer lists (`just verify vehicles`).
 //!
 //! ```no_run
 //! use sc_extract::{AssetConfig, AssetData, AssetSource, Datacore, RecordCollection};
@@ -50,6 +50,7 @@ mod fov;
 mod geometry;
 mod interior;
 mod loadout;
+mod model;
 mod modifiers;
 mod network;
 mod port;
