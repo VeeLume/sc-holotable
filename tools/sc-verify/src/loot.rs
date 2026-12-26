@@ -20,6 +20,7 @@ pub const CHECKS: &[Check] = &[
     ("loot::generic_filter", generic_filter),
     ("loot::v3_themes", v3_themes),
     ("loot::spawned_entities_bring_no_loot", spawned_entities),
+    ("loot::geometry_tags", geometry_tags),
     ("loot::shares", shares),
     ("loot::simulated_fills", simulated_fills),
     ("loot::placements", placements),
@@ -253,6 +254,47 @@ fn spawned_entities(w: &World) -> Outcome {
         "{} classes, none of the {control} with loot",
         spawned.len()
     ))
+}
+
+/// A slot's geometry tag picks a look of its container that the bare record
+/// does not have, a slot has one at most, and the plain loot boxes are never
+/// left without.
+fn geometry_tags(w: &World) -> Outcome {
+    let pools = &w.datacore.records().pools;
+    for slot in pools.multi_feature.sub_harvestable_slot.iter().flatten() {
+        let geometries = || slot.geometries.iter().filter_map(|g| g.get(pools));
+        assert!(geometries().all(|g| g.tag.is_some()), "a geometry untagged");
+        assert!(geometries().count() <= 1, "a slot with several geometries");
+    }
+    let mut painted: BTreeMap<String, BTreeMap<&str, usize>> = BTreeMap::new();
+    let mut bare: BTreeMap<String, usize> = BTreeMap::new();
+    let mut same: BTreeSet<String> = BTreeSet::new();
+    for c in w.lootables().values().flat_map(|l| &l.configs) {
+        let Some(container) = c.container else {
+            assert!(c.geometry_tags.is_empty(), "tags without a container");
+            continue;
+        };
+        let name = w.name(&container);
+        if c.geometry_tags.is_empty() {
+            *bare.entry(name).or_default() += 1;
+            continue;
+        }
+        let visual = (w.visuals().get(&container)).ok_or(format!("no visual of {name}"))?;
+        for tag in &c.geometry_tags {
+            let tag = &w.tags().get(tag).ok_or("an unknown geometry tag")?.name;
+            if visual.look(&[tag]) == visual.look(&[]) {
+                same.insert(format!("{name} {tag}"));
+            }
+            let n = painted.entry(name.clone()).or_default();
+            *n.entry(tag).or_default() += 1;
+        }
+    }
+    assert!(same.is_empty(), "no look of their own: {same:?}");
+    for size in ["Small", "Medium", "Large"] {
+        let name = format!("Lootable_Container_{size}");
+        assert!(painted.contains_key(&name) && !bare.contains_key(&name));
+    }
+    Ok(format!("{painted:?}, {} containers without", bare.len()))
 }
 
 /// Every droppable item has a volume, and a config's shares add up to its
