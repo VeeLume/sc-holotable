@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.69.0] - 2026-12-26
+
 ### Added
 
 - **How a loot box is painted (`sc-loot`)**: `LootConfig::geometry_tags` has the tags a harvestable slot draws its container with. The same box is a medical, weapons or armour box by this tag alone; its name is what `Visual::look` takes. `Lootables` persisted before this load without the tags, so build them again.
