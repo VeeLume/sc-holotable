@@ -419,7 +419,7 @@ impl ModifiedRock {
     /// wave (which only shortens it); `None` when the bar cannot rise.
     pub fn time_to_window_s(&self, ruleset: &Ruleset) -> Option<f32> {
         let rate = self.net_rate(ruleset, 1.0);
-        (rate > 0.0).then(|| self.window.low / rate)
+        (rate > 0.0).then_some(self.window.low / rate)
     }
 
     /// Seconds inside the window that fill the controlled-breaking pool (a
@@ -428,7 +428,7 @@ impl ModifiedRock {
         let rate = self
             .optimal_rate
             .apply(breaking_scale(ruleset, self.mass) * ruleset.controlled_breaking_fill_rate);
-        (rate > 0.0).then(|| 1.0 / rate)
+        (rate > 0.0).then_some(1.0 / rate)
     }
 
     /// Charge-bar gain per second at `throttle`, before decay and the wave.
