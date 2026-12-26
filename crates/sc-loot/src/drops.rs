@@ -22,8 +22,8 @@ pub struct DropSource {
     /// The config's index in [`Lootable::configs`](crate::Lootable::configs).
     pub config: usize,
     /// The entity whose inventory the fill goes into: the config's own
-    /// container, else the entity placing the slot config, else the
-    /// lootable entity itself. `None` when none of them is known.
+    /// container, else the lootable entity itself. `None` when neither is
+    /// known.
     pub container: Option<Guid>,
     /// That container's capacity in SCU; `None` (unknown) fills unbounded.
     pub capacity: Option<f64>,
@@ -38,6 +38,13 @@ pub struct DropSource {
     /// place (NPC loot, mission and event content, underground facilities;
     /// see [`LootPlacements`]).
     pub places: Vec<(Guid, usize)>,
+    /// The chance that one of those holds this container, on average over
+    /// them: a spawn point can stay empty or get another container of its
+    /// slot config ([`Lootable::spawns`](crate::Lootable::spawns)). 1 for a
+    /// lootable that is placed itself. How many stand at a place on average
+    /// is its count times this.
+    #[serde(default = "always")]
+    pub spawn_chance: f64,
     /// The named places near those that only reach a planet or moon,
     /// nearest first (see [`Near`]).
     #[serde(default)]
@@ -131,21 +138,39 @@ impl Drops {
             for (index, config) in lootable.configs.iter().enumerate() {
                 // Group the placements by the container they fill and the
                 // themes there.
-                type Places<'a> = (HashMap<Guid, usize>, Vec<Near>, HashMap<&'a str, usize>);
+                #[derive(Default)]
+                struct Places<'a> {
+                    places: HashMap<Guid, usize>,
+                    near: Vec<Near>,
+                    markers: HashMap<&'a str, usize>,
+                    points: f64,
+                    filled: f64,
+                }
                 let mut groups: HashMap<(Option<Guid>, Vec<Guid>), Places> = HashMap::new();
                 for p in placed {
                     // A preset's config fills where its entry spawns.
                     let host = match p.placed {
                         Placed::Entity => Some(*guid),
-                        Placed::Container { entity } if config.entry.is_none() => entity,
                         // The area itself holds nothing.
                         Placed::Points { entry, .. } if entry == config.entry => None,
                         _ => continue,
                     };
-                    let (places, near, markers) = groups
+                    let share = match p.placed {
+                        Placed::Entity => 1.0,
+                        Placed::Points { .. } => lootable.share(index),
+                    };
+                    let Places {
+                        places,
+                        near,
+                        markers,
+                        points,
+                        filled,
+                    } = groups
                         .entry((config.container.or(host), p.themes.clone()))
                         .or_default();
                     near.extend(&p.near);
+                    *points += p.count as f64;
+                    *filled += p.count as f64 * p.chance * share;
                     for (id, n) in &p.markers {
                         *markers.entry(id).or_default() += n;
                     }
@@ -157,19 +182,24 @@ impl Drops {
                     // Placed nowhere: the lootable fills itself when it is
                     // an entity with an inventory.
                     let own = capacity(guid).map(|_| *guid);
-                    groups.insert((config.container.or(own), Vec::new()), Places::default());
+                    let alone = Places {
+                        points: 1.0,
+                        filled: lootable.chance_of(index),
+                        ..Places::default()
+                    };
+                    groups.insert((config.container.or(own), Vec::new()), alone);
                 }
                 let mut groups: Vec<_> = groups.into_iter().collect();
                 groups.sort_by_cached_key(|((c, themes), _)| {
                     let themes: Vec<String> = themes.iter().map(Guid::to_string).collect();
                     (c.map(|g| g.to_string()), themes)
                 });
-                for ((container, themes), (places, near, markers)) in groups {
-                    let mut places: Vec<(Guid, usize)> = places.into_iter().collect();
+                for ((container, themes), at) in groups {
+                    let mut places: Vec<(Guid, usize)> = at.places.into_iter().collect();
                     places
                         .sort_by(|a, b| b.1.cmp(&a.1).then(a.0.to_string().cmp(&b.0.to_string())));
                     let mut markers: Vec<(String, usize)> =
-                        markers.into_iter().map(|(id, n)| (id.into(), n)).collect();
+                        (at.markers.into_iter().map(|(id, n)| (id.into(), n))).collect();
                     markers.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
                     sources.push(DropSource {
                         lootable: *guid,
@@ -178,7 +208,8 @@ impl Drops {
                         container,
                         themes,
                         places,
-                        near: merge_near(near),
+                        spawn_chance: at.filled / at.points,
+                        near: merge_near(at.near),
                         markers,
                     });
                 }
@@ -253,4 +284,8 @@ impl RecordCollection for Drops {
     fn iter(&self) -> impl Iterator<Item = (&Guid, &Vec<Drop>)> + '_ {
         self.by_item.iter()
     }
+}
+
+fn always() -> f64 {
+    1.0
 }

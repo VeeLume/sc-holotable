@@ -5,18 +5,21 @@
 //! 4.10, `just verify loot`):
 //! - its `EntityClassGUID` is a lootable entity (corpses, lootable
 //!   carryables, a few placed NPCs);
-//! - a `looseSubConfigBase` in it names a harvestable slot config
-//!   (`multiConfigRef` / `subConfigRef`): a container (weapon rack, crate,
-//!   locker) whose slots spawn loot, or an area.
+//! - it is an area: it carries a harvestable slot config
+//!   ([`slot_config`]), and what that spawns comes at the points in it.
 //!
-//! An area carries a slot preset; it nests an object container, or it is a
-//! node of the map's hierarchy with the containers below it (Nyx I's
-//! locations, [`HierarchyNode`](sc_locations::HierarchyNode)). The client
-//! takes the spawn points cooked into the containers in there, or without
-//! any the tag points, and spawns at each the preset entry its tags pick
-//! ([`Lootable::entry_for`](crate::Lootable::entry_for)), so the same room
-//! holds other loot under another preset. A point belongs to the nearest
-//! area above it (client `CHarvestableComponent::InitializeSlotMetadata`).
+//! An area nests an object container, or it is a node of the map's
+//! hierarchy with the containers below it (Nyx I's locations,
+//! [`HierarchyNode`](sc_locations::HierarchyNode)). The client takes the
+//! spawn points cooked into the containers in there, or without any the tag
+//! points ([`SpawnPoint`]), and draws what each spawns from the slot config
+//! ([`Lootable::spawns`](crate::Lootable::spawns)), so the same room holds
+//! other loot under another preset. A point belongs to the nearest area
+//! above it (client `CHarvestableComponent::InitializeSlotMetadata`); an
+//! area without points spawns nothing.
+//!
+//! Where in a place the loot stands is
+//! [`Lootables::spots`](crate::Lootables::spots).
 //!
 //! The same hierarchy gives a place loot themes
 //! ([`LootContext`](crate::LootContext)): a tile used by two factions is two
@@ -37,11 +40,15 @@
 //! [`LootPlacements::cook`] needs a **live** p4k; the join
 //! ([`LootPlacements::compose`]) is unit-tested.
 
-use std::collections::HashMap;
+use std::cmp::Reverse;
+use std::collections::{HashMap, HashSet};
 
 use sc_extract::object_container::XmlNode;
 use sc_extract::{AssetSource, Guid, RecordCollection, Result};
-use sc_locations::{MapMarker, ObjectContainers, PlacementId, normalize_socpak_path};
+use sc_locations::{
+    MapMarker, ObjectContainers, Placement, PlacementId, SpawnPoint, normalize_socpak_path,
+    slot_config,
+};
 use serde::{Deserialize, Serialize};
 use tracing::info;
 
@@ -52,10 +59,6 @@ use crate::Lootables;
 /// by itself up to here is still "near" it; most of the rest is over 50 km
 /// from any named place.
 pub const NEAR_RANGE: f64 = 10_000.0;
-
-/// The tag `Harvestable/SpawnPoint`: what the client collects in an area
-/// (`FUN_1441320f0`).
-const SPAWN_POINT: &str = "4ba81e75-67ac-4237-918e-4c45d81c91fc";
 
 /// The named place nearest to loot that itself only belongs to a planet or
 /// moon (LIVE 5.0: always an outpost). It is a matter of distance, not a
@@ -96,13 +99,11 @@ pub(crate) fn merge_near(mut near: Vec<Near>) -> Vec<Near> {
 pub enum Placed {
     /// An entity of the lootable's own class.
     Entity,
-    /// An entity (of class `entity`, when it names one) whose harvestable
-    /// slots use the lootable config.
-    Container { entity: Option<Guid> },
     /// Spawn points inside an area (an entity of class `entity` that carries
-    /// the lootable, a slot preset) that spawn one entry of it: `entry`
-    /// indexes [`Lootable::entries`](crate::Lootable::entries), `None` is
-    /// the preset's default config.
+    /// the lootable, a slot config) where one of its containers can stand.
+    /// `entry` is the preset entry they take, an index into
+    /// [`Lootable::entries`](crate::Lootable::entries); `None` for a
+    /// preset's default config and for a lootable that is no preset.
     Points {
         entity: Option<Guid>,
         entry: Option<usize>,
@@ -112,24 +113,34 @@ pub enum Placed {
 /// What one entity of a socpak contributes to [`LootPlacements::compose`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Found {
-    /// It places a lootable by itself.
-    Lootable(Guid, Placed),
-    /// It carries a preset for the spawn points below it.
+    /// It is an entity of this lootable class.
+    Lootable(Guid),
+    /// It carries a slot config for the spawn points below it.
     Area {
         /// Its `EntityCryGUID` ([`Placement::entity_guid`]).
-        ///
-        /// [`Placement::entity_guid`]: sc_locations::Placement::entity_guid
         id: String,
         /// Its class.
         entity: Option<Guid>,
-        /// The slot preset.
-        preset: Guid,
+        /// The slot config ([`slot_config`]), one with loot or not.
+        slots: Guid,
     },
-    /// It is a spawn point with these tags: a tag point (tagged
-    /// `Harvestable/SpawnPoint`), or one of the socpak's `cooked` list
-    /// (its member `metadata/entitycomponentslotspawnpoint.xml`; 5.0's rooms
-    /// use it). No socpak of LIVE 5.0 has both.
+    /// It is a [`SpawnPoint`].
     Point { tags: Vec<Guid>, cooked: bool },
+}
+
+/// What the entities around a socpak decide about the loot in it
+/// ([`LootPlacements::around`]).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Surroundings {
+    /// The slot config of the nearest area it is in, which says what spawns
+    /// at its points
+    /// ([`InteriorRoot::slots`](sc_locations::InteriorRoot::slots)).
+    pub slots: Option<Guid>,
+    /// The themes the place adds, as [`LootPlacement::themes`].
+    pub themes: Vec<Guid>,
+    /// The `StarMapObject`s where it is so, each with how many times the
+    /// socpak is realized there.
+    pub places: Vec<(Guid, usize)>,
 }
 
 /// One socpak's placements of a lootable.
@@ -141,6 +152,10 @@ pub struct LootPlacement {
     /// How many entities of the socpak place it so; for
     /// [`Placed::Points`], how many points under its areas do.
     pub count: usize,
+    /// The chance that a container stands at one of them
+    /// ([`Spawns::chance`](crate::Spawns::chance)), on average; 1 for
+    /// [`Placed::Entity`]. `count * chance` of them are there at a time.
+    pub chance: f64,
     /// The `LootThemeRecord`s the place adds to the lootable's own
     /// ([`Lootables::place_themes`]); empty but on Nyx I. A lootable whose
     /// socpak is used under different themes has one placement for each.
@@ -162,7 +177,7 @@ pub struct LootPlacement {
 }
 
 impl LootPlacement {
-    /// How many entities place the lootable at `place`: [`count`](Self::count)
+    /// How many entities or points place the lootable at `place`: [`count`](Self::count)
     /// times the socpak's realizations there.
     pub fn at(&self, place: &Guid) -> usize {
         self.places
@@ -181,6 +196,9 @@ pub struct LootPlacements {
     /// The map locations that hold loot, by `EntityCryGUID`.
     #[serde(default)]
     markers: HashMap<String, MapMarker>,
+    /// Socpak → what is around it, where that is anything.
+    #[serde(default)]
+    around: HashMap<String, Vec<Surroundings>>,
 }
 
 impl LootPlacements {
@@ -197,7 +215,7 @@ impl LootPlacements {
             .map(|e| normalize_socpak_path(e.name))
             .collect();
         let (containers, hits) = ObjectContainers::walk(assets, &roots, |_, member, root| {
-            placements_in(member, root, lootables)
+            found_in(member, root, lootables)
         })?;
         let placements = Self::compose(&containers, &hits, lootables);
         info!(
@@ -218,24 +236,34 @@ impl LootPlacements {
         let mut counts: Counts = HashMap::new();
         for (socpak, list) in hits {
             for found in list {
-                if let Found::Lootable(lootable, placed) = found {
-                    *counts
-                        .entry((*lootable, socpak.clone(), *placed, Above::default()))
-                        .or_default() += 1;
+                if let Found::Lootable(lootable) = found {
+                    let key = (*lootable, socpak.clone(), Placed::Entity, Above::default());
+                    counts.entry(key).or_default().add(1, 1.0);
                 }
             }
         }
-        count_points(containers, hits, lootables, &mut counts);
+        let areas = Areas::new(hits);
+        count_points(containers, hits, &areas, lootables, &mut counts);
         let by_body = containers.places_by_body();
         let mut sites: HashMap<String, Vec<Sites>> = HashMap::new();
         // A placement without its count, what is near and its markers.
         type Key = (Guid, String, Placed, Vec<Guid>, Vec<(Guid, usize)>);
-        type Merged = (usize, Vec<Near>, HashMap<String, usize>);
+        type Merged = (Count, Vec<Near>, HashMap<String, usize>);
         let mut merged: HashMap<Key, Merged> = HashMap::new();
-        for ((lootable, socpak, placed, within), count) in counts {
-            let sites = sites
-                .entry(socpak.clone())
-                .or_insert_with(|| sites_by_context(containers, &socpak, &by_body));
+        for ((lootable, socpak, placed, within), counted) in counts {
+            let count = counted.count;
+            let own;
+            let sites = if let Some(place) = within.place {
+                own = [Sites {
+                    places: HashMap::from([(place, 1)]),
+                    ..Sites::default()
+                }];
+                &own[..]
+            } else {
+                sites
+                    .entry(socpak.clone())
+                    .or_insert_with(|| sites_by_context(containers, &socpak, &by_body))
+            };
             // Realizations under the same themes are one placement.
             type At = (HashMap<Guid, usize>, Vec<Near>, HashMap<String, usize>);
             let mut by_themes: HashMap<Vec<Guid>, At> = HashMap::new();
@@ -266,7 +294,7 @@ impl LootPlacements {
                 let m = merged
                     .entry((lootable, socpak.clone(), placed, themes, places))
                     .or_default();
-                m.0 += count;
+                m.0.add(count, counted.filled);
                 m.1.extend(near);
                 for (id, n) in markers {
                     *m.2.entry(id).or_default() += n;
@@ -276,8 +304,11 @@ impl LootPlacements {
         let marked: HashMap<&str, &MapMarker> = (containers.markers())
             .filter_map(|(_, n)| Some((n.entity_guid.as_str(), n.marker.as_ref()?)))
             .collect();
-        let mut out = Self::default();
-        for ((lootable, socpak, placed, themes, places), (count, near, markers)) in merged {
+        let mut out = Self {
+            around: surroundings(containers, &areas, lootables),
+            ..Self::default()
+        };
+        for ((lootable, socpak, placed, themes, places), (counted, near, markers)) in merged {
             for (place, _) in &places {
                 let at = out.by_place.entry(*place).or_default();
                 if !at.contains(&lootable) {
@@ -300,7 +331,8 @@ impl LootPlacements {
                 .push(LootPlacement {
                     socpak,
                     placed,
-                    count,
+                    count: counted.count,
+                    chance: counted.filled / counted.count as f64,
                     themes,
                     places,
                     near: merge_near(near),
@@ -323,6 +355,38 @@ impl LootPlacements {
     /// The lootables placed at a `StarMapObject`.
     pub fn at(&self, place: &Guid) -> &[Guid] {
         self.by_place.get(place).map_or(&[], Vec::as_slice)
+    }
+
+    /// What decides from outside about the loot in a socpak (any spelling of
+    /// its path), most often realized first; empty when nothing does, and
+    /// for a socpak that no place includes (missions, events). More
+    /// than one when it is used in several ways: pick by
+    /// [`places`](Surroundings::places).
+    ///
+    /// Needed for a socpak that is read by its path. A place's own
+    /// [`interior_roots`](ObjectContainers::interior_roots) already have
+    /// their slot configs.
+    ///
+    /// ```no_run
+    /// # use sc_extract::AssetSource;
+    /// # use sc_locations::{InteriorRoot, LocationInterior};
+    /// # use sc_loot::{LootPlacements, Lootables};
+    /// # fn f(assets: &AssetSource, placements: &LootPlacements, lootables: &Lootables,
+    /// #      path: &str) -> Result<(), Box<dyn std::error::Error>> {
+    /// let around = placements.around(path).first();
+    /// let root = InteriorRoot {
+    ///     slots: around.and_then(|a| a.slots),
+    ///     ..InteriorRoot::new(path)
+    /// };
+    /// let interior = LocationInterior::read(assets, &[root], 5_000.0)?;
+    /// println!("{} loot spots", lootables.spots(&interior).len());
+    /// # Ok(())
+    /// # }
+    /// ```
+    pub fn around(&self, socpak: &str) -> &[Surroundings] {
+        self.around
+            .get(&normalize_socpak_path(socpak))
+            .map_or(&[], Vec::as_slice)
     }
 
     /// The map location with this ID ([`LootPlacement::markers`],
@@ -356,7 +420,21 @@ impl RecordCollection for LootPlacements {
 
 /// How many entities or points place a lootable: by lootable, socpak, how,
 /// and what is above it within that socpak.
-type Counts = HashMap<(Guid, String, Placed, Above), usize>;
+type Counts = HashMap<(Guid, String, Placed, Above), Count>;
+
+#[derive(Debug, Clone, Copy, Default)]
+struct Count {
+    count: usize,
+    /// How many of them hold something on average.
+    filled: f64,
+}
+
+impl Count {
+    fn add(&mut self, count: usize, filled: f64) {
+        self.count += count;
+        self.filled += filled;
+    }
+}
 
 /// What an entity sits in, up its socpak's hierarchy.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
@@ -365,6 +443,9 @@ struct Above {
     contexts: Vec<Guid>,
     /// The innermost location with a map marker.
     marker: Option<String>,
+    /// The `StarMapObject` that the area itself is, or a piece of; `None`
+    /// for one inside a place, whose socpak tells.
+    place: Option<Guid>,
 }
 
 impl Above {
@@ -404,7 +485,9 @@ fn sites_by_context(
     let mut out: Vec<Sites> = Vec::new();
     for site in containers.sites_of(socpak) {
         let below = site.outermost.map(|id| containers.get(id));
-        let Above { contexts, marker } = below.map_or_else(Above::default, |p| {
+        let Above {
+            contexts, marker, ..
+        } = below.map_or_else(Above::default, |p| {
             Above::of(containers, p.socpak(), p.entity_guid())
         });
         let i = out
@@ -455,14 +538,100 @@ fn nearest(
     })
 }
 
+/// Every entity that carries a slot config: socpak → `EntityCryGUID` → its
+/// class and the config.
+struct Areas<'a>(HashMap<&'a str, HashMap<&'a str, (Option<Guid>, Guid)>>);
+
+impl<'a> Areas<'a> {
+    fn new(hits: &'a HashMap<String, Vec<Found>>) -> Self {
+        let mut areas: HashMap<_, HashMap<_, _>> = HashMap::new();
+        for (socpak, list) in hits {
+            for found in list {
+                if let Found::Area { id, entity, slots } = found {
+                    let of = areas.entry(socpak.as_str()).or_default();
+                    of.insert(id.as_str(), (*entity, *slots));
+                }
+            }
+        }
+        Self(areas)
+    }
+
+    /// The nearest area around a placement within its socpak, itself first:
+    /// its socpak, ID and slot config.
+    fn around(
+        &self,
+        containers: &ObjectContainers,
+        placement: &Placement,
+    ) -> Option<(&'a str, &'a str, Guid)> {
+        let (socpak, areas) = self.0.get_key_value(placement.socpak())?;
+        let entity = placement.entity_guid();
+        let above = containers.enclosing(socpak, entity).skip(1);
+        std::iter::once(entity)
+            .chain(above.map(|n| n.entity_guid.as_str()))
+            .find_map(|id| areas.get_key_value(id))
+            .map(|(id, (_, slots))| (*socpak, *id, *slots))
+    }
+}
+
+/// What is around every nested socpak, where that is anything.
+fn surroundings(
+    containers: &ObjectContainers,
+    areas: &Areas,
+    lootables: &Lootables,
+) -> HashMap<String, Vec<Surroundings>> {
+    let nested: HashSet<&str> = (containers.iter())
+        .filter_map(|(_, p)| p.nested_socpak())
+        .collect();
+    let mut out = HashMap::new();
+    for socpak in nested {
+        type Around = (Option<Guid>, Vec<Guid>);
+        let mut found: HashMap<Around, HashMap<Guid, usize>> = HashMap::new();
+        for site in containers.sites_of(socpak) {
+            let path = &site.path;
+            let slots = (path.iter())
+                .find_map(|&id| areas.around(containers, containers.get(id)))
+                .map(|(_, _, slots)| slots);
+            let contexts = site.outermost.map_or_else(Vec::new, |id| {
+                let p = containers.get(id);
+                Above::of(containers, p.socpak(), p.entity_guid()).contexts
+            });
+            let key = (slots, lootables.place_themes(&contexts));
+            *found.entry(key).or_default().entry(site.place).or_default() += 1;
+        }
+        if found
+            .keys()
+            .all(|(slots, themes)| slots.is_none() && themes.is_empty())
+        {
+            continue;
+        }
+        let mut list: Vec<Surroundings> = (found.into_iter())
+            .map(|((slots, themes), places)| {
+                let mut places: Vec<(Guid, usize)> = places.into_iter().collect();
+                places.sort_by_key(|(g, _)| g.to_string());
+                Surroundings {
+                    slots,
+                    themes,
+                    places,
+                }
+            })
+            .collect();
+        list.sort_by_cached_key(|s| {
+            let times: usize = s.places.iter().map(|(_, n)| n).sum();
+            let ids = s.slots.iter().chain(&s.themes).map(Guid::to_string);
+            (Reverse(times), ids.collect::<Vec<_>>())
+        });
+        out.insert(socpak.to_string(), list);
+    }
+    out
+}
+
 /// Give every spawn point to the nearest area above it, up the hierarchy of
-/// each socpak and then to what includes that, as
-/// the preset entry its tags pick. An area without any point counts as a
-/// [`Placed::Container`], unless it is a node of its socpak's hierarchy: that
-/// one has no slots but those points, so nothing spawns there.
+/// each socpak and then to what includes that, and count those where the
+/// area's slot config can place loot.
 fn count_points(
     containers: &ObjectContainers,
     hits: &HashMap<String, Vec<Found>>,
+    areas: &Areas,
     lootables: &Lootables,
     counts: &mut Counts,
 ) {
@@ -471,15 +640,8 @@ fn count_points(
         cooked: HashMap<&'a [Guid], usize>,
         tagged: HashMap<&'a [Guid], usize>,
     }
-    // Area (its socpak and entity) → class, preset and the points in it.
-    let mut areas: HashMap<(&str, &str), (Option<Guid>, Guid, Points)> = HashMap::new();
-    for (socpak, list) in hits {
-        for found in list {
-            if let Found::Area { id, entity, preset } = found {
-                areas.insert((socpak, id), (*entity, *preset, Points::default()));
-            }
-        }
-    }
+    // Area (its socpak and ID) → the points in it, by the place it is.
+    let mut inside: HashMap<(&str, &str), HashMap<Option<Guid>, Points>> = HashMap::new();
     let mut outside = 0;
     for (socpak, list) in hits {
         let mut points = Points::default();
@@ -506,13 +668,13 @@ fn count_points(
             .collect();
         while let Some((id, depth)) = stack.pop() {
             let placement = containers.get(id);
-            let (within, entity) = (placement.socpak(), placement.entity_guid());
-            let mut above = containers.enclosing(within, entity);
-            let area = std::iter::once(entity)
-                .chain(above.by_ref().skip(1).map(|n| n.entity_guid.as_str()))
-                .find(|id| areas.contains_key(&(within, *id)));
-            if let Some((_, _, inside)) = area.and_then(|id| areas.get_mut(&(within, id))) {
+            if let Some((within, area, _)) = areas.around(containers, placement) {
                 reached = true;
+                let owner = containers.owner_of(id).map(|o| containers.get(o));
+                let place =
+                    (placement.starmap_guid()).or_else(|| owner.and_then(Placement::starmap_guid));
+                let of = inside.entry((within, area)).or_default();
+                let inside = of.entry(place).or_default();
                 for (tags, n) in &points.cooked {
                     *inside.cooked.entry(tags).or_default() += n;
                 }
@@ -539,114 +701,77 @@ fn count_points(
                 .sum::<usize>();
         }
     }
-    let mut empty = 0;
-    for ((socpak, id), (entity, preset, inside)) in &areas {
-        let Some(lootable) = lootables.get(preset) else {
-            continue;
-        };
-        // The client queries tag points only without cooked ones.
-        let points = if inside.cooked.is_empty() {
-            &inside.tagged
-        } else {
-            &inside.cooked
-        };
-        let above = Above::of(containers, socpak, id);
-        let mut add = |placed, n| {
-            *counts
-                .entry((*preset, socpak.to_string(), placed, above.clone()))
-                .or_default() += n;
-        };
-        if points.is_empty() {
-            empty += 1;
-            if containers.enclosing(socpak, id).next().is_none() {
-                add(Placed::Container { entity: *entity }, 1);
+    let (mut all, mut empty, mut mixed, mut other) = (0, 0, 0, 0);
+    for (socpak, of) in &areas.0 {
+        for (id, (entity, slots)) in of {
+            let Some(lootable) = lootables.get(slots) else {
+                continue;
+            };
+            all += 1;
+            let Some(points) = inside.get(&(*socpak, *id)) else {
+                empty += 1;
+                continue;
+            };
+            // The client queries tag points only without cooked ones.
+            let cooked = points.values().any(|p| !p.cooked.is_empty());
+            let tagged = points.values().any(|p| !p.tagged.is_empty());
+            mixed += usize::from(cooked && tagged);
+            for (place, points) in points {
+                let above = Above {
+                    place: *place,
+                    ..Above::of(containers, socpak, id)
+                };
+                let points = if cooked {
+                    &points.cooked
+                } else {
+                    &points.tagged
+                };
+                for (tags, n) in points {
+                    let spawns = lootable.spawns(tags);
+                    if spawns.containers.is_empty() {
+                        other += n;
+                        continue;
+                    }
+                    let placed = Placed::Points {
+                        entity: *entity,
+                        entry: spawns.entry,
+                    };
+                    counts
+                        .entry((*slots, socpak.to_string(), placed, above.clone()))
+                        .or_default()
+                        .add(*n, *n as f64 * spawns.chance());
+                }
             }
-        }
-        for (tags, n) in points {
-            let entry = lootable.entry_for(tags);
-            add(
-                Placed::Points {
-                    entity: *entity,
-                    entry,
-                },
-                *n,
-            );
         }
     }
     info!(
-        areas = areas.len(),
+        areas = all,
         empty,
+        mixed,
+        points_without_loot = other,
         points_outside = outside,
         "loot areas joined"
     );
 }
 
 /// What a socpak member's entities contribute.
-fn placements_in(member: &str, root: &XmlNode, lootables: &Lootables) -> Vec<Found> {
-    let cooked = member
-        .to_ascii_lowercase()
-        .ends_with(ObjectContainers::SLOT_SPAWN_POINTS);
+fn found_in(member: &str, root: &XmlNode, lootables: &Lootables) -> Vec<Found> {
     let mut out = Vec::new();
-    let spawn_point: Guid = SPAWN_POINT.parse().expect("a valid GUID literal");
     for entity in root.find_all("Entity") {
-        if cooked {
-            let tags = entity.attr("tags").unwrap_or_default().split(',');
-            let mut tags: Vec<Guid> = tags.filter_map(|t| t.trim().parse().ok()).collect();
-            tags.sort_by_key(Guid::to_string);
+        if let Some(SpawnPoint { tags, cooked, .. }) = SpawnPoint::of(member, entity) {
             out.push(Found::Point { tags, cooked });
-            continue;
         }
         let class = entity
             .attr("EntityClassGUID")
             .and_then(|v| v.parse::<Guid>().ok());
-        if let Some(c) = class
-            && lootables.contains(&c)
+        out.extend(class.filter(|c| lootables.contains(c)).map(Found::Lootable));
+        if let Some(id) = entity.attr("EntityCryGUID")
+            && let Some(slots) = slot_config(entity)
         {
-            out.push(Found::Lootable(c, Placed::Entity));
-        }
-        // The entity's own components, not those of entities nested in it
-        // (find_all visits those as entities of their own).
-        let mut configs: Vec<Guid> = Vec::new();
-        let mut tags: Vec<Guid> = Vec::new();
-        let mut stack: Vec<&XmlNode> = entity.children.iter().collect();
-        while let Some(node) = stack.pop() {
-            match node.tag.as_str() {
-                "Entity" => continue,
-                "looseSubConfigBase" => configs.extend(
-                    ["multiConfigRef", "subConfigRef"]
-                        .iter()
-                        .filter_map(|key| node.attr(key)?.parse::<Guid>().ok()),
-                ),
-                // An authored `SubConfigGUID` in place of a loose config
-                // (Nyx I's locations).
-                "HarvestableComponent" => configs.extend(
-                    node.attr("SubConfigGUID")
-                        .and_then(|v| v.parse::<Guid>().ok()),
-                ),
-                "Tag" => tags.extend(node.attr("TagId").and_then(|v| v.parse::<Guid>().ok())),
-                _ => {}
-            }
-            stack.extend(node.children.iter());
-        }
-        let id = entity.attr("EntityCryGUID").map(str::to_ascii_lowercase);
-        for config in configs {
-            let Some(lootable) = lootables.get(&config) else {
-                continue;
-            };
-            match &id {
-                Some(id) if !lootable.entries.is_empty() => out.push(Found::Area {
-                    id: id.clone(),
-                    entity: class,
-                    preset: config,
-                }),
-                _ => out.push(Found::Lootable(config, Placed::Container { entity: class })),
-            }
-        }
-        if tags.contains(&spawn_point) {
-            tags.sort_by_key(Guid::to_string);
-            out.push(Found::Point {
-                tags,
-                cooked: false,
+            out.push(Found::Area {
+                id: id.to_ascii_lowercase(),
+                entity: class,
+                slots,
             });
         }
     }
@@ -656,7 +781,7 @@ fn placements_in(member: &str, root: &XmlNode, lootables: &Lootables) -> Vec<Fou
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{LootContext, Lootable, LootableKind, PresetEntry};
+    use crate::{LootConfig, LootContext, Lootable, LootableKind, PresetEntry, SlotWeights};
 
     fn graph(placements: serde_json::Value) -> ObjectContainers {
         serde_json::from_value(serde_json::json!({ "placements": placements })).unwrap()
@@ -683,6 +808,19 @@ mod tests {
     const MOON: &str = "11111111-1111-1111-1111-111111111111";
     const RACK: &str = "22222222-2222-2222-2222-222222222222";
     const CORPSE: &str = "33333333-3333-3333-3333-333333333333";
+
+    /// A box in the slots of a preset's entry, filled with this chance.
+    fn slot(entry: Option<usize>, initial: f32) -> LootConfig {
+        LootConfig {
+            entry,
+            slot: Some(SlotWeights {
+                weight: 1.0,
+                initial,
+                fits: None,
+            }),
+            ..crate::tests::config()
+        }
+    }
 
     /// A bunker 300 m from a named outpost is near it, its twin 50 km away
     /// is near nothing; both count on the moon.
@@ -712,7 +850,7 @@ mod tests {
             ),
         ]));
         let guid = |s: &str| s.parse::<Guid>().unwrap();
-        let rack = Found::Lootable(guid(RACK), Placed::Container { entity: None });
+        let rack = Found::Lootable(guid(RACK));
         let hits = HashMap::from([("bunker.socpak".to_string(), vec![rack.clone(), rack])]);
         let p = LootPlacements::compose(&g, &hits, &Lootables::new());
         let racks = &p.get(&guid(RACK)).unwrap()[0];
@@ -730,7 +868,7 @@ mod tests {
 
     /// A room used by two areas: each point counts under the preset of the
     /// area above it, as the entry its tags pick; an area without points
-    /// stays a container.
+    /// spawns nothing.
     #[test]
     fn compose_gives_points_to_the_area_above() {
         const PRESET: &str = "55555555-5555-5555-5555-555555555555";
@@ -749,7 +887,7 @@ mod tests {
         let area = |key: u8| Found::Area {
             id: format!("{key:08x}-0000-0000-0000-000000000000"),
             entity: None,
-            preset: guid(PRESET),
+            slots: guid(PRESET),
         };
         let hits = HashMap::from([
             ("moon.socpak".to_string(), vec![area(2), area(3)]),
@@ -769,33 +907,37 @@ mod tests {
             guid(PRESET),
             Lootable {
                 kind: LootableKind::Harvestable,
-                configs: Vec::new(),
+                // The default config's box, then the entry's.
+                configs: vec![slot(None, 0.25), slot(Some(0), 0.5)],
                 entries: vec![PresetEntry {
                     name: String::new(),
                     tags: vec![guid(TAG)],
                 }],
+                other_slots: Vec::new(),
             },
         );
         let p = LootPlacements::compose(&g, &hits, &lootables);
-        let mut placed: Vec<(usize, Placed)> = p
+        let mut placed: Vec<(usize, f64, Placed)> = p
             .get(&guid(PRESET))
             .unwrap()
             .iter()
-            .map(|p| (p.at(&guid(MOON)), p.placed))
+            .map(|p| (p.at(&guid(MOON)), p.chance, p.placed))
             .collect();
         placed.sort_by_key(|p| format!("{p:?}"));
         let points = |entry| Placed::Points {
             entity: None,
             entry,
         };
-        assert_eq!(
-            placed,
-            [
-                (1, Placed::Container { entity: None }),
-                (1, points(None)),
-                (2, points(Some(0))),
-            ]
-        );
+        assert_eq!(placed, [(1, 0.25, points(None)), (2, 0.5, points(Some(0)))]);
+        // From outside, both rooms are in an area with the preset.
+        for room in ["corner.socpak", "Data\\Room.socpak", "empty.socpak"] {
+            let [around] = p.around(room) else {
+                panic!("{room}: {:?}", p.around(room));
+            };
+            assert_eq!(around.slots, Some(guid(PRESET)));
+            assert_eq!(around.places, [(guid(MOON), 1)]);
+        }
+        assert!(p.around("moon.socpak").is_empty());
     }
 
     /// Two locations of one map under different factions: each tile's points
@@ -832,9 +974,9 @@ mod tests {
         let area = |key: u8| Found::Area {
             id: id(key),
             entity: None,
-            preset: guid(PRESET),
+            slots: guid(PRESET),
         };
-        let rack = Found::Lootable(guid(RACK), Placed::Container { entity: None });
+        let rack = Found::Lootable(guid(RACK));
         let point = Found::Point {
             tags: Vec::new(),
             cooked: true,
@@ -849,8 +991,9 @@ mod tests {
             guid(PRESET),
             Lootable {
                 kind: LootableKind::Harvestable,
-                configs: Vec::new(),
+                configs: vec![slot(None, 1.0)],
                 entries: Vec::new(),
+                other_slots: Vec::new(),
             },
         );
         for n in [120, 121] {
@@ -868,6 +1011,11 @@ mod tests {
         };
         let both = |n| vec![(n, vec![guid(&id(220))]), (n, vec![guid(&id(221))])];
         assert_eq!(of(PRESET), both(2));
+        let mut around: Vec<Guid> = (p.around("tile.socpak").iter())
+            .flat_map(|a| a.themes.clone())
+            .collect();
+        around.sort_by_key(Guid::to_string);
+        assert_eq!(around, [guid(&id(220)), guid(&id(221))]);
         assert_eq!(of(RACK), both(1));
         // Each location holds its own: points directly, the rack by its tile.
         let at = |lootable: &str| -> Vec<(String, usize)> {
@@ -890,12 +1038,12 @@ mod tests {
             placement(3, "moon.socpak", "outpost.socpak", None),
         ]));
         let guid = |s: &str| s.parse::<Guid>().unwrap();
-        let rack = Found::Lootable(guid(RACK), Placed::Container { entity: None });
+        let rack = Found::Lootable(guid(RACK));
         let hits = HashMap::from([
             ("outpost.socpak".to_string(), vec![rack.clone(), rack]),
             (
                 "cave.socpak".to_string(),
-                vec![Found::Lootable(guid(CORPSE), Placed::Entity)],
+                vec![Found::Lootable(guid(CORPSE))],
             ),
         ]);
         let p = LootPlacements::compose(&g, &hits, &Lootables::new());

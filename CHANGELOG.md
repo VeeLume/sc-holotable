@@ -13,6 +13,24 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **The loot spots of a place (`sc-loot`)**: `Lootables::spots` takes a `LocationInterior` and gives every spot where loot stands or can stand (`LootSpot`): its position in the interior's frame, the lootable, and each container that can stand there with its chance. `Lootable::spawns` does the same for one point's tags, by the rules of the 5.0 client: a point is filled with its config's `initial` chance, and then gets one of the slots that fit its tags, by weight.
+- **What is around a socpak (`sc-loot`)**: `LootPlacements::around` names the slot config and the themes that the entities outside a socpak give the loot in it, per place. A contested zone read by its path needs it: its preset is on the entity that places it.
+- **Spawn points (`sc-locations`)**: `LocationInterior::spawn_points` has every point where a loot box, plant or mineral spawns, with position and tags (`SpawnPoint`), and `InteriorContainer::slots` the slot config that fills those in it. `ObjectContainers::interior_roots` sets the new `InteriorRoot::slots`; `Placement::slots` and `Site::path` are new with it.
+- **How often a container is there (`sc-loot`)**: `LootPlacement::chance` and `DropSource::spawn_chance`. A place's count times it is how many stand there on average.
+
+### Changed (breaking)
+
+- **Areas with a plain slot config count their spawn points (`sc-loot`)**: they counted as one container each, however many boxes they spawn. `Placed::Container` is gone, every area is `Placed::Points`, points that only take plants or minerals are left out, and an area without points places nothing.
+- **`SlotWeights::total` is gone, `SlotWeights::fits` is new (`sc-loot`)**: which slots share a draw depends on the point, so take the chance from `DropSource::spawn_chance` or `Lootable::spawns`. `SlotWeights` is no longer `Copy`.
+- **`Found` names entities and areas apart (`sc-loot`)**: `Found::Lootable` has only the class, and `Found::Area` has `slots` for `preset`.
+- **`InteriorRoot`, `InteriorContainer` and `LocationInterior` have new fields (`sc-locations`)**, and `Site` is no longer `Copy`. Persisted `LootPlacements`, `Lootables`, `Drops` and `ObjectContainers` must be cooked again.
+
+### Fixed
+
+- **The contested zones have their loot (`sc-loot`)**: a place that carries its slot preset itself had its loot counted at the place around it (Checkmate's at the station). `LootPlacements::at` and `DropSource::places` name the zone now.
+
 ## [v0.69.0] - 2026-12-26
 
 ### Added
