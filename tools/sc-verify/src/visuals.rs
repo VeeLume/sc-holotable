@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use sc_extract::{AssetIndex, AssetSource, CharacterDefinition, Guid, MeshGeometry};
+use sc_extract::{AssetIndex, AssetSource, CharacterDefinition, Guid, Material, MeshGeometry};
 use sc_items_visuals::{Attached, Body, GeometryNode, Palettes, Part, RecordCollection, Visual};
 
 use crate::world::World;
@@ -12,6 +12,7 @@ pub const CHECKS: &[Check] = &[
     ("visuals::headgear_tags", headgear_tags),
     ("visuals::hair_under_a_helmet", hair_under_a_helmet),
     ("visuals::asset_index", asset_index),
+    ("visuals::material_palettes", material_palettes),
 ];
 
 /// Every tag headgear asks for picks a variant of some hair or beard.
@@ -102,6 +103,77 @@ fn part<'a>(at: &'a Part, item: &Guid) -> Option<&'a Part> {
         return Some(at);
     }
     at.attachments.iter().find_map(|a| part(&a.part, item))
+}
+
+/// Items whose record names no palette take their material's, by the path the
+/// `.mtl` writes: a turret its ship's, a radar that of the shared material.
+fn material_palettes(w: &World) -> Outcome {
+    let palettes = Palettes::build(&w.datacore);
+    let at = |path: &str| palettes.by_path(path).ok_or(format!("no palette {path}"));
+    let tints = |path: &str| at(path).map(|p| p.entries.map(|e| e.tint));
+    assert_eq!(tints("default")?, [[255; 3], [112; 3], [21; 3]]);
+    let [a, b, c] = tints("Generic/gen_cyan_grey_darkgrey_a")?;
+    assert_eq!(tints("gen_cyan_grey_darkgrey_a<321>")?, [c, b, a]);
+    for child in [
+        "Brand/Colonialism/col_default|accent_b",
+        "Brand/DistributionCentres/dc_default|ext_maintenance",
+    ] {
+        at(child)?;
+    }
+
+    let material = |piece: &sc_items_visuals::Piece| match &piece.material {
+        Some(path) => Material::read(&w.assets, path).ok(),
+        None => Material::of_geometry(&w.assets, &piece.geometry).ok()?,
+    };
+    for (item, palette) in [
+        ("MRCK_S05_ANVL_Gladiator_Quad_S05", "anvl_gladiator_default"),
+        ("RADR_CHCO_S00_FullSpecGo", "gen_glossy_dark_a"),
+    ] {
+        let scene = w
+            .visuals()
+            .scene(&palettes, &w.entity(item)?, None, Body::Male, |path| {
+                CharacterDefinition::read(&w.assets, path).map_err(|e| e.to_string())
+            });
+        let mut scene = scene.ok_or(format!("{item} has no geometry"))?;
+        assert_eq!(scene.root.palette, None, "{item}");
+        scene.fill_palettes(&palettes, material);
+        assert_eq!(scene.root.palette, palettes.by_path(palette), "{item}");
+    }
+
+    let unnamed: BTreeSet<_> = (w.visuals().values())
+        .filter_map(|v| v.look(&[]))
+        .filter(|l| l.palette.is_none() && !l.geometry.to_ascii_lowercase().ends_with(".chr"))
+        .map(|l| (l.geometry, l.material))
+        .collect();
+    let (mut read, mut named, mut gone, mut tinted) = (0, 0, BTreeSet::new(), 0);
+    for (geometry, own) in unnamed.iter().step_by(unnamed.len().div_ceil(1000)) {
+        let (geometry, own) = (geometry.clone(), own.clone());
+        let piece = sc_items_visuals::Piece {
+            geometry,
+            material: own,
+        };
+        let Some(m) = material(&piece) else { continue };
+        read += 1;
+        let layers = m.submaterials.iter().flat_map(|s| &s.layers);
+        tinted += usize::from(layers.map(|l| l.palette_tint).any(|t| t > 0));
+        let Some(path) = m.default_palette else {
+            continue;
+        };
+        named += 1;
+        if palettes.by_path(&path).is_none() {
+            gone.insert(path);
+        }
+    }
+    assert!(tinted > 100, "{tinted} tinted");
+    assert!(
+        gone.len() * 10 < named,
+        "{} of {named}: {gone:?}",
+        gone.len()
+    );
+    Ok(format!(
+        "of {read} models without a palette {tinted} are tinted, {named} name one in the material, {} of them gone",
+        gone.len()
+    ))
 }
 
 /// Files read through a cooked asset index are byte for byte those a full

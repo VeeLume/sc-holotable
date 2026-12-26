@@ -19,9 +19,11 @@ pinned. Both tag kinds are monotonic and immutable.
 - **What is around a socpak (`sc-loot`)**: `LootPlacements::around` names the slot config and the themes that the entities outside a socpak give the loot in it, per place. A contested zone read by its path needs it: its preset is on the entity that places it.
 - **Spawn points (`sc-locations`)**: `LocationInterior::spawn_points` has every point where a loot box, plant or mineral spawns, with position and tags (`SpawnPoint`), and `InteriorContainer::slots` the slot config that fills those in it. `ObjectContainers::interior_roots` sets the new `InteriorRoot::slots`; `Placement::slots` and `Site::path` are new with it.
 - **How often a container is there (`sc-loot`)**: `LootPlacement::chance` and `DropSource::spawn_chance`. A place's count times it is how many stand there on average.
+- **The palette a material brings (`sc-extract`, `sc-items-visuals`)**: `Material::default_palette` reads a `.mtl`'s `DefaultPalette`, and `Palettes::by_path` resolves such a path as the client does (last segment, child, swizzle). `Scene::fill_palettes` gives every part whose record names no palette the one of its material, which the game draws it with; before, those parts had tinted layers without a colour. `Palettes::of_material` is the same for one material, and `Material::of_geometry` reads the material a mesh names. Persisted `Palettes` find nothing by path until they are built again.
 
 ### Changed (breaking)
 
+- **`Part` and `Material` have a new field (`sc-items-visuals`, `sc-extract`)**: `Part::palette_from` and `Material::default_palette`; code that builds either by hand has to name it.
 - **Areas with a plain slot config count their spawn points (`sc-loot`)**: they counted as one container each, however many boxes they spawn. `Placed::Container` is gone, every area is `Placed::Points`, points that only take plants or minerals are left out, and an area without points places nothing.
 - **`SlotWeights::total` is gone, `SlotWeights::fits` is new (`sc-loot`)**: which slots share a draw depends on the point, so take the chance from `DropSource::spawn_chance` or `Lootable::spawns`. `SlotWeights` is no longer `Copy`.
 - **`Found` names entities and areas apart (`sc-loot`)**: `Found::Lootable` has only the class, and `Found::Area` has `slots` for `preset`.

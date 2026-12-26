@@ -39,6 +39,13 @@ use crate::{AssetSource, Error, Result};
 pub struct Material {
     /// In submesh-index order.
     pub submaterials: Vec<SubMaterial>,
+    /// `DefaultPalette`: the tint palette the client draws the file with
+    /// where the entity names none, as written: a path to a
+    /// `TintPaletteTree` record, sometimes with a child and a swizzle
+    /// (`…/gen_cyan_grey_darkgrey_a<321>`).
+    /// `sc_items_visuals::Palettes::of_material` resolves it.
+    #[serde(default)]
+    pub default_palette: Option<String>,
 }
 
 /// One material of a `.mtl` file.
@@ -105,6 +112,27 @@ impl Material {
         Self::parse(&bytes)
     }
 
+    /// The `.mtl` the geometry at `path` names itself (what a mesh without a
+    /// material of its record is drawn with); `None` when it names none.
+    /// Reads the name alone, not the mesh.
+    ///
+    /// ```no_run
+    /// let install = sc_discovery::discover_primary()?;
+    /// let assets = sc_extract::AssetSource::from_install(&install)?;
+    /// let model = "objects/spaceships/power_plants/small_component/aegs/powr_aegs_s01_pl03.cga";
+    /// if let Some(material) = sc_extract::Material::of_geometry(&assets, model)? {
+    ///     println!("{:?}", material.default_palette);
+    /// }
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    pub fn of_geometry(assets: &AssetSource, path: &str) -> Result<Option<Self>> {
+        let bytes = crate::mesh::read_data(assets, path)?;
+        let Some(name) = crate::mesh::own_material(&bytes) else {
+            return Ok(None);
+        };
+        Self::read(assets, &crate::mesh::resolve_material(&name, path)).map(Some)
+    }
+
     /// Parse `.mtl` bytes (CryXmlB or plain XML).
     pub fn parse(bytes: &[u8]) -> Result<Self> {
         let root = object_container::decode(bytes)?
@@ -120,7 +148,13 @@ impl Material {
                 .collect(),
             None => vec![SubMaterial::from_xml(root)],
         };
-        Ok(Self { submaterials })
+        let default_palette = root.attr("DefaultPalette").map(str::trim);
+        Ok(Self {
+            submaterials,
+            default_palette: default_palette
+                .filter(|p| !p.is_empty())
+                .map(str::to_string),
+        })
     }
 
     /// The submaterial named `name`.
@@ -232,7 +266,7 @@ fn rgb(v: Option<&str>, default: [f32; 3]) -> [f32; 3] {
 mod tests {
     use super::*;
 
-    const CAN: &str = r#"<Material MtlFlags="256">
+    const CAN: &str = r#"<Material MtlFlags="256" DefaultPalette="libs/palettes/can&lt;321&gt;">
       <SubMaterials>
         <Material Name="$proxy" Shader="NoDraw" StringGenMask="" />
         <Material Name="main" MtlFlags="50331776" Shader="Illum" StringGenMask="%NORMAL_MAP"
@@ -254,6 +288,7 @@ mod tests {
     fn parses_submaterials_textures_and_layers() {
         let m = Material::parse(CAN.as_bytes()).unwrap();
         assert_eq!(m.submaterials.len(), 2);
+        assert_eq!(m.default_palette.as_deref(), Some("libs/palettes/can<321>"));
         let main = m.by_name("main").unwrap();
         assert_eq!(main.shader, "Illum");
         assert!(main.has_feature("NORMAL_MAP"));
@@ -275,5 +310,6 @@ mod tests {
         let m = Material::parse(br#"<Material Name="layer" Shader="Illum" />"#).unwrap();
         assert_eq!(m.submaterials.len(), 1);
         assert_eq!(m.submaterials[0].shader, "Illum");
+        assert_eq!(m.default_palette, None);
     }
 }

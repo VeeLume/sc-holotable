@@ -22,7 +22,7 @@
 
 use std::borrow::Cow;
 
-use sc_extract::{AttachmentKind, CharacterDefinition, Guid, RecordCollection};
+use sc_extract::{AttachmentKind, CharacterDefinition, Guid, Material, RecordCollection};
 use serde::{Deserialize, Serialize};
 
 use crate::{LoadoutEntry, Palette, Palettes, Visual, Visuals};
@@ -78,6 +78,40 @@ impl Scene {
                 .as_deref()
                 .is_some_and(|s| s.to_ascii_lowercase().ends_with(".chr"))
     }
+
+    /// Give every part whose record names no palette the one the client
+    /// draws it with: its material's ([`Palettes::of_material`]). Many
+    /// tinted parts need it (a ship's turrets, doors and components); without
+    /// it their `PaletteTint` layers have no colour. `read` gives the material of a
+    /// piece, so a renderer can hand over those it has loaded anyway; a part
+    /// it answers `None` for is left as it is.
+    ///
+    /// ```no_run
+    /// use sc_extract::{AssetSource, Material};
+    /// use sc_items_visuals::{Palettes, Scene};
+    ///
+    /// fn fill(scene: &mut Scene, palettes: &Palettes, assets: &AssetSource) {
+    ///     scene.fill_palettes(palettes, |piece| match &piece.material {
+    ///         Some(path) => Material::read(assets, path).ok(),
+    ///         None => Material::of_geometry(assets, &piece.geometry).ok()?,
+    ///     });
+    /// }
+    /// ```
+    pub fn fill_palettes(
+        &mut self,
+        palettes: &Palettes,
+        mut read: impl FnMut(&Piece) -> Option<Material>,
+    ) {
+        let mut parts = vec![&mut self.root];
+        while let Some(part) = parts.pop() {
+            if part.palette.is_none()
+                && let Some(material) = part.palette_from.as_ref().and_then(&mut read)
+            {
+                part.palette = palettes.of_material(&material);
+            }
+            parts.extend(part.attachments.iter_mut().map(|a| &mut a.part));
+        }
+    }
 }
 
 /// One item (or one part of a `.cdf` assembly) and what hangs on it.
@@ -93,8 +127,17 @@ pub struct Part {
     /// children that have none); without one they name geometry nodes.
     pub skeleton: Option<String>,
     pub attachments: Vec<Attachment>,
-    /// The tint palette its materials' `PaletteTint` layers read.
+    /// The tint palette its materials' `PaletteTint` layers read. `None`
+    /// when the record names none; [`Scene::fill_palettes`] then takes the
+    /// material's.
     pub palette: Option<Palette>,
+    /// Without a [`palette`](Self::palette): the piece whose material names
+    /// it. For a `.cdf` assembly, all of whose parts share one palette, that
+    /// is the assembly with the material its record sets; `None` when the
+    /// record sets none, since which part's material counts then is not
+    /// known.
+    #[serde(default)]
+    pub palette_from: Option<Piece>,
 }
 
 /// A geometry file with the material to draw it with.
@@ -327,19 +370,23 @@ impl<F: FnMut(&str) -> Result<CharacterDefinition, String>> Assembly<'_, F> {
             self.notes.push(SceneNote::NoGeometry { item: *guid });
             return None;
         };
+        let palette = look.palette.as_ref();
+        let palette = palette.and_then(|p| self.palettes.resolve(p)).cloned();
+        let lower = look.geometry.to_ascii_lowercase();
+        let assembled = lower.ends_with(".cdf") || lower.ends_with(".chr");
+        let names_palette = palette.is_none() && (look.material.is_some() || !assembled);
         let mut part = Part {
             item: Some(*guid),
             cdf_attachment: None,
             pieces: Vec::new(),
             skeleton: None,
             attachments: Vec::new(),
-            palette: look
-                .palette
-                .as_ref()
-                .and_then(|p| self.palettes.resolve(p))
-                .cloned(),
+            palette,
+            palette_from: names_palette.then(|| Piece {
+                geometry: look.geometry.clone(),
+                material: look.material.clone(),
+            }),
         };
-        let lower = look.geometry.to_ascii_lowercase();
         if lower.ends_with(".cdf") {
             self.assembly(&mut part, &look.geometry, look.material.as_deref());
         } else if lower.ends_with(".chr") {
@@ -443,6 +490,7 @@ impl<F: FnMut(&str) -> Result<CharacterDefinition, String>> Assembly<'_, F> {
                         skeleton: None,
                         attachments: Vec::new(),
                         palette: part.palette.clone(),
+                        palette_from: part.palette_from.clone(),
                     },
                 }),
                 _ => self.notes.push(SceneNote::CdfAttachmentSkipped {
@@ -669,6 +717,7 @@ mod tests {
             skeleton: skeleton.map(Into::into),
             attachments,
             palette: None,
+            palette_from: None,
         }
     }
 
@@ -680,6 +729,42 @@ mod tests {
             port: None,
             part,
         }
+    }
+
+    #[test]
+    fn a_part_without_a_palette_takes_its_materials() {
+        let piece = |geometry: &str| Piece {
+            geometry: geometry.into(),
+            material: None,
+        };
+        let from = |geometry: &str| Part {
+            palette_from: Some(piece(geometry)),
+            ..part(None, vec![])
+        };
+        let mut scene = Scene {
+            root: part(
+                None,
+                vec![
+                    attach(None, from("known.cga")),
+                    attach(None, from("unread.cga")),
+                ],
+            ),
+            notes: Vec::new(),
+        };
+        let mut asked = Vec::new();
+        scene.fill_palettes(&Palettes::default(), |p| {
+            asked.push(p.geometry.clone());
+            None
+        });
+        asked.sort();
+        assert_eq!(asked, ["known.cga", "unread.cga"]);
+        assert!(
+            scene
+                .root
+                .attachments
+                .iter()
+                .all(|a| a.part.palette.is_none())
+        );
     }
 
     #[test]
