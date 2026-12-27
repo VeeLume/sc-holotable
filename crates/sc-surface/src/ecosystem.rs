@@ -15,6 +15,10 @@ pub struct Ecosystem {
     pub elevation: String,
     /// Its humidity and temperature map, as an archive path.
     pub climate: String,
+    /// Its map of where rocks and plants stand denser, as an archive path.
+    /// Two ecosystems name one the archive does not have.
+    #[serde(default)]
+    pub growth: String,
 }
 
 /// Every ecosystem, by the GUID in its file.
@@ -37,6 +41,8 @@ struct Textures {
     elevation: String,
     #[serde(rename = "ecoSystemClimateTexture")]
     climate: String,
+    #[serde(rename = "ObjectPresetSpawnMask", default)]
+    growth: String,
 }
 
 impl Ecosystems {
@@ -59,6 +65,7 @@ impl Ecosystems {
                 guid: file.guid,
                 elevation: path(file.textures.elevation),
                 climate: path(file.textures.climate),
+                growth: path(file.textures.growth),
             });
         }
         info!(ecosystems = out.len(), "built ecosystems");

@@ -81,6 +81,36 @@ impl Map {
     }
 }
 
+/// How dense things grow on a tile, a byte per texel.
+pub(crate) struct GrowthMap {
+    width: usize,
+    texels: Vec<u8>,
+}
+
+impl GrowthMap {
+    /// Read a headerless square `.r8`. Full growth where the archive has no
+    /// such file, which is a guess: the client's own default is not known.
+    pub(crate) fn read(assets: &AssetSource, path: &str) -> Result<Self> {
+        let texels = match assets.read_data(path) {
+            Err(Error::FileNotInP4k(_)) => vec![255],
+            texels => texels?,
+        };
+        let width = texels.len().isqrt();
+        if width == 0 || width * width != texels.len() {
+            return Err(Error::Texture(format!("{path}: not a square map")));
+        }
+        Ok(Self { width, texels })
+    }
+
+    /// The texel a point of a repeating tile lies in, 0..255.
+    pub(crate) fn nearest(&self, at: [f64; 2]) -> f64 {
+        let [x, y] = at.map(|c| {
+            ((c * self.width as f64).floor() as i64).rem_euclid(self.width as i64) as usize
+        });
+        f64::from(self.texels[y * self.width + x])
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

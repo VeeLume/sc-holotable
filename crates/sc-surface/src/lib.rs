@@ -1,6 +1,6 @@
-//! The ground of planets and moons: how high it is at any point, what kind it
-//! and colour it is, where the sea stands, and the points that can carry a
-//! deposit; and the [`Picture`] of a whole body.
+//! The ground of planets and moons: how high it is at any point, what kind
+//! and colour it is, where the sea stands, the rocks and plants on it, and the
+//! points that can carry a deposit; and the [`Picture`] of a whole body.
 //!
 //! A [`Surface`] is one body's terrain, read from the archive and computed as
 //! the client computes it. Everything is in the body's own frame, the one
@@ -36,11 +36,14 @@
 //!   Nyx I.)
 //! - One repeating relief map per ecosystem, named by the `.eco` files
 //!   ([`Ecosystems`]).
-//! - The kind of ground and its colour: humidity and temperature, from texture slot 4 of the
-//!   material and a repeating map per ecosystem, looked up in the document's
-//!   tables ([`Surface::ground_type`]).
-//! - The points that can carry a deposit: a fixed pattern laid over cells of
-//!   about 600 m ([`Surface::ore_points`]).
+//! - The kind of ground and its colour: humidity and temperature, from
+//!   texture slot 4 of the material and a repeating map per ecosystem, looked
+//!   up in the document's tables ([`Surface::ground_type`]).
+//! - The points that can carry a deposit, and those of rocks and plants: a
+//!   fixed pattern laid over cells of about 600 m ([`Surface::ore_points`],
+//!   [`Surface::objects`]).
+//! - What stands at a point: the `.opr` files ([`ObjectPresets`]), of which the
+//!   same climate picks one.
 //!
 //! # How good it is (LIVE 5.0)
 //!
@@ -57,10 +60,17 @@
 //! one place on Pyro VI. Ore points are checked at four deposits on
 //! Pyro II.
 //!
+//! Rocks and plants were compared with photographs of one place on Pyro VI
+//! only: the ones measured on two photos stand where the game draws them, with
+//! the same model, size and turn. One in thirty points or so may still pick
+//! another preset, where the climate is right at the border of two: moving a
+//! point by 30 cm does that.
+//!
 //! Not read: rivers, holes and other local changes to the terrain (`areas`
 //! and `geometryModifiers` in the document). A cave mouth or a levelled
-//! building site can differ. Rocks and buildings are not part of the ground.
+//! building site can differ. Rocks and buildings are not part of the height.
 
+mod cell;
 mod climate;
 mod cover;
 mod ecosystem;
@@ -70,16 +80,18 @@ mod ore;
 mod pattern;
 mod picture;
 mod planet;
+mod scatter;
 mod surface;
 mod trig;
 mod vector;
 
 pub use cover::GroundType;
 pub use ecosystem::{Ecosystem, Ecosystems};
-pub use object_preset::{ObjectPreset, ObjectPresets};
+pub use object_preset::{ObjectGroup, ObjectPreset, ObjectPresets, ObjectRecipe};
 pub use ore::OrePoint;
 pub use picture::Picture;
 /// Re-export the canonical accessor trait so consumers can bring the
 /// `get` / `iter` / `len` / `values` surface into scope alongside the collections.
 pub use sc_extract::RecordCollection;
+pub use scatter::SurfaceObject;
 pub use surface::{Sea, Surface};

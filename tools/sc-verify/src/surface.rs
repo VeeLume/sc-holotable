@@ -7,7 +7,7 @@ use std::time::Instant;
 use sc_extract::object_container::{Socpak, decode};
 use sc_extract::{AssetSource, RecordCollection, Texture, TextureFormat};
 use sc_locations::Body;
-use sc_surface::{Ecosystems, Picture, Surface};
+use sc_surface::{Ecosystems, ObjectPresets, Picture, Surface};
 
 use crate::world::World;
 use crate::{Check, Outcome};
@@ -17,6 +17,7 @@ pub const CHECKS: &[Check] = &[
     ("surface::outposts", outposts),
     ("surface::ore_points", ore_points),
     ("surface::ground_types", ground_types),
+    ("surface::objects", objects),
     ("surface::colors", colors),
 ];
 
@@ -238,6 +239,123 @@ fn ground_types(w: &World) -> Outcome {
         .count();
     assert!(right >= 10, "{right}: {found:?}");
     Ok(format!("{right} of {} spots", found.len()))
+}
+
+/// Rocks and corals on the ground of Pyro VI. Each was found on a photograph
+/// (LIVE 5.0, 2026-12-27) with this model at this place: drawn with the
+/// client's camera, its outline lies on the thing in the picture. The numbers
+/// are the rule's own, which a photograph gives to a metre or so.
+fn objects(w: &World) -> Outcome {
+    const SEEN: &[(&str, [f64; 3])] = &[
+        ("coral_cacti_01_a", [-185_497.5, 210_635.1, -59_631.8]),
+        ("spiky_coral_01_a", [-185_500.7, 210_633.8, -59_617.3]),
+        ("coral_cacti_01_a", [-185_494.3, 210_640.9, -59_616.9]),
+        ("spiky_coral_01_c", [-185_509.0, 210_617.5, -59_623.8]),
+        ("coral_cacti_01_a", [-185_590.1, 210_551.9, -59_631.9]),
+        ("spiky_coral_01_b", [-185_586.7, 210_562.0, -59_590.5]),
+        ("spiky_coral_01_b", [-185_581.2, 210_566.6, -59_571.5]),
+        ("spiky_coral_01_a", [-185_685.6, 210_472.2, -59_664.8]),
+        ("coral_cacti_01_a", [-185_662.4, 210_494.8, -59_661.7]),
+        ("concave_01_bld_d", [-185_549.9, 210_588.3, -59_612.8]),
+        ("spiky_coral_01_b", [-185_524.0, 210_627.3, -59_561.2]),
+        ("concave_01_bld_d", [-185_615.0, 210_535.5, -59_615.5]),
+        (
+            "round_smooth_03_plr_a_11m",
+            [-185_671.3, 210_490.1, -59_674.6],
+        ),
+        (
+            "round_smooth_03_plr_a_11m",
+            [-185_595.4, 210_564.6, -59_584.4],
+        ),
+        // One group, whose point the climate gives to it by a hair.
+        ("plates_coral_01_a", [-185_603.4, 210_546.7, -59_604.2]),
+        ("concave_01_bld_d", [-185_608.1, 210_540.1, -59_619.0]),
+        ("concave_01_plt_b", [-185_607.7, 210_543.2, -59_604.8]),
+        ("concave_01_plt_a", [-185_607.6, 210_540.1, -59_608.5]),
+    ];
+    const SQUARE_KM: f64 = 564.19;
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let presets = ObjectPresets::build(&w.assets)?;
+    let read = |id| -> Result<Surface, Box<dyn std::error::Error>> {
+        let body = body(w, id)?;
+        Ok(Surface::read_with_ground_types(&w.assets, &ecosystems, body)?.ok_or("no terrain")?)
+    };
+    let pyro6 = read("pyro6")?;
+    let near: Vec<_> = (pyro6.objects(&presets, SEEN[0].1, 300.0, 0))
+        .ok_or("none")?
+        .collect();
+    let missing: Vec<_> = (SEEN.iter())
+        .filter(|(model, at)| {
+            !near.iter().any(|o| {
+                o.recipe.model.ends_with(&format!("/{model}.cgf"))
+                    && length(std::array::from_fn(|i| o.position[i] - at[i])) < 0.3
+            })
+        })
+        .collect();
+    assert!(missing.is_empty(), "{missing:?}");
+
+    // What is asked for in parts is the same as in one go.
+    let large = pyro6.objects(&presets, SEEN[0].1, 300.0, 2).ok_or("none")?;
+    let large: Vec<_> = large.collect();
+    let of_all: Vec<_> = near.iter().filter(|o| o.recipe.level >= 2).collect();
+    assert!(!large.is_empty() && large.iter().eq(of_all), "by level");
+
+    // Things stand on the ground they are placed on, all over every body.
+    const SPOTS: i32 = 60;
+    let ids: Vec<String> = (w.bodies().values())
+        .map(|b| b.short_id().to_string())
+        .filter(|id| id != "nyx1")
+        .collect();
+    let next = AtomicUsize::new(0);
+    let rows = Mutex::new(Vec::new());
+    std::thread::scope(|scope| {
+        for _ in 0..4 {
+            scope.spawn(|| {
+                while let Some(id) = ids.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    let Ok(surface) = read(id) else { continue };
+                    let start = Instant::now();
+                    let (mut levels, mut far) = ([0; 11], 0);
+                    let mut largest = std::collections::BTreeMap::new();
+                    for i in 0..SPOTS {
+                        let z = (f64::from(i) + 0.5) / f64::from(SPOTS) * 2.0 - 1.0;
+                        let (y, x) = (f64::from(i) * 2.399_963).sin_cos();
+                        let side = (1.0 - z * z).sqrt();
+                        let at = [x * side, y * side, z];
+                        let all = surface.objects(&presets, at, SQUARE_KM, 0);
+                        for o in all.into_iter().flatten() {
+                            levels[usize::from(o.recipe.level.min(10))] += 1;
+                            let p = o.position;
+                            let off = length(p) - surface.radius() - surface.height(p);
+                            far += usize::from(off.abs() > 25.0);
+                            if o.recipe.level >= 5 {
+                                let name = o.recipe.model.rsplit('/').next().unwrap_or_default();
+                                *largest.entry(name).or_insert(0) += 1;
+                            }
+                        }
+                    }
+                    let took = start.elapsed().as_millis() / SPOTS as u128;
+                    let mut largest: Vec<_> = largest.into_iter().collect();
+                    largest.sort_by_key(|(_, n)| -n);
+                    largest.truncate(3);
+                    let row = format!("{id:10} {took:3} ms {levels:?} far {far} {largest:?}");
+                    rows.lock().expect("no panic").push((row, levels, far));
+                }
+            });
+        }
+    });
+    let mut rows = rows.into_inner().expect("no panic");
+    rows.sort();
+    let table: Vec<_> = rows.iter().map(|(row, ..)| row.as_str()).collect();
+    let table = table.join("\n      ");
+    for (_, levels, far) in &rows {
+        assert!(far * 100 <= levels.iter().sum::<usize>(), "{table}");
+    }
+    let nyx = read("nyx1")?;
+    assert!(nyx.objects(&presets, [1.0, 0.0, 0.0], 100.0, 0).is_none());
+    Ok(format!(
+        "{} on photographs; by level in {SPOTS} square kilometres of each body:\n      {table}",
+        SEEN.len()
+    ))
 }
 
 /// Where a body's container puts its direct children, in the body's frame.

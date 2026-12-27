@@ -84,6 +84,15 @@ pub(crate) struct General {
     pub(crate) brushes: Vec<Brush>,
     #[serde(rename = "textureLayers")]
     pub(crate) influence: Influence,
+    /// What grows by the sea as well, unless the brush has its own.
+    #[serde(rename = "coastDressing", default)]
+    pub(crate) coast: Dressing,
+    /// It grows between these two heights over the radius, m. Nearer to the sea
+    /// the 5.0 client works it out and then does not use it.
+    #[serde(rename = "coastOPRElevationMax", default)]
+    pub(crate) coast_from: f64,
+    #[serde(rename = "coastOPRElevationBlendMax", default)]
+    pub(crate) coast_to: f64,
     /// The planet format: `eV4`, or `eV5` on Nyx I.
     #[serde(rename = "bV5Planet")]
     pub(crate) format: String,
@@ -92,6 +101,40 @@ pub(crate) struct General {
 #[derive(Deserialize)]
 pub(crate) struct Brush {
     pub(crate) name: String,
+    #[serde(rename = "surfaceBrush", default)]
+    pub(crate) surface: SurfaceBrush,
+}
+
+#[derive(Default, Deserialize)]
+pub(crate) struct SurfaceBrush {
+    #[serde(rename = "blendedObjectPresets", default)]
+    pub(crate) presets: Vec<PresetChoice>,
+    #[serde(rename = "coastDressing", default)]
+    pub(crate) coast: Dressing,
+}
+
+/// An object preset that adds to the one of the ground.
+#[derive(Default, Deserialize)]
+pub(crate) struct Dressing {
+    /// Empty for none.
+    #[serde(default)]
+    pub(crate) guid: Guid,
+}
+
+/// Object presets of which one is picked at each point.
+#[derive(Default, Deserialize)]
+pub(crate) struct PresetChoice {
+    #[serde(rename = "weightedObjectPresets", default)]
+    pub(crate) presets: Vec<WeightedPreset>,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct WeightedPreset {
+    /// Into `General::object_presets`; negative for none.
+    #[serde(rename = "objectPresetIndex")]
+    pub(crate) index: i64,
+    #[serde(rename = "probability")]
+    pub(crate) weight: u32,
 }
 
 /// How far an ecosystem's own climate moves the body's, 255 for fully.
@@ -124,6 +167,9 @@ pub(crate) struct Sphere {
     /// Tiles shift along both axes on their own, not together.
     #[serde(rename = "bRandomOffsetsIn2D")]
     pub(crate) shifts_2d: bool,
+    /// How steep the ground is where bare rock begins, as 1 minus the cosine.
+    #[serde(rename = "fBedrockSlopeCutoff", default)]
+    pub(crate) rock_slope: f64,
     #[serde(rename = "bHemisphereMapping")]
     pub(crate) hemispheres: bool,
     #[serde(rename = "bGasGiant")]

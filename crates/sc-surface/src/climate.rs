@@ -66,22 +66,30 @@ impl ClimateMap {
     }
 }
 
+/// Share of a block's second end value by a texel's code, of 257: with six
+/// values between the ends, and with four. Not even steps: the client mixes
+/// like a graphics card, and that decides which plants stand at a point.
+const SHARES: [[u32; 8]; 2] = [
+    [0, 257, 36, 72, 113, 144, 185, 221],
+    [0, 257, 48, 96, 161, 209, 0, 0],
+];
+
 /// One texel of a BC4 block: two end values and 3 bits per texel.
 fn channel(block: &[u8], texel: usize) -> f64 {
     let (a, b) = (u32::from(block[0]), u32::from(block[1]));
     let bits = (2..8)
         .rev()
         .fold(0u64, |bits, i| bits << 8 | u64::from(block[i]));
-    let code = (bits >> (3 * texel) & 7) as u32;
-    let value = match code {
-        0 => a,
-        1 => b,
-        _ if a > b => ((8 - code) * a + (code - 1) * b) / 7,
-        6 => 0,
-        7 => 255,
-        _ => ((6 - code) * a + (code - 1) * b) / 5,
-    };
-    f64::from(value)
+    let code = (bits >> (3 * texel) & 7) as usize;
+    let few = a <= b;
+    match code {
+        6 if few => 0.0,
+        7 if few => 255.0,
+        _ => {
+            let share = SHARES[usize::from(few)][code];
+            f64::from((257 - share) * a + share * b) / 257.0
+        }
+    }
 }
 
 #[cfg(test)]
@@ -96,7 +104,14 @@ mod tests {
             .to_le_bytes();
         let block = |a, b| [[a, b].as_slice(), &codes[..6]].concat();
         let all = |b: Vec<u8>| (0..8).map(|t| channel(&b, t)).collect::<Vec<_>>();
-        assert_eq!(all(block(70, 0)), [70., 0., 60., 50., 40., 30., 20., 10.]);
-        assert_eq!(all(block(0, 50)), [0., 50., 10., 20., 30., 40., 0., 255.]);
+        let many = [255., 0., 219., 184., 143., 112., 71., 36.].map(|v: f64| v.round());
+        let rounded = |b| all(b).iter().map(|v| v.round()).collect::<Vec<_>>();
+        assert_eq!(rounded(block(255, 0)), many);
+        assert_eq!(all(block(0, 0)), [0., 0., 0., 0., 0., 0., 0., 255.]);
+        assert_eq!(all(block(9, 9))[..6], [9.; 6]);
+        assert_eq!(
+            rounded(block(0, 100)),
+            [0., 100., 19., 37., 63., 81., 0., 255.]
+        );
     }
 }

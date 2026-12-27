@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use tracing::info;
 
 /// One object preset file.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ObjectPreset {
     /// The file's own GUID, which [`GroundType::objects`](crate::GroundType)
     /// names it by. Not a DataCore record.
@@ -15,6 +15,90 @@ pub struct ObjectPreset {
     /// Its archive path without `Data`, lower-case, with forward slashes:
     /// how records name it.
     pub path: String,
+    /// What it strews. One group at most stands at a point.
+    #[serde(default)]
+    pub groups: Vec<ObjectGroup>,
+}
+
+/// Rocks or plants that stand together around one point.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ObjectGroup {
+    /// The game's own name for it, not one to show.
+    pub name: String,
+    /// In percent, when it is its turn.
+    pub chance: f64,
+    /// Lowest and highest ground over the sea it stands on, m. Only on a body
+    /// with a sea.
+    pub heights: [f64; 2],
+    /// Range of the ecosystem's growth map it stands in, 0..1.
+    pub growth: [f64; 2],
+    /// It stands on bare rock, and only there. Every other group stands only
+    /// where there is none.
+    pub on_rock: bool,
+    /// Moves the slope bare rock begins at for this group.
+    pub rock_offset: f64,
+    /// Number of a fixed layout its things stand in, in place of a random
+    /// one. Where the client has the layouts from is not known.
+    pub layout: Option<u32>,
+    /// Empty for groups of ground cover, decals or sounds, which are not read.
+    pub objects: Vec<ObjectRecipe>,
+}
+
+/// A model and how it is put on the ground.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ObjectRecipe {
+    /// Archive path of the `.cgf`.
+    pub model: String,
+    /// Material in place of the model's own: an archive path without `.mtl`.
+    pub material: Option<String>,
+    /// How many stand around one point.
+    pub count: u32,
+    /// How far the game shows it, 0 to 10. 0 and 1 are shrubs and small rocks
+    /// (three of four recipes), 5 to 8 trees and cliffs, 10 landmarks.
+    pub level: u8,
+    /// Smallest and largest, as a multiple of the model.
+    pub scale: [f64; 2],
+    pub(crate) placement: Placement,
+}
+
+/// How a thing stands. Angles in degrees, lengths in metres.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub(crate) struct Placement {
+    /// Least and most from the point, along both axes.
+    pub(crate) offset: [f64; 2],
+    pub(crate) raise: [f64; 2],
+    /// Range of the random turn.
+    pub(crate) turn: f64,
+    pub(crate) right_angles: bool,
+    /// Turned about all three axes.
+    pub(crate) any_way: bool,
+    /// Every other one stands on its head.
+    pub(crate) flips: bool,
+    /// From upright, 0, to square on the ground, 1.
+    pub(crate) lean: f64,
+    /// Turned to look down the slope.
+    pub(crate) face_slope: f64,
+    /// Leans to a random side by so much.
+    pub(crate) tilt: [f64; 2],
+    /// Follows the ground below it, not below its point.
+    pub(crate) on_ground: bool,
+    pub(crate) on_sea: bool,
+    pub(crate) slope: [f64; 2],
+    pub(crate) growth: [f64; 2],
+    /// Smaller where it is warm (above 0) or dry (below 0).
+    pub(crate) climate_bias: f64,
+}
+
+impl Placement {
+    /// Whether it stands on ground of a slope, 1 minus the cosine of the tilt.
+    pub(crate) fn on_slope(&self, slope: f64) -> bool {
+        let [least, most] = self.slope;
+        // The client does not look at the slope for the widest ranges.
+        if least <= 0.01 && most >= 0.33 {
+            return true;
+        }
+        slope <= 2.0 * most && (least < 0.01 || slope >= least)
+    }
 }
 
 /// Every object preset, by the GUID in its file. It joins the two ways the
@@ -29,6 +113,104 @@ pub struct ObjectPresets {
 struct File {
     #[serde(rename = "GUID")]
     guid: Guid,
+    #[serde(rename = "ObjectPresetGroups", default)]
+    groups: Vec<Group>,
+}
+
+#[derive(Deserialize)]
+struct Group {
+    name: String,
+    probability: f64,
+    #[serde(rename = "Advanced Properties")]
+    advanced: Advanced,
+    #[serde(rename = "BrushProperties", default)]
+    brushes: Vec<Brush>,
+}
+
+#[derive(Deserialize)]
+#[expect(non_snake_case, reason = "the game's own names")]
+struct Advanced {
+    fMinElevation: f64,
+    fMaxElevation: f64,
+    fMinSpawnMask: f64,
+    fMaxSpawnMask: f64,
+    iOffsetArray: i64,
+    fBedrockOffset: f64,
+    bBedrockOnly: bool,
+}
+
+#[derive(Deserialize)]
+#[expect(non_snake_case, reason = "the game's own names")]
+struct Brush {
+    sPath: String,
+    sMaterialOverride: String,
+    nNumInstances: u32,
+    nMipLevel: u8,
+    fMinScale: f64,
+    fMaxScale: f64,
+    fHumidScaleBias: f64,
+    fRandomOffsetMin: f64,
+    fRandomOffsetMax: f64,
+    fRandomZOffsetMin: f64,
+    fRandomZOffsetMax: f64,
+    fRandomRotationRange: f64,
+    b90DegreesRandomRotation: bool,
+    bRandomRotationOnAllAxis: bool,
+    bRandom180Flip: bool,
+    fAlignToNormalCoefficient: f64,
+    fAlignToSlopeCoefficient: f64,
+    fRandomZDirNoiseMin: f64,
+    fRandomZDirNoiseMax: f64,
+    bRecomputeElevationOnOffset: bool,
+    bSnapToOceanSurface: bool,
+    fMinSlope: f64,
+    fMaxSlope: f64,
+    fMinSpawnMask: f64,
+    fMaxSpawnMask: f64,
+}
+
+impl From<Group> for ObjectGroup {
+    fn from(group: Group) -> Self {
+        let advanced = group.advanced;
+        Self {
+            name: group.name,
+            chance: group.probability,
+            heights: [advanced.fMinElevation, advanced.fMaxElevation],
+            growth: [advanced.fMinSpawnMask, advanced.fMaxSpawnMask],
+            on_rock: advanced.bBedrockOnly,
+            rock_offset: advanced.fBedrockOffset,
+            layout: u32::try_from(advanced.iOffsetArray).ok(),
+            objects: group.brushes.into_iter().map(ObjectRecipe::from).collect(),
+        }
+    }
+}
+
+impl From<Brush> for ObjectRecipe {
+    fn from(brush: Brush) -> Self {
+        Self {
+            model: brush.sPath,
+            material: Some(brush.sMaterialOverride).filter(|m| !m.is_empty()),
+            count: brush.nNumInstances,
+            level: brush.nMipLevel,
+            scale: [brush.fMinScale, brush.fMaxScale],
+            placement: Placement {
+                offset: [brush.fRandomOffsetMin, brush.fRandomOffsetMax],
+                raise: [brush.fRandomZOffsetMin, brush.fRandomZOffsetMax],
+                turn: brush.fRandomRotationRange,
+                right_angles: brush.b90DegreesRandomRotation,
+                any_way: brush.bRandomRotationOnAllAxis,
+                flips: brush.bRandom180Flip,
+                lean: brush.fAlignToNormalCoefficient,
+                face_slope: brush.fAlignToSlopeCoefficient,
+                tilt: [brush.fRandomZDirNoiseMin, brush.fRandomZDirNoiseMax],
+                on_ground: brush.bRecomputeElevationOnOffset,
+                on_sea: brush.bSnapToOceanSurface,
+                slope: [brush.fMinSlope, brush.fMaxSlope],
+                growth: [brush.fMinSpawnMask, brush.fMaxSpawnMask],
+                climate_bias: brush.fHumidScaleBias,
+            },
+        }
+    }
 }
 
 impl ObjectPresets {
@@ -51,6 +233,7 @@ impl ObjectPresets {
             out.insert(ObjectPreset {
                 guid: file.guid,
                 path: record_path(entry.name),
+                groups: file.groups.into_iter().map(ObjectGroup::from).collect(),
             });
         }
         info!(object_presets = out.len(), "built object presets");

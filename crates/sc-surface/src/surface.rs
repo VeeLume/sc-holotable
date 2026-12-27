@@ -7,7 +7,7 @@ use tracing::info;
 use crate::Ecosystems;
 use crate::climate::ClimateMap;
 use crate::cover::Cover;
-use crate::map::{Edge, Map};
+use crate::map::{Edge, GrowthMap, Map};
 use crate::planet::Planet;
 use crate::trig::map_coordinates;
 use crate::vector::{Vector, unit};
@@ -33,7 +33,7 @@ pub struct Sea {
 
 /// The ground of one planet or moon.
 ///
-/// Holds the body's maps, up to about 140 MB, and 20 MB more with ground
+/// Holds the body's maps, up to about 140 MB, and 35 MB more with ground
 /// types; dropping it frees them. A query
 /// reads no files and costs microseconds, so asking for many points is a
 /// loop, on as many threads as wanted.
@@ -54,7 +54,9 @@ pub struct Surface {
     /// Tile shift per cell, in tiles.
     shifts: Vec<[f32; 2]>,
     ecosystems: Vec<Option<Tile>>,
-    sea: Option<Sea>,
+    pub(crate) sea: Option<Sea>,
+    /// How steep the ground is where bare rock begins.
+    pub(crate) rock_slope: f64,
     /// In the planet format whose ground types and ore are known.
     pub(crate) v4: bool,
     /// Only when asked for, and `v4`.
@@ -65,6 +67,7 @@ pub struct Surface {
 pub(crate) struct Tile {
     relief: Map,
     pub(crate) climate: Option<ClimateMap>,
+    pub(crate) growth: Option<GrowthMap>,
 }
 
 /// Where a point lies in the repeating tiles, before a cell's own shift.
@@ -90,8 +93,8 @@ impl Surface {
         Self::read_maps(assets, ecosystems, body, false)
     }
 
-    /// [`read`](Self::read) with what [`ground_type`](Self::ground_type)
-    /// needs.
+    /// [`read`](Self::read) with what [`ground_type`](Self::ground_type) and
+    /// [`objects`](Self::objects) need.
     pub fn read_with_ground_types(
         assets: &AssetSource,
         ecosystems: &Ecosystems,
@@ -158,6 +161,9 @@ impl Surface {
                 climate: ground_types
                     .then(|| ClimateMap::read(assets, &ecosystem.climate))
                     .transpose()?,
+                growth: ground_types
+                    .then(|| GrowthMap::read(assets, &ecosystem.growth))
+                    .transpose()?,
             })
         };
         let tiles_read = std::thread::scope(|scope| {
@@ -191,6 +197,7 @@ impl Surface {
                 height: planet.ocean.geometry.height,
                 frozen: planet.ocean.general.frozen,
             }),
+            rock_slope: sphere.rock_slope,
             v4,
             cover: None,
         };
