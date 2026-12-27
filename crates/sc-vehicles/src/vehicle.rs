@@ -48,7 +48,8 @@ pub struct Vehicle {
     pub modification: String,
     /// `VehicleComponentParams.crewSize`.
     pub crew_size: i32,
-    /// `VehicleComponentParams.maxBoundingBoxSize`, m.
+    /// `VehicleComponentParams.maxBoundingBoxSize`, m. `None` where the
+    /// record leaves it at zero (the MOTH in 5.0).
     pub bounding_box: Option<[f32; 3]>,
     /// `SSCSignatureSystemParams.radarProperties.crossSectionParams`: the
     /// radar cross-section seen along x / y / z (erkul and spviewer show the
@@ -60,6 +61,11 @@ pub struct Vehicle {
     /// geometry (`.cga`), whose helper nodes place the item ports.
     #[serde(default)]
     pub geometry: Option<String>,
+    /// `SAnimationControllerParams.AnimationDatabase`: the hull's Mannequin
+    /// database (`.adb`), which [`flight_frames`](crate::flight_frames)
+    /// turns its engines by.
+    #[serde(default)]
+    pub animation_database: Option<String>,
     /// `VehicleComponentParams.objectContainers`: the interior and other
     /// object containers placed in the ship (see [`crate::Interior`]).
     #[serde(default)]
@@ -363,9 +369,11 @@ impl Vehicles {
                     bounding_box: params
                         .max_bounding_box_size
                         .and_then(|h| h.get(pools))
-                        .map(|v| [v.x, v.y, v.z]),
+                        .map(|v| [v.x, v.y, v.z])
+                        .filter(|size| *size != [0.0; 3]),
                     cross_section: cross_section(ecd, pools),
                     geometry: geometry(ecd, pools),
+                    animation_database: animation_database(ecd, pools),
                     object_containers: params
                         .object_containers
                         .iter()
@@ -635,6 +643,15 @@ pub(crate) fn geometry(ecd: &EntityClassDefinition, pools: &DataPools) -> Option
         .get(pools)?
         .path;
     (!path.is_empty()).then(|| path.clone())
+}
+
+/// The entity's Mannequin database.
+fn animation_database(ecd: &EntityClassDefinition, pools: &DataPools) -> Option<String> {
+    let a = ecd.components.iter().find_map(|c| match c {
+        DataForgeComponentParamsPtr::SAnimationControllerParams(h) => h.get(pools),
+        _ => None,
+    })?;
+    (!a.animation_database.is_empty()).then(|| a.animation_database.clone())
 }
 
 /// The manual radar cross-section of a vehicle entity.

@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use sc_extract::generated::{
     DataForgeComponentParamsPtr, EntityClassDefinition, Handle, SCItemControlBaseParamsPtr,
     SCItemControllableParamsPtr, SItemPortDef, SItemPortLoadoutBaseParamsPtr,
-    SItemPortLoadoutEntryParams,
+    SItemPortLoadoutEntryParams, Vec2,
 };
 use sc_extract::object_container::{self, XmlNode};
 use sc_extract::{
@@ -156,6 +156,7 @@ fn container(ecd: &EntityClassDefinition, ctx: &mut Ctx) -> PortContainer {
 
 fn entity_port(h: Handle<SItemPortDef>, pools: &DataPools) -> Option<Port> {
     let p = h.get(pools)?;
+    let limits = |v: Option<Handle<Vec2>>| v?.get(pools).map(|v| [v.x, v.y]);
     let words = |s: &str| s.split_whitespace().map(str::to_string).collect::<Vec<_>>();
     let (user, usable) = match &p.control {
         Some(SCItemControlBaseParamsPtr::SCItemControlSeatParams(h)) => h
@@ -198,6 +199,8 @@ fn entity_port(h: Handle<SItemPortDef>, pools: &DataPools) -> Option<Port> {
             .collect(),
         user_control: priority_groups(user, pools),
         usable_control: priority_groups(usable, pools),
+        pitch: limits(p.pitch_limit),
+        yaw: limits(p.yaw_limit),
     })
 }
 

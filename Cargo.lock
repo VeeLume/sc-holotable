@@ -3492,6 +3492,7 @@ dependencies = [
  "sc-extract",
  "sc-gathering",
  "sc-items",
+ "sc-items-ship-components",
  "sc-items-visuals",
  "sc-locations",
  "sc-loot",

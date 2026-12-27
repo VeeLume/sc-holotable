@@ -13,6 +13,7 @@ use sc_extract::{
 };
 use sc_gathering::ProviderLocations;
 use sc_items::Items;
+use sc_items_ship_components::ShipComponents;
 use sc_items_visuals::Visuals;
 use sc_locations::{Bodies, Locations, ObjectContainers, Universe, Waypoints};
 use sc_loot::{Drops, LootPlacements, LootTables, Lootables};
@@ -39,6 +40,7 @@ pub struct World {
     drops: OnceLock<Drops>,
     port_containers: OnceLock<PortContainers>,
     vehicles: OnceLock<Vehicles>,
+    components: OnceLock<ShipComponents>,
     blueprints: OnceLock<Blueprints>,
     missions: OnceLock<Missions>,
     ship_spawns: OnceLock<ShipSpawns>,
@@ -88,6 +90,7 @@ impl World {
             drops: OnceLock::new(),
             port_containers: OnceLock::new(),
             vehicles: OnceLock::new(),
+            components: OnceLock::new(),
             blueprints: OnceLock::new(),
             missions: OnceLock::new(),
             ship_spawns: OnceLock::new(),
@@ -166,6 +169,7 @@ impl World {
     index!(vehicles: Vehicles, |w| {
         Vehicles::build(&w.datacore, w.items(), w.port_containers(), &w.assets)
     });
+    index!(components: ShipComponents, |w| ShipComponents::build(&w.datacore, w.items()));
     index!(blueprints: Blueprints, |w| Blueprints::build(&w.datacore, w.items()));
     index!(missions: Missions, |w| Missions::build(&w.datacore));
     index!(ship_spawns: ShipSpawns, |w| ShipSpawns::build(w.missions(), w.vehicles()));

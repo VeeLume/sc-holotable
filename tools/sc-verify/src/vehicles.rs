@@ -1,16 +1,21 @@
 //! `sc-vehicles`.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 
-use sc_extract::generated::EItemType;
+use sc_extract::generated::{EFaceType, EItemType};
 use sc_extract::{Guid, RecordCollection, Value};
-use sc_vehicles::{Listing, Loadout, Mounted, Port, Vehicle, fits, is_editable};
+use sc_vehicles::{
+    Accelerations, Defense, Flight, Listing, Loadout, Mounted, Port, Quantum, ResourceProfiles,
+    Vehicle, fits, flight_frames, is_editable,
+};
 
 use crate::world::World;
 use crate::{Check, Outcome};
 
 pub const CHECKS: &[Check] = &[
     ("vehicles::centaurus", centaurus),
+    ("vehicles::centaurus_figures", centaurus_figures),
+    ("vehicles::accelerations", accelerations),
     ("vehicles::listing", listing),
     ("vehicles::vital_parts", vital_parts),
     ("vehicles::same_ships", same_ships),
@@ -136,6 +141,212 @@ fn centaurus(w: &World) -> Outcome {
     let mut thrusters = (slots.iter()).filter(|s| s.path.starts_with("hardpoint_thruster_main"));
     assert!(thrusters.all(|s| !s.open));
     Ok(format!("{} ports", slots.len()))
+}
+
+/// The Centaurus' mass, speeds, defences, fuel and quantum figures: what
+/// spviewer shows, and the client's envelope for the quantum trip (spviewer's
+/// older model has 2:46).
+fn centaurus_figures(w: &World) -> Outcome {
+    let near = |what: &str, got: f64, want: f64, tolerance: f64| {
+        assert!((got - want).abs() <= tolerance, "{what}: {got}, not {want}");
+    };
+    let ship = vehicle(w, "RSI_Constellation_Mk5_Centaurus")?;
+    let frames = flight_frames(&w.assets, ship);
+    let (vehicles, components) = (w.vehicles(), w.components());
+    let flight = Flight::compute(ship, &ship.stock, vehicles, w.items(), components, &frames)
+        .ok_or("no flight controller")?;
+    assert_eq!(ship.hull_mass(), Some(1_240_000.0));
+    near("mass", flight.mass, 1_630_394.5, 5.0);
+    let speeds = [
+        flight.scm_speed,
+        flight.boost_speed_forward,
+        flight.max_speed,
+    ];
+    assert_eq!(speeds, [170.0, 365.0, 1075.0]);
+    assert_eq!(flight.angular_velocity, [22.0, 35.0, 18.0]);
+    assert_eq!(flight.angular_velocity_boosted, [33.0, 70.0, 27.0]);
+    near("hydrogen, mains", flight.hydrogen_burn.main, 0.1294, 0.0005);
+    near(
+        "hydrogen, retros",
+        flight.hydrogen_burn.retro,
+        0.0519,
+        0.0005,
+    );
+    near("hydrogen tanks", flight.hydrogen_capacity, 32.0, 1e-4);
+
+    let d = Defense::compute(ship, &ship.stock, vehicles, components);
+    assert_eq!((d.hull_health, d.armor_health), (170_500.0, Some(70_702.0)));
+    let armor = d.armor.as_ref().and_then(|a| a.damage_multiplier);
+    let armor = armor.ok_or("no armour")?;
+    assert_eq!((armor.physical, armor.energy), (0.7, 0.5));
+    let s = d.shield.as_ref().ok_or("no shield")?;
+    let shield = (s.generators, s.max_health, s.max_regen);
+    assert_eq!(shield, (2, 240_000.0, 12_350.0));
+    assert_eq!((s.damaged_regen_delay, s.downed_regen_delay), (9.1, 16.9));
+    let faces = d.emitter.as_ref().map(|e| &e.face_type);
+    assert_eq!(faces, Some(&EFaceType::Quadrant));
+
+    let profiles = ResourceProfiles::build(&w.datacore);
+    let q =
+        Quantum::compute(&ship.stock, vehicles, components, &profiles).ok_or("no quantum drive")?;
+    near("quantum fuel per Mm", q.fuel_per_mm, 22e-6, 1e-12);
+    near("quantum tank", q.fuel_capacity, 8.6, 1e-4);
+    near("range, GM", q.range() / 1e9, 390.909, 0.001);
+    near("31.92 GM, s", q.time(31.92e9), 170.58, 0.01);
+    Ok("as spviewer shows them".into())
+}
+
+/// Accelerations as spviewer shows them on 5.0: forward, back, strafe, up,
+/// down, then boosted, G. The Scorpius is not here: only its strafe differs
+/// (4.9 and 6.6, not 5.33 and 7.19), and why is not known.
+const SPVIEWER: [(&str, [f64; 5], [f64; 5]); 21] = [
+    (
+        "RSI_Constellation_Mk5_Centaurus",
+        [4.9, 2.0, 2.5, 2.0, 2.0],
+        [7.4, 2.4, 3.3, 2.6, 2.4],
+    ),
+    (
+        "AEGS_Gladius",
+        [13.6, 4.2, 9.9, 9.9, 4.9],
+        [21.1, 5.9, 12.9, 12.9, 6.6],
+    ),
+    (
+        "ANVL_Arrow",
+        [13.5, 4.5, 10.8, 10.8, 5.2],
+        [20.9, 6.3, 14.0, 14.0, 7.0],
+    ),
+    (
+        "ARGO_MOLE",
+        [4.9, 3.4, 3.0, 3.0, 2.9],
+        [6.9, 4.7, 3.9, 4.2, 3.8],
+    ),
+    (
+        "ARGO_MOTH",
+        [5.0, 3.4, 3.0, 3.0, 3.0],
+        [7.0, 4.7, 3.9, 4.2, 3.9],
+    ),
+    (
+        "AEGS_Avenger_Titan",
+        [14.9, 3.8, 5.8, 5.8, 3.8],
+        [25.0, 4.9, 7.8, 7.8, 5.1],
+    ),
+    (
+        "ANVL_Terrapin",
+        [9.2, 2.4, 3.0, 3.4, 3.4],
+        [13.8, 3.4, 3.6, 4.4, 4.8],
+    ),
+    (
+        "KRIG_P52_Merlin",
+        [16.5, 3.5, 6.0, 5.9, 4.5],
+        [27.2, 4.5, 8.1, 8.0, 6.1],
+    ),
+    (
+        "MISC_Reliant",
+        [11.6, 5.2, 7.9, 7.9, 7.9],
+        [18.0, 7.3, 10.5, 10.3, 10.7],
+    ),
+    (
+        "DRAK_Cutlass_Black",
+        [10.3, 3.8, 8.0, 8.0, 4.1],
+        [15.5, 5.3, 10.8, 10.4, 5.7],
+    ),
+    (
+        "MISC_Freelancer",
+        [6.0, 2.5, 4.5, 4.5, 3.0],
+        [7.8, 3.5, 6.1, 6.3, 4.1],
+    ),
+    (
+        "AEGS_Hammerhead_GS",
+        [5.5, 2.0, 2.5, 2.5, 2.6],
+        [8.3, 2.4, 3.4, 3.3, 3.1],
+    ),
+    (
+        "AEGS_Reclaimer",
+        [2.0, 1.5, 1.0, 2.0, 2.0],
+        [2.7, 2.1, 1.3, 2.8, 2.6],
+    ),
+    (
+        "DRAK_Caterpillar",
+        [3.8, 1.5, 2.5, 2.5, 1.5],
+        [5.1, 2.1, 3.3, 3.5, 2.0],
+    ),
+    (
+        "CNOU_Nomad",
+        [10.1, 3.5, 6.0, 7.7, 4.7],
+        [15.7, 4.9, 7.8, 10.0, 6.3],
+    ),
+    (
+        "ANVL_Carrack",
+        [3.8, 1.5, 1.1, 2.0, 1.1],
+        [5.7, 1.8, 1.5, 2.6, 1.3],
+    ),
+    (
+        "CRUS_Starlifter_C2",
+        [4.8, 1.9, 2.4, 2.4, 2.4],
+        [7.2, 2.3, 3.2, 3.1, 2.9],
+    ),
+    (
+        "DRAK_Vulture",
+        [5.6, 3.0, 4.1, 4.1, 3.0],
+        [7.3, 4.2, 5.5, 5.7, 4.1],
+    ),
+    (
+        "MISC_Prospector",
+        [5.0, 3.8, 3.0, 3.5, 3.5],
+        [7.0, 5.3, 3.9, 4.9, 4.5],
+    ),
+    (
+        "ESPR_Prowler",
+        [9.1, 3.0, 4.1, 5.1, 5.1],
+        [13.6, 4.2, 4.9, 6.6, 7.1],
+    ),
+    (
+        "ARGO_MPUV_1T",
+        [4.9, 2.9, 1.6, 4.9, 2.0],
+        [6.9, 3.9, 2.1, 6.4, 2.6],
+    ),
+];
+
+/// The accelerations against [`SPVIEWER`], up to one factor per ship:
+/// spviewer has some with another mass. And no ship lacks thrust in a
+/// direction.
+fn accelerations(w: &World) -> Outcome {
+    let mut hulls = HashMap::new();
+    let mut flight = |v: &Vehicle| {
+        let read = || flight_frames(&w.assets, v);
+        let frames = hulls.entry(v.geometry.clone()).or_insert_with(read);
+        Flight::compute(v, &v.stock, w.vehicles(), w.items(), w.components(), frames)
+    };
+    let five = |a: Accelerations| [a.forward, a.backward, a.right, a.up, a.down];
+    let mut wrong = Vec::new();
+    for (name, still, boosted) in SPVIEWER {
+        let f = flight(vehicle(w, name)?).ok_or_else(|| format!("{name}: no controller"))?;
+        let (Some(a), Some(b)) = (f.acceleration, f.acceleration_boosted) else {
+            return Err(format!("{name}: a thruster has no helper").into());
+        };
+        let got = [five(a), five(b)].concat();
+        let want = [still, boosted].concat();
+        let factor = got[5] / want[5];
+        let fits = |(g, w): (&f64, &f64)| (g / factor - w).abs() <= 0.06 + 0.03 * w;
+        if !(0.9..1.1).contains(&factor) || !got.iter().zip(&want).all(fits) {
+            wrong.push(format!("{name}: {got:.2?}, not {want:.2?}"));
+        }
+    }
+    let (mut all, mut lacking) = (0, Vec::new());
+    for (g, v) in w.vehicles().listed() {
+        let Some(f) = flight(v) else { continue };
+        all += 1;
+        let sides = f.acceleration.map(|a| (five(a), a.left));
+        if sides.is_none_or(|(five, left)| left == 0.0 || five.contains(&0.0)) {
+            lacking.push(w.name(g));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+    assert!(lacking.is_empty(), "no thrust some way: {lacking:?}");
+    Ok(format!(
+        "{} as spviewer has them, {all} in all",
+        SPVIEWER.len()
+    ))
 }
 
 /// Every vehicle a player can own has a maker that exists, a career, a role
