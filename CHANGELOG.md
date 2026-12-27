@@ -13,6 +13,10 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Parts of ship guns (`sc-items-visuals`)**: `Port::helper` is read for ports that attach an entity or a static object too, not for bones only. Barrels, mechanisms, power arrays and ventilation of ship guns were left out of a `Scene` with a `NoPort` note, and `HullGeometry` placed them at the gun's origin. Screens, relays and other items on such ports of a ship are drawn too; one whose helper is the ship itself has no `Attachment::bone` and sits at its offset from the ship's origin. Persisted `Visuals` have to be built again.
+
 ## [v0.72.1] - 2026-12-27
 
 ### Fixed

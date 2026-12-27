@@ -154,7 +154,8 @@ pub struct Piece {
 pub struct Attachment {
     /// The parent's bone or geometry node; `None` when the child is skinned
     /// to the parent's skeleton and so sits at its origin in bind pose (a
-    /// body's head, a head's hair, worn armor).
+    /// body's head, a head's hair, worn armor), or is placed from the
+    /// parent's origin by `offset` alone (a ship's port on its root part).
     pub bone: Option<String>,
     /// Offset from the bone.
     pub offset: Offset,

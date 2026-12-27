@@ -2,6 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use sc_extract::generated::EItemType;
 use sc_extract::{AssetIndex, AssetSource, CharacterDefinition, Guid, Material, MeshGeometry};
 use sc_items_visuals::{Attached, Body, GeometryNode, Palettes, Part, RecordCollection, Visual};
 
@@ -13,6 +14,7 @@ pub const CHECKS: &[Check] = &[
     ("visuals::hair_under_a_helmet", hair_under_a_helmet),
     ("visuals::asset_index", asset_index),
     ("visuals::material_palettes", material_palettes),
+    ("visuals::gun_parts", gun_parts),
 ];
 
 /// Every tag headgear asks for picks a variant of some hair or beard.
@@ -103,6 +105,44 @@ fn part<'a>(at: &'a Part, item: &Guid) -> Option<&'a Part> {
         return Some(at);
     }
     at.attachments.iter().find_map(|a| part(&a.part, item))
+}
+
+/// A ship gun's own parts (barrel, mechanism, power array, ventilation) each
+/// sit on a helper that is a node of the gun's file.
+fn gun_parts(w: &World) -> Outcome {
+    let visuals = w.visuals();
+    let is_gun = |g: &Guid| (w.items().get(g)).is_some_and(|i| i.item_type == EItemType::WeaponGun);
+    let (mut guns, mut parts) = (0, 0);
+    let mut missing = BTreeSet::new();
+    let mut files: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for (guid, gun) in visuals.iter().filter(|(g, _)| is_gun(g)) {
+        let Some(look) = gun.look(&[]) else { continue };
+        let drawn: Vec<_> = (gun.default_loadout.iter())
+            .filter(|e| e.item.is_some_and(|i| visuals.contains(&i)))
+            .collect();
+        if drawn.is_empty() {
+            continue;
+        }
+        guns += 1;
+        let path = look.geometry.to_ascii_lowercase();
+        if !files.contains_key(&path) {
+            let mesh = MeshGeometry::read_shape_level(&w.assets, &path, 2)?;
+            let names = mesh.nodes.iter().map(|n| n.name.to_ascii_lowercase());
+            files.insert(path.clone(), names.collect());
+        }
+        for entry in drawn {
+            let helper = gun.port(&entry.port).and_then(|p| p.helper.as_deref());
+            match helper {
+                Some(h) if files[&path].contains(&h.to_ascii_lowercase()) => parts += 1,
+                _ => {
+                    missing.insert(format!("{} {}: {helper:?}", w.name(guid), entry.port));
+                }
+            }
+        }
+    }
+    assert!(missing.is_empty(), "{missing:#?}");
+    assert!(parts > 200, "only {parts} parts");
+    Ok(format!("{parts} parts on {guns} guns"))
 }
 
 /// Items whose record names no palette take their material's, by the path the
