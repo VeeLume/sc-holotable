@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, HashMap};
 
 use sc_extract::{
     AnimationClip, AnimationDatabase, AssetSource, ChrParams, Datacore, Fragment, Guid, Mesh,
-    MeshGeometry, MeshNode, PhysicsProxies, RecordCollection,
+    MeshGeometry, PhysicsProxies, RecordCollection, node_transforms,
 };
 use sc_items_visuals::Visuals;
 use serde::{Deserialize, Serialize};
@@ -182,7 +182,7 @@ impl HullGeometry {
                 return None;
             }
         };
-        let world = world_transforms(&hull.nodes);
+        let world = node_transforms(&hull.nodes);
         let damage_parts: std::collections::HashSet<String> = vehicle
             .hull
             .iter()
@@ -512,13 +512,12 @@ fn read_item(
             node.transform = t;
         }
     }
-    let world = world_transforms(&g.nodes);
+    let world = node_transforms(&g.nodes);
     let mut bounds: Option<Aabb> = None;
-    for s in &g.submeshes {
-        let m = s.node.map_or(&IDENTITY, |n| &world[n]);
+    for (s, m) in g.submeshes.iter().zip(g.submesh_transforms()) {
         let range = s.first_index as usize..(s.first_index + s.index_count) as usize;
         for &i in &g.indices[range] {
-            let p = apply(m, g.positions[i as usize]);
+            let p = apply(&m, g.positions[i as usize]);
             match &mut bounds {
                 Some(b) => b.grow(p),
                 None => bounds = Some(Aabb { min: p, max: p }),
@@ -594,34 +593,10 @@ fn frames(
     }
     mesh.nodes
         .iter()
-        .zip(world_transforms(&mesh.nodes))
+        .zip(node_transforms(&mesh.nodes))
         .map(|(n, w)| (n.name.to_ascii_lowercase(), w))
         .filter(|(name, _)| name.starts_with("hardpoint_"))
         .collect()
-}
-
-/// Every node's transform relative to the file's root.
-fn world_transforms(nodes: &[MeshNode]) -> Vec<Transform> {
-    let mut out: Vec<Option<Transform>> = vec![None; nodes.len()];
-    for i in 0..nodes.len() {
-        let mut chain = vec![i];
-        let mut n = i;
-        while let Some(p) = nodes[n].parent {
-            if out[p].is_some() {
-                break;
-            }
-            chain.push(p);
-            n = p;
-        }
-        for &c in chain.iter().rev() {
-            let local = nodes[c].transform;
-            out[c] = Some(match nodes[c].parent {
-                Some(p) => mul(out[p].as_ref().unwrap_or(&IDENTITY), &local),
-                None => local,
-            });
-        }
-    }
-    out.into_iter().map(|t| t.unwrap_or(IDENTITY)).collect()
 }
 
 /// Lower-case node name to its transform, for the nodes ports attach to.

@@ -6,7 +6,7 @@ use sc_extract::generated::{EItemType, ELightType};
 use sc_extract::object_container::{self, included_objects};
 use sc_extract::{
     AnimationClips, ContainerLights, Error, IncludedObjects, Material, Mesh, MeshGeometry,
-    NavigationMesh, PhysicsProxies, ProxyKind, ProxyShape, RecordCollection, Skeleton,
+    MeshNode, NavigationMesh, PhysicsProxies, ProxyKind, ProxyShape, RecordCollection, Skeleton,
     VehicleDefinition, XmlNode,
 };
 
@@ -16,6 +16,7 @@ use crate::{Check, Outcome};
 pub const CHECKS: &[Check] = &[
     ("extract::placements", placements),
     ("extract::container_lights", container_lights),
+    ("extract::cgf_placement", cgf_placement),
     ("extract::second_uv_set", second_uv_set),
     ("extract::material_glow", material_glow),
     ("extract::mesh_levels", mesh_levels),
@@ -166,6 +167,79 @@ fn second_uv_set(w: &World) -> Outcome {
     }
     assert!(with * 50 > read, "{with} of {read} meshes");
     Ok(format!("{with} of {read} ship meshes have one"))
+}
+
+/// A `.cgf` is drawn where its collision shape is: with its node's transform
+/// when it is a compound, without when it is not. Only files whose two
+/// placements differ can tell.
+fn cgf_placement(w: &World) -> Outcome {
+    type Bounds = [[f32; 3]; 2];
+    let file = |p: &str| p.ends_with(".cgf") && !p.contains("_lod");
+    let files: Vec<String> = (w.assets.find(|p| file(&p.to_ascii_lowercase())))
+        .map(|e| e.name.to_string())
+        .step_by(25)
+        .collect();
+    let (mut without, mut with, mut wrong) = (0, 0, Vec::new());
+    for path in &files {
+        // The streams are the slow part to read: only where a node moves.
+        let bytes = w.assets.read_data(path)?;
+        let Ok(g) = MeshGeometry::parse(&bytes, None) else {
+            continue;
+        };
+        let moved =
+            |n: &MeshNode| (0..3).any(|r| (0..4).any(|c| n.transform[r][c] != f32::from(r == c)));
+        if !g.nodes.iter().any(moved) {
+            continue;
+        }
+        let Ok(mut g) = MeshGeometry::read_shape(&w.assets, path) else {
+            continue;
+        };
+        let drawn = g.bounds();
+        g.ignores_nodes = !g.ignores_nodes;
+        let (Some(drawn), Some(other)) = (drawn, g.bounds()) else {
+            continue;
+        };
+        let size = (0..3)
+            .map(|k| drawn[1][k] - drawn[0][k])
+            .fold(0.01, f32::max);
+        let near = |a: &Bounds, b: &Bounds| {
+            let mut pairs = a.iter().flatten().zip(b.iter().flatten());
+            pairs.all(|(a, b)| (a - b).abs() < 0.1 * size)
+        };
+        if near(&drawn, &other) {
+            continue;
+        }
+        let shapes = PhysicsProxies::read(&w.assets, path)?.proxies;
+        let of_file = shapes
+            .iter()
+            .filter(|p| p.node.is_none() && p.kind.hits_rays());
+        let corners = of_file.flat_map(|p| p.shape.triangles().0);
+        let Some(shape) = corners.fold(None, |b: Option<Bounds>, p| {
+            let [low, high] = b.unwrap_or([p, p]);
+            Some([
+                std::array::from_fn(|k| low[k].min(p[k])),
+                std::array::from_fn(|k| high[k].max(p[k])),
+            ])
+        }) else {
+            continue;
+        };
+        if near(&shape, &other) {
+            wrong.push(path);
+        } else if near(&shape, &drawn) {
+            // `g` is the other way round by now.
+            *(if g.ignores_nodes {
+                &mut with
+            } else {
+                &mut without
+            }) += 1;
+        }
+    }
+    assert!(wrong.len() * 100 <= without, "drawn elsewhere: {wrong:?}");
+    assert!(without > 50, "only {without}");
+    Ok(format!(
+        "{without} without their node's transform, {with} with it, {} the other way",
+        wrong.len()
+    ))
 }
 
 /// Ship materials carry a glow, though not each emissive one does.
