@@ -154,8 +154,12 @@ pub struct Piece {
 pub struct Attachment {
     /// The parent's bone or geometry node; `None` when the child is skinned
     /// to the parent's skeleton and so sits at its origin in bind pose (a
-    /// body's head, a head's hair, worn armor), or is placed from the
-    /// parent's origin by `offset` alone (a ship's port on its root part).
+    /// body's head, a head's hair, worn armor).
+    ///
+    /// Some ship ports name what the hull does not have, often the ship by
+    /// another record's name (the Liberator's relays `anvil_liberator`).
+    /// Their `offset` is from the parent's origin: the Liberator's garage
+    /// relay is then 13 cm from the hull's own node for it.
     pub bone: Option<String>,
     /// Offset from the bone.
     pub offset: Offset,
