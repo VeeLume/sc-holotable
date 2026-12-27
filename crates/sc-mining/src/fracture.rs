@@ -3,7 +3,7 @@
 use sc_extract::{Guid, RecordCollection};
 use serde::{Deserialize, Serialize};
 
-use crate::sim::Rng;
+use crate::sim::{Draw, Rng};
 use crate::{Combined, Elements, Entry, Piece, Rock, Ruleset, Shape, Spawn};
 
 /// One piece's odds after a fracture (see [`Spawn::fracture_odds`]).

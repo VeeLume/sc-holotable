@@ -27,6 +27,8 @@
 //!   how many an overcharge keeps).
 //!   [`Spawner`] rolls rocks as the client does and [`Survey`]s how a setup
 //!   fares on them (breakable share, mass, SCU, cracks until collectable).
+//! - [`RockSeed`] — one particular rock of the game instead of a typical one:
+//!   [`Composition::roll_rock`] gives what it holds and at which quality.
 //!
 //! Item stats come from `sc-items-ship-weapons` (lasers) and `sc-items-mining`
 //! (modules, gadgets); rock spawns and compositions per location from
@@ -68,6 +70,7 @@ mod element;
 mod fracture;
 mod quality;
 mod rock;
+mod rock_seed;
 mod rock_type;
 mod ruleset;
 mod setup;
@@ -83,6 +86,7 @@ pub use element::{Element, Elements};
 pub use fracture::{EntryOdds, PieceOdds};
 pub use quality::{QualityOdds, QualityRoll, QualitySource};
 pub use rock::{Entry, Rock, Window};
+pub use rock_seed::RockSeed;
 pub use rock_type::{Geometry, RockType, RockTypes};
 pub use ruleset::{HitConsistency, Ruleset, Rulesets};
 pub use setup::{Combined, Laser, LaserPower, ModifiedRock, ModuleActivation, Setup, Timeline};

@@ -6,8 +6,8 @@ use std::collections::{BTreeSet, HashMap};
 use sc_extract::{Datacore, Guid, LocaleKey, RecordCollection};
 use serde::{Deserialize, Serialize};
 
-use crate::sim::Rng;
-use crate::{Entry, QualityRoll, Quantiles};
+use crate::sim::{Draw, Rng};
+use crate::{Entry, QualityRoll, Quantiles, RockSeed};
 
 /// One `MineableComposition`: the parts a rock of this kind can contain.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -44,10 +44,10 @@ impl Composition {
     /// one more is picked among the rest weighted by `probability`, stopping
     /// at the first that does not fit. Not normalised: the rest is inert.
     ///
-    /// One draw: `seed` picks it (same seed, same rock). It is not the game's
-    /// seed: the client seeds each rock from its spawn location id, which
-    /// exists only at runtime, so no tool can predict a particular rock; for
-    /// the odds use [`odds`](Self::odds). Entries carry no quality; see
+    /// One draw: `seed` picks it (same seed, same rock). It is a typical rock,
+    /// not one that stands in the game; for a particular one use
+    /// [`roll_rock`](Self::roll_rock), for the odds [`odds`](Self::odds).
+    /// Entries carry no quality; see
     /// [`roll_with_quality`](Self::roll_with_quality).
     pub fn roll(&self, seed: u64) -> Vec<Entry> {
         self.roll_parts(&mut Rng::new(seed))
@@ -60,10 +60,34 @@ impl Composition {
     /// (one independent roll per entry, scaled by its part's `qualityScale`;
     /// see [`QualityRoll`]).
     pub fn roll_with_quality(&self, seed: u64, quality: &QualityRoll<'_>) -> Vec<Entry> {
-        let mut rng = Rng::new(seed);
-        let mut entries = self.roll_parts(&mut rng);
+        self.roll_from(&mut Rng::new(seed), quality)
+    }
+
+    /// What one particular rock of the game holds, and how good each entry
+    /// is: the rock at `seed`'s place, rolled with the client's own generator.
+    /// `quality` needs the rock's location ids
+    /// ([`QualityRoll::locations_at`] with its planet or moon). Whether the
+    /// rock is still there is not something the data can say.
+    ///
+    /// Twelve rocks scanned on Pyro II (LIVE 5.0) match in every percentage
+    /// and quality.
+    ///
+    /// ```no_run
+    /// # fn rock(tin: &sc_mining::Composition, quality: &sc_mining::QualityRoll<'_>) {
+    /// let seed = sc_mining::RockSeed::on_surface(1_450_415_381, 0, 990_425_190_437);
+    /// for entry in tin.roll_rock(seed, quality) {
+    ///     println!("{:.2} % at quality {:?}", entry.fraction * 100.0, entry.quality);
+    /// }
+    /// # }
+    /// ```
+    pub fn roll_rock(&self, seed: RockSeed, quality: &QualityRoll<'_>) -> Vec<Entry> {
+        self.roll_from(&mut seed.draws(), quality)
+    }
+
+    fn roll_from(&self, rng: &mut impl Draw, quality: &QualityRoll<'_>) -> Vec<Entry> {
+        let mut entries = self.roll_parts(rng);
         for (entry, part) in &mut entries {
-            entry.quality = quality.roll(&entry.element, self.parts[*part].quality_scale, &mut rng);
+            entry.quality = quality.roll(&entry.element, self.parts[*part].quality_scale, rng);
         }
         entries.into_iter().map(|(entry, _)| entry).collect()
     }
@@ -142,11 +166,11 @@ impl Composition {
     }
 
     /// The rolled entries with the index of the part each came from.
-    fn roll_parts(&self, rng: &mut Rng) -> Vec<(Entry, usize)> {
+    pub(crate) fn roll_parts<D: Draw>(&self, rng: &mut D) -> Vec<(Entry, usize)> {
         let mut total = 0.0f32;
         let mut chosen = BTreeSet::new();
         let mut entries = Vec::new();
-        let take = |i: usize, rng: &mut Rng, total: &mut f32, entries: &mut Vec<(Entry, usize)>| {
+        let take = |i: usize, rng: &mut D, total: &mut f32, entries: &mut Vec<(Entry, usize)>| {
             let part = &self.parts[i];
             let pct = part.min_percentage
                 + (part.max_percentage - part.min_percentage)

@@ -3496,8 +3496,10 @@ dependencies = [
  "sc-items-visuals",
  "sc-locations",
  "sc-loot",
+ "sc-mining",
  "sc-missions",
  "sc-refining",
+ "sc-resources",
  "sc-tags",
  "sc-vehicles",
 ]

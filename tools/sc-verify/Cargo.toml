@@ -20,7 +20,9 @@ sc-items-ship-components = { workspace = true }
 sc-items-visuals = { workspace = true }
 sc-locations = { workspace = true }
 sc-loot = { workspace = true }
+sc-mining = { workspace = true }
 sc-missions = { workspace = true }
 sc-refining = { workspace = true }
+sc-resources = { workspace = true }
 sc-tags = { workspace = true }
 sc-vehicles = { workspace = true }

@@ -6,7 +6,7 @@ use sc_extract::{AssetSource, Mesh, RecordCollection};
 use serde::{Deserialize, Serialize};
 use tracing::warn;
 
-use crate::sim::Rng;
+use crate::sim::{Draw, Rng};
 use crate::{
     Compositions, Elements, ModifiedRock, Outcome, Player, Rock, RockType, RockTypes, Ruleset,
     Setup, Shape, SimConfig, hit_consistency, simulate,
@@ -88,8 +88,10 @@ impl Spawner<'_> {
     /// type's range, a mesh, a composition. `None` without a mesh or a
     /// composition, or when an element lacks a density.
     ///
-    /// One draw, picked by `seed` (not the game's seed, which comes from the
-    /// spawn location at runtime); for odds use [`survey`](Self::survey).
+    /// One draw, picked by `seed`: a typical rock, not one that stands in the
+    /// game. What a particular rock on a planet holds is
+    /// [`Composition::roll_rock`](crate::Composition::roll_rock); its size is
+    /// not modelled. For odds use [`survey`](Self::survey).
     pub fn spawn(&self, seed: u64) -> Option<Spawn> {
         let mut rng = Rng::new(seed);
         let t = self.rock_type;

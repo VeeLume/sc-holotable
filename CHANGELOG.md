@@ -13,6 +13,10 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **What a particular rock holds (`sc-mining`)**: `Composition::roll_rock` gives the contents and the quality of one rock that stands on a planet or moon, instead of a typical one. `RockSeed::on_surface` says which rock: the seed of the terrain point its deposit is on, its index in the deposit, and the planet's entity id on the shard, which the game log prints. Twelve rocks scanned on Pyro II match in every percentage and quality. It holds for LIVE 5.0 and with that build's data; asteroid fields, caves and Nyx I are not covered. Where the deposits are is not in the library yet.
+
 ### Fixed
 
 - **Parts of ship guns (`sc-items-visuals`)**: `Port::helper` is read for ports that attach an entity or a static object too, not for bones only. Barrels, mechanisms, power arrays and ventilation of ship guns were left out of a `Scene` with a `NoPort` note, and `HullGeometry` placed them at the gun's origin. Screens, relays and other items on such ports of a ship are drawn too; some name a helper that the hull does not have, and their `Attachment::offset` is then from the ship's origin. Persisted `Visuals` have to be built again.

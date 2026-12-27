@@ -11,7 +11,7 @@ use sc_resources::{
 use serde::{Deserialize, Serialize};
 
 use crate::Elements;
-use crate::sim::Rng;
+use crate::sim::Draw;
 
 /// What a quality roll needs: the resources (each element's quality wiring),
 /// the shared quality records, and where the rock is.
@@ -85,7 +85,12 @@ impl QualityRoll<'_> {
     /// clamp(int(Q * qualityScale), 0, 1000)`, mapped by the quantization band
     /// containing it (when its mapped value lies in the band). `None` when the
     /// element's resource has no quality.
-    pub(crate) fn roll(&self, element: &Guid, quality_scale: f32, rng: &mut Rng) -> Option<u16> {
+    pub(crate) fn roll(
+        &self,
+        element: &Guid,
+        quality_scale: f32,
+        rng: &mut impl Draw,
+    ) -> Option<u16> {
         let (shape, bands) = self.wiring(element)?;
         let q = sample(shape, rng)?;
         Some(finish(q, quality_scale, bands))
@@ -193,7 +198,7 @@ pub enum QualitySource {
 /// `Q` from a distribution. The client's `CraftingQualityDistributionUniform`
 /// (`round(lerp(min - 0.5, max + 0.5, u))`) has no records in 4.10 and
 /// arrives as `Other`.
-fn sample(shape: &QualityDistributionShape, rng: &mut Rng) -> Option<i32> {
+fn sample(shape: &QualityDistributionShape, rng: &mut impl Draw) -> Option<i32> {
     match *shape {
         QualityDistributionShape::Normal {
             min,
@@ -334,6 +339,7 @@ fn phi_inverse(p: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::sim::Rng;
 
     #[test]
     fn phi_and_inverse() {
