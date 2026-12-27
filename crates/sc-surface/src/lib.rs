@@ -1,5 +1,6 @@
 //! The ground of planets and moons: how high it is at any point, what kind it
-//! is, and the points that can carry a deposit.
+//! and colour it is, where the sea stands, and the points that can carry a
+//! deposit; and the [`Picture`] of a whole body.
 //!
 //! A [`Surface`] is one body's terrain, read from the archive and computed as
 //! the client computes it. Everything is in the body's own frame, the one
@@ -35,7 +36,7 @@
 //!   Nyx I.)
 //! - One repeating relief map per ecosystem, named by the `.eco` files
 //!   ([`Ecosystems`]).
-//! - The kind of ground: humidity and temperature, from texture slot 4 of the
+//! - The kind of ground and its colour: humidity and temperature, from texture slot 4 of the
 //!   material and a repeating map per ecosystem, looked up in the document's
 //!   tables ([`Surface::ground_type`]).
 //! - The points that can carry a deposit: a fixed pattern laid over cells of
@@ -47,6 +48,10 @@
 //! VI and 6 over Pyro II. Outposts on the planets and moons of Stanton and Pyro
 //! stand within centimetres of it. Nyx I, built with the game's newer planet
 //! format, is less exact: its nine places are up to 1.5 m off.
+//!
+//! Averaged over a body, the ground's colours are those of the game's star map
+//! picture on 16 of 25 bodies. The other pictures are brighter, Hurston's and
+//! Pyro IV's probably with clouds. Nyx I's ground colour is not known.
 //!
 //! The kind of ground fits what grows in photographs at 11 of 13 spots, all in
 //! one place on Pyro VI. Ore points are checked at four deposits on
@@ -63,6 +68,7 @@ mod map;
 mod object_preset;
 mod ore;
 mod pattern;
+mod picture;
 mod planet;
 mod surface;
 mod trig;
@@ -72,7 +78,8 @@ pub use cover::GroundType;
 pub use ecosystem::{Ecosystem, Ecosystems};
 pub use object_preset::{ObjectPreset, ObjectPresets};
 pub use ore::OrePoint;
+pub use picture::Picture;
 /// Re-export the canonical accessor trait so consumers can bring the
 /// `get` / `iter` / `len` / `values` surface into scope alongside the collections.
 pub use sc_extract::RecordCollection;
-pub use surface::Surface;
+pub use surface::{Sea, Surface};

@@ -33,6 +33,44 @@ pub(crate) struct Planet {
     /// Index into `General::object_presets`, likewise.
     #[serde(rename = "objectPresetLUT")]
     pub(crate) object_table: Vec<Vec<u8>>,
+    /// Colour and gloss of the ground, likewise.
+    #[serde(rename = "nearColorGlossLUT", default)]
+    pub(crate) soil_colors: ColorTable,
+    /// The same of bare rock.
+    #[serde(rename = "bedrockColorGlossLUT", default)]
+    pub(crate) rock_colors: ColorTable,
+    #[serde(rename = "oceanParams", default)]
+    pub(crate) ocean: Ocean,
+}
+
+/// The largest of a table's sizes; the smaller ones are not read.
+#[derive(Default, Deserialize)]
+pub(crate) struct ColorTable {
+    #[serde(default)]
+    pub(crate) mip0: Vec<Vec<[u8; 4]>>,
+}
+
+#[derive(Default, Deserialize)]
+pub(crate) struct Ocean {
+    #[serde(rename = "General", default)]
+    pub(crate) general: OceanGeneral,
+    #[serde(rename = "Geometry", default)]
+    pub(crate) geometry: OceanGeometry,
+}
+
+#[derive(Default, Deserialize)]
+pub(crate) struct OceanGeneral {
+    #[serde(rename = "Enabled", default)]
+    pub(crate) enabled: bool,
+    #[serde(rename = "Frozen", default)]
+    pub(crate) frozen: bool,
+}
+
+#[derive(Default, Deserialize)]
+pub(crate) struct OceanGeometry {
+    /// Over the planet's radius, m, in spite of its name.
+    #[serde(rename = "OceanRadius", default)]
+    pub(crate) height: f64,
 }
 
 #[derive(Deserialize)]

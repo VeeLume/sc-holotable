@@ -42,7 +42,7 @@
 //! | `acquisitions` | `acquisitions` | how a player comes by an item or vehicle: sources and mount evidence, obtainable / unobtainable / unknown (pulls `vehicles`, `crafting`, `missions`, `loot`) |
 //! | `loot` | `loot` | loot tables of both generations, what their entries pick, and the corpses, actors and world containers carrying them (pulls `items`, `tags`) |
 //! | `refining` | `refining` | refining processes and the star-map places with a refinery (pulls `locations`) |
-//! | `surface` | `surface` | the ground of planets and moons: its height and kind at any point, the points that can carry ore (pulls `locations`) |
+//! | `surface` | `surface` | the ground of planets and moons: its height, kind and colour at any point, the sea, the points that can carry ore (pulls `locations`) |
 //! | `prospects` | `prospects` | where the deposits of a planet or moon are on a shard (pulls `gathering`, `mining`, `surface`) |
 //! | `travel` | `travel` | leg costs for a ship's drive, detours around bodies, routes across jump links (pulls `locations`, `vehicles`) |
 //! | `ui` | `ui` | Building Blocks canvases (HUD layouts): widget trees, text styles and sources, the static layout solve, font styles; opt-in, not part of `foundations` |
@@ -352,7 +352,8 @@ pub mod prelude {
     };
     #[cfg(feature = "surface")]
     pub use sc_surface::{
-        Ecosystem, Ecosystems, GroundType, ObjectPreset, ObjectPresets, OrePoint, Surface,
+        Ecosystem, Ecosystems, GroundType, ObjectPreset, ObjectPresets, OrePoint, Picture, Sea,
+        Surface,
     };
     #[cfg(feature = "tags")]
     pub use sc_tags::Tags;

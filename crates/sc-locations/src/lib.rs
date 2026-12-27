@@ -264,6 +264,12 @@ pub struct Location {
     /// services were not compared.
     #[serde(default)]
     pub amenities: Vec<Guid>,
+    /// `starMapMaterialPath`: the material the star map draws it with
+    /// (`Materials/UI/Starmap/PlanetsMoons/Stanton/ui_sm_stanton_4_microtech.mtl`).
+    /// On a planet or moon it holds a picture of the whole body, which
+    /// `sc_surface::Picture` reads.
+    #[serde(default)]
+    pub star_map_material: Option<String>,
 }
 
 /// `StarMapObject.quantumTravelData`, m. Hurston: arrival 1,050,000,
@@ -571,7 +577,12 @@ fn location_for(guid: Guid, obj: &StarMapObject, store: &RecordStore) -> Locatio
                 sub_point_radius_multiplier: q.sub_point_radius_multiplier,
             }),
         amenities,
+        star_map_material: non_empty_path(&obj.star_map_material_path),
     }
+}
+
+fn non_empty_path(path: &str) -> Option<String> {
+    (!path.is_empty()).then(|| path.to_owned())
 }
 
 /// One `SSolarSystem` record's link, when it names both ends.
@@ -646,6 +657,7 @@ mod tests {
             jurisdiction: None,
             quantum: None,
             amenities: Vec::new(),
+            star_map_material: None,
         }
     }
 

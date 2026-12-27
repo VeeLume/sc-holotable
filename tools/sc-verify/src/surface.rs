@@ -5,9 +5,9 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
 
 use sc_extract::object_container::{Socpak, decode};
-use sc_extract::{AssetSource, RecordCollection};
+use sc_extract::{AssetSource, RecordCollection, Texture, TextureFormat};
 use sc_locations::Body;
-use sc_surface::{Ecosystems, Surface};
+use sc_surface::{Ecosystems, Picture, Surface};
 
 use crate::world::World;
 use crate::{Check, Outcome};
@@ -17,6 +17,7 @@ pub const CHECKS: &[Check] = &[
     ("surface::outposts", outposts),
     ("surface::ore_points", ore_points),
     ("surface::ground_types", ground_types),
+    ("surface::colors", colors),
 ];
 
 /// Body-frame positions, and the ground height under them as the client's
@@ -265,4 +266,143 @@ fn placements(assets: &AssetSource, body: &Body) -> Vec<[f64; 3]> {
 
 fn length(p: [f64; 3]) -> f64 {
     p.iter().map(|c| c * c).sum::<f64>().sqrt()
+}
+
+/// The largest size of a DXT1 texture.
+struct Dxt1<'a> {
+    size: [usize; 2],
+    blocks: &'a [[u8; 8]],
+}
+
+impl<'a> Dxt1<'a> {
+    fn new(texture: &'a Texture) -> Result<Self, String> {
+        let size = [texture.width(), texture.height()].map(|n| n as usize);
+        if texture.format() != TextureFormat::FourCc(*b"DXT1") {
+            return Err(format!("{:?}", texture.format()));
+        }
+        let blocks = texture.dds[128..].as_chunks::<8>().0;
+        Ok(Self { size, blocks })
+    }
+
+    /// Red, green and blue of the texel at 0..1, 0..1.
+    fn at(&self, uv: [f64; 2]) -> [f64; 3] {
+        let [x, y] = [0, 1].map(|i| ((uv[i] * self.size[i] as f64) as usize).min(self.size[i] - 1));
+        let block = self.blocks[y / 4 * (self.size[0] / 4) + x / 4];
+        let ends = [[block[0], block[1]], [block[2], block[3]]].map(u16::from_le_bytes);
+        let [a, b] = ends.map(|c| {
+            [
+                f64::from(c >> 11) * 255.0 / 31.0,
+                f64::from(c >> 5 & 63) * 255.0 / 63.0,
+                f64::from(c & 31) * 255.0 / 31.0,
+            ]
+        });
+        let share = match (block[4 + y % 4] >> (2 * (x % 4)) & 3, ends[0] > ends[1]) {
+            (0, _) => 0.0,
+            (1, _) => 1.0,
+            (2, true) => 1.0 / 3.0,
+            (3, true) => 2.0 / 3.0,
+            (2, false) => 0.5,
+            _ => return [0.0; 3],
+        };
+        std::array::from_fn(|i| a[i] + (b[i] - a[i]) * share)
+    }
+}
+
+fn correlation(a: &[f64], b: &[f64]) -> f64 {
+    let mean = |v: &[f64]| v.iter().sum::<f64>() / v.len() as f64;
+    let (ma, mb) = (mean(a), mean(b));
+    let sum = |f: &dyn Fn(f64, f64) -> f64| -> f64 {
+        a.iter().zip(b).map(|(a, b)| f(a - ma, b - mb)).sum()
+    };
+    sum(&|a, b| a * b) / (sum(&|a, _| a * a) * sum(&|_, b| b * b)).sqrt()
+}
+
+/// The star map's picture lies on the ground as `Picture::uv` says, and the
+/// ground has the picture's colours. On every body in the older planet format
+/// the two agree best at that turn and not a quarter turn off, dry land only;
+/// on Nyx I, whose colours are not read, the picture's shades follow the
+/// coast. Every planet and moon has a picture. Averaged over a body the colours
+/// are within 12 of 255 on 16 of 25; the other pictures are brighter, some with
+/// clouds painted in.
+fn colors(w: &World) -> Outcome {
+    const POINTS: usize = 20_000;
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let bodies: Vec<&Body> = w.bodies().values().collect();
+    let next = AtomicUsize::new(0);
+    let found = Mutex::new(Vec::new());
+    std::thread::scope(|scope| {
+        for _ in 0..4 {
+            scope.spawn(|| {
+                while let Some(body) = bodies.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    let id = body.short_id();
+                    let place = w.locations().get(&body.guid).expect("a body is a location");
+                    let picture = Picture::read(&w.assets, place).expect("it reads");
+                    let picture = picture.unwrap_or_else(|| panic!("{id} has no picture"));
+                    let picture = Dxt1::new(&picture.texture).expect("DXT1");
+                    let surface = Surface::read_with_ground_types(&w.assets, &ecosystems, body)
+                        .expect("it reads");
+                    let Some(surface) = surface else { continue };
+                    let sea = surface.sea();
+                    let (mut ground, mut shown) = (Vec::new(), vec![Vec::new(); 4]);
+                    let (mut under, mut means) = (0, [[0.0; 3]; 2]);
+                    for i in 0..POINTS {
+                        // Evenly over the ball.
+                        let z = 1.0 - (2.0 * i as f64 + 1.0) / POINTS as f64;
+                        let (sin, cos) = (i as f64 * 2.399_963_229_728_653).sin_cos();
+                        let flat = (1.0 - z * z).sqrt();
+                        let p = [cos * flat, sin * flat, z];
+                        let wet = sea.is_some_and(|s| surface.height(p) < s.height);
+                        under += usize::from(wet);
+                        let uv = Picture::uv(p);
+                        let turned = |k: usize| [(uv[0] + k as f64 / 4.0).fract(), uv[1]];
+                        match surface.ground_type(p) {
+                            Some(kind) if !wet => {
+                                let color = kind.color.map(f64::from);
+                                ground.extend(color);
+                                for (k, shown) in shown.iter_mut().enumerate() {
+                                    shown.extend(picture.at(turned(k)));
+                                }
+                                let there = picture.at(uv);
+                                for c in 0..3 {
+                                    means[0][c] += color[c];
+                                    means[1][c] += there[c];
+                                }
+                            }
+                            Some(_) => {}
+                            None => {
+                                ground.push(f64::from(u8::from(wet)));
+                                for (k, shown) in shown.iter_mut().enumerate() {
+                                    let [r, _, b] = picture.at(turned(k));
+                                    shown.push(b - r);
+                                }
+                            }
+                        }
+                    }
+                    let fits: Vec<f64> = (shown.iter()).map(|s| correlation(&ground, s)).collect();
+                    let dry = (POINTS - under) as f64;
+                    let means = means.map(|m| m.map(|c| c / dry));
+                    let share = under as f64 / POINTS as f64;
+                    let row = (id, fits, means, sea, share);
+                    found.lock().expect("no panic holds it").push(row);
+                }
+            });
+        }
+    });
+    let mut found = found.into_inner().expect("no panic holds it");
+    found.sort_by_key(|row| row.0);
+    let (mut out, mut wrong, mut near) = (String::new(), Vec::new(), 0);
+    for (id, fits, means, sea, under) in &found {
+        let off = (0..3).fold(0.0f64, |worst, c| {
+            worst.max((means[0][c] - means[1][c]).abs())
+        });
+        near += usize::from(*id != "nyx1" && off < 12.0);
+        if fits[1..].iter().any(|f| *f >= fits[0]) {
+            wrong.push(*id);
+        }
+        out += &format!("\n      {id:10} fit {fits:.2?} colours {means:.0?} {sea:?} {under:.2}");
+    }
+    assert!(wrong.is_empty(), "turned otherwise: {wrong:?}{out}");
+    assert_eq!(found.len(), 26, "{out}");
+    assert!(near >= 14, "{near} average the same{out}");
+    Ok(format!("{near} of 25 average the same{out}"))
 }

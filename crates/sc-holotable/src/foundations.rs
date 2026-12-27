@@ -90,7 +90,7 @@ pub fn build_foundations(datacore: &Datacore) -> Foundations {
 /// v12 (2026-12-27): added optional `amenities: Amenities` field, and
 /// `Location::amenities` (a v11 snapshot would load with it empty).
 /// v13 (2026-12-27): `Provider::areas` and `GatherableElement::entity_class`
-/// (a v12 snapshot would not load).
+/// (a v12 snapshot would not load), and `Location::star_map_material`.
 pub const HOLOTABLE_COOK_VERSION: u32 = 13;
 
 /// A batteries-included bundle of cooked indices, serializable for fast load.

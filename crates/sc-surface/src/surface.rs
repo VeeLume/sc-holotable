@@ -21,6 +21,16 @@ const V4: &str = "eV4";
 /// The tiling around the poles is this much finer where tiles shift in 2D.
 const POLAR_SCALE: f64 = 1.11;
 
+/// The sea of a planet or moon.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Sea {
+    /// Of its surface over [`Surface::radius`], m: the sea is wherever the
+    /// ground is lower.
+    pub height: f64,
+    /// It is ice.
+    pub frozen: bool,
+}
+
 /// The ground of one planet or moon.
 ///
 /// Holds the body's maps, up to about 140 MB, and 20 MB more with ground
@@ -44,6 +54,7 @@ pub struct Surface {
     /// Tile shift per cell, in tiles.
     shifts: Vec<[f32; 2]>,
     ecosystems: Vec<Option<Tile>>,
+    sea: Option<Sea>,
     /// In the planet format whose ground types and ore are known.
     pub(crate) v4: bool,
     /// Only when asked for, and `v4`.
@@ -176,6 +187,10 @@ impl Surface {
             cells,
             shifts,
             ecosystems: tiles_read,
+            sea: planet.ocean.general.enabled.then_some(Sea {
+                height: planet.ocean.geometry.height,
+                frozen: planet.ocean.general.frozen,
+            }),
             v4,
             cover: None,
         };
@@ -196,6 +211,12 @@ impl Surface {
     /// The radius heights count from, m.
     pub fn radius(&self) -> f64 {
         self.radius
+    }
+
+    /// The body's sea; `None` on a body without one. [`height`](Self::height)
+    /// is that of the sea floor there. Rivers are not part of it.
+    pub fn sea(&self) -> Option<Sea> {
+        self.sea
     }
 
     /// Height of the ground above [`radius`](Self::radius), m, straight
