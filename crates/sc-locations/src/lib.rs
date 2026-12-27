@@ -15,9 +15,9 @@
 //! which may be absent.
 //!
 //! The category is the `StarMapObjectType` the record references, **not** its
-//! nav icon — Levski is `Manmade`, not `LandingZone`. There is no dedicated
-//! Lagrange or asteroid-cluster kind: those are `Asteroid` / `AsteroidValidQt`,
-//! jump points are `Anomaly`, stations are `Manmade`. The hierarchy is rooted at
+//! nav icon — Levski is `Manmade`, not `LandingZone`. Lagrange points have
+//! their own kind since 5.0 (`Asteroid` before), and so have the asteroid
+//! clusters around them. The hierarchy is rooted at
 //! the `Star`; the `SolarSystem` record is a parentless, childless sibling,
 //! which [`Locations::system_of`] joins a place to through the system's
 //! `SSolarSystem` record.
@@ -66,13 +66,15 @@ mod universe;
 pub use universe::{Place, Universe};
 mod waypoints;
 pub use waypoints::{Waypoint, Waypoints};
+mod amenities;
+pub use amenities::{Amenities, AmenitiesBuilder, Amenity, AmenityKind, PadSize};
 mod bodies;
 pub use bodies::{Bodies, Body, OM_OFFSET_M};
 mod jump_links;
 pub use jump_links::{JumpLink, JumpLinks};
 
 /// Typed location category, resolved from a `StarMapObjectType.name`. The known
-/// variants are the 21 type records observed in live DCB data; a value the
+/// variants are the type records observed in live DCB data; a value the
 /// generator hasn't seen (a future patch's type) falls through to
 /// [`LocationKind::Unrecognized`] for forward-compat. Mirrors the generated
 /// enums' `from_dcb_str` / `as_dcb_str` round-trip.
@@ -84,6 +86,11 @@ pub enum LocationKind {
     AsteroidValidQt,
     CardinalPoint,
     JumpPoint,
+    /// New in 5.0: a Lagrange point ("CRU L5"), the asteroid clusters around it
+    /// ("CRU L5-A") and their entrances. The point itself is the one whose
+    /// [`Location::parent`] is the [`Star`](Self::Star). A station there is a
+    /// `ManmadeVisibleOnInteraction`.
+    LagrangePoint,
     LandingZone,
     Manmade,
     ManmadeJumpPoint,
@@ -92,6 +99,9 @@ pub enum LocationKind {
     NavPoint,
     Outpost,
     OutpostInvalidQt,
+    /// `Outpost_OnInteration` (the game's spelling). No place uses it on
+    /// LIVE 5.0.
+    OutpostOnInteraction,
     Planet,
     PointOfInterest,
     QuantumTracePoint,
@@ -116,6 +126,7 @@ impl LocationKind {
             "Asteroid_ValidQT" => Self::AsteroidValidQt,
             "CardinalPoint" => Self::CardinalPoint,
             "JumpPoint" => Self::JumpPoint,
+            "LagrangePoint" => Self::LagrangePoint,
             "LandingZone" => Self::LandingZone,
             "Manmade" => Self::Manmade,
             "ManmadeJumpPoint" => Self::ManmadeJumpPoint,
@@ -124,6 +135,7 @@ impl LocationKind {
             "NavPoint" => Self::NavPoint,
             "Outpost" => Self::Outpost,
             "Outpost_InvalidQT" => Self::OutpostInvalidQt,
+            "Outpost_OnInteration" => Self::OutpostOnInteraction,
             "Planet" => Self::Planet,
             "PointOfInterest" => Self::PointOfInterest,
             "QuantumTracePoint" => Self::QuantumTracePoint,
@@ -144,6 +156,7 @@ impl LocationKind {
             Self::AsteroidValidQt => "Asteroid_ValidQT",
             Self::CardinalPoint => "CardinalPoint",
             Self::JumpPoint => "JumpPoint",
+            Self::LagrangePoint => "LagrangePoint",
             Self::LandingZone => "LandingZone",
             Self::Manmade => "Manmade",
             Self::ManmadeJumpPoint => "ManmadeJumpPoint",
@@ -152,6 +165,7 @@ impl LocationKind {
             Self::NavPoint => "NavPoint",
             Self::Outpost => "Outpost",
             Self::OutpostInvalidQt => "Outpost_InvalidQT",
+            Self::OutpostOnInteraction => "Outpost_OnInteration",
             Self::Planet => "Planet",
             Self::PointOfInterest => "PointOfInterest",
             Self::QuantumTracePoint => "QuantumTracePoint",
@@ -238,6 +252,18 @@ pub struct Location {
     /// blocks.
     #[serde(default)]
     pub quantum: Option<QuantumTravel>,
+    /// `amenities`: the services the star map shows for it, as
+    /// [`Amenities`] GUIDs in record order, each once (many records name
+    /// "Vehicle Services" twice).
+    ///
+    /// **Empty means that the record lists none**, not that the place has
+    /// none; most places leave the list empty. A list is not proof either:
+    /// on LIVE 5.0 Levski has a refinery that its list leaves out, and
+    /// twelve stations in Pyro list one that no object container places
+    /// there. What is built is `sc_refining::RefineryPlacements`; the other
+    /// services were not compared.
+    #[serde(default)]
+    pub amenities: Vec<Guid>,
 }
 
 /// `StarMapObject.quantumTravelData`, m. Hurston: arrival 1,050,000,
@@ -518,6 +544,12 @@ fn location_for(guid: Guid, obj: &StarMapObject, store: &RecordStore) -> Locatio
         .into_iter()
         .filter_map(non_empty)
         .collect();
+    let mut amenities: Vec<Guid> = Vec::with_capacity(obj.amenities.len());
+    for guid in &obj.amenities {
+        if !amenities.contains(guid) {
+            amenities.push(*guid);
+        }
+    }
     Location {
         guid,
         name_key: non_empty(&obj.name),
@@ -538,6 +570,7 @@ fn location_for(guid: Guid, obj: &StarMapObject, store: &RecordStore) -> Locatio
                 arrival_point_detection_offset: q.arrival_point_detection_offset,
                 sub_point_radius_multiplier: q.sub_point_radius_multiplier,
             }),
+        amenities,
     }
 }
 
@@ -612,6 +645,7 @@ mod tests {
             parent,
             jurisdiction: None,
             quantum: None,
+            amenities: Vec::new(),
         }
     }
 
@@ -620,9 +654,11 @@ mod tests {
         for s in [
             "Anomaly",
             "Asteroid_ValidQT",
+            "LagrangePoint",
             "LandingZone",
             "Manmade_VisibleOnInteraction",
             "Outpost_InvalidQT",
+            "Outpost_OnInteration",
             "S42_Moon",
             "SolarSystem",
             "YouAreHere",
