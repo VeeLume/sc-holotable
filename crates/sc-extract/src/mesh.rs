@@ -87,7 +87,7 @@ pub struct MeshNode {
 ///
 /// Vertex positions are in their node's space, and
 /// [`submesh_transforms`](Self::submesh_transforms) says where the game draws
-/// each submesh: at its node, or, in a `.cgf` that
+/// each submesh: at its node, or, in a file that
 /// [`ignores_nodes`](Self::ignores_nodes), as it is in the file. A file
 /// without a node tree (`.skin`) has no nodes and every submesh's
 /// [`Submesh::node`] is `None`.
@@ -127,13 +127,11 @@ pub struct MeshGeometry {
     /// Triangle list, absolute vertex indices.
     pub indices: Vec<u32>,
     pub submeshes: Vec<Submesh>,
-    /// The game draws the file's mesh without its node's transform, which
-    /// then only places helpers: a `.cgf` that is not a compound (bit `0x20`
-    /// of the `NodeMeshCombo` chunk's first word, `STATIC_OBJECT_COMPOUND`,
-    /// which `CStatObj::Render` picks its path by). Files with one drawn
-    /// node are mostly like that. The bytes do not say which kind of file
-    /// they are, so [`parse`](Self::parse) leaves it `false`; the `read`
-    /// functions set it.
+    /// The mesh is in the file's own frame, and the nodes only place helpers:
+    /// a `.cgf` whose `NodeMeshCombo` header counts no mesh nodes (its third
+    /// `u32`), as most rocks and building parts. From one mesh node on, each
+    /// mesh is in its node's frame, also when only one is drawn. Proved by
+    /// the model box that the stream file states.
     pub ignores_nodes: bool,
     /// The detail level the streams came from: 0 is the full mesh, and each
     /// level above has about half the triangles of the one before. See
@@ -278,7 +276,6 @@ impl MeshGeometry {
     /// parsed against the full mesh's file, whose nodes they index.
     fn read_at(assets: &AssetSource, path: &str, level: u8, detail: Detail) -> Result<Self> {
         let geometry = read_data(assets, path)?;
-        let ignores_nodes = is_cgf(path) && !is_compound(&geometry);
         for n in (1..=level.min(MAX_LEVEL)).rev() {
             let Some(streams) = level_streams(path, n) else {
                 break;
@@ -287,7 +284,6 @@ impl MeshGeometry {
                 Ok(streams) => {
                     let mut g = Self::parse_detail(&geometry, Some(&streams), detail)?;
                     g.level = n;
-                    g.ignores_nodes = ignores_nodes;
                     return Ok(g);
                 }
                 Err(Error::FileNotInP4k(_)) => {}
@@ -295,9 +291,7 @@ impl MeshGeometry {
             }
         }
         let streams = read_data(assets, &format!("{path}m")).ok();
-        let mut g = Self::parse_detail(&geometry, streams.as_deref(), detail)?;
-        g.ignores_nodes = ignores_nodes;
-        Ok(g)
+        Self::parse_detail(&geometry, streams.as_deref(), detail)
     }
 
     /// Where the game draws each submesh, in the file's frame, in the order
@@ -375,6 +369,7 @@ impl MeshGeometry {
             _ => parse_render_streams(streams.unwrap_or(geometry), detail)?,
         };
         g.nodes = nodes;
+        g.ignores_nodes = mesh_nodes(geometry) == Some(0);
         g.material = material;
         for s in &mut g.submeshes {
             s.node = s.node.filter(|&n| n < g.nodes.len());
@@ -425,15 +420,11 @@ fn multiply(a: &[[f32; 4]; 3], b: &[[f32; 4]; 3]) -> [[f32; 4]; 3] {
     })
 }
 
-fn is_cgf(path: &str) -> bool {
-    path.rsplit_once('.')
-        .is_some_and(|(_, ext)| ext.eq_ignore_ascii_case("cgf"))
-}
-
-/// `STATIC_OBJECT_COMPOUND` in the object flags the node table starts with.
-fn is_compound(geometry: &[u8]) -> bool {
-    let flags = chunk(geometry, NODE_MESH_COMBO).and_then(|d| Reader { d, p: 0 }.u32());
-    flags.is_ok_and(|f| f & 0x20 != 0)
+/// How many of the file's nodes have a mesh of their own; they come first.
+/// `None` without a node table.
+pub(crate) fn mesh_nodes(geometry: &[u8]) -> Option<u32> {
+    let d = chunk(geometry, NODE_MESH_COMBO).ok()?;
+    Reader { d, p: 8 }.u32().ok()
 }
 
 /// The `MtlName` chunk of a geometry file.

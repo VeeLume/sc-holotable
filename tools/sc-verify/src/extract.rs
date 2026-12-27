@@ -7,7 +7,7 @@ use sc_extract::object_container::{self, included_objects};
 use sc_extract::{
     AnimationClips, ContainerLights, Error, IncludedObjects, Material, Mesh, MeshGeometry,
     MeshNode, NavigationMesh, PhysicsProxies, ProxyKind, ProxyShape, RecordCollection, Skeleton,
-    VehicleDefinition, XmlNode,
+    VehicleDefinition, XmlNode, node_transforms,
 };
 
 use crate::world::World;
@@ -16,7 +16,7 @@ use crate::{Check, Outcome};
 pub const CHECKS: &[Check] = &[
     ("extract::placements", placements),
     ("extract::container_lights", container_lights),
-    ("extract::cgf_placement", cgf_placement),
+    ("extract::mesh_placement", mesh_placement),
     ("extract::second_uv_set", second_uv_set),
     ("extract::material_glow", material_glow),
     ("extract::mesh_levels", mesh_levels),
@@ -169,17 +169,25 @@ fn second_uv_set(w: &World) -> Outcome {
     Ok(format!("{with} of {read} ship meshes have one"))
 }
 
-/// A `.cgf` is drawn where its collision shape is: with its node's transform
-/// when it is a compound, without when it is not. Only files whose two
-/// placements differ can tell.
-fn cgf_placement(w: &World) -> Outcome {
+/// Meshes are drawn inside the model box their stream file states, whether
+/// their node counts or not, and a collision shape is where the mesh is.
+/// Only files whose two placements differ can tell.
+fn mesh_placement(w: &World) -> Outcome {
     type Bounds = [[f32; 3]; 2];
-    let file = |p: &str| p.ends_with(".cgf") && !p.contains("_lod");
+    let file = |p: &str| (p.ends_with(".cgf") || p.ends_with(".cga")) && !p.contains("_lod");
     let files: Vec<String> = (w.assets.find(|p| file(&p.to_ascii_lowercase())))
         .map(|e| e.name.to_string())
         .step_by(25)
         .collect();
-    let (mut without, mut with, mut wrong) = (0, 0, Vec::new());
+    let grow = |b: Option<Bounds>, p: [f32; 3]| {
+        let [low, high] = b.unwrap_or([p, p]);
+        Some([
+            std::array::from_fn(|k| low[k].min(p[k])),
+            std::array::from_fn(|k| high[k].max(p[k])),
+        ])
+    };
+    let (mut ignored, mut placed, mut shaped) = (0, 0, 0);
+    let (mut wrong, mut wrong_shape) = (Vec::new(), Vec::new());
     for path in &files {
         // The streams are the slow part to read: only where a node moves.
         let bytes = w.assets.read_data(path)?;
@@ -191,55 +199,81 @@ fn cgf_placement(w: &World) -> Outcome {
         if !g.nodes.iter().any(moved) {
             continue;
         }
-        let Ok(mut g) = MeshGeometry::read_shape(&w.assets, path) else {
+        let Ok(streams) = w.assets.read_data(&format!("{path}m")) else {
             continue;
         };
+        let (Ok(mut g), Some(stated)) = (
+            MeshGeometry::parse(&bytes, Some(&streams)),
+            model_box(&streams),
+        ) else {
+            continue;
+        };
+        let world = node_transforms(&g.nodes);
+        let ignores = g.ignores_nodes;
         let drawn = g.bounds();
-        g.ignores_nodes = !g.ignores_nodes;
+        g.ignores_nodes = !ignores;
         let (Some(drawn), Some(other)) = (drawn, g.bounds()) else {
             continue;
         };
         let size = (0..3)
             .map(|k| drawn[1][k] - drawn[0][k])
             .fold(0.01, f32::max);
-        let near = |a: &Bounds, b: &Bounds| {
+        let near = |a: &Bounds, b: &Bounds, part: f32| {
             let mut pairs = a.iter().flatten().zip(b.iter().flatten());
-            pairs.all(|(a, b)| (a - b).abs() < 0.1 * size)
+            pairs.all(|(a, b)| (a - b).abs() < part * size)
         };
-        if near(&drawn, &other) {
-            continue;
+        // The box also covers what is not drawn, so some fit neither way.
+        match (near(&stated, &drawn, 0.01), near(&stated, &other, 0.01)) {
+            (true, false) if ignores => ignored += 1,
+            (true, false) => placed += 1,
+            (false, true) => wrong.push(path),
+            _ => {}
         }
-        let shapes = PhysicsProxies::read(&w.assets, path)?.proxies;
-        let of_file = shapes
-            .iter()
-            .filter(|p| p.node.is_none() && p.kind.hits_rays());
-        let corners = of_file.flat_map(|p| p.shape.triangles().0);
-        let Some(shape) = corners.fold(None, |b: Option<Bounds>, p| {
-            let [low, high] = b.unwrap_or([p, p]);
-            Some([
-                std::array::from_fn(|k| low[k].min(p[k])),
-                std::array::from_fn(|k| high[k].max(p[k])),
-            ])
-        }) else {
-            continue;
-        };
-        if near(&shape, &other) {
-            wrong.push(path);
-        } else if near(&shape, &drawn) {
-            // `g` is the other way round by now.
-            *(if g.ignores_nodes {
-                &mut with
-            } else {
-                &mut without
-            }) += 1;
+        let shapes = PhysicsProxies::parse(&bytes)?.proxies;
+        let shape = (shapes.iter().filter(|p| p.kind.hits_rays()))
+            .flat_map(|p| {
+                let m = p.node.map(|n| world[n]);
+                let corners = p.shape.triangles().0;
+                corners.into_iter().map(move |q| match m {
+                    Some(m) => std::array::from_fn(|r| {
+                        m[r][3] + (0..3).map(|k| m[r][k] * q[k]).sum::<f32>()
+                    }),
+                    None => q,
+                })
+            })
+            .fold(None, grow);
+        if let Some(shape) = shape {
+            match (near(&shape, &drawn, 0.1), near(&shape, &other, 0.1)) {
+                (true, false) => shaped += 1,
+                (false, true) => wrong_shape.push(path),
+                _ => {}
+            }
         }
     }
-    assert!(wrong.len() * 100 <= without, "drawn elsewhere: {wrong:?}");
-    assert!(without > 50, "only {without}");
+    assert!(wrong.len() * 100 <= placed, "drawn elsewhere: {wrong:?}");
+    assert!(
+        wrong_shape.len() * 50 <= shaped,
+        "shape elsewhere: {wrong_shape:?}"
+    );
+    assert!(ignored > 50 && placed > 50, "{ignored} and {placed}");
     Ok(format!(
-        "{without} without their node's transform, {with} with it, {} the other way",
-        wrong.len()
+        "{ignored} ignore their nodes, {placed} do not, {} the other way; {shaped} shapes on the mesh, {} not",
+        wrong.len(),
+        wrong_shape.len()
     ))
+}
+
+/// The box a stream file states for the whole model, at +24 of its
+/// `IvoSkin2` chunk.
+fn model_box(streams: &[u8]) -> Option<[[f32; 3]; 2]> {
+    let word = |at: usize| Some(u32::from_le_bytes(*streams.get(at..)?.first_chunk()?));
+    let (count, table) = (word(8)? as usize, word(12)? as usize);
+    let entry = (0..count)
+        .map(|i| table + i * 16)
+        .find(|&e| word(e) == Some(0xB875_7777))?;
+    let at = word(entry + 8)? as usize + 24;
+    let corner = |at: usize| Some([word(at)?, word(at + 4)?, word(at + 8)?].map(f32::from_bits));
+    Some([corner(at)?, corner(at + 12)?])
 }
 
 /// Ship materials carry a glow, though not each emissive one does.
