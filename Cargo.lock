@@ -3217,6 +3217,7 @@ dependencies = [
  "sc-missions",
  "sc-refining",
  "sc-resources",
+ "sc-surface",
  "sc-tags",
  "sc-travel",
  "sc-ui",
@@ -3427,6 +3428,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "sc-surface"
+version = "0.0.0"
+dependencies = [
+ "sc-discovery",
+ "sc-extract",
+ "sc-locations",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
 name = "sc-tags"
 version = "0.0.0"
 dependencies = [
@@ -3500,6 +3513,7 @@ dependencies = [
  "sc-missions",
  "sc-refining",
  "sc-resources",
+ "sc-surface",
  "sc-tags",
  "sc-vehicles",
 ]

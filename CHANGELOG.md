@@ -15,6 +15,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ### Added
 
+- **Ground heights (`sc-surface`, new crate, umbrella feature `surface`)**: `Surface::read` loads the terrain of one planet or moon, `Surface::height` gives the ground height at any point of it and `Surface::ground` the point itself, both in the body's own frame. It is `None` for gas giants and ArcCorp. `Ecosystems` is the index it needs. Within 2 cm of the height the client prints on Pyro VI, and outposts across Stanton and Pyro stand within centimetres of it; Nyx I is up to 1.5 m off. A loaded body holds up to 140 MB, freed when it is dropped.
+- **Chunks of a CrCh file (`sc-extract`)**: `object_container::chunks_of` is public, and `Error::Planet` is new.
 - **What a particular rock holds (`sc-mining`)**: `Composition::roll_rock` gives the contents and the quality of one rock that stands on a planet or moon, instead of a typical one. `RockSeed::on_surface` says which rock: the seed of the terrain point its deposit is on, its index in the deposit, and the planet's entity id on the shard, which the game log prints. Twelve rocks scanned on Pyro II match in every percentage and quality. It holds for LIVE 5.0 and with that build's data; asteroid fields, caves and Nyx I are not covered. Where the deposits are is not in the library yet.
 
 ### Fixed

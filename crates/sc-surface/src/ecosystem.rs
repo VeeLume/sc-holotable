@@ -1,0 +1,82 @@
+//! `libs/ecosystems/**.eco`: the repeating ground patterns bodies are made of.
+
+use std::collections::HashMap;
+
+use sc_extract::{AssetSource, Error, Guid, RecordCollection, Result};
+use serde::{Deserialize, Serialize};
+use tracing::info;
+
+/// One ecosystem: a square of ground that repeats wherever a body uses it.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Ecosystem {
+    /// The file's own GUID, which bodies name it by. Not a DataCore record.
+    pub guid: Guid,
+    /// Its relief map, as an archive path.
+    pub elevation: String,
+}
+
+/// Every ecosystem, by the GUID in its file.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Ecosystems {
+    by_guid: HashMap<Guid, Ecosystem>,
+}
+
+#[derive(Deserialize)]
+struct File {
+    #[serde(rename = "GUID")]
+    guid: Guid,
+    #[serde(rename = "Textures")]
+    textures: Textures,
+}
+
+#[derive(Deserialize)]
+struct Textures {
+    #[serde(rename = "elevationTexture")]
+    elevation: String,
+}
+
+impl Ecosystems {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Read every `.eco` file. Empty for a snapshot-backed [`AssetSource`].
+    pub fn build(assets: &AssetSource) -> Result<Self> {
+        let is_eco = |path: &str| {
+            path.rsplit_once('.')
+                .is_some_and(|(_, ext)| ext.eq_ignore_ascii_case("eco"))
+        };
+        let mut out = Self::new();
+        for entry in assets.find(is_eco) {
+            let file: File = serde_json::from_slice(&assets.read_entry(&entry)?)
+                .map_err(|e| Error::Planet(format!("{}: {e}", entry.name)))?;
+            out.insert(Ecosystem {
+                guid: file.guid,
+                elevation: format!("textures/planets/terrain/{}", file.textures.elevation),
+            });
+        }
+        info!(ecosystems = out.len(), "built ecosystems");
+        Ok(out)
+    }
+
+    /// Insert or replace an ecosystem.
+    pub fn insert(&mut self, ecosystem: Ecosystem) {
+        self.by_guid.insert(ecosystem.guid, ecosystem);
+    }
+}
+
+impl RecordCollection for Ecosystems {
+    type Item = Ecosystem;
+
+    fn get(&self, guid: &Guid) -> Option<&Ecosystem> {
+        self.by_guid.get(guid)
+    }
+
+    fn len(&self) -> usize {
+        self.by_guid.len()
+    }
+
+    fn iter(&self) -> impl Iterator<Item = (&Guid, &Ecosystem)> + '_ {
+        self.by_guid.iter()
+    }
+}

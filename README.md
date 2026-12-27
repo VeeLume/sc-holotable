@@ -50,6 +50,7 @@ error policy.
 | `sc-items-armor`, `sc-items-fps-weapons`, `sc-items-ship-components`, `sc-items-ship-weapons` | Per-domain base-stat sheets. |
 | `sc-weapons` | Weapon + damage model. Legacy — superseded by the `sc-items-*` sheets for product stats. |
 | `sc-missions` | Contracts — `Mission` / `Missions` / `MissionPools` / `Encounter`. |
+| `sc-surface` | The ground of planets and moons: its height at any point. |
 | `sc-travel` | Travel between places: leg costs for a ship's drive, detours around bodies, routes across jump links. |
 
 `sc-holotable` is the umbrella crate: `build_foundations` fuses every

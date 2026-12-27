@@ -42,6 +42,7 @@
 //! | `acquisitions` | `acquisitions` | how a player comes by an item or vehicle: sources and mount evidence, obtainable / unobtainable / unknown (pulls `vehicles`, `crafting`, `missions`, `loot`) |
 //! | `loot` | `loot` | loot tables of both generations, what their entries pick, and the corpses, actors and world containers carrying them (pulls `items`, `tags`) |
 //! | `refining` | `refining` | refining processes and the star-map places with a refinery (pulls `locations`) |
+//! | `surface` | `surface` | the ground of planets and moons: its height at any point (pulls `locations`) |
 //! | `travel` | `travel` | leg costs for a ship's drive, detours around bodies, routes across jump links (pulls `locations`, `vehicles`) |
 //! | `ui` | `ui` | Building Blocks canvases (HUD layouts): widget trees, text styles and sources, the static layout solve, font styles; opt-in, not part of `foundations` |
 //! | `mining-items` | `mining_items` | mining modules and gadgets, and the shared mining modifier types |
@@ -182,6 +183,13 @@ pub mod refining {
     //! offers, the [`Refineries`] (entity classes that refine) and where
     //! they sit in the world ([`RefineryPlacements`]).
     pub use sc_refining::*;
+}
+
+#[cfg(feature = "surface")]
+pub mod surface {
+    //! The ground of planets and moons ([`sc_surface`]): a body's
+    //! [`Surface`] gives the height at any point.
+    pub use sc_surface::*;
 }
 
 #[cfg(feature = "travel")]
@@ -330,6 +338,8 @@ pub mod prelude {
         QualityDistributionShape, QualityLocationOverride, QualityQuantization, Resource,
         Resources, Volatility,
     };
+    #[cfg(feature = "surface")]
+    pub use sc_surface::{Ecosystem, Ecosystems, Surface};
     #[cfg(feature = "tags")]
     pub use sc_tags::Tags;
     #[cfg(feature = "travel")]

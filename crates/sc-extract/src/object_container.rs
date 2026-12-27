@@ -268,7 +268,7 @@ pub fn included_objects(soc: &[u8]) -> Result<Vec<IncludedObjects>> {
 }
 
 /// The payloads of a CrCh file's chunks of one type; none for another file.
-pub(crate) fn chunks_of(file: &[u8], ty: u16) -> Result<Vec<&[u8]>> {
+pub fn chunks_of(file: &[u8], ty: u16) -> Result<Vec<&[u8]>> {
     if file.get(..4) != Some(CRCH_MAGIC.as_slice()) {
         return Ok(Vec::new());
     }

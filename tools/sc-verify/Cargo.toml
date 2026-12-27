@@ -24,5 +24,6 @@ sc-mining = { workspace = true }
 sc-missions = { workspace = true }
 sc-refining = { workspace = true }
 sc-resources = { workspace = true }
+sc-surface = { workspace = true }
 sc-tags = { workspace = true }
 sc-vehicles = { workspace = true }

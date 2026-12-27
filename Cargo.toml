@@ -25,6 +25,7 @@ members = [
     "crates/sc-acquisitions",
     "crates/sc-loot",
     "crates/sc-refining",
+    "crates/sc-surface",
     "crates/sc-travel",
     "crates/sc-ui",
     "crates/sc-holotable",
@@ -69,6 +70,7 @@ sc-missions = { path = "crates/sc-missions" }
 sc-acquisitions = { path = "crates/sc-acquisitions" }
 sc-loot = { path = "crates/sc-loot" }
 sc-refining = { path = "crates/sc-refining" }
+sc-surface = { path = "crates/sc-surface" }
 
 # Workspace-wide logging. Every crate that emits logs uses `tracing`.
 # See the "Conventions" section of the README for the rationale.

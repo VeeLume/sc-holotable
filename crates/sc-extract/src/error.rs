@@ -105,6 +105,11 @@ pub enum Error {
     #[error("malformed vehicle XML: {0}")]
     VehicleXml(String),
 
+    /// A planet document (`.ale`), an ecosystem (`.eco`) or another file
+    /// describing a body's surface was not what it should be.
+    #[error("malformed planet file: {0}")]
+    Planet(String),
+
     /// A DDS texture (or one of its split mip files) was malformed.
     #[error("malformed DDS texture: {0}")]
     Texture(String),

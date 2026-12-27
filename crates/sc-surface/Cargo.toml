@@ -1,0 +1,17 @@
+[package]
+name = "sc-surface"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Reads planet files from the live p4k; needs no records of its own.
+sc-extract = { workspace = true }
+# `Body`: which container holds a planet or moon.
+sc-locations = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+sc-discovery = { workspace = true }
