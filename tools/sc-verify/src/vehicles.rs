@@ -1,12 +1,9 @@
 //! `sc-vehicles`.
 
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeSet, HashMap};
 
 use sc_extract::generated::{EFaceType, EItemType};
-use sc_extract::{
-    CharacterDefinition, Guid, MeshGeometry, RecordCollection, Value, node_transforms,
-};
-use sc_items_visuals::Palettes;
+use sc_extract::{Guid, MeshGeometry, RecordCollection, Value, node_transforms};
 use sc_vehicles::{
     Accelerations, Defense, Flight, Listing, Loadout, Mounted, Port, Quantum, ResourceProfiles,
     Vehicle, fits, flight_frames, is_editable,
@@ -26,62 +23,38 @@ pub const CHECKS: &[Check] = &[
     ("vehicles::salvage_slots", salvage_slots),
     ("vehicles::salvage_heads_are_not_insured", salvage_heads),
     ("vehicles::slots_below_locked_ones", slots_below),
-    ("vehicles::items_on_the_root_part", on_root_part),
+    ("vehicles::helpers_the_hull_lacks", helpers_the_hull_lacks),
 ];
 
-/// A port whose helper is the ship's root part places its item from the
-/// ship's origin: where the hull has a node of that name, it is there too.
-fn on_root_part(w: &World) -> Outcome {
-    let palettes = Palettes::build(&w.datacore);
-    let mut hulls: BTreeMap<String, String> = BTreeMap::new();
-    let mut items = 0;
-    for (guid, v) in w.vehicles().iter() {
-        let Some(visual) = w.visuals().get(guid) else {
-            continue;
-        };
-        let root = v.hull.iter().find(|p| p.parent.is_none());
-        let (Some(root), Some(path)) = (root, &v.geometry) else {
-            continue;
-        };
-        let on_root = |port: &str| {
-            let helper = visual.port(port).and_then(|p| p.helper.as_deref());
-            helper.is_some_and(|h| h.eq_ignore_ascii_case(&root.name))
-        };
-        if !v.stock.iter().any(|m| m.item.is_some() && on_root(&m.port)) {
-            continue;
-        }
-        hulls.insert(path.to_ascii_lowercase(), root.name.clone());
-        let scene = sc_vehicles::scene(w.visuals(), &palettes, guid, v, &v.stock, |path| {
-            CharacterDefinition::read(&w.assets, path).map_err(|e| e.to_string())
-        });
-        for a in scene.iter().flat_map(|s| &s.root.attachments) {
-            if a.port.as_deref().is_some_and(on_root) {
-                assert_eq!(a.bone, None, "{} {:?}", w.name(guid), a.port);
-                items += 1;
-            }
-        }
+/// The Liberator's relay ports name a helper its hull does not have, and
+/// their offset is from the ship's origin: two of them have a node of their
+/// own too, in the same place.
+fn helpers_the_hull_lacks(w: &World) -> Outcome {
+    let guid = w.entity("ANVL_Liberator")?;
+    let ship = vehicle(w, "ANVL_Liberator")?;
+    let visual = w.visuals().get(&guid).ok_or("no visual")?;
+    let hull =
+        MeshGeometry::read_shape_level(&w.assets, ship.geometry.as_ref().ok_or("no hull")?, 2)?;
+    let places = node_transforms(&hull.nodes);
+    let node = |name: &str| {
+        let at = (hull.nodes.iter()).position(|n| n.name.eq_ignore_ascii_case(name))?;
+        Some(places[at].map(|row| row[3]))
+    };
+    let mut apart = Vec::new();
+    for name in ["hardpoint_relay_garage", "hardpoint_relay_cockpit"] {
+        let port = visual.port(name).ok_or(name)?;
+        let helper = port.helper.as_deref().ok_or(name)?;
+        assert_eq!(node(helper), None, "{name}: the hull has {helper}");
+        let own = node(name).ok_or(name)?;
+        let squares = own
+            .iter()
+            .zip(port.offset.position)
+            .map(|(a, b)| (a - b).powi(2));
+        let distance = squares.sum::<f32>().sqrt();
+        assert!(distance < 0.6, "{name}: {distance} m apart");
+        apart.push(format!("{distance:.2} m"));
     }
-    let (mut with, mut without) = (0, 0);
-    for (path, root) in &hulls {
-        let mesh = MeshGeometry::read_shape_level(&w.assets, path, 2)?;
-        let node = (mesh.nodes.iter()).position(|n| n.name.eq_ignore_ascii_case(root));
-        let Some(node) = node else {
-            without += 1;
-            continue;
-        };
-        let at = node_transforms(&mesh.nodes)[node];
-        for (r, row) in at.iter().enumerate() {
-            for (c, value) in row.iter().enumerate() {
-                let identity = f32::from(u8::from(r == c));
-                assert!((value - identity).abs() < 1e-3, "{path} {root}: {at:?}");
-            }
-        }
-        with += 1;
-    }
-    assert!(items > 0, "nothing sits on a root part");
-    Ok(format!(
-        "{items} items; {with} hulls have the node, {without} do not"
-    ))
+    Ok(format!("{} from the hull's nodes", apart.join(" and ")))
 }
 
 /// The vehicles a player can own.
