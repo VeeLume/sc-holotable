@@ -3215,6 +3215,7 @@ dependencies = [
  "sc-manufacturers",
  "sc-mining",
  "sc-missions",
+ "sc-prospects",
  "sc-refining",
  "sc-resources",
  "sc-surface",
@@ -3396,6 +3397,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "sc-prospects"
+version = "0.0.0"
+dependencies = [
+ "sc-extract",
+ "sc-gathering",
+ "sc-locations",
+ "sc-mining",
+ "sc-surface",
+ "tracing",
+]
+
+[[package]]
 name = "sc-refining"
 version = "0.0.0"
 dependencies = [
@@ -3511,6 +3524,7 @@ dependencies = [
  "sc-loot",
  "sc-mining",
  "sc-missions",
+ "sc-prospects",
  "sc-refining",
  "sc-resources",
  "sc-surface",

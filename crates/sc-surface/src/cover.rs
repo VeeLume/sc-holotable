@@ -18,7 +18,8 @@ pub struct GroundType<'a> {
     /// Unique on a body only, and an internal name, not one to show.
     pub brush: Option<&'a str>,
     /// What grows and lies there: the GUID of an object preset, a file under
-    /// `libs/objectpresets`. Not a DataCore record.
+    /// `libs/objectpresets` ([`ObjectPresets`](crate::ObjectPresets)). Not a
+    /// DataCore record.
     pub objects: Option<Guid>,
 }
 

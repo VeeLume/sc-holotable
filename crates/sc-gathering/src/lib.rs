@@ -22,8 +22,11 @@
 //! - **Location** ([`ProviderLocations`]) needs the live p4k, so it is layered on
 //!   top of the offline, DCB-only [`Providers::build`].
 //!
-//! Only normalized shares are data. Absolute spawn density, per-cell terrain
-//! placement and cluster signal summation are runtime.
+//! - **Areas** ([`GroundArea`]) are kinds of ground with odds of their own.
+//!
+//! Where on a planet or moon the deposits are, the client works out from these
+//! records, the terrain and a number of the shard: that is `sc-prospects`. The
+//! summed signal of a cluster is runtime.
 
 mod location;
 mod mineable;
@@ -33,7 +36,9 @@ mod provider;
 pub use location::{ProviderLocations, Ring, Site};
 pub use mineable::{Deposit, DepositPart};
 pub use mode::GatheringMode;
-pub use provider::{Cluster, ClusterBand, GatherableElement, Provider, ProviderGroup};
+pub use provider::{
+    Cluster, ClusterBand, ElementModifier, GatherableElement, GroundArea, Provider, ProviderGroup,
+};
 
 use std::collections::HashMap;
 

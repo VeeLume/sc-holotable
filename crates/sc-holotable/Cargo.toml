@@ -35,6 +35,7 @@ sc-acquisitions = { workspace = true, optional = true }
 sc-loot = { workspace = true, optional = true }
 sc-refining = { workspace = true, optional = true }
 sc-surface = { workspace = true, optional = true }
+sc-prospects = { workspace = true, optional = true }
 sc-travel = { workspace = true, optional = true }
 sc-ui = { workspace = true, optional = true }
 serde = { workspace = true }
@@ -84,6 +85,9 @@ refining = ["dep:sc-refining", "extract", "locations"]
 # The ground of planets and moons: its height at any point. Reads planet files
 # from the live p4k.
 surface = ["dep:sc-surface", "extract", "locations"]
+# Where the deposits of planets and moons are on a shard: joins the ground, the
+# providers and the rock rolls.
+prospects = ["dep:sc-prospects", "gathering", "mining", "surface"]
 # Travel between star-map places: leg costs for a ship's drive, detours
 # around bodies through their orbital markers, routes across jump links.
 travel = ["dep:sc-travel", "extract", "locations", "vehicles"]
@@ -112,7 +116,7 @@ missions-payout = ["missions", "sc-missions/payout"]
 foundations = ["extract", "items", "tags", "manufacturers", "resources", "law", "locations", "gathering"]
 
 # ── Aggregators ──────────────────────────────────────────────────────────────
-all-t1 = ["installs", "items", "locations", "tags", "manufacturers", "resources", "law", "weapons", "fps-weapons", "armor", "ship-components", "ship-weapons", "mining-items", "mining", "crafting", "gathering", "visuals", "vehicles", "acquisitions", "loot", "refining", "surface", "travel", "ui", "foundations"]
+all-t1 = ["installs", "items", "locations", "tags", "manufacturers", "resources", "law", "weapons", "fps-weapons", "armor", "ship-components", "ship-weapons", "mining-items", "mining", "crafting", "gathering", "visuals", "vehicles", "acquisitions", "loot", "refining", "surface", "prospects", "travel", "ui", "foundations"]
 full = ["all-t1", "missions-payout"]
 
 [dev-dependencies]

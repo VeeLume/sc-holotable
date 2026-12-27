@@ -5,9 +5,13 @@
 //! unresolved; Tier 2 follows that to a `ResourceType` + gathering mode (via the
 //! element's `MiningGlobalParams` family) + scan signal.
 
-use sc_extract::generated::{HarvestableElementGroup, HarvestableProviderPreset};
+use sc_extract::generated::{
+    HarvestableAreaPreset, HarvestableAreaTypeBasePtr, HarvestableElement, HarvestableElementGroup,
+    HarvestableProviderPreset,
+};
 use sc_extract::{Guid, RecordPaths, RecordStore};
 use serde::{Deserialize, Serialize};
+use tracing::warn;
 
 use crate::mineable::{self, Deposit};
 use crate::mode::GatheringMode;
@@ -18,6 +22,42 @@ use crate::mode::GatheringMode;
 pub struct Provider {
     pub guid: Guid,
     pub groups: Vec<ProviderGroup>,
+    /// Where on a body the odds are others. Most providers have none.
+    pub areas: Vec<GroundArea>,
+}
+
+/// Ground with odds of its own (`areas`): Hurston's polluted land spawns
+/// nothing, its acid flats no ship ore. An area never favours one ore over
+/// another (LIVE 5.0): it switches entries off or scales the whole list.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct GroundArea {
+    /// The kinds of ground it covers, by what grows and lies there: object
+    /// preset files, as lower-case paths (`libs/objectpresets/….opr`).
+    /// sc-surface's `ObjectPresets` has their GUIDs.
+    pub object_presets: Vec<String>,
+    /// `globalModifier`: scales the chance of every entry.
+    pub factor: f32,
+    /// Further factors for single entries.
+    pub modifiers: Vec<ElementModifier>,
+}
+
+impl GroundArea {
+    /// What the area multiplies the chance of an entry by.
+    pub fn factor_of(&self, element: &GatherableElement) -> f32 {
+        let own = (self.modifiers.iter())
+            .find(|m| element.entity_class == Some(m.entity_class))
+            .map_or(1.0, |m| m.factor);
+        self.factor * own
+    }
+}
+
+/// One entry's factor in a [`GroundArea`].
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct ElementModifier {
+    /// The entry's [`entity_class`](GatherableElement::entity_class), which
+    /// is unique within every provider that has areas.
+    pub entity_class: Guid,
+    pub factor: f32,
 }
 
 /// A weighted gathering group (`SpaceShip_Mineables`, `FPS_Mineables`,
@@ -43,6 +83,9 @@ pub struct ProviderGroup {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatherableElement {
     pub harvestable: Option<Guid>,
+    /// What spawns: `harvestableEntityClass`, or else the `entityClass` of the
+    /// [`harvestable`](Self::harvestable).
+    pub entity_class: Option<Guid>,
     pub relative_probability: f32,
     pub share: f32,
     pub cluster: Option<Cluster>,
@@ -75,6 +118,15 @@ impl Cluster {
     /// Largest `max_size` across the bands (the high end of "4–6").
     pub fn max_size(&self) -> i32 {
         self.bands.iter().map(|b| b.max_size).max().unwrap_or(0)
+    }
+    /// How many rocks a spawn has on average, 1 without clustering. The client
+    /// divides the chance of a deposit by it.
+    pub fn average_size(&self) -> f32 {
+        let sum: f32 = self.bands.iter().map(|b| b.weight).sum();
+        let more: f32 = (self.bands.iter())
+            .map(|b| norm(b.weight, sum) * ((b.min_size + b.max_size) as f32 * 0.5 - 1.0))
+            .sum();
+        1.0 + self.probability_of_clustering / 100.0 * more
     }
 }
 
@@ -115,6 +167,7 @@ pub(crate) fn provider_for(
                     .unwrap_or_default();
                 GatherableElement {
                     harvestable: e.harvestable,
+                    entity_class: entity_class(e, store),
                     relative_probability: e.relative_probability,
                     share: norm(e.relative_probability, elem_sum),
                     cluster: e.clustering.and_then(|cg| cluster_for(cg, store)),
@@ -139,7 +192,58 @@ pub(crate) fn provider_for(
         });
     }
 
-    Provider { guid, groups }
+    let areas = (preset.areas.iter())
+        .filter_map(|h| h.get(pools))
+        .filter_map(|a| area_for(guid, a, store))
+        .collect();
+    Provider {
+        guid,
+        groups,
+        areas,
+    }
+}
+
+fn entity_class(element: &HarvestableElement, store: &RecordStore) -> Option<Guid> {
+    element.harvestable_entity_class.or_else(|| {
+        let presets = &store.records.multi_feature.harvestable_preset;
+        presets
+            .get(&element.harvestable?)?
+            .get(&store.pools)?
+            .entity_class
+    })
+}
+
+/// Resolve one `HarvestableAreaPreset`; `None` for an area told by anything
+/// but its object presets, the only kind there is (LIVE 5.0).
+fn area_for(
+    provider: Guid,
+    area: &HarvestableAreaPreset,
+    store: &RecordStore,
+) -> Option<GroundArea> {
+    let pools = &store.pools;
+    let Some(HarvestableAreaTypeBasePtr::HarvestableAreaTypeObjectPreset(kind)) = &area.area_type
+    else {
+        warn!(%provider, area = area.debug_group_name, "unknown kind of area: left out");
+        return None;
+    };
+    let modifiers = (area.modifiers.iter())
+        .filter_map(|h| h.get(pools))
+        .filter_map(|m| {
+            // A pointer to an entry of the provider. The pool holds a copy
+            // of it, so the entry is told by what it spawns.
+            Some(ElementModifier {
+                entity_class: entity_class(m.harvestable_element?.get(pools)?, store)?,
+                factor: m.harvestable_modifier,
+            })
+        })
+        .collect();
+    Some(GroundArea {
+        object_presets: (kind.get(pools)?.object_preset_paths.iter())
+            .map(|p| p.replace('\\', "/").to_ascii_lowercase())
+            .collect(),
+        factor: area.global_modifier,
+        modifiers,
+    })
 }
 
 /// Derive a group's mode from the rock's `MiningGlobalParams` family (the
@@ -215,6 +319,7 @@ mod tests {
         };
         assert_eq!(c.min_size(), 4);
         assert_eq!(c.max_size(), 6); // displayed "4–6"
+        assert!((c.average_size() - 4.5).abs() < 1e-6);
     }
 
     #[test]

@@ -52,6 +52,8 @@ pub struct ProviderLocations {
     /// provider GUID → every placement that carries it.
     #[serde(default)]
     sites: HashMap<Guid, Vec<Site>>,
+    /// planet or moon → the provider of its ground.
+    ground: HashMap<Guid, Guid>,
 }
 
 /// One placement that carries a provider: a field, a body, an asteroid base.
@@ -107,12 +109,14 @@ impl Ring {
 /// What the cook's walk finds in one socpak member.
 enum Found {
     Provider(Guid),
+    /// The provider of a planet's own ground, also found as a `Provider`.
+    Ground(Guid),
     Ring(Ring),
 }
 
 impl ProviderLocations {
     /// Bump when the cooked layout changes (for `ProcessedSnapshot` gating).
-    pub const COOK_SCHEMA_VERSION: u32 = 4;
+    pub const COOK_SCHEMA_VERSION: u32 = 5;
 
     /// Cook from a live p4k: walk the object containers of every solar system
     /// the `MegaMap` records list (only what they include, read in parallel)
@@ -130,15 +134,21 @@ impl ProviderLocations {
                 .into_iter()
                 .map(Found::Provider)
                 .collect();
+            out.extend(ground_preset(m, root).map(Found::Ground));
             out.extend(ring_shape(m, root).map(Found::Ring));
             out
         })?;
         let mut providers: HashMap<String, Vec<Guid>> = HashMap::new();
         let mut rings: HashMap<String, Ring> = HashMap::new();
+        let mut ground = HashMap::new();
         for (socpak, list) in found {
             for f in list {
                 match f {
                     Found::Provider(g) => providers.entry(socpak.clone()).or_default().push(g),
+                    Found::Ground(g) => {
+                        let places = containers.places_of(&socpak).into_iter();
+                        ground.extend(places.map(|(place, _)| (place, g)));
+                    }
                     Found::Ring(r) => {
                         rings.entry(socpak.clone()).or_insert(r);
                     }
@@ -147,6 +157,7 @@ impl ProviderLocations {
         }
         let mut pl = Self::compose(&containers, &providers);
         pl.sites = sites(&containers, &providers, &rings);
+        pl.ground = ground;
         Ok(pl)
     }
 
@@ -188,6 +199,13 @@ impl ProviderLocations {
     /// unknown one.
     pub fn sites_of(&self, provider: &Guid) -> &[Site] {
         self.sites.get(provider).map(Vec::as_slice).unwrap_or(&[])
+    }
+
+    /// The provider of a planet's or moon's own ground (`StarMapObject`
+    /// GUID). [`providers_at`](Self::providers_at) also lists those of its
+    /// ring, wrecks and asteroid bases.
+    pub fn ground_provider(&self, body: &Guid) -> Option<&Guid> {
+        self.ground.get(body)
     }
 
     /// The providers that apply at a place (`StarMapObject` GUID).
@@ -371,6 +389,17 @@ fn provider_presets(_socpak: &str, member: &str, root: &XmlNode) -> Vec<Guid> {
         .collect()
 }
 
+/// The provider on a planet's root entity: the one with a terrain
+/// (`ProceduralEntityParams`). A ring's sits on an object placed in the body's
+/// container.
+fn ground_preset(member: &str, root: &XmlNode) -> Option<Guid> {
+    let terrain = |n: &XmlNode| n.attr("__type") == Some("ProceduralEntityParams");
+    if !member.to_ascii_lowercase().ends_with("pivot.entxml") || !root.descendants().any(terrain) {
+        return None;
+    }
+    provider_presets("", member, root).into_iter().next()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -436,6 +465,27 @@ mod tests {
             found,
             [YELA.parse::<Guid>().unwrap(), RING.parse::<Guid>().unwrap()]
         );
+    }
+
+    /// The ring's provider is not the ground's, and neither is an asteroid
+    /// base's, whose root entity has no terrain.
+    #[test]
+    fn ground_provider_is_on_the_terrain_entity() {
+        let entity = |preset: &str, terrain: &str| {
+            let xml = format!(
+                r#"<Entity><PropertiesDataCore>{terrain}<HarvestableProviderComponent
+                   preset="{preset}"/></PropertiesDataCore></Entity>"#
+            );
+            decode(xml.as_bytes()).unwrap().unwrap()
+        };
+        let terrain = r#"<ProceduralEntity __type="ProceduralEntityParams"/>"#;
+        let body = entity(YELA, terrain);
+        assert_eq!(
+            ground_preset("stanton2c/pivot.entxml", &body),
+            YELA.parse().ok()
+        );
+        assert_eq!(ground_preset("stanton2c.soc", &entity(RING, "")), None);
+        assert_eq!(ground_preset("base/pivot.entxml", &entity(CLIO, "")), None);
     }
 
     /// Real-data check: validate against the probe's Clio socpak when present

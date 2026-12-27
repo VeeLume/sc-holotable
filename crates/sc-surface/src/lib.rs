@@ -60,6 +60,7 @@ mod climate;
 mod cover;
 mod ecosystem;
 mod map;
+mod object_preset;
 mod ore;
 mod pattern;
 mod planet;
@@ -69,6 +70,7 @@ mod vector;
 
 pub use cover::GroundType;
 pub use ecosystem::{Ecosystem, Ecosystems};
+pub use object_preset::{ObjectPreset, ObjectPresets};
 pub use ore::OrePoint;
 /// Re-export the canonical accessor trait so consumers can bring the
 /// `get` / `iter` / `len` / `values` surface into scope alongside the collections.

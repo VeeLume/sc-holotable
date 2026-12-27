@@ -43,6 +43,7 @@
 //! | `loot` | `loot` | loot tables of both generations, what their entries pick, and the corpses, actors and world containers carrying them (pulls `items`, `tags`) |
 //! | `refining` | `refining` | refining processes and the star-map places with a refinery (pulls `locations`) |
 //! | `surface` | `surface` | the ground of planets and moons: its height and kind at any point, the points that can carry ore (pulls `locations`) |
+//! | `prospects` | `prospects` | where the deposits of a planet or moon are on a shard (pulls `gathering`, `mining`, `surface`) |
 //! | `travel` | `travel` | leg costs for a ship's drive, detours around bodies, routes across jump links (pulls `locations`, `vehicles`) |
 //! | `ui` | `ui` | Building Blocks canvases (HUD layouts): widget trees, text styles and sources, the static layout solve, font styles; opt-in, not part of `foundations` |
 //! | `mining-items` | `mining_items` | mining modules and gadgets, and the shared mining modifier types |
@@ -193,6 +194,14 @@ pub mod surface {
     pub use sc_surface::*;
 }
 
+#[cfg(feature = "prospects")]
+pub mod prospects {
+    //! Deposits of planets and moons ([`sc_prospects`]): [`Prospects`] joins
+    //! a body's ground with its provider and rolls, for one shard, the
+    //! deposits near a place ([`Prospect`]).
+    pub use sc_prospects::*;
+}
+
 #[cfg(feature = "travel")]
 pub mod travel {
     //! Travel between star-map places ([`sc_travel`]): what a [`Route`]
@@ -288,7 +297,7 @@ pub mod prelude {
     };
     #[cfg(feature = "gathering")]
     pub use sc_gathering::{
-        Cluster, Deposit, GatherableElement, GatheringMode, Provider, ProviderGroup,
+        Cluster, Deposit, GatherableElement, GatheringMode, GroundArea, Provider, ProviderGroup,
         ProviderLocations, Providers,
     };
     #[cfg(feature = "items")]
@@ -329,6 +338,8 @@ pub mod prelude {
     };
     #[cfg(feature = "missions")]
     pub use sc_missions::Missions;
+    #[cfg(feature = "prospects")]
+    pub use sc_prospects::{Prospect, Prospects};
     #[cfg(feature = "refining")]
     pub use sc_refining::{
         Refineries, Refinery, RefineryPlacements, RefiningProcess, RefiningProcesses,
@@ -340,7 +351,9 @@ pub mod prelude {
         Resources, Volatility,
     };
     #[cfg(feature = "surface")]
-    pub use sc_surface::{Ecosystem, Ecosystems, GroundType, OrePoint, Surface};
+    pub use sc_surface::{
+        Ecosystem, Ecosystems, GroundType, ObjectPreset, ObjectPresets, OrePoint, Surface,
+    };
     #[cfg(feature = "tags")]
     pub use sc_tags::Tags;
     #[cfg(feature = "travel")]

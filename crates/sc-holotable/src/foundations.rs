@@ -89,7 +89,9 @@ pub fn build_foundations(datacore: &Datacore) -> Foundations {
 /// snapshot holds one GUID per code and would not load).
 /// v12 (2026-12-27): added optional `amenities: Amenities` field, and
 /// `Location::amenities` (a v11 snapshot would load with it empty).
-pub const HOLOTABLE_COOK_VERSION: u32 = 12;
+/// v13 (2026-12-27): `Provider::areas` and `GatherableElement::entity_class`
+/// (a v12 snapshot would not load).
+pub const HOLOTABLE_COOK_VERSION: u32 = 13;
 
 /// A batteries-included bundle of cooked indices, serializable for fast load.
 ///

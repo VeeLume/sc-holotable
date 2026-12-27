@@ -22,6 +22,7 @@ mod gathering;
 mod locations;
 mod loot;
 mod mining;
+mod prospects;
 mod refining;
 mod surface;
 mod vehicles;
@@ -62,6 +63,7 @@ fn main() -> ExitCode {
         acquisitions::CHECKS,
         gathering::CHECKS,
         mining::CHECKS,
+        prospects::CHECKS,
         refining::CHECKS,
         surface::CHECKS,
         extract::CHECKS,

@@ -1,0 +1,17 @@
+[package]
+name = "sc-prospects"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Joins three crates: what a body can carry (sc-gathering), where (sc-surface),
+# and what a rock there holds (sc-mining's RockSeed).
+sc-extract = { workspace = true }
+sc-gathering = { workspace = true }
+sc-mining = { workspace = true }
+sc-surface = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+sc-locations = { workspace = true }
