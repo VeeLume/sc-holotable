@@ -40,7 +40,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::mesh::{chunk, parse_nodes, read_data};
+use crate::mesh::{chunk, mesh_nodes, parse_nodes, read_data};
 use crate::{AssetSource, Error, Result};
 
 const STATOBJ_PHYSICS: u32 = 0x58DE_1772;
@@ -57,7 +57,7 @@ pub struct PhysicsProxies {
 #[derive(Debug, Clone, PartialEq)]
 pub struct PhysicsProxy {
     /// Index into the file's nodes ([`crate::MeshGeometry::nodes`]); `None`
-    /// for the root object.
+    /// when the shape is in the file's own frame.
     pub node: Option<usize>,
     pub kind: ProxyKind,
     pub shape: ProxyShape,
@@ -262,6 +262,9 @@ impl PhysicsProxies {
             return Ok(Self::default());
         };
         let nodes = parse_nodes(geometry).map_or(0, |n| n.len());
+        // A file with one mesh node states its shapes for the root object,
+        // but in the frame of that node, the first, as its mesh is.
+        let root = (nodes > 0 && mesh_nodes(geometry) == Some(1)).then_some(0);
         let counts: Vec<usize> = (0..SLOTS)
             .map(|i| u32_at(d, i * 4).map(|c| c as usize))
             .collect::<Result<_>>()?;
@@ -293,7 +296,7 @@ impl PhysicsProxies {
                     continue;
                 };
                 proxies.push(PhysicsProxy {
-                    node: (node < nodes).then_some(node),
+                    node: (node < nodes).then_some(node).or(root),
                     kind,
                     shape,
                     volume,
