@@ -38,6 +38,13 @@ pub struct Port {
     /// What the item here controls (`UsableDef`, `usableControl`).
     #[serde(default)]
     pub usable_control: Vec<PriorityGroup>,
+    /// `Pitch` / `Yaw` (`PitchLimit` / `YawLimit`), least and most, degrees:
+    /// how far what sits here may turn, whatever its own range is. A
+    /// thruster's port that names none holds it still.
+    #[serde(default)]
+    pub pitch: Option<[f32; 2]>,
+    #[serde(default)]
+    pub yaw: Option<[f32; 2]>,
 }
 
 /// Where a [`Port`] is defined.
@@ -68,6 +75,8 @@ impl Port {
             controllable_tags: p.controllable_tags.clone(),
             user_control: p.user_control.clone(),
             usable_control: p.usable_control.clone(),
+            pitch: p.pitch,
+            yaw: p.yaw,
         }
     }
 }
@@ -235,6 +244,8 @@ mod tests {
             controllable_tags: vec![],
             user_control: vec![],
             usable_control: vec![],
+            pitch: None,
+            yaw: None,
         }
     }
 

@@ -5,7 +5,7 @@
 use std::collections::{BTreeMap, HashMap};
 
 use sc_extract::{
-    AnimationClip, AnimationClips, AnimationDatabase, AssetSource, ChrParams, Datacore, Guid, Mesh,
+    AnimationClip, AnimationDatabase, AssetSource, ChrParams, Datacore, Fragment, Guid, Mesh,
     MeshGeometry, MeshNode, PhysicsProxies, RecordCollection,
 };
 use sc_items_visuals::Visuals;
@@ -450,44 +450,54 @@ fn invert(m: &Transform) -> Transform {
 /// Hyun's is bound deployed, lowered out of the ship for boarding).
 fn seated_pose(ctx: &PlaceContext, item: &Guid, geometry: &str) -> Option<(AnimationClip, f32)> {
     let adb = ctx.visuals.get(item)?.animation_database.as_deref()?;
-    let adb = match AnimationDatabase::read(ctx.assets, &AnimationDatabase::record_path(adb)) {
-        Ok(a) => a,
-        Err(error) => {
-            warn!(adb, %error, "animation database unreadable; item left in its bind pose");
-            return None;
-        }
-    };
-    let play = adb
-        .fragment("SeatState", "Retract")?
-        .layers
-        .first()?
-        .first()?
-        .clone();
-    let params = match ChrParams::read(ctx.assets, &ChrParams::path_for(geometry)) {
-        Ok(p) => p,
-        Err(error) => {
-            warn!(geometry, %error, "no chrparams; seat left in its bind pose");
-            return None;
-        }
-    };
-    let Some(path) = params.clip(&play.name) else {
-        warn!(geometry, clip = %play.name, "seat clip not in its chrparams; left in its bind pose");
-        return None;
-    };
-    let clip = match AnimationClips::read(ctx.assets, path) {
-        Ok(c) => c.clips.into_iter().next()?,
-        Err(error) => {
-            warn!(path, %error, "seat clip unreadable; left in its bind pose");
-            return None;
-        }
-    };
-    let frame = if play.speed < 0.0 {
+    let (clip, speed) = fragment_clip(ctx.assets, adb, geometry, |adb| {
+        adb.fragment("SeatState", "Retract")
+    })?;
+    let frame = if speed < 0.0 {
         0.0
     } else {
         f32::from(clip.last_frame())
     };
     debug!(geometry, clip = %clip.name, frame, "seat posed retracted");
     Some((clip, frame))
+}
+
+/// The first clip of the fragment `pick` takes from the Mannequin database
+/// `adb`, for a model whose clips its `.chrparams` lists, and the speed the
+/// fragment plays it at. `None` when there is no such fragment, or (with a
+/// warning) when a file on the way cannot be read.
+fn fragment_clip(
+    assets: &AssetSource,
+    adb: &str,
+    geometry: &str,
+    pick: impl Fn(&AnimationDatabase) -> Option<&Fragment>,
+) -> Option<(AnimationClip, f32)> {
+    let database = match AnimationDatabase::read(assets, &AnimationDatabase::record_path(adb)) {
+        Ok(a) => a,
+        Err(error) => {
+            warn!(adb, %error, "animation database unreadable; left in its bind pose");
+            return None;
+        }
+    };
+    let play = pick(&database)?.layers.first()?.first()?;
+    let params = match ChrParams::read(assets, &ChrParams::path_for(geometry)) {
+        Ok(p) => p,
+        Err(error) => {
+            warn!(geometry, %error, "no chrparams; left in its bind pose");
+            return None;
+        }
+    };
+    match params.read_clip(assets, &play.name) {
+        Ok(Some(clip)) => Some((clip, play.speed)),
+        Ok(None) => {
+            warn!(geometry, clip = %play.name, "clip not found; left in its bind pose");
+            None
+        }
+        Err(error) => {
+            warn!(geometry, clip = %play.name, %error, "clip unreadable; left in its bind pose");
+            None
+        }
+    }
 }
 
 fn read_item(
@@ -524,30 +534,69 @@ fn read_item(
 /// The frame of each of a hull's item-port helper nodes (`hardpoint_*`) in
 /// the ship's frame, keyed by lower-case port name: where the port sits
 /// (the translation column) and how it faces (its +Y axis is the way a
-/// thruster on it pushes, see [`port_axes`](crate::port_axes)). Empty
-/// without hull geometry or when the `.cga` cannot be read (with a
-/// warning).
+/// thruster on it pushes). Empty without hull geometry or when the `.cga`
+/// cannot be read (with a warning).
+///
+/// The hull is as the file has it, which is how it is drawn at rest. Some
+/// have their engines turned down there; [`flight_frames`] has them as they
+/// fly.
 ///
 /// One `.cga` read per call; vehicles sharing [`Vehicle::geometry`] share
 /// the result. The engine attaches an item port to the hull helper node
 /// of the same name; no typed link exists, so this joins on the name
 /// (scoped to one hull's nodes).
 pub fn port_frames(assets: &AssetSource, vehicle: &Vehicle) -> HashMap<String, Transform> {
+    frames(assets, vehicle, None)
+}
+
+/// [`port_frames`] with the hull as it flies: the start of the clip its
+/// Mannequin database plays for the `VTOL` fragment, which turns the engines
+/// down (the Terrapin, the Reliants and the Prowlers are drawn with them
+/// down). A hull without that fragment is as the file has it. What
+/// [`Flight::compute`](crate::Flight::compute) takes.
+///
+/// Mannequin names fragments by string; there is no typed path from the
+/// record to the clip.
+pub fn flight_frames(assets: &AssetSource, vehicle: &Vehicle) -> HashMap<String, Transform> {
+    fn vtol(adb: &AnimationDatabase) -> Option<&Fragment> {
+        (adb.fragments.iter()).find(|f| f.id.eq_ignore_ascii_case("VTOL") && f.tags.is_empty())
+    }
+    let pose = (vehicle.animation_database.as_deref())
+        .zip(vehicle.geometry.as_deref())
+        .and_then(|(adb, geometry)| fragment_clip(assets, adb, geometry, vtol))
+        .map(|(clip, speed)| {
+            let end = f32::from(clip.last_frame());
+            (clip, if speed < 0.0 { end } else { 0.0 })
+        });
+    frames(assets, vehicle, pose)
+}
+
+fn frames(
+    assets: &AssetSource,
+    vehicle: &Vehicle,
+    pose: Option<(AnimationClip, f32)>,
+) -> HashMap<String, Transform> {
     let Some(path) = vehicle.geometry.as_deref() else {
         return HashMap::new();
     };
-    let mesh = match Mesh::read(assets, path) {
+    let mut mesh = match Mesh::read(assets, path) {
         Ok(m) => m,
         Err(error) => {
             warn!(path, %error, "hull geometry unreadable; no port frames");
             return HashMap::new();
         }
     };
+    if let Some((clip, frame)) = pose {
+        let posed = clip.pose_nodes(&mesh.nodes, frame);
+        for (node, t) in mesh.nodes.iter_mut().zip(posed) {
+            node.transform = t;
+        }
+    }
     mesh.nodes
         .iter()
         .zip(world_transforms(&mesh.nodes))
-        .filter(|(n, _)| n.name.starts_with("hardpoint_"))
         .map(|(n, w)| (n.name.to_ascii_lowercase(), w))
+        .filter(|(name, _)| name.starts_with("hardpoint_"))
         .collect()
 }
 

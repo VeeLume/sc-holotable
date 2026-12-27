@@ -75,10 +75,11 @@ pub use distribution::{
     Allocation, Consumer, ItemReadout, Plant, Pool, PowerNetwork, Readout, Signals,
 };
 pub use eye::{Body, Eye, Pilot};
-pub use flight::{Accelerations, Burn, Flight, port_axes};
+pub use flight::{Accelerations, Burn, Flight};
 pub use fov::FovLimits;
 pub use geometry::{
-    Aabb, GeometryPaths, HullGeometry, PartMesh, Placement, Transform, apply, mul, port_frames,
+    Aabb, GeometryPaths, HullGeometry, PartMesh, Placement, Transform, apply, flight_frames, mul,
+    port_frames,
 };
 pub use interior::{Brush, Interior, ObjectContainer, PlacedEntity};
 pub use loadout::{Loadout, Refusal};

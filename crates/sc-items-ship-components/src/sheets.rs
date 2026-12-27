@@ -5,7 +5,7 @@ use sc_extract::generated::{
     DataForgeComponentParamsPtr, EFaceType, ESignatureType, EThrusterType, EntityClassDefinition,
     Handle, IFCSParams, SBaseResourceUnitPtr, SCItemQuantumDriveParams, SCItemRadarComponentParams,
     SCItemShieldGeneratorParams, SCItemThrusterParams, SCItemVehicleArmorParams,
-    SHealthComponentParams, SQuantumDriveParams, Vec3,
+    SHealthComponentParams, SQuantumDriveParams, ThrusterGimbalAxis, Vec3,
 };
 use sc_extract::{DataPools, Guid, RecordStore};
 use sc_resources::CargoQuantity;
@@ -190,6 +190,13 @@ pub struct Thruster {
     pub min_health_thrust_multiplier: f32,
     /// `onlyActiveInVTOL`.
     pub only_active_in_vtol: bool,
+    /// `gimbal.pitchAxis` / `gimbal.yawAxis`, least and most, degrees: how
+    /// far it swivels out of its port's +Y, 0 and 0 when it is fixed. The
+    /// port can narrow it.
+    #[serde(default)]
+    pub pitch: [f32; 2],
+    #[serde(default)]
+    pub yaw: [f32; 2],
 }
 
 /// `IFCSParams` on a flight controller, the legacy fields the PU runs
@@ -808,6 +815,11 @@ fn standard_units(u: &SBaseResourceUnitPtr, pools: &DataPools) -> f64 {
 }
 
 fn thruster(t: &SCItemThrusterParams, pools: &DataPools) -> Thruster {
+    let gimbal = t.gimbal.and_then(|g| g.get(pools));
+    let range = |axis: Option<Handle<ThrusterGimbalAxis>>| {
+        let axis = axis.and_then(|a| a.get(pools));
+        axis.map_or([0.0; 2], |a| [a.angle_min, a.angle_max])
+    };
     Thruster {
         thrust_capacity: t.thrust_capacity,
         thruster_type: t.thruster_type.clone(),
@@ -817,6 +829,8 @@ fn thruster(t: &SCItemThrusterParams, pools: &DataPools) -> Thruster {
             .map_or(0.0, |u| standard_units(u, pools)),
         min_health_thrust_multiplier: t.min_health_thrust_multiplier,
         only_active_in_vtol: t.only_active_in_vtol,
+        pitch: range(gimbal.and_then(|g| g.pitch_axis)),
+        yaw: range(gimbal.and_then(|g| g.yaw_axis)),
     }
 }
 

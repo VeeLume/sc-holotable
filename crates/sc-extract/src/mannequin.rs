@@ -2,7 +2,8 @@
 //!
 //! A geometry's `.chrparams` (same path, other extension) names its clips:
 //! `<Animation name="Retract" path="…_retract.caf"/>`, relative paths under
-//! the folder its `#filepath` entry gives. A Mannequin animation database
+//! the folder its `#filepath` entry gives. Many of those files are only in the
+//! `.dba` pack its `$TracksDatabase` entry names: [`ChrParams::read_clip`]. A Mannequin animation database
 //! (`.adb`, named by an entity's `SAnimationControllerParams.AnimationDatabase`
 //! relative to [`AnimationDatabase::ROOT`]) lists fragments: per fragment id
 //! (`SeatState`), options keyed by fragment tags (`Retract`) and tags, each a
@@ -36,7 +37,7 @@
 use std::collections::HashMap;
 
 use crate::object_container::{self, XmlNode};
-use crate::{AssetSource, Error, Result};
+use crate::{AnimationClip, AnimationClips, AssetSource, Error, Result};
 
 /// A geometry's clip list.
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -46,6 +47,9 @@ pub struct ChrParams {
     /// `name="*"` entries (a character skeleton's `path="*/*.caf"` under its
     /// `#filepath`). Resolve them with [`ChrParams::wildcard_clips`].
     pub wildcards: Vec<String>,
+    /// `$TracksDatabase`: the `.dba` packs that hold clips the archive does
+    /// not have as a `.caf`. [`ChrParams::read_clip`] looks in them.
+    pub databases: Vec<String>,
 }
 
 /// One `<Animation>` entry naming a clip file.
@@ -105,7 +109,16 @@ impl ChrParams {
                 },
             })
             .collect();
-        Ok(Self { clips, wildcards })
+        let databases = entries
+            .iter()
+            .filter(|e| e.attr("name") == Some("$TracksDatabase"))
+            .filter_map(|e| Some(e.attr("path")?.to_string()))
+            .collect();
+        Ok(Self {
+            clips,
+            wildcards,
+            databases,
+        })
     }
 
     /// The clip file `name` plays (case-insensitive), among the named
@@ -115,6 +128,57 @@ impl ChrParams {
             .iter()
             .find(|c| c.name.eq_ignore_ascii_case(name))
             .map(|c| c.path.as_str())
+    }
+
+    /// The clip `name` plays (case-insensitive), wherever it is: the `.caf`
+    /// of its entry, else the same clip in one of
+    /// [`ChrParams::databases`], else a `.caf` in a wildcard folder. `None`
+    /// when the list has no such clip or no file holds it.
+    ///
+    /// A name that only a wildcard covers and no pack holds costs a scan of
+    /// the archive listing.
+    pub fn read_clip(&self, assets: &AssetSource, name: &str) -> Result<Option<AnimationClip>> {
+        let found = |read: Result<AnimationClips>| match read {
+            Ok(c) => Ok(Some(c)),
+            Err(Error::FileNotInP4k(_)) => Ok(None),
+            Err(error) => Err(error),
+        };
+        let plain = |path: &str| {
+            let path = path.to_ascii_lowercase().replace('\\', "/");
+            path.strip_prefix("data/")
+                .map(str::to_string)
+                .unwrap_or(path)
+        };
+        let listed = self.clip(name);
+        if let Some(path) = listed
+            && let Some(file) = found(AnimationClips::read(assets, path))?
+        {
+            return Ok(file.clips.into_iter().next());
+        }
+        let folders: Vec<String> = (self.wildcards.iter())
+            .map(|f| format!("{}/", plain(f)))
+            .collect();
+        let file = format!("/{}.caf", name.to_ascii_lowercase());
+        let is_it = |clip: &AnimationClip| {
+            let at = plain(&clip.name);
+            match listed {
+                Some(path) => at == plain(path),
+                None => at.ends_with(&file) && folders.iter().any(|f| at.starts_with(f.as_str())),
+            }
+        };
+        for pack in &self.databases {
+            let pack = found(AnimationClips::read(assets, pack))?;
+            if let Some(clip) = pack.and_then(|p| p.clips.into_iter().find(&is_it)) {
+                return Ok(Some(clip));
+            }
+        }
+        if listed.is_some() {
+            return Ok(None);
+        }
+        match self.wildcard_clips(assets).get(&name.to_ascii_lowercase()) {
+            Some(path) => Ok(AnimationClips::read(assets, path)?.clips.into_iter().next()),
+            None => Ok(None),
+        }
     }
 
     /// Every loose `.caf` under the [`ChrParams::wildcards`] folders, keyed
@@ -307,6 +371,7 @@ mod tests {
         let p = ChrParams::parse(
             br##"<Params><AnimationList>
                 <Animation name="$AnimEventDatabase" path="a/events/x.animevents"/>
+                <Animation name="$TracksDatabase" path="Animations/Seats/kit.dba"/>
                 <Animation name="#filepath" path="Animations/Seats/kit"/>
                 <Animation name="deploy" path="x_deploy.caf"/>
                 <Animation name="Retract" path="x_Retract.caf"/>
@@ -315,6 +380,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(p.clips.len(), 3);
+        assert_eq!(p.databases, ["Animations/Seats/kit.dba"]);
         assert_eq!(
             p.clip("retract"),
             Some("Animations/Seats/kit/x_Retract.caf")

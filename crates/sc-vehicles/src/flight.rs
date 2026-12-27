@@ -1,32 +1,23 @@
 //! A loadout's flight performance under the legacy IFCS the PU runs
-//! (LIVE 4.10: `IFCSGameModeParams_Default.enableNewModel` is false).
+//! (LIVE 5.0: `IFCSGameModeParams_Default.enableNewModel` is false).
 
 use std::collections::HashMap;
 
+use sc_extract::RecordCollection;
 use sc_extract::generated::EThrusterType;
-use sc_extract::{AssetSource, RecordCollection};
 use sc_items::Items;
-use sc_items_ship_components::{ShipComponentKind, ShipComponents};
+use sc_items_ship_components::{ShipComponentKind, ShipComponents, Thruster};
 use serde::{Deserialize, Serialize};
 use tracing::warn;
 
-use crate::{Mounted, Vehicle, Vehicles, port_frames};
+use crate::{Mounted, Port, Transform, Vehicle, Vehicles};
 
 /// Standard gravity, m/s², for accelerations in G.
 const G: f64 = 9.80665;
 
-/// Where each of a hull's item ports pushes: the +Y axis of the helper node
-/// the port sits on, in the ship's frame (x right, y forward, z up), keyed
-/// by lower-case port name: the axes of [`port_frames`].
-pub fn port_axes(assets: &AssetSource, vehicle: &Vehicle) -> HashMap<String, [f64; 3]> {
-    port_frames(assets, vehicle)
-        .into_iter()
-        .map(|(name, w)| {
-            let y = [f64::from(w[0][1]), f64::from(w[1][1]), f64::from(w[2][1])];
-            (name, normalize(y))
-        })
-        .collect()
-}
+/// How well a thruster has to line up with a direction to count for it: the
+/// cosine the client compares with, 45°.
+const ALIGNED: f64 = 0.707;
 
 /// A loadout's flight figures.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -43,13 +34,14 @@ pub struct Flight {
     pub angular_velocity: [f32; 3],
     pub angular_velocity_boosted: [f32; 3],
     /// G per direction, and boosted × the afterburner's acceleration
-    /// multipliers.
-    pub acceleration: Accelerations,
-    pub acceleration_boosted: Accelerations,
+    /// multipliers. `None` when the hull has no helper for a thruster's
+    /// port, so that nothing says which way it pushes.
+    pub acceleration: Option<Accelerations>,
+    pub acceleration_boosted: Option<Accelerations>,
     /// Hydrogen burnt at full thrust, SCU per minute, per thruster type:
     /// `thrustCapacity` / 10 kN × `fuelBurnRatePer10KNewtonRN` per second
     /// (`FUN_1447adbf0`). Nothing burns at rest (the flight controller adds
-    /// no idle cost in LIVE 4.10).
+    /// no idle cost).
     pub hydrogen_burn: Burn,
     /// What the loadout's hydrogen tanks hold, SCU.
     pub hydrogen_capacity: f64,
@@ -75,26 +67,44 @@ pub struct Accelerations {
 }
 
 impl Flight {
-    /// The flight figures of `loadout` on `vehicle`, with `axes` from
-    /// [`port_axes`]; `None` without a flight controller.
+    /// The flight figures of `loadout` on `vehicle`, with `frames` from
+    /// [`flight_frames`](crate::flight_frames); `None` without a flight
+    /// controller.
     ///
-    /// Acceleration per direction is the thrust that pushes that way over
-    /// the mass: each thruster counts once, along the direction its port's
-    /// axis is most aligned with, by that component (a side maneuvering
-    /// thruster tilted 20° up adds to strafe, not to up), VTOL-only
-    /// thrusters left out. This is inferred from the data (the client's
-    /// acceleration solver was not decompiled); it reproduces spviewer's G
-    /// figures for the Centaurus.
+    /// Acceleration per direction is the thrust that way over the mass,
+    /// times the flight controller's linear scale, as the client caches it
+    /// (`FUN_1447e2230`, the same in 5.0): for each of the six directions
+    /// every thruster swivels towards it as far as its own range and its
+    /// port's let it, and counts by the cosine that is left when that is
+    /// above 0.707. One thruster can so count for several directions.
+    /// VTOL-only thrusters are left out.
+    ///
+    /// ```no_run
+    /// # use sc_extract::{AssetSource, RecordCollection};
+    /// # fn f(assets: &AssetSource, vehicles: &sc_vehicles::Vehicles,
+    /// #      items: &sc_items::Items,
+    /// #      components: &sc_items_ship_components::ShipComponents) {
+    /// use sc_vehicles::{Flight, flight_frames};
+    ///
+    /// for (_, ship) in vehicles.listed() {
+    ///     let frames = flight_frames(assets, ship);
+    ///     let flight = Flight::compute(ship, &ship.stock, vehicles, items, components, &frames);
+    ///     if let Some(a) = flight.and_then(|f| f.acceleration) {
+    ///         println!("strafe {:.1} G", a.right);
+    ///     }
+    /// }
+    /// # }
+    /// ```
     pub fn compute(
         vehicle: &Vehicle,
         loadout: &[Mounted],
         vehicles: &Vehicles,
         items: &Items,
         components: &ShipComponents,
-        axes: &HashMap<String, [f64; 3]>,
+        frames: &HashMap<String, Transform>,
     ) -> Option<Self> {
         let mut mass = f64::from(vehicle.hull_mass().unwrap_or(0.0));
-        let mut thrust = [0.0f64; 6]; // +x, -x, +y, -y, +z, -z
+        let mut thrust = Some([0.0f64; 6]); // +x, -x, +y, -y, +z, -z
         let mut control = None;
         let mut burn = Burn::default();
         let mut hydrogen_capacity = 0.0;
@@ -133,9 +143,17 @@ impl Flight {
                         EThrusterType::Retro => burn.retro += per_min,
                         _ => burn.maneuver += per_min,
                     }
-                    match axis(axes, &m.port, outer) {
-                        Some(a) => push(&mut thrust, a, f64::from(t.thrust_capacity)),
-                        None => warn!(port = %m.port, "thruster port has no hull helper"),
+                    let port = outer.is_none().then(|| vehicle.port(&m.port)).flatten();
+                    match frame(frames, &m.port, outer) {
+                        Some(f) => {
+                            if let Some(thrust) = &mut thrust {
+                                push(thrust, f, &Swivel::of(t, port), t.thrust_capacity);
+                            }
+                        }
+                        None => {
+                            warn!(port = %m.port, "thruster port has no hull helper");
+                            thrust = None;
+                        }
                     }
                 }
             }
@@ -147,33 +165,31 @@ impl Flight {
             );
         }
         let control = control?;
-        let g = |n: f64| if mass > 0.0 { n / mass / G } else { 0.0 };
-        let acceleration = Accelerations {
-            right: g(thrust[0]),
-            left: g(thrust[1]),
-            forward: g(thrust[2]),
-            backward: g(thrust[3]),
-            up: g(thrust[4]),
-            down: g(thrust[5]),
+        let scaled = |thrust: [f64; 6], positive: [f32; 3], negative: [f32; 3]| {
+            let g = |i: usize| {
+                let scale = [positive, negative][i % 2][i / 2];
+                let n = thrust[i] * f64::from(scale);
+                if mass > 0.0 { n / mass / G } else { 0.0 }
+            };
+            Accelerations {
+                right: g(0),
+                left: g(1),
+                forward: g(2),
+                backward: g(3),
+                up: g(4),
+                down: g(5),
+            }
         };
+        let (p, n) = (control.positive_linear_scale, control.negative_linear_scale);
+        let acceleration = thrust.map(|t| scaled(t, p, n));
         let (acceleration_boosted, angular_velocity_boosted) = match &control.afterburner {
             Some(ab) => {
-                let (p, n) = (
-                    ab.accel_multiplier_positive.map(f64::from),
-                    ab.accel_multiplier_negative.map(f64::from),
-                );
+                let times = |a: [f32; 3], b: [f32; 3]| std::array::from_fn(|i| a[i] * b[i]);
+                let p = times(p, ab.accel_multiplier_positive);
+                let n = times(n, ab.accel_multiplier_negative);
                 (
-                    Accelerations {
-                        right: acceleration.right * p[0],
-                        left: acceleration.left * n[0],
-                        forward: acceleration.forward * p[1],
-                        backward: acceleration.backward * n[1],
-                        up: acceleration.up * p[2],
-                        down: acceleration.down * n[2],
-                    },
-                    std::array::from_fn(|i| {
-                        control.max_angular_velocity[i] * ab.angular_velocity_multiplier[i]
-                    }),
+                    thrust.map(|t| scaled(t, p, n)),
+                    times(control.max_angular_velocity, ab.angular_velocity_multiplier),
                 )
             }
             None => (acceleration, control.max_angular_velocity),
@@ -194,33 +210,93 @@ impl Flight {
     }
 }
 
-/// The axis of a thruster's port, or of the outermost port above it (a
+/// The frame of a thruster's port, or of the outermost port above it (a
 /// thruster mounted on a bracket).
-fn axis<'a>(
-    axes: &'a HashMap<String, [f64; 3]>,
+fn frame<'a>(
+    frames: &'a HashMap<String, Transform>,
     port: &str,
     outer: Option<&str>,
-) -> Option<&'a [f64; 3]> {
-    axes.get(&port.to_ascii_lowercase())
-        .or_else(|| outer.and_then(|o| axes.get(&o.to_ascii_lowercase())))
+) -> Option<&'a Transform> {
+    frames
+        .get(&port.to_ascii_lowercase())
+        .or_else(|| outer.and_then(|o| frames.get(&o.to_ascii_lowercase())))
 }
 
-/// Add a thruster to the direction it is most aligned with, by that
-/// component of its axis.
-fn push(thrust: &mut [f64; 6], axis: &[f64; 3], capacity: f64) {
-    let i = (0..3)
-        .max_by(|&a, &b| axis[a].abs().total_cmp(&axis[b].abs()))
-        .unwrap_or(0);
-    let c = axis[i];
-    if c > 0.0 {
-        thrust[2 * i] += capacity * c;
-    } else {
-        thrust[2 * i + 1] -= capacity * c;
+/// How far a thruster turns in its port: least and most, radians.
+struct Swivel {
+    pitch: [f64; 2],
+    yaw: [f64; 2],
+}
+
+impl Swivel {
+    /// What the thruster's own range and its port's have in common
+    /// (`FUN_1447b95c0`). A port that names none holds it still: with its
+    /// thrusters free, the Vulture would accelerate at four times its rate.
+    fn of(t: &Thruster, port: Option<&Port>) -> Self {
+        let both = |own: [f32; 2], port: Option<[f32; 2]>| {
+            let [least, most] = port.unwrap_or_default();
+            [own[0].max(least), own[1].min(most)].map(|d| f64::from(d).to_radians())
+        };
+        Self {
+            pitch: both(t.pitch, port.and_then(|p| p.pitch)),
+            yaw: both(t.yaw, port.and_then(|p| p.yaw)),
+        }
+    }
+
+    /// The way it pushes when it turns towards `d` as far as it can, both in
+    /// the port's frame (`FUN_14478e940`): the pitch and yaw to `d`, each
+    /// weighted by how much of `d` lies in its plane and held to its range.
+    fn towards(&self, d: [f64; 3]) -> [f64; 3] {
+        // Below this the client takes a component for 0.
+        let [x, y, z] = normalize(d.map(|c| if c.abs() < 0.001 { 0.0 } else { c }));
+        let turn = |angle: f64, [least, most]: [f64; 2]| {
+            // Straight back is as far one way as the other: the range says
+            // which.
+            let back = std::f64::consts::PI - angle.abs() < 0.001;
+            let way = if least + most > 0.0 { 1.0 } else { -1.0 };
+            let angle = if back { angle.abs() * way } else { angle };
+            // As the client does it: the least wins over the most.
+            if angle < least {
+                least
+            } else {
+                angle.min(most)
+            }
+        };
+        let pitch = turn(z.atan2(y) * (y * y + z * z), self.pitch);
+        let yaw = turn((-x).atan2(y) * (x * x + y * y), self.yaw);
+        let along = |cos: f64| normalize([-yaw.sin(), cos, pitch.sin()]);
+        let [by_pitch, by_yaw] = [along(pitch.cos()), along(yaw.cos())];
+        let near = |v: [f64; 3]| dot(v, [x, y, z]);
+        if near(by_pitch) < near(by_yaw) {
+            by_yaw
+        } else {
+            by_pitch
+        }
     }
 }
 
+/// Add a thruster to every direction it can push in.
+fn push(thrust: &mut [f64; 6], frame: &Transform, swivel: &Swivel, capacity: f32) {
+    // The port's axes in the ship's frame; helpers can be scaled.
+    let axes: [[f64; 3]; 3] =
+        std::array::from_fn(|c| normalize(std::array::from_fn(|r| f64::from(frame[r][c]))));
+    for (i, thrust) in thrust.iter_mut().enumerate() {
+        let mut d = [0.0; 3];
+        d[i / 2] = if i % 2 == 0 { 1.0 } else { -1.0 };
+        let local = axes.map(|a| dot(a, d));
+        let aligned = dot(swivel.towards(local), local);
+        if aligned > ALIGNED {
+            *thrust += f64::from(capacity) * aligned;
+        }
+    }
+}
+
+fn dot(a: [f64; 3], b: [f64; 3]) -> f64 {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+}
+
 fn normalize(v: [f64; 3]) -> [f64; 3] {
-    let n = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+    let n = dot(v, v).sqrt();
     if n > 0.0 { v.map(|c| c / n) } else { v }
 }
 
@@ -228,15 +304,44 @@ fn normalize(v: [f64; 3]) -> [f64; 3] {
 mod tests {
     use super::*;
 
-    #[test]
-    fn thrust_projection() {
+    const LEVEL: Transform = [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+    ];
+
+    fn thrust(frame: &Transform, pitch: [f64; 2], yaw: [f64; 2]) -> [f64; 6] {
+        let rad = |r: [f64; 2]| r.map(f64::to_radians);
+        let swivel = Swivel {
+            pitch: rad(pitch),
+            yaw: rad(yaw),
+        };
         let mut t = [0.0; 6];
-        // A side maneuvering thruster on the left pushes right and a little
-        // up (Centaurus hardpoint_thruster_mav_front_side_left): it counts
-        // for strafe only.
-        push(&mut t, &[0.940, 0.0, 0.342], 1000.0);
-        push(&mut t, &[0.0, -1.0, 0.0], 500.0);
-        assert!((t[0] - 940.0).abs() < 1e-9);
-        assert_eq!((t[4], t[3]), (0.0, 500.0));
+        push(&mut t, frame, &swivel, 1000.0);
+        t.map(f64::round)
+    }
+
+    #[test]
+    fn a_fixed_thruster_counts_within_45_degrees() {
+        assert_eq!(thrust(&LEVEL, [0.0; 2], [0.0; 2])[2..4], [1000.0, 0.0]);
+        // Pushes right and 20 degrees up (Centaurus
+        // hardpoint_thruster_mav_front_side_left): strafe only.
+        let (s, c) = 20f32.to_radians().sin_cos();
+        let side = [[0.0, c, -s, 0.0], [-1.0, 0.0, 0.0, 0.0], [0.0, s, c, 0.0]];
+        let t = thrust(&side, [0.0; 2], [0.0; 2]);
+        assert_eq!(t, [940.0, 0.0, 0.0, 0.0, 0.0, 0.0]);
+    }
+
+    #[test]
+    fn a_swivelling_thruster_counts_for_each_direction_it_reaches() {
+        // Forward by default, down to its left and right by yaw.
+        let t = thrust(&LEVEL, [0.0; 2], [-90.0, 90.0]);
+        assert_eq!(t, [1000.0, 1000.0, 1000.0, 0.0, 0.0, 0.0]);
+        // One-sided, as a hull port narrows it: a positive yaw turns left.
+        let t = thrust(&LEVEL, [0.0; 2], [0.0, 60.0]);
+        assert_eq!(t, [0.0, 866.0, 1000.0, 0.0, 0.0, 0.0]);
+        // Pitch reaches up; straight back is reached by a full turn.
+        let t = thrust(&LEVEL, [0.0, 180.0], [0.0; 2]);
+        assert_eq!(t, [0.0, 0.0, 1000.0, 1000.0, 1000.0, 0.0]);
     }
 }
