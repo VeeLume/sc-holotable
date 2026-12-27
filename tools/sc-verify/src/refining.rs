@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 use sc_extract::generated::DataForgeComponentParamsPtr;
 use sc_extract::{Guid, RecordCollection};
-use sc_locations::ObjectContainers;
+use sc_locations::{Amenities, AmenityKind, ObjectContainers};
 use sc_refining::{
     Refineries, RefineryPlacements, RefiningProcesses, RefiningQuality, RefiningSpeed,
 };
@@ -33,7 +33,8 @@ fn processes(w: &World) -> Outcome {
     Ok(format!("{} processes", processes.len()))
 }
 
-/// Refineries reach at least 15 places.
+/// Refineries reach at least 15 places, and the star map's service lists
+/// differ from what is built, both ways.
 fn places(w: &World) -> Outcome {
     let refineries = Refineries::build(&w.datacore);
     assert!(!refineries.is_empty(), "no refinery class");
@@ -42,7 +43,21 @@ fn places(w: &World) -> Outcome {
     })?;
     let reached = placements.places().count();
     assert!(reached >= 15, "refineries reach only {reached} places");
-    Ok(format!("{reached} places"))
+    let amenities = Amenities::build(w.datacore.records());
+    let mut listed = HashSet::new();
+    for l in w.locations().values() {
+        if amenities.of(l).any(|a| a.kind == AmenityKind::Refinery) {
+            listed.insert(l.guid);
+        }
+    }
+    let built: HashSet<Guid> = placements.places().copied().collect();
+    let unlisted = built.difference(&listed).count();
+    let unbuilt = listed.difference(&built).count();
+    // `Location::amenities` warns about both; once either is 0, reword it.
+    assert!(unlisted > 0 && unbuilt > 0, "{unlisted} / {unbuilt}");
+    Ok(format!(
+        "{reached} places, {unlisted} do not list it; {unbuilt} list one without having it"
+    ))
 }
 
 /// No object container places a crafter (item fabricators and benches are

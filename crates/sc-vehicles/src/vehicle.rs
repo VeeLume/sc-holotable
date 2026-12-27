@@ -64,9 +64,13 @@ pub struct Vehicle {
     /// object containers placed in the ship (see [`crate::Interior`]).
     #[serde(default)]
     pub object_containers: Vec<crate::ObjectContainer>,
-    /// `SEntityInsuranceProperties.shipInsuranceParams`: what an insurance
-    /// claim costs in time and money; `None` for vehicles that cannot be
-    /// insured.
+    /// `SEntityInsuranceProperties.shipInsuranceParams`; `None` for vehicles
+    /// that cannot be insured.
+    ///
+    /// **Not what a claim costs today.** The records still carry the values
+    /// (LIVE 5.0), but the client works a claim's time and fee out from the
+    /// global `GlobalItemRecovery` record (`economyParams`) and the ship's
+    /// retail price, which the server sends and no record holds.
     #[serde(default)]
     pub insurance: Option<Insurance>,
     /// The base hull its insurance names

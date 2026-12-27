@@ -13,6 +13,15 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **The services of a place (`sc-locations`)**: `Location::amenities` lists what the star map shows for it, and the new `Amenities` says what each entry is: a typed `AmenityKind` (hangars and landing pads with their `PadSize`, docking, clinic, refinery, shops, commodity trading), its display key and icon. These are the game's own lists and not always right: an empty one does not say that the place has nothing, and some name a refinery that is not built. `build_foundations` builds it too, as `Foundations::amenities`; snapshots move to cook version 12.
+
+### Changed (breaking)
+
+- **Lagrange points have their own kind (`sc-locations`)**: `LocationKind::LagrangePoint`, which came as `Unrecognized("LagrangePoint")` since 5.0, and `LocationKind::OutpostOnInteraction`, which no place uses yet. A `match` over every kind has to name both. Persisted `Locations` have to be built again.
+- **`Location` has a new field (`sc-locations`)**: code that builds one by hand has to name `amenities`.
+
 ## [v0.71.0] - 2026-12-26
 
 ### Added

@@ -4,7 +4,8 @@ use std::collections::{HashMap, HashSet};
 
 use sc_extract::{Guid, ProxyShape, RecordCollection};
 use sc_locations::{
-    InteriorRoot, JumpLinks, LocationInterior, LocationKind, ObjectContainers, Transform,
+    Amenities, AmenityKind, InteriorRoot, JumpLinks, LocationInterior, LocationKind,
+    ObjectContainers, PadSize, Transform,
 };
 
 use crate::world::World;
@@ -16,6 +17,8 @@ pub const CHECKS: &[Check] = &[
     ("locations::bodies", bodies),
     ("locations::orbits", orbits),
     ("locations::jump_links", jump_links),
+    ("locations::kinds", kinds),
+    ("locations::amenities", amenities),
     ("locations::interior", interior),
     ("locations::interior_nested", interior_nested),
     ("locations::interior_roots", interior_roots),
@@ -74,6 +77,59 @@ fn waypoints(w: &World) -> Outcome {
     assert_eq!(h.quantum.arrival_radius, 1_050_000.0);
     assert!(waypoints.travel(&crusader, &hurston) < waypoints.distance(&crusader, &hurston));
     Ok(format!("{} waypoints", waypoints.len()))
+}
+
+/// Every star-map type and every kind of service has a variant, and Lagrange
+/// points have their own.
+fn kinds(w: &World) -> Outcome {
+    let store = w.datacore.records();
+    for h in store.records.multi_feature.star_map_object_type.values() {
+        let name = &h.get(&store.pools).ok_or("no type record")?.name;
+        let kind = LocationKind::from_dcb_str(name);
+        assert!(!matches!(kind, LocationKind::Unrecognized(_)), "{name:?}");
+    }
+    for a in Amenities::build(store).values() {
+        assert!(!matches!(a.kind, AmenityKind::Unrecognized(_)), "{a:?}");
+        assert!(a.display_name(w.locale()).is_some(), "{a:?} has no text");
+    }
+    // The points themselves are right below the star, five per planet.
+    let points = w.locations().values().filter(|l| {
+        let parent = l.parent.and_then(|p| w.locations().get(&p));
+        l.kind == LocationKind::LagrangePoint
+            && parent.is_some_and(|p| p.kind == LocationKind::Star)
+    });
+    let points = points.count();
+    assert!(points > 0 && points % 5 == 0, "{points} Lagrange points");
+    Ok(format!("{points} Lagrange points"))
+}
+
+/// Lorville lists what a landing zone has, and every entry a place names is
+/// a record.
+fn amenities(w: &World) -> Outcome {
+    let amenities = Amenities::build(w.datacore.records());
+    let named = |n: &str| {
+        let mut all = w.locations().values();
+        all.find(|l| l.display_name(w.locale()) == Some(n) && !l.amenities.is_empty())
+    };
+    let lorville = named("Lorville").ok_or("Lorville lists nothing")?;
+    let kinds: Vec<_> = amenities.of(lorville).map(|a| a.kind.clone()).collect();
+    for kind in [
+        AmenityKind::Hangar(PadSize::ExtraLarge),
+        AmenityKind::Hospital,
+        AmenityKind::CommodityFreightElevator,
+    ] {
+        assert!(kinds.contains(&kind), "Lorville has no {kind:?}: {kinds:?}");
+    }
+    let mut places = 0;
+    let mut refineries = 0;
+    for l in w.locations().values().filter(|l| !l.amenities.is_empty()) {
+        places += 1;
+        assert_eq!(amenities.of(l).count(), l.amenities.len(), "{}", l.guid);
+        let refines = amenities.of(l).any(|a| a.kind == AmenityKind::Refinery);
+        refineries += usize::from(refines);
+    }
+    assert!(places > 0 && refineries > 0);
+    Ok(format!("{places} places, {refineries} with a refinery"))
 }
 
 /// Two outposts on one body are exactly as far apart as their authored

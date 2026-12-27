@@ -13,7 +13,7 @@ use sc_extract::{
 use sc_gathering::Providers;
 use sc_items::{Items, ItemsBuilder};
 use sc_law::{Jurisdictions, JurisdictionsBuilder};
-use sc_locations::{Locations, LocationsBuilder};
+use sc_locations::{Amenities, AmenitiesBuilder, Locations, LocationsBuilder};
 use sc_manufacturers::{Manufacturers, ManufacturersBuilder};
 use sc_resources::{Resources, ResourcesBuilder};
 use sc_tags::{Tags, TagsBuilder};
@@ -28,6 +28,8 @@ pub struct Foundations {
     pub resources: Resources,
     pub jurisdictions: Jurisdictions,
     pub locations: Locations,
+    /// What a [`sc_locations::Location::amenities`] entry is.
+    pub amenities: Amenities,
     pub paths: RecordPaths,
     /// Resource-gathering providers (mining/salvage/plants spine). Built after
     /// the bundled walk because it needs `paths` (to classify gathering mode
@@ -41,7 +43,7 @@ pub struct Foundations {
 /// the walk is a full pass and the four type-readers ride along for free —
 /// strictly cheaper than five independent `X::build`s.
 pub fn build_foundations(datacore: &Datacore) -> Foundations {
-    let (items, tags, manufacturers, resources, jurisdictions, locations, paths) =
+    let (items, tags, manufacturers, resources, jurisdictions, locations, amenities, paths) =
         BundledWalk::new(datacore).run((
             ItemsBuilder::default(),
             TagsBuilder::default(),
@@ -49,6 +51,7 @@ pub fn build_foundations(datacore: &Datacore) -> Foundations {
             ResourcesBuilder::default(),
             JurisdictionsBuilder::default(),
             LocationsBuilder::default(),
+            AmenitiesBuilder::default(),
             RecordPathsBuilder::default(),
         ));
     // gathering needs `paths` (mode classification), so it's a cheap post-walk
@@ -61,6 +64,7 @@ pub fn build_foundations(datacore: &Datacore) -> Foundations {
         resources,
         jurisdictions,
         locations,
+        amenities,
         paths,
         gathering,
     }
@@ -83,7 +87,9 @@ pub fn build_foundations(datacore: &Datacore) -> Foundations {
 /// snapshot would load with them empty).
 /// v11 (2026-12-03): `Manufacturers` indexes every record per code (a v10
 /// snapshot holds one GUID per code and would not load).
-pub const HOLOTABLE_COOK_VERSION: u32 = 11;
+/// v12 (2026-12-27): added optional `amenities: Amenities` field, and
+/// `Location::amenities` (a v11 snapshot would load with it empty).
+pub const HOLOTABLE_COOK_VERSION: u32 = 12;
 
 /// A batteries-included bundle of cooked indices, serializable for fast load.
 ///
@@ -99,6 +105,7 @@ pub struct HolotableSnapshot {
     pub resources: Option<Resources>,
     pub jurisdictions: Option<Jurisdictions>,
     pub locations: Option<Locations>,
+    pub amenities: Option<Amenities>,
     pub paths: Option<RecordPaths>,
     pub gathering: Option<Providers>,
 }
@@ -113,6 +120,7 @@ impl HolotableSnapshot {
             resources: Some(f.resources.clone()),
             jurisdictions: Some(f.jurisdictions.clone()),
             locations: Some(f.locations.clone()),
+            amenities: Some(f.amenities.clone()),
             paths: Some(f.paths.clone()),
             gathering: Some(f.gathering.clone()),
         }
