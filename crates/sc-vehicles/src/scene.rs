@@ -11,7 +11,11 @@ use crate::{Mounted, Vehicle};
 /// item's own ports as its record defines them; a vehicle's port that names
 /// no helper (every hull-XML hardpoint, and entity ports like the Mk V's
 /// `hardpoint_tail`) on the hull node of the same name, the engine's
-/// attach rule for vehicle ports. Docked vehicles are drawn too, on their
+/// attach rule for vehicle ports. A port whose helper is the ship's root
+/// part (the Liberator's relays, `anvil_liberator`) puts its item at an
+/// offset from the ship's origin, whether or not the hull has a node of that
+/// name: such an attachment has no [`bone`](sc_items_visuals::Attachment::bone).
+/// Docked vehicles are drawn too, on their
 /// ports. `read_cdf` reads a `.cdf` assembly by path. `None` when the
 /// vehicle has no geometry.
 ///
@@ -56,7 +60,17 @@ pub fn scene(
             flags: p.flags.join(" "),
         })
         .collect();
-    visuals.mounted_scene(palettes, guid, &ports, &attached(loadout), read_cdf)
+    let mut scene = visuals.mounted_scene(palettes, guid, &ports, &attached(loadout), read_cdf)?;
+    for a in &mut scene.root.attachments {
+        a.bone = a.bone.take().filter(|bone| !is_root_part(vehicle, bone));
+    }
+    Some(scene)
+}
+
+/// Whether `helper` is the vehicle XML's root part, which stands for the ship
+/// itself: a lookup within one ship, by the name both its files write.
+fn is_root_part(vehicle: &Vehicle, helper: &str) -> bool {
+    (vehicle.hull.iter()).any(|p| p.parent.is_none() && p.name.eq_ignore_ascii_case(helper))
 }
 
 /// A resolved loadout tree as [`Attached`] entries: every level explicit.

@@ -1,9 +1,12 @@
 //! `sc-vehicles`.
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use sc_extract::generated::{EFaceType, EItemType};
-use sc_extract::{Guid, RecordCollection, Value};
+use sc_extract::{
+    CharacterDefinition, Guid, MeshGeometry, RecordCollection, Value, node_transforms,
+};
+use sc_items_visuals::Palettes;
 use sc_vehicles::{
     Accelerations, Defense, Flight, Listing, Loadout, Mounted, Port, Quantum, ResourceProfiles,
     Vehicle, fits, flight_frames, is_editable,
@@ -23,7 +26,63 @@ pub const CHECKS: &[Check] = &[
     ("vehicles::salvage_slots", salvage_slots),
     ("vehicles::salvage_heads_are_not_insured", salvage_heads),
     ("vehicles::slots_below_locked_ones", slots_below),
+    ("vehicles::items_on_the_root_part", on_root_part),
 ];
+
+/// A port whose helper is the ship's root part places its item from the
+/// ship's origin: where the hull has a node of that name, it is there too.
+fn on_root_part(w: &World) -> Outcome {
+    let palettes = Palettes::build(&w.datacore);
+    let mut hulls: BTreeMap<String, String> = BTreeMap::new();
+    let mut items = 0;
+    for (guid, v) in w.vehicles().iter() {
+        let Some(visual) = w.visuals().get(guid) else {
+            continue;
+        };
+        let root = v.hull.iter().find(|p| p.parent.is_none());
+        let (Some(root), Some(path)) = (root, &v.geometry) else {
+            continue;
+        };
+        let on_root = |port: &str| {
+            let helper = visual.port(port).and_then(|p| p.helper.as_deref());
+            helper.is_some_and(|h| h.eq_ignore_ascii_case(&root.name))
+        };
+        if !v.stock.iter().any(|m| m.item.is_some() && on_root(&m.port)) {
+            continue;
+        }
+        hulls.insert(path.to_ascii_lowercase(), root.name.clone());
+        let scene = sc_vehicles::scene(w.visuals(), &palettes, guid, v, &v.stock, |path| {
+            CharacterDefinition::read(&w.assets, path).map_err(|e| e.to_string())
+        });
+        for a in scene.iter().flat_map(|s| &s.root.attachments) {
+            if a.port.as_deref().is_some_and(on_root) {
+                assert_eq!(a.bone, None, "{} {:?}", w.name(guid), a.port);
+                items += 1;
+            }
+        }
+    }
+    let (mut with, mut without) = (0, 0);
+    for (path, root) in &hulls {
+        let mesh = MeshGeometry::read_shape_level(&w.assets, path, 2)?;
+        let node = (mesh.nodes.iter()).position(|n| n.name.eq_ignore_ascii_case(root));
+        let Some(node) = node else {
+            without += 1;
+            continue;
+        };
+        let at = node_transforms(&mesh.nodes)[node];
+        for (r, row) in at.iter().enumerate() {
+            for (c, value) in row.iter().enumerate() {
+                let identity = f32::from(u8::from(r == c));
+                assert!((value - identity).abs() < 1e-3, "{path} {root}: {at:?}");
+            }
+        }
+        with += 1;
+    }
+    assert!(items > 0, "nothing sits on a root part");
+    Ok(format!(
+        "{items} items; {with} hulls have the node, {without} do not"
+    ))
+}
 
 /// The vehicles a player can own.
 fn offered(w: &World) -> impl Iterator<Item = (&Guid, &Vehicle)> {

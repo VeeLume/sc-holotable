@@ -186,8 +186,11 @@ pub struct Port {
     /// `SItemPortDef.Name` (`magazine_attach`, `$slot_rifle_1`). Inventory
     /// dumps identify a child's port by crc32c of this name.
     pub name: String,
-    /// The helper the child attaches to (`SItemPortDefAttachmentImplementationBone`):
-    /// a skeleton bone or a geometry node of this item (`magAttach`).
+    /// The helper the child attaches to: a skeleton bone or a geometry node
+    /// of this item (`magAttach`). A port attaches its child to a bone, as an
+    /// entity of its own (the barrel and power array of a ship gun) or as a
+    /// static object; each names the helper the same way. `None` for a
+    /// [`skinned`](Self::skinned) port and where the record names none.
     pub helper: Option<String>,
     /// The helper's `Offset`.
     pub offset: Transform,
@@ -564,26 +567,26 @@ fn transform(h: Option<Handle<QuatT>>, pools: &DataPools) -> Transform {
 
 fn port(h: Handle<sc_extract::generated::SItemPortDef>, pools: &DataPools) -> Option<Port> {
     let p = h.get(pools)?;
-    let helper = match &p.attachment_implementation {
-        Some(
-            SItemPortDefAttachmentImplementationBasePtr::SItemPortDefAttachmentImplementationBone(
-                b,
-            ),
-        ) => b
-            .get(pools)
-            .and_then(|b| b.helper)
-            .and_then(|n| n.get(pools))
-            .and_then(|n| n.helper)
-            .and_then(|h| h.get(pools)),
+    use SItemPortDefAttachmentImplementationBasePtr as Kind;
+    let node = match &p.attachment_implementation {
+        Some(Kind::SItemPortDefAttachmentImplementationBone(b)) => {
+            b.get(pools).and_then(|b| b.helper)
+        }
+        Some(Kind::SItemPortDefAttachmentImplementationEntity(e)) => {
+            e.get(pools).and_then(|e| e.helper)
+        }
+        Some(Kind::SItemPortDefAttachmentImplementationStatObj(o)) => {
+            o.get(pools).and_then(|o| o.helper)
+        }
         _ => None,
     };
+    let helper = node
+        .and_then(|n| n.get(pools))
+        .and_then(|n| n.helper)
+        .and_then(|h| h.get(pools));
     let skinned = matches!(
         p.attachment_implementation,
-        Some(
-            SItemPortDefAttachmentImplementationBasePtr::SItemPortDefAttachmentImplementationSkin(
-                _
-            )
-        )
+        Some(Kind::SItemPortDefAttachmentImplementationSkin(_))
     );
     Some(Port {
         name: p.name.clone(),
