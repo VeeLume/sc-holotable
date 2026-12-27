@@ -1,4 +1,5 @@
-//! The ground of planets and moons: how high it is at any point.
+//! The ground of planets and moons: how high it is at any point, what kind it
+//! is, and the points that can carry a deposit.
 //!
 //! A [`Surface`] is one body's terrain, read from the archive and computed as
 //! the client computes it. Everything is in the body's own frame, the one
@@ -34,25 +35,41 @@
 //!   Nyx I.)
 //! - One repeating relief map per ecosystem, named by the `.eco` files
 //!   ([`Ecosystems`]).
+//! - The kind of ground: humidity and temperature, from texture slot 4 of the
+//!   material and a repeating map per ecosystem, looked up in the document's
+//!   tables ([`Surface::ground_type`]).
+//! - The points that can carry a deposit: a fixed pattern laid over cells of
+//!   about 600 m ([`Surface::ore_points`]).
 //!
 //! # How good it is (LIVE 5.0)
 //!
-//! Within 2 cm of the height the client itself prints, at 14 points of a
-//! flight over Pyro VI. Outposts on the planets and moons of Stanton and Pyro
+//! Within 3 cm of the height the client itself prints, at 14 points over Pyro
+//! VI and 6 over Pyro II. Outposts on the planets and moons of Stanton and Pyro
 //! stand within centimetres of it. Nyx I, built with the game's newer planet
 //! format, is less exact: its nine places are up to 1.5 m off.
+//!
+//! The kind of ground fits what grows in photographs at 11 of 13 spots, all in
+//! one place on Pyro VI. Ore points are checked at four deposits on
+//! Pyro II.
 //!
 //! Not read: rivers, holes and other local changes to the terrain (`areas`
 //! and `geometryModifiers` in the document). A cave mouth or a levelled
 //! building site can differ. Rocks and buildings are not part of the ground.
 
+mod climate;
+mod cover;
 mod ecosystem;
 mod map;
+mod ore;
+mod pattern;
 mod planet;
 mod surface;
 mod trig;
+mod vector;
 
+pub use cover::GroundType;
 pub use ecosystem::{Ecosystem, Ecosystems};
+pub use ore::OrePoint;
 /// Re-export the canonical accessor trait so consumers can bring the
 /// `get` / `iter` / `len` / `values` surface into scope alongside the collections.
 pub use sc_extract::RecordCollection;

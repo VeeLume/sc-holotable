@@ -12,11 +12,16 @@ use sc_surface::{Ecosystems, Surface};
 use crate::world::World;
 use crate::{Check, Outcome};
 
-pub const CHECKS: &[Check] = &[("surface::flight", flight), ("surface::outposts", outposts)];
+pub const CHECKS: &[Check] = &[
+    ("surface::flight", flight),
+    ("surface::outposts", outposts),
+    ("surface::ore_points", ore_points),
+    ("surface::ground_types", ground_types),
+];
 
-/// Body-frame positions over Pyro VI and the ground height under them, as
-/// the client's display info printed both (LIVE 5.0, 2026-12-27): 131 km up
-/// to standing on the ground, 360 to 2,300 m high.
+/// Body-frame positions, and the ground height under them as the client's
+/// display info printed both (LIVE 5.0, 2026-12-27). Over Pyro VI, 12 degrees
+/// south: 131 km up to standing on the ground, 360 to 2,300 m high.
 const FLIGHT: &[([f64; 3], f64)] = &[
     ([-292743.108285, 278743.922554, -90445.403805], 364.375),
     ([-221833.097693, 212784.764481, -69697.558283], 426.0625),
@@ -32,6 +37,16 @@ const FLIGHT: &[([f64; 3], f64)] = &[
     ([-163965.489025, 227438.292213, -60181.594955], 1393.75),
     ([-159588.915844, 231253.873116, -60032.741424], 1898.96875),
     ([-155338.589162, 234604.374672, -58861.302263], 2147.4375),
+];
+
+/// Over Pyro II, 31 degrees south, where the polar tiling counts fully.
+const FLIGHT_SOUTH: &[([f64; 3], f64)] = &[
+    ([373852.034284, -263163.628119, -269438.320124], 770.0),
+    ([373748.169781, -262591.448195, -269847.318374], 809.5),
+    ([373743.008789, -262033.958607, -270062.552474], 816.1875),
+    ([373645.590432, -262074.564891, -270097.065531], 802.1875),
+    ([373593.916612, -262049.865017, -270161.400208], 784.8125),
+    ([373586.100780, -262006.711254, -270210.184616], 786.125),
 ];
 
 fn body<'a>(w: &'a World, id: &str) -> Result<&'a Body, String> {
@@ -53,6 +68,11 @@ fn flight(w: &World) -> Outcome {
         assert!(off < 0.1, "{off:.2} m off at {position:?}");
         worst = worst.max(off);
     }
+    let south = Surface::read(&w.assets, &ecosystems, body(w, "pyro2")?)?.ok_or("no terrain")?;
+    let off: Vec<f64> = (FLIGHT_SOUTH.iter())
+        .map(|(position, printed)| south.height(*position) - printed)
+        .collect();
+    assert!(off.iter().all(|o| o.abs() < 0.1), "Pyro II: {off:.2?}");
     let start = Instant::now();
     let sum: f64 = (0..100_000)
         .map(|i| f64::from(i).sin_cos())
@@ -60,7 +80,7 @@ fn flight(w: &World) -> Outcome {
         .sum();
     assert!(sum.is_finite());
     Ok(format!(
-        "{} points, at most {worst:.3} m off; read in {read:.1} s, 100,000 heights in {:.2} s",
+        "{} points, at most {worst:.3} m off; Pyro II {off:.2?}; read in {read:.1} s, 100,000 heights in {:.2} s",
         FLIGHT.len(),
         start.elapsed().as_secs_f64()
     ))
@@ -117,6 +137,106 @@ fn outposts(w: &World) -> Outcome {
     Ok(format!(
         "{standing} of {places} stand within 25 cm of the ground{out}"
     ))
+}
+
+/// Deposits visited on Pyro II lie at a point the library names. The rocks of
+/// the first two were scanned and come from the seed there
+/// (`mining::scanned_surface_rocks`).
+fn ore_points(w: &World) -> Outcome {
+    /// Near Sunset Mesa (2026-12-27), as worked out before the visit: the
+    /// direction of the place and its seed.
+    const VISITED: &[([f64; 3], u32)] = &[
+        ([373_591.66, -262_047.42, -270_116.85], 1_450_415_381),
+        ([375_251.69, -261_087.23, -268_766.96], 1_307_337_004),
+        ([374_959.16, -260_458.67, -269_831.68], 1_979_936_187),
+    ];
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let pyro2 = body(w, "pyro2")?;
+    let surface = Surface::read(&w.assets, &ecosystems, pyro2)?.ok_or("no terrain")?;
+    for (place, seed) in VISITED {
+        let points: Vec<_> = surface.ore_points(*place, 2_000.0).ok_or("v4")?.collect();
+        let point = (points.iter().find(|p| p.seed == *seed))
+            .ok_or_else(|| format!("no point with seed {seed} among {points:?}"))?;
+        let ground = surface.ground(*place);
+        let off = length(std::array::from_fn(|i| point.position[i] - ground[i]));
+        assert!(off < 0.1, "{seed} is {off:.1} m off");
+    }
+    // Found by chance on another shard: where the photos of its rocks were
+    // taken on foot, so measured, not worked out. Of all places on a body,
+    // 1 in 130 is this near to an ore point.
+    const FOUND: [[f64; 3]; 2] = [
+        [-477_896.9, 229_573.5, -9_751.85],
+        [-477_905.5, 229_558.7, -9_747.74],
+    ];
+    let near = FOUND.map(|at| {
+        let from = surface.ground(at);
+        (surface.ore_points(at, 1_000.0).into_iter().flatten())
+            .map(|p| length(std::array::from_fn(|i| p.position[i] - from[i])))
+            .fold(f64::INFINITY, f64::min)
+    });
+    assert!(
+        near.iter().all(|n| *n < 30.0),
+        "found by chance: {near:.1?} m off"
+    );
+    // One point per cell, over the edges of the cube's faces too.
+    let mut density = Vec::new();
+    for at in [
+        [1.0, 0.0, 0.0],
+        [1.0, 1.0, 0.2],
+        [1.0, -1.0, 1.0],
+        [0.1, 0.2, -1.0],
+    ] {
+        let start = Instant::now();
+        let points: Vec<_> = surface.ore_points(at, 20_000.0).ok_or("v4")?.collect();
+        let took = start.elapsed().as_secs_f64() * 1e6 / points.len() as f64;
+        let cells: f64 = points.iter().map(|p| p.cell_area).sum();
+        density.push((cells / (std::f64::consts::PI * 20_000.0f64.powi(2)), took));
+    }
+    // In the third place, a corner, cells are slanted by up to 30 degrees.
+    for (i, (share, _)) in density.iter().enumerate() {
+        let most = if i == 2 { 1.16 } else { 1.03 };
+        assert!((0.97..most).contains(share), "{density:.3?}");
+    }
+    let nyx = Surface::read_with_ground_types(&w.assets, &ecosystems, body(w, "nyx1")?)?
+        .ok_or("no terrain")?;
+    assert!(nyx.ore_points([1.0, 0.0, 0.0], 1_000.0).is_none());
+    assert!(nyx.ground_type([1.0, 0.0, 0.0]).is_none());
+    Ok(format!(
+        "{} deposits, another {near:.1?} m from its photos; share of the ground covered and µs per point: {density:.3?}",
+        VISITED.len()
+    ))
+}
+
+/// The ground where Pyro VI was photographed: among the mushroom rocks and
+/// spiky corals that only the objects of `desert_grey_02` hold.
+fn ground_types(w: &World) -> Outcome {
+    const STANDING: &[[f64; 3]] = &[
+        [-185_499.8, 210_635.2, -59_635.7],
+        [-185_506.1, 210_625.4, -59_629.5],
+        [-185_533.4, 210_611.3, -59_607.8],
+        [-185_538.3, 210_601.4, -59_607.3],
+        [-185_549.2, 210_591.6, -59_608.5],
+        [-185_586.7, 210_564.1, -59_576.9],
+        [-185_587.9, 210_563.2, -59_577.1],
+        [-185_593.2, 210_558.9, -59_597.0],
+        [-185_604.7, 210_549.9, -59_598.4],
+        [-185_658.5, 210_500.4, -59_659.9],
+        [-185_684.7, 210_477.2, -59_664.9],
+        [-185_677.5, 210_475.0, -59_686.0],
+        [-185_659.1, 210_486.6, -59_696.9],
+    ];
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let pyro6 = body(w, "pyro6")?;
+    let surface =
+        Surface::read_with_ground_types(&w.assets, &ecosystems, pyro6)?.ok_or("no terrain")?;
+    let found: Vec<_> = (STANDING.iter())
+        .map(|p| surface.ground_type(*p).and_then(|g| g.brush))
+        .collect();
+    let right = (found.iter())
+        .filter(|b| **b == Some("desert_grey_02"))
+        .count();
+    assert!(right >= 10, "{right}: {found:?}");
+    Ok(format!("{right} of {} spots", found.len()))
 }
 
 /// Where a body's container puts its direct children, in the body's frame.

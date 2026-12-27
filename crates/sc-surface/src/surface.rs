@@ -5,23 +5,31 @@ use sc_locations::Body;
 use tracing::info;
 
 use crate::Ecosystems;
+use crate::climate::ClimateMap;
+use crate::cover::Cover;
 use crate::map::{Edge, Map};
 use crate::planet::Planet;
 use crate::trig::map_coordinates;
+use crate::vector::{Vector, unit};
 
-/// Texture slot of the global height map in a terrain material.
+/// Texture slot of the body's climate map in a terrain material.
+const CLIMATE_SLOT: &str = "TexSlot4";
+/// Texture slot of the global height map.
 const HEIGHT_SLOT: &str = "TexSlot8";
+/// The planet format whose ground types and ore are known.
+const V4: &str = "eV4";
 /// The tiling around the poles is this much finer where tiles shift in 2D.
 const POLAR_SCALE: f64 = 1.11;
 
 /// The ground of one planet or moon.
 ///
-/// Holds the body's maps, up to about 140 MB; dropping it frees them. A query
+/// Holds the body's maps, up to about 140 MB, and 20 MB more with ground
+/// types; dropping it frees them. A query
 /// reads no files and costs microseconds, so asking for many points is a
 /// loop, on as many threads as wanted.
 pub struct Surface {
     body: Guid,
-    radius: f64,
+    pub(crate) radius: f64,
     scale: f64,
     zero: f64,
     /// Strength of the local relief, m.
@@ -31,18 +39,21 @@ pub struct Surface {
     polar_tiles: f64,
     global: Map,
     size: [usize; 2],
-    /// Index into `relief_maps`, per cell.
+    /// Index into `ecosystems`, per cell.
     cells: Vec<u8>,
     /// Tile shift per cell, in tiles.
     shifts: Vec<[f32; 2]>,
-    relief_maps: Vec<Option<Map>>,
+    ecosystems: Vec<Option<Tile>>,
+    /// In the planet format whose ground types and ore are known.
+    pub(crate) v4: bool,
+    /// Only when asked for, and `v4`.
+    pub(crate) cover: Option<Cover>,
 }
 
-/// Where a point lies in the cells, and how much each of the four around it
-/// counts.
-struct Blend {
-    cells: [usize; 4],
-    weights: [f64; 4],
+/// The maps of one ecosystem, repeating.
+pub(crate) struct Tile {
+    relief: Map,
+    pub(crate) climate: Option<ClimateMap>,
 }
 
 /// Where a point lies in the repeating tiles, before a cell's own shift.
@@ -54,7 +65,7 @@ struct Tiling {
 }
 
 impl Surface {
-    /// Read the terrain of `body`.
+    /// Read the terrain of `body`: heights and ore points.
     ///
     /// `None` when it has no ground to stand on: gas giants, and ArcCorp,
     /// whose height map is empty under its city. An ecosystem the body uses
@@ -65,6 +76,25 @@ impl Surface {
         ecosystems: &Ecosystems,
         body: &Body,
     ) -> Result<Option<Self>> {
+        Self::read_maps(assets, ecosystems, body, false)
+    }
+
+    /// [`read`](Self::read) with what [`ground_type`](Self::ground_type)
+    /// needs.
+    pub fn read_with_ground_types(
+        assets: &AssetSource,
+        ecosystems: &Ecosystems,
+        body: &Body,
+    ) -> Result<Option<Self>> {
+        Self::read_maps(assets, ecosystems, body, true)
+    }
+
+    fn read_maps(
+        assets: &AssetSource,
+        ecosystems: &Ecosystems,
+        body: &Body,
+        ground_types: bool,
+    ) -> Result<Option<Self>> {
         let Some(planet) = Planet::read(assets, body)? else {
             return Ok(None);
         };
@@ -72,14 +102,19 @@ impl Surface {
         if sphere.gas_giant || sphere.hemispheres {
             return Ok(None);
         }
+        let v4 = planet.general.format == V4;
+        let ground_types = ground_types && v4;
         let bad = |why: String| Error::Planet(format!("{}: {why}", body.container));
 
         let stem = sphere.material.trim_end_matches(".mtl");
         let material = Material::read(assets, &format!("{stem}.mtl"))?;
-        let slot = (material.submaterials.iter())
-            .find_map(|m| m.texture(HEIGHT_SLOT))
-            .ok_or_else(|| bad(format!("{stem}.mtl has no {HEIGHT_SLOT}")))?;
-        let global = Map::read(assets, &slot.file)?;
+        let slot = |slot: &str| {
+            (material.submaterials.iter())
+                .find_map(|m| m.texture(slot))
+                .map(|t| t.file.as_str())
+                .ok_or_else(|| bad(format!("{stem}.mtl has no {slot}")))
+        };
+        let global = Map::read(assets, slot(HEIGHT_SLOT)?)?;
 
         let [w, h] = planet.cells;
         let cells: Vec<u8> = (planet.splat_map.as_chunks::<4>().0.iter())
@@ -102,14 +137,19 @@ impl Surface {
         for &c in &cells {
             used[usize::from(c)] = true;
         }
-        let read = |index: usize| -> Result<Map> {
+        let read = |index: usize| -> Result<Tile> {
             let guid = (planet.general.ecosystems.get(index))
                 .ok_or_else(|| bad(format!("no ecosystem {index}")))?;
             let ecosystem = (ecosystems.get(guid))
                 .ok_or_else(|| bad(format!("ecosystem {guid} is not known")))?;
-            Map::read(assets, &ecosystem.elevation)
+            Ok(Tile {
+                relief: Map::read(assets, &ecosystem.elevation)?,
+                climate: ground_types
+                    .then(|| ClimateMap::read(assets, &ecosystem.climate))
+                    .transpose()?,
+            })
         };
-        let relief_maps = std::thread::scope(|scope| {
+        let tiles_read = std::thread::scope(|scope| {
             let read = &read;
             let jobs: Vec<_> = (0..used.len())
                 .map(|i| used[i].then(|| scope.spawn(move || read(i))))
@@ -123,8 +163,7 @@ impl Surface {
         })?;
 
         let tiles = h as f64 / sphere.cells_per_tile;
-        info!(body = body.short_id(), "read surface");
-        Ok(Some(Self {
+        let mut out = Self {
             body: body.guid,
             radius: sphere.radius,
             scale: sphere.scale,
@@ -136,8 +175,17 @@ impl Surface {
             size: planet.cells,
             cells,
             shifts,
-            relief_maps,
-        }))
+            ecosystems: tiles_read,
+            v4,
+            cover: None,
+        };
+        if ground_types {
+            let climate = ClimateMap::read(assets, slot(CLIMATE_SLOT)?)?;
+            let cover = Cover::new(planet, climate);
+            out.cover = Some(cover.ok_or_else(|| bad("its tables are not 128 square".into()))?);
+        }
+        info!(body = body.short_id(), "read surface");
+        Ok(Some(out))
     }
 
     /// The body, as its `StarMapObject`.
@@ -158,7 +206,10 @@ impl Surface {
         let dir = unit(position);
         let uv = map_coordinates(dir);
         let global = (self.global.sample(uv, Edge::Clamp) - self.zero) * self.scale;
-        global + self.local(dir, uv) * self.relief
+        let [local] = self.mix(dir, uv, |tile, at| {
+            [tile.relief.sample(at, Edge::Repeat) * 2.0 - 1.0]
+        });
+        global + local * self.relief
     }
 
     /// The point of the ground straight above or below a position, in the
@@ -168,55 +219,51 @@ impl Surface {
         unit(position).map(|c| c * r)
     }
 
-    /// Local relief, -1..1. The ecosystems of the four cells around the
-    /// point, each with its own shift.
-    fn local(&self, dir: [f64; 3], uv: [f64; 2]) -> f64 {
+    /// What the ecosystems of the four cells around a point add up to there,
+    /// each tiling on with its own shift, by quintic weights.
+    pub(crate) fn mix<const N: usize>(
+        &self,
+        dir: Vector,
+        [u, v]: [f64; 2],
+        sample: impl Fn(&Tile, [f64; 2]) -> [f64; N],
+    ) -> [f64; N] {
         if dir[0].is_nan() {
-            return f64::NAN;
+            return [f64::NAN; N];
         }
-        let blend = self.blend(uv);
-        let tiling = self.tiling(dir, uv);
-        (blend.cells.iter().zip(blend.weights))
-            .map(|(&cell, weight)| {
-                let Some(Some(map)) = self.relief_maps.get(usize::from(self.cells[cell])) else {
-                    return 0.0;
-                };
-                let shift = self.shifts[cell].map(f64::from);
-                let sample = |at: [f64; 2]| {
-                    map.sample([at[0] + shift[0], at[1] + shift[1]], Edge::Repeat) * 2.0 - 1.0
-                };
-                let relief = match tiling.pole {
-                    0.0 => sample(tiling.flat),
-                    1.0 => sample(tiling.polar),
-                    pole => sample(tiling.flat) * (1.0 - pole) + sample(tiling.polar) * pole,
-                };
-                relief * weight
-            })
-            .sum()
-    }
-
-    /// Quintic weights between the cells.
-    fn blend(&self, [u, v]: [f64; 2]) -> Blend {
         let [w, h] = self.size;
         let (x, y) = (u * w as f64, v * h as f64);
         let smooth = |t: f64| t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
         let (fx, fy) = (smooth(x.fract()), smooth(y.fract()));
-        let cell = |dx: usize, dy: usize| (y as usize + dy).min(h - 1) * w + (x as usize + dx) % w;
-        Blend {
-            cells: [cell(0, 0), cell(1, 0), cell(0, 1), cell(1, 1)],
-            weights: [
-                (1.0 - fx) * (1.0 - fy),
-                fx * (1.0 - fy),
-                (1.0 - fx) * fy,
-                fx * fy,
-            ],
+        let tiling = self.tiling(dir, [u, v]);
+        let mut sum = [0.0; N];
+        for (dx, dy) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
+            let weight =
+                (if dx == 1 { fx } else { 1.0 - fx }) * (if dy == 1 { fy } else { 1.0 - fy });
+            let cell = (y as usize + dy).min(h - 1) * w + (x as usize + dx) % w;
+            let Some(tile) = &self.ecosystems[usize::from(self.cells[cell])] else {
+                continue;
+            };
+            let shift = self.shifts[cell].map(f64::from);
+            let shares = [
+                (tiling.flat, 1.0 - tiling.pole),
+                (tiling.polar, tiling.pole),
+            ];
+            for (at, share) in shares {
+                if share > 0.0 {
+                    let part = sample(tile, [at[0] + shift[0], at[1] + shift[1]]);
+                    for (sum, part) in sum.iter_mut().zip(part) {
+                        *sum += part * weight * share;
+                    }
+                }
+            }
         }
+        sum
     }
 
     /// Two tiles around the body for each from pole to pole. Away from the
     /// equator that fades into a tiling of the hemisphere's stereographic
     /// plane.
-    fn tiling(&self, dir: [f64; 3], [u, v]: [f64; 2]) -> Tiling {
+    fn tiling(&self, dir: Vector, [u, v]: [f64; 2]) -> Tiling {
         let plane = |c: f64| (c / (1.0 + dir[2].abs()) * 0.5 + 0.5) * self.polar_tiles;
         Tiling {
             flat: [u * 2.0 * self.tiles, v * self.tiles],
@@ -224,9 +271,20 @@ impl Surface {
             pole: (dir[2] * dir[2] * 10.0 - 1.5).clamp(0.0, 1.0),
         }
     }
-}
 
-fn unit(p: [f64; 3]) -> [f64; 3] {
-    let length = p.iter().map(|c| c * c).sum::<f64>().sqrt();
-    p.map(|c| c / length)
+    /// The point in the repeating tiles as the client seeds things with it:
+    /// in cells of the body's grid, never wrapped, and without the polar
+    /// tiling.
+    pub(crate) fn tile_texel(&self, position: Vector) -> [u32; 2] {
+        let dir = unit(position);
+        let [u, v] = map_coordinates(dir);
+        let [w, h] = self.size;
+        let (x, y) = ((u * w as f64) as usize % w, (v * h as f64) as usize);
+        let shift = self.shifts[y.min(h - 1) * w + x].map(f64::from);
+        let flat = self.tiling(dir, [u, v]).flat;
+        [
+            ((flat[0] + shift[0]) * w as f64) as u32,
+            ((flat[1] + shift[1]) * h as f64) as u32,
+        ]
+    }
 }

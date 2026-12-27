@@ -13,6 +13,8 @@ pub struct Ecosystem {
     pub guid: Guid,
     /// Its relief map, as an archive path.
     pub elevation: String,
+    /// Its humidity and temperature map, as an archive path.
+    pub climate: String,
 }
 
 /// Every ecosystem, by the GUID in its file.
@@ -33,6 +35,8 @@ struct File {
 struct Textures {
     #[serde(rename = "elevationTexture")]
     elevation: String,
+    #[serde(rename = "ecoSystemClimateTexture")]
+    climate: String,
 }
 
 impl Ecosystems {
@@ -50,9 +54,11 @@ impl Ecosystems {
         for entry in assets.find(is_eco) {
             let file: File = serde_json::from_slice(&assets.read_entry(&entry)?)
                 .map_err(|e| Error::Planet(format!("{}: {e}", entry.name)))?;
+            let path = |name: String| format!("textures/planets/terrain/{name}");
             out.insert(Ecosystem {
                 guid: file.guid,
-                elevation: format!("textures/planets/terrain/{}", file.textures.elevation),
+                elevation: path(file.textures.elevation),
+                climate: path(file.textures.climate),
             });
         }
         info!(ecosystems = out.len(), "built ecosystems");

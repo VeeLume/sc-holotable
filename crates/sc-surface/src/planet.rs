@@ -27,6 +27,12 @@ pub(crate) struct Planet {
     /// One byte per shift cell; the rest is not read.
     #[serde(rename = "randomOffset")]
     pub(crate) shifts: Vec<u8>,
+    /// Index into `General::brushes`, by temperature and humidity.
+    #[serde(rename = "brushIDLUT")]
+    pub(crate) brush_table: Vec<Vec<u8>>,
+    /// Index into `General::object_presets`, likewise.
+    #[serde(rename = "objectPresetLUT")]
+    pub(crate) object_table: Vec<Vec<u8>>,
 }
 
 #[derive(Deserialize)]
@@ -35,6 +41,28 @@ pub(crate) struct General {
     pub(crate) sphere: Sphere,
     #[serde(rename = "uniqueEcoSystemsGUIDs")]
     pub(crate) ecosystems: Vec<Guid>,
+    #[serde(rename = "uniqueObjectPresetsGUIDs")]
+    pub(crate) object_presets: Vec<Guid>,
+    pub(crate) brushes: Vec<Brush>,
+    #[serde(rename = "textureLayers")]
+    pub(crate) influence: Influence,
+    /// The planet format: `eV4`, or `eV5` on Nyx I.
+    #[serde(rename = "bV5Planet")]
+    pub(crate) format: String,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct Brush {
+    pub(crate) name: String,
+}
+
+/// How far an ecosystem's own climate moves the body's, 255 for fully.
+#[derive(Deserialize)]
+pub(crate) struct Influence {
+    #[serde(rename = "localHumidityInfluence")]
+    pub(crate) humidity: f64,
+    #[serde(rename = "localTemperatureInfluence")]
+    pub(crate) temperature: f64,
 }
 
 #[derive(Deserialize)]
