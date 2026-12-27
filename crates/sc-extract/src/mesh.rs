@@ -70,7 +70,7 @@ pub struct Mesh {
 #[derive(Debug, Clone, PartialEq)]
 pub struct MeshNode {
     pub name: String,
-    /// Index into [`Mesh::nodes`].
+    /// Index into [`Mesh::nodes`]. A parent can come after its children.
     pub parent: Option<usize>,
     /// The node's user properties (`key=value` lines, e.g. `nonBreakable`).
     pub properties: String,
@@ -85,8 +85,10 @@ pub struct MeshNode {
 /// Everything needed to draw a geometry file: its nodes, the vertex and
 /// index streams, and which `.mtl` submaterial each part uses.
 ///
-/// Vertex positions are in their node's space; place a submesh with the
-/// chain of [`MeshNode::transform`]s from its node up to the root. A file
+/// Vertex positions are in their node's space, and
+/// [`submesh_transforms`](Self::submesh_transforms) says where the game draws
+/// each submesh: at its node, or, in a `.cgf` that
+/// [`ignores_nodes`](Self::ignores_nodes), as it is in the file. A file
 /// without a node tree (`.skin`) has no nodes and every submesh's
 /// [`Submesh::node`] is `None`.
 ///
@@ -125,6 +127,14 @@ pub struct MeshGeometry {
     /// Triangle list, absolute vertex indices.
     pub indices: Vec<u32>,
     pub submeshes: Vec<Submesh>,
+    /// The game draws the file's mesh without its node's transform, which
+    /// then only places helpers: a `.cgf` that is not a compound (bit `0x20`
+    /// of the `NodeMeshCombo` chunk's first word, `STATIC_OBJECT_COMPOUND`,
+    /// which `CStatObj::Render` picks its path by). Files with one drawn
+    /// node are mostly like that. The bytes do not say which kind of file
+    /// they are, so [`parse`](Self::parse) leaves it `false`; the `read`
+    /// functions set it.
+    pub ignores_nodes: bool,
     /// The detail level the streams came from: 0 is the full mesh, and each
     /// level above has about half the triangles of the one before. See
     /// [`MeshGeometry::read_level`].
@@ -213,9 +223,7 @@ impl MeshGeometry {
     /// Read `path` and its companion stream file (`x.cga` → `x.cgam`,
     /// `x.skin` → `x.skinm`) from the archive.
     pub fn read(assets: &AssetSource, path: &str) -> Result<Self> {
-        let geometry = read_data(assets, path)?;
-        let streams = read_data(assets, &format!("{path}m")).ok();
-        Self::parse(&geometry, streams.as_deref())
+        Self::read_at(assets, path, 0, Detail::Full)
     }
 
     /// [`read`](Self::read) for drawing without textures: positions, normals,
@@ -270,6 +278,7 @@ impl MeshGeometry {
     /// parsed against the full mesh's file, whose nodes they index.
     fn read_at(assets: &AssetSource, path: &str, level: u8, detail: Detail) -> Result<Self> {
         let geometry = read_data(assets, path)?;
+        let ignores_nodes = is_cgf(path) && !is_compound(&geometry);
         for n in (1..=level.min(MAX_LEVEL)).rev() {
             let Some(streams) = level_streams(path, n) else {
                 break;
@@ -278,6 +287,7 @@ impl MeshGeometry {
                 Ok(streams) => {
                     let mut g = Self::parse_detail(&geometry, Some(&streams), detail)?;
                     g.level = n;
+                    g.ignores_nodes = ignores_nodes;
                     return Ok(g);
                 }
                 Err(Error::FileNotInP4k(_)) => {}
@@ -285,7 +295,32 @@ impl MeshGeometry {
             }
         }
         let streams = read_data(assets, &format!("{path}m")).ok();
-        Self::parse_detail(&geometry, streams.as_deref(), detail)
+        let mut g = Self::parse_detail(&geometry, streams.as_deref(), detail)?;
+        g.ignores_nodes = ignores_nodes;
+        Ok(g)
+    }
+
+    /// Where the game draws each submesh, in the file's frame, in the order
+    /// of [`submeshes`](Self::submeshes).
+    ///
+    /// ```no_run
+    /// let install = sc_discovery::discover_primary()?;
+    /// let assets = sc_extract::AssetSource::from_install(&install)?;
+    /// let g = sc_extract::MeshGeometry::read_shape(&assets, "objects/space/3d/asteroid/asteroid02.cgf")?;
+    /// for (submesh, m) in g.submeshes.iter().zip(g.submesh_transforms()) {
+    ///     println!("material {} at {} {} {}", submesh.material, m[0][3], m[1][3], m[2][3]);
+    /// }
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    pub fn submesh_transforms(&self) -> Vec<[[f32; 4]; 3]> {
+        if self.ignores_nodes {
+            return vec![IDENTITY; self.submeshes.len()];
+        }
+        let nodes = node_transforms(&self.nodes);
+        let at = |s: &Submesh| s.node.and_then(|n| nodes.get(n).copied());
+        (self.submeshes.iter())
+            .map(|s| at(s).unwrap_or(IDENTITY))
+            .collect()
     }
 
     /// The corners (lowest, highest) of the box around everything it draws,
@@ -303,20 +338,13 @@ impl MeshGeometry {
     /// ```
     pub fn bounds(&self) -> Option<[[f32; 3]; 2]> {
         let mut bounds: Option<[[f32; 3]; 2]> = None;
-        for s in &self.submeshes {
+        for (s, m) in self.submeshes.iter().zip(self.submesh_transforms()) {
             let first = s.first_index as usize;
             let used = self.indices.get(first..first + s.index_count as usize)?;
-            let node = s.node.and_then(|n| self.nodes.get(n));
-            let chain: Vec<&MeshNode> =
-                std::iter::successors(node, |n| n.parent.and_then(|p| self.nodes.get(p))).collect();
             for &i in used {
-                let mut p = *self.positions.get(i as usize)?;
-                for n in &chain {
-                    let m = &n.transform;
-                    p = std::array::from_fn(|r| {
-                        m[r][3] + (0..3).map(|k| m[r][k] * p[k]).sum::<f32>()
-                    });
-                }
+                let q = *self.positions.get(i as usize)?;
+                let p: [f32; 3] =
+                    std::array::from_fn(|r| m[r][3] + (0..3).map(|k| m[r][k] * q[k]).sum::<f32>());
                 let [low, high] = bounds.get_or_insert([p, p]);
                 for k in 0..3 {
                     low[k] = low[k].min(p[k]);
@@ -353,6 +381,59 @@ impl MeshGeometry {
         }
         Ok(g)
     }
+}
+
+const IDENTITY: [[f32; 4]; 3] = [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+];
+
+/// Each node's transform relative to the file's root: the chain of
+/// [`MeshNode::transform`]s from it up, whichever order the nodes are in.
+/// This places helpers; where a mesh is drawn is
+/// [`MeshGeometry::submesh_transforms`].
+pub fn node_transforms(nodes: &[MeshNode]) -> Vec<[[f32; 4]; 3]> {
+    let mut out: Vec<Option<[[f32; 4]; 3]>> = vec![None; nodes.len()];
+    for start in 0..nodes.len() {
+        // Up to the first ancestor that is done; a cycle ends the walk.
+        let mut chain = Vec::new();
+        let mut next = Some(start);
+        while let Some(n) = next.filter(|&n| n < nodes.len() && chain.len() < nodes.len()) {
+            if out[n].is_some() {
+                break;
+            }
+            chain.push(n);
+            next = nodes[n].parent;
+        }
+        for &n in chain.iter().rev() {
+            let local = &nodes[n].transform;
+            let parent = nodes[n].parent.and_then(|p| *out.get(p)?);
+            out[n] = Some(parent.map_or(*local, |p| multiply(&p, local)));
+        }
+    }
+    out.into_iter().map(|t| t.unwrap_or(IDENTITY)).collect()
+}
+
+/// `a × b`.
+fn multiply(a: &[[f32; 4]; 3], b: &[[f32; 4]; 3]) -> [[f32; 4]; 3] {
+    std::array::from_fn(|r| {
+        std::array::from_fn(|c| {
+            let turned: f32 = (0..3).map(|k| a[r][k] * b[k][c]).sum();
+            if c == 3 { turned + a[r][3] } else { turned }
+        })
+    })
+}
+
+fn is_cgf(path: &str) -> bool {
+    path.rsplit_once('.')
+        .is_some_and(|(_, ext)| ext.eq_ignore_ascii_case("cgf"))
+}
+
+/// `STATIC_OBJECT_COMPOUND` in the object flags the node table starts with.
+fn is_compound(geometry: &[u8]) -> bool {
+    let flags = chunk(geometry, NODE_MESH_COMBO).and_then(|d| Reader { d, p: 0 }.u32());
+    flags.is_ok_and(|f| f & 0x20 != 0)
 }
 
 /// The `MtlName` chunk of a geometry file.
@@ -730,6 +811,7 @@ fn parse_render_streams(file: &[u8], detail: Detail) -> Result<MeshGeometry> {
         bone_weights: Vec::new(),
         indices: Vec::new(),
         submeshes,
+        ignores_nodes: false,
         level: 0,
     };
     let mut packed_normals: Option<Vec<[f32; 3]>> = None;
@@ -1056,6 +1138,35 @@ mod tests {
     }
 
     #[test]
+    fn a_submesh_is_drawn_at_its_node_unless_the_file_ignores_nodes() {
+        let node = |parent, x: f32| MeshNode {
+            name: String::new(),
+            parent,
+            properties: String::new(),
+            volume: 0.0,
+            transform: [[1.0, 0.0, 0.0, x], IDENTITY[1], IDENTITY[2]],
+        };
+        // The parent comes after its child.
+        let mut g = MeshGeometry {
+            nodes: vec![node(Some(1), 1.0), node(None, 10.0)],
+            submeshes: vec![Submesh {
+                material: 0,
+                node: Some(0),
+                zone: None,
+                first_index: 0,
+                index_count: 1,
+            }],
+            positions: vec![[0.5, 0.0, 0.0]],
+            indices: vec![0],
+            ..MeshGeometry::default()
+        };
+        assert_eq!(node_transforms(&g.nodes)[0][0][3], 11.0);
+        assert_eq!(g.bounds().map(|b| b[0][0]), Some(11.5));
+        g.ignores_nodes = true;
+        assert_eq!(g.bounds().map(|b| b[0][0]), Some(0.5));
+    }
+
+    #[test]
     fn a_level_names_its_streams_after_the_file_not_the_folder() {
         assert_eq!(
             level_streams("objects/a/hull.cga", 2).as_deref(),
@@ -1082,6 +1193,7 @@ mod tests {
             bone_weights: Vec::new(),
             indices: Vec::new(),
             submeshes: Vec::new(),
+            ignores_nodes: false,
             level: 0,
         };
         assert_eq!(

@@ -101,7 +101,7 @@ pub use graph::ReferenceGraph;
 pub use locale::{LocaleHashes, LocaleKey, LocaleMap, is_placeholder, strip_locale_metadata};
 pub use mannequin::{AnimationDatabase, ChrClip, ChrParams, Fragment, FragmentClip, SubDatabase};
 pub use material::{Material, MaterialLayer, MaterialTexture, SubMaterial};
-pub use mesh::{BoneWeights, Mesh, MeshGeometry, MeshNode, Submesh, zone_hash};
+pub use mesh::{BoneWeights, Mesh, MeshGeometry, MeshNode, Submesh, node_transforms, zone_hash};
 pub use navigation::{NavigationMesh, NavigationTriangle};
 pub use object_container::{IncludedObject, IncludedObjects, Socpak, XmlNode};
 pub use physics::{PhysicsProxies, PhysicsProxy, ProxyKind, ProxyShape};

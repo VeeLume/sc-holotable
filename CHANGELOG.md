@@ -18,18 +18,21 @@ pinned. Both tag kinds are monotonic and immutable.
 - **The services of a place (`sc-locations`)**: `Location::amenities` lists what the star map shows for it, and the new `Amenities` says what each entry is: a typed `AmenityKind` (hangars and landing pads with their `PadSize`, docking, clinic, refinery, shops, commodity trading), its display key and icon. These are the game's own lists and not always right: an empty one does not say that the place has nothing, and some name a refinery that is not built. `build_foundations` builds it too, as `Foundations::amenities`; snapshots move to cook version 12.
 - **Clips from animation packs (`sc-extract`)**: `ChrParams::read_clip` reads the clip a name plays wherever it is. Many `.caf` files are only in the `.dba` pack that the list names, which the new `ChrParams::databases` holds. Seats whose clip is packed are posed with it now.
 - **The port frames of a hull in flight (`sc-vehicles`)**: `flight_frames` is `port_frames` with the engines turned back, for hulls whose file has them turned down.
+- **Where a mesh is drawn (`sc-extract`)**: `MeshGeometry::submesh_transforms` places every submesh as the game does, `MeshGeometry::ignores_nodes` says that a `.cgf` is drawn without its node's transform, and `node_transforms` gives every node's place in its file.
 
 ### Changed (breaking)
 
 - **Lagrange points have their own kind (`sc-locations`)**: `LocationKind::LagrangePoint`, which came as `Unrecognized("LagrangePoint")` since 5.0, and `LocationKind::OutpostOnInteraction`, which no place uses yet. A `match` over every kind has to name both. Persisted `Locations` have to be built again.
 - **`Location` has a new field (`sc-locations`)**: code that builds one by hand has to name `amenities`.
 - **`Flight::compute` takes the hull's port frames (`sc-vehicles`)**: what the new `flight_frames` returns, in place of the axes from `port_axes`, which is gone. `Flight::acceleration` and `acceleration_boosted` are `Option`: `None` when the hull does not say which way a thruster points.
+- **`MeshGeometry` has a new field (`sc-extract`)**: code that builds one by hand has to name `ignores_nodes`.
 - **New fields for how far a thruster swivels**: `Port::pitch` and `yaw` and `Vehicle::animation_database` (`sc-vehicles`), `Thruster::pitch` and `yaw` (`sc-items-ship-components`). Persisted `Vehicles` and `ShipComponents` have to be built again, or their thrusters are held still and their hulls are not posed.
 
 ### Fixed
 
 - **Accelerations follow the game's own rule (`sc-vehicles`)**: `Flight` counted each thruster for the one direction it points in at rest, so 60 ships had no thrust sideways and others too much or too little. Now each thruster swivels as far as it and its port allow, counts for every direction it reaches, and the flight controller's scale applies. Ships drawn with their engines turned down (Terrapin, Reliant, Prowler) are taken as they fly.
 - **A ship's size can be missing (`sc-vehicles`)**: `Vehicle::bounding_box` is `None` where the record has zeros, as the MOTH's does in 5.0; it was `[0, 0, 0]`.
+- **Meshes that ignore their node (`sc-extract`)**: most `.cgf` files with one drawn node are drawn without that node's transform. The docs said to apply it, and `MeshGeometry::bounds` and the places of items on a ship did.
 
 ## [v0.71.0] - 2026-12-26
 
