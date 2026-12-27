@@ -6,6 +6,7 @@ use crate::cell::Cell;
 use crate::cover::{Cover, Growing};
 use crate::object_preset::{ObjectGroup, ObjectPreset, ObjectPresets, ObjectRecipe};
 use crate::pattern::{PatternPoint, pattern};
+use crate::site::around;
 use crate::vector::{Vector, cross, dot, length, sub, unit};
 use crate::{Sea, Surface};
 
@@ -150,9 +151,8 @@ impl Surface {
     ///
     /// Not part of it: grass, pebbles and other ground cover, which follow a
     /// rule of their own, and the few groups that stand in a fixed layout
-    /// ([`ObjectGroup::layout`]), and what rivers add on their banks. The
-    /// client also keeps the ground around buildings clear; that is not known
-    /// here, so leave out what stands in one.
+    /// ([`ObjectGroup::layout`]), and what rivers add on their banks. What the
+    /// game keeps clear around buildings is left out as it does it.
     pub fn objects<'a>(
         &'a self,
         presets: &'a ObjectPresets,
@@ -237,16 +237,7 @@ impl Surface {
         let on_coast = cover.on_coast(height);
         let ground = up.map(|c| c * (self.radius + height));
         // One-sided, as the client does it.
-        let [x, y, _] = {
-            let twist = up[0] * up[2] - up[1] * up[0] + up[2] * up[1];
-            let x = unit([
-                up[2] - twist * up[0],
-                -up[0] - twist * up[1],
-                up[1] - twist * up[2],
-            ]);
-            [x, cross(x, up), up]
-        };
-        let [east, north] = [x, y].map(|axis| {
+        let [east, north] = around(up).map(|axis| {
             let there: Vector = std::array::from_fn(|i| ground[i] + axis[i] * SLOPE_STEP);
             sub(self.ground(there), ground)
         });
@@ -287,7 +278,8 @@ impl Surface {
                     && spot.growing.within(recipe.placement.growth);
                 if recipe.level >= min_level && grows {
                     let roll = spot.seed.wrapping_add(number);
-                    out.extend(self.stand_one(group, recipe, spot, roll));
+                    let thing = self.stand_one(group, recipe, spot, roll);
+                    out.extend(thing.filter(|o| !self.sites.is_clear(o.position)));
                 }
             }
         }

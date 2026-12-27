@@ -9,6 +9,7 @@ use crate::climate::ClimateMap;
 use crate::cover::Cover;
 use crate::map::{Edge, GrowthMap, Map};
 use crate::planet::Planet;
+use crate::site::{GroundBox, Sites};
 use crate::trig::map_coordinates;
 use crate::vector::{Vector, unit};
 
@@ -61,6 +62,7 @@ pub struct Surface {
     pub(crate) v4: bool,
     /// Only when asked for, and `v4`.
     pub(crate) cover: Option<Cover>,
+    pub(crate) sites: Sites,
 }
 
 /// The maps of one ecosystem, repeating.
@@ -200,6 +202,7 @@ impl Surface {
             rock_slope: sphere.rock_slope,
             v4,
             cover: None,
+            sites: Sites::read(assets, body, &planet)?,
         };
         if ground_types {
             let climate = ClimateMap::read(assets, slot(CLIMATE_SLOT)?)?;
@@ -230,7 +233,18 @@ impl Surface {
     /// above or below a position in the body's frame. Only the direction
     /// from the centre counts, so a unit vector does as well; the centre
     /// itself has no height (NaN).
+    ///
+    /// This is the ground a player walks on, levelled around buildings.
     pub fn height(&self, position: [f64; 3]) -> f64 {
+        let dir = unit(position);
+        let bare = self.bare_height(dir);
+        bare + (self.sites).lift(dir, dir.map(|c| c * (self.radius + bare)))
+    }
+
+    /// The same before places level the ground: what the planet's own files
+    /// say. The origin of a place on the ground is at this height, and its
+    /// parts at that of the levelled ground.
+    pub fn bare_height(&self, position: [f64; 3]) -> f64 {
         let dir = unit(position);
         let uv = map_coordinates(dir);
         let global = (self.global.sample(uv, Edge::Clamp) - self.zero) * self.scale;
@@ -238,6 +252,13 @@ impl Surface {
             [tile.relief.sample(at, Edge::Repeat) * 2.0 - 1.0]
         });
         global + local * self.relief
+    }
+
+    /// The boxes the terrain has a hole in: cave mouths, and ground that is
+    /// open for a building below it. [`height`](Self::height) knows nothing of
+    /// them; it is that of the terrain there would be.
+    pub fn holes(&self) -> impl Iterator<Item = &GroundBox> {
+        self.sites.holes()
     }
 
     /// The point of the ground straight above or below a position, in the

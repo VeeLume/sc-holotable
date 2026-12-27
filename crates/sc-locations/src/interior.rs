@@ -35,7 +35,7 @@
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 use sc_extract::object_container::{self, Socpak, XmlNode};
 use sc_extract::{
@@ -45,7 +45,8 @@ use sc_extract::{
 use serde::{Deserialize, Serialize};
 use tracing::{debug, warn};
 
-use crate::object_containers::{ObjectContainers, normalize_socpak_path, parallel_map, quat, vec3};
+use crate::nested::{Child, NestedContainers, children, main_member};
+use crate::object_containers::{ObjectContainers, parallel_map, quat, vec3};
 use crate::spawn_points::{SpawnPoint, slot_config};
 
 /// A placement, 3 × 4 row-major: rotation and scale in the first three
@@ -64,7 +65,7 @@ pub const IDENTITY: Transform = [
 /// ([`ObjectContainers::interior_roots`](crate::ObjectContainers::interior_roots)).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct InteriorRoot {
-    /// In any rendering ([`normalize_socpak_path`]).
+    /// In any rendering ([`normalize_socpak_path`](crate::normalize_socpak_path)).
     pub socpak: String,
     pub name: String,
     /// The slot config of the area around it
@@ -113,7 +114,7 @@ pub struct LocationInterior {
 /// One placed object container.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct InteriorContainer {
-    /// Its file ([`normalize_socpak_path`]); `None` for a node that only
+    /// Its file ([`normalize_socpak_path`](crate::normalize_socpak_path)); `None` for a node that only
     /// groups others.
     pub socpak: Option<String>,
     /// The name of its entity (`ab_pyro_tank_004`), or of its
@@ -303,57 +304,23 @@ impl LocationInterior {
     /// Fails when the socpak of a root cannot be read; a nested one goes to
     /// [`unread`](Self::unread) instead.
     pub fn read(assets: &AssetSource, roots: &[InteriorRoot], reach: f64) -> Result<Self> {
-        let mut out = Self::default();
-        let mut contents: HashMap<String, Contents> = HashMap::new();
+        let mut nested = NestedContainers::descend(roots, reach, |socpak| {
+            let (mut found, unread) = Contents::read(assets, socpak)?;
+            Ok((std::mem::take(&mut found.children), found, unread))
+        })?;
+        let mut out = Self {
+            containers: std::mem::take(&mut nested.containers),
+            unread: std::mem::take(&mut nested.unread),
+            ..Self::default()
+        };
         let mut index = GeometryIndex::default();
-        let mut level: Vec<usize> = Vec::new();
-        // Per container the one whose socpak lists it: not its parent, which
-        // can be another one of the same list.
-        let mut listed_in: Vec<Option<usize>> = Vec::new();
-        let mut at_roots = true;
-        for root in roots {
-            level.push(out.containers.len());
-            listed_in.push(None);
-            out.containers.push(InteriorContainer {
-                socpak: Some(normalize_socpak_path(&root.socpak)),
-                name: root.name.clone(),
-                entity: None,
-                slots: root.slots,
-                parent: None,
-                transform: root.transform,
-            });
-        }
-        while !level.is_empty() {
-            let mut seen = HashSet::new();
-            let new: Vec<String> = (level.iter())
-                .filter_map(|&c| out.containers[c].socpak.clone())
-                .filter(|s| !contents.contains_key(s) && seen.insert(s.clone()))
-                .collect();
-            let read = parallel_map(&new, |socpak| Contents::read(assets, socpak));
-            for (socpak, read) in new.into_iter().zip(read) {
-                let (found, unread) = match read {
-                    Ok(read) => read,
-                    Err(error) if at_roots => return Err(error),
-                    Err(error) => {
-                        warn!(socpak, %error, "object container unreadable");
-                        let unread = vec![(socpak.clone(), error.to_string())];
-                        (Contents::default(), unread)
-                    }
-                };
-                out.unread.extend(unread);
-                contents.insert(socpak, found);
-            }
-            at_roots = false;
-            let mut next = Vec::new();
-            for container in level {
-                let Some(socpak) = out.containers[container].socpak.clone() else {
-                    continue;
-                };
-                let found = &contents[&socpak];
+        for container in 0..out.containers.len() {
+            let Some(socpak) = out.containers[container].socpak.clone() else {
+                continue;
+            };
+            if let Some(found) = nested.contents.get(&socpak) {
                 out.place(container, &socpak, found, &mut index);
-                out.nest(container, found, reach, &mut listed_in, &mut next);
             }
-            level = next;
         }
         out.read_geometry(assets);
         debug!(
@@ -431,66 +398,6 @@ impl LocationInterior {
         }
     }
 
-    /// Add the containers nested in `container` that are within `reach`;
-    /// `next` gets those with a socpak to read, and `listed_in` grows with
-    /// `containers`.
-    fn nest(
-        &mut self,
-        container: usize,
-        found: &Contents,
-        reach: f64,
-        listed_in: &mut Vec<Option<usize>>,
-        next: &mut Vec<usize>,
-    ) {
-        // Per child its container, `None` for one left out.
-        let mut placed: Vec<Option<usize>> = Vec::with_capacity(found.children.len());
-        for child in &found.children {
-            let parent = match child.parent {
-                Some(p) => placed[p],
-                None => Some(container),
-            };
-            let Some(parent) = parent else {
-                placed.push(None);
-                continue;
-            };
-            let transform = compose(&self.containers[parent].transform, &child.transform);
-            let far = transform.iter().map(|r| r[3] * r[3]).sum::<f64>().sqrt() > reach;
-            if far || self.holds(listed_in, container, child.socpak.as_deref()) {
-                placed.push(None);
-                continue;
-            }
-            let index = self.containers.len();
-            placed.push(Some(index));
-            if child.socpak.is_some() {
-                next.push(index);
-            }
-            listed_in.push(Some(container));
-            self.containers.push(InteriorContainer {
-                socpak: child.socpak.clone(),
-                name: child.name.clone(),
-                entity: child.entity,
-                slots: child.slots,
-                parent: Some(parent),
-                transform,
-            });
-        }
-    }
-
-    /// Whether `socpak` is that of `container` or of one it was read
-    /// through: a file that lists itself would never end. One that stands
-    /// inside another of its own kind in the same list is fine (two halves
-    /// of a corridor do).
-    fn holds(&self, listed_in: &[Option<usize>], container: usize, socpak: Option<&str>) -> bool {
-        let up = |&c: &usize| listed_in[c];
-        let mut chain = std::iter::successors(Some(container), up);
-        let holds =
-            socpak.is_some() && chain.any(|c| self.containers[c].socpak.as_deref() == socpak);
-        if holds {
-            warn!(?socpak, "an object container nests itself");
-        }
-        holds
-    }
-
     /// Read the shapes of every geometry that is in the archive.
     fn read_geometry(&mut self, assets: &AssetSource) {
         let read = parallel_map(&self.geometry, |g| match g.packed_in {
@@ -529,24 +436,13 @@ struct Contents {
     packed: HashMap<String, Vec<CollisionShape>>,
 }
 
-struct Child {
-    socpak: Option<String>,
-    name: String,
-    entity: Option<Guid>,
-    slots: Option<Guid>,
-    /// Index into [`Contents::children`].
-    parent: Option<usize>,
-    transform: Transform,
-}
-
 impl Contents {
     /// With the files in it that could not be read.
     fn read(assets: &AssetSource, socpak: &str) -> Result<(Self, Vec<(String, String)>)> {
         let mut out = Self::default();
         let mut unread = Vec::new();
         let mut pak = Socpak::open(assets.read_data(socpak)?)?;
-        let file = socpak.rsplit('/').next().unwrap_or(socpak);
-        let main = format!("{}.xml", file.trim_end_matches(".socpak"));
+        let main = main_member(socpak);
         let mut trees = Vec::new();
         let mut meshes = Vec::new();
         let mut files: HashMap<String, Vec<u8>> = HashMap::new();
@@ -569,10 +465,7 @@ impl Contents {
                 }
                 let tree = object_container::decode(&bytes)?;
                 if is_main {
-                    let list = |t: &XmlNode| t.find_all(CHILDREN).next().cloned();
-                    if let Some(list) = tree.as_ref().and_then(list) {
-                        out.list(&list, None);
-                    }
+                    out.children = tree.as_ref().map(children).unwrap_or_default();
                     return Ok(());
                 }
                 for entity in tree.iter().flat_map(|t| t.find_all("Entity")) {
@@ -610,30 +503,6 @@ impl Contents {
         }
         out.read_packed(socpak, &files, &mut unread);
         Ok((out, unread))
-    }
-
-    /// Add a `<ChildObjectContainers>` list, parents before their children.
-    fn list(&mut self, list: &XmlNode, parent: Option<usize>) {
-        for c in list.children_named("Child") {
-            let file = c.attr("name").unwrap_or_default();
-            // A child of the socpak itself (`external="0"`) is a layer of
-            // its own content, not a container.
-            if !file.is_empty() && !file.to_ascii_lowercase().ends_with(".socpak") {
-                continue;
-            }
-            let index = self.children.len();
-            self.children.push(Child {
-                socpak: (!file.is_empty()).then(|| normalize_socpak_path(file)),
-                name: c.attr("entityName").unwrap_or_default().to_string(),
-                entity: guid(c.attr("guid")),
-                slots: None,
-                parent,
-                transform: placed(c.attr("pos"), c.attr("rot"), None),
-            });
-            for nested in c.children_named(CHILDREN) {
-                self.list(nested, Some(index));
-            }
-        }
     }
 
     /// Add the entities of `trees`; returns where each `EntityCryGUID` went.
@@ -684,7 +553,7 @@ impl Contents {
                 class: guid(e.attr("EntityClassGUID")),
                 class_name: class_name.to_string(),
                 name: e.attr("Name").unwrap_or_default().to_string(),
-                transform: placed(e.attr("Pos"), e.attr("Rotate"), e.attr("Scale")),
+                transform: parse_transform(e.attr("Pos"), e.attr("Rotate"), e.attr("Scale")),
                 geometry: geometry(e),
                 palette: (e.children_named("RenderProxy"))
                     .find_map(|r| r.attr("Palette"))
@@ -731,8 +600,6 @@ fn brush_path(raw: &str) -> String {
     let path = raw.replace('\\', "/").to_ascii_lowercase();
     path.replace("//", "/")
 }
-
-const CHILDREN: &str = "ChildObjectContainers";
 
 /// Where an entity keeps its links.
 const LINKS: [&str; 3] = ["EntityLinks", "InteractionLinkController", "EnergyLinkXML"];
@@ -855,16 +722,17 @@ pub(crate) fn spelled_transform(raw: &str) -> Transform {
         let mut values = raw.split('|').filter_map(|p| p.trim().strip_prefix(key));
         values.next().map(|v| v.trim_start_matches([' ', ':']))
     };
-    placed(part("T"), part("Q"), None)
+    parse_transform(part("T"), part("Q"), None)
 }
 
-fn guid(raw: Option<&str>) -> Option<Guid> {
+pub(crate) fn guid(raw: Option<&str>) -> Option<Guid> {
     let raw = raw?.trim().trim_matches(['{', '}']);
     raw.parse().ok().filter(|g: &Guid| !g.is_empty())
 }
 
-/// A position, a quaternion `w,x,y,z` and a scale, as attributes write them.
-pub(crate) fn placed(
+/// A position, a quaternion `w,x,y,z` and a scale, as the files' attributes
+/// write them (`1.5,0,-2`). One that is missing or not numbers changes nothing.
+pub fn parse_transform(
     position: Option<&str>,
     rotation: Option<&str>,
     scale: Option<&str>,
@@ -912,8 +780,8 @@ pub(crate) fn transform(position: [f64; 3], rotation: [f64; 4], scale: [f64; 3])
     })
 }
 
-/// `b`, then `a`.
-pub(crate) fn compose(a: &Transform, b: &Transform) -> Transform {
+/// A placement `b` in the frame of `a`, in the frame `a` is in.
+pub fn compose(a: &Transform, b: &Transform) -> Transform {
     std::array::from_fn(|r| {
         std::array::from_fn(|c| {
             let moved = if c == 3 { a[r][3] } else { 0.0 };

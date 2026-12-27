@@ -1,12 +1,13 @@
 //! `sc-surface`.
 
+use std::collections::HashSet;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
 
 use sc_extract::object_container::{Socpak, decode};
 use sc_extract::{AssetSource, RecordCollection, Texture, TextureFormat};
-use sc_locations::Body;
+use sc_locations::{Body, InteriorContainer, InteriorRoot, NestedContainers};
 use sc_surface::{Ecosystems, ObjectPresets, Picture, Surface};
 
 use crate::world::World;
@@ -15,6 +16,7 @@ use crate::{Check, Outcome};
 pub const CHECKS: &[Check] = &[
     ("surface::flight", flight),
     ("surface::outposts", outposts),
+    ("surface::clearings", clearings),
     ("surface::ore_points", ore_points),
     ("surface::ground_types", ground_types),
     ("surface::objects", objects),
@@ -22,7 +24,8 @@ pub const CHECKS: &[Check] = &[
 ];
 
 /// Body-frame positions, and the ground height under them as the client's
-/// display info printed both (LIVE 5.0, 2026-12-27). Over Pyro VI, 12 degrees
+/// display info printed both (LIVE 5.0, 2026-12-27): that of the bare ground,
+/// also over a place 400 m below. Over Pyro VI, 12 degrees
 /// south: 131 km up to standing on the ground, 360 to 2,300 m high.
 const FLIGHT: &[([f64; 3], f64)] = &[
     ([-292743.108285, 278743.922554, -90445.403805], 364.375),
@@ -66,19 +69,19 @@ fn flight(w: &World) -> Outcome {
     let read = start.elapsed().as_secs_f64();
     let mut worst = 0.0f64;
     for (position, printed) in FLIGHT {
-        let off = (surface.height(*position) - printed).abs();
+        let off = (surface.bare_height(*position) - printed).abs();
         assert!(off < 0.1, "{off:.2} m off at {position:?}");
         worst = worst.max(off);
     }
     let south = Surface::read(&w.assets, &ecosystems, body(w, "pyro2")?)?.ok_or("no terrain")?;
     let off: Vec<f64> = (FLIGHT_SOUTH.iter())
-        .map(|(position, printed)| south.height(*position) - printed)
+        .map(|(position, printed)| south.bare_height(*position) - printed)
         .collect();
     assert!(off.iter().all(|o| o.abs() < 0.1), "Pyro II: {off:.2?}");
     let start = Instant::now();
     let sum: f64 = (0..100_000)
         .map(|i| f64::from(i).sin_cos())
-        .map(|(sin, cos)| surface.height([cos, sin, cos * sin]))
+        .map(|(sin, cos)| surface.bare_height([cos, sin, cos * sin]))
         .sum();
     assert!(sum.is_finite());
     Ok(format!(
@@ -95,11 +98,13 @@ fn flight(w: &World) -> Outcome {
 /// planet format) has nine places, up to 1.5 m off. Every body but the gas
 /// giants and ArcCorp has terrain.
 fn outposts(w: &World) -> Outcome {
+    /// Body, how far its places are off the bare ground, and [`parts`].
+    type Found<'a> = (&'a str, Vec<f64>, [usize; 3]);
     const BARE: [&str; 3] = ["pyro5", "stanton2", "stanton3"];
     let ecosystems = Ecosystems::build(&w.assets)?;
     let bodies: Vec<&Body> = w.bodies().values().collect();
     let next = AtomicUsize::new(0);
-    let found: Mutex<Vec<(&str, Vec<f64>)>> = Mutex::new(Vec::new());
+    let found: Mutex<Vec<Found>> = Mutex::new(Vec::new());
     // Few at a time: each holds up to 140 MB.
     std::thread::scope(|scope| {
         for _ in 0..4 {
@@ -112,22 +117,33 @@ fn outposts(w: &World) -> Outcome {
                     assert_eq!(surface.radius(), body.radius, "{id}");
                     let off: Vec<f64> = placements(&w.assets, body)
                         .into_iter()
-                        .map(|p| length(p) - surface.radius() - surface.height(p))
+                        .map(|p| length(p) - surface.radius() - surface.bare_height(p))
                         .filter(|off| off.abs() < 500.0)
                         .map(f64::abs)
                         .collect();
-                    found.lock().expect("no panic holds it").push((id, off));
+                    let row = (id, off, parts(&w.assets, body, &surface));
+                    found.lock().expect("no panic holds it").push(row);
                 }
             });
         }
     });
     let mut found = found.into_inner().expect("no panic holds it");
-    found.sort_by_key(|(id, _)| *id);
+    found.sort_by_key(|(id, ..)| *id);
     let (mut out, mut low) = (String::new(), Vec::new());
-    let (mut places, mut standing) = (0, 0);
-    for (id, off) in &found {
+    let (mut places, mut standing, mut all) = (0, 0, [0; 3]);
+    for (id, off, parts) in &found {
         let on = off.iter().filter(|&&o| o < 0.25).count();
-        out += &format!("\n      {id:10} {on:4} of {:4} places", off.len());
+        let [moved, bare, level] = *parts;
+        out += &format!(
+            "\n      {id:10} {on:4} of {:4} places; {level:4} of {moved:5} parts, {bare:3} before",
+            off.len()
+        );
+        // On moons nearly all parts are those of bunkers below the ground,
+        // and what stands on it does so by chance.
+        if level + bare > 100 && level < bare * 5 {
+            low.push(*id);
+        }
+        all = std::array::from_fn(|i| all[i] + parts[i]);
         if on * 5 < off.len() * 2 && id != &"nyx1" {
             low.push(*id);
         }
@@ -136,9 +152,112 @@ fn outposts(w: &World) -> Outcome {
     }
     assert!(low.is_empty(), "too few on the ground of {low:?}:{out}");
     assert!(places > 1500, "{places} places");
+    let [moved, bare, level] = all;
+    assert!(level > bare * 5, "{level} against {bare}:{out}");
     Ok(format!(
-        "{standing} of {places} stand within 25 cm of the ground{out}"
+        "{standing} of {places} places stand within 25 cm of the bare ground, {level} of {moved} \
+         parts within 5 cm of the levelled one, {bare} of the bare one{out}"
     ))
+}
+
+/// The parts of places where the ground is moved by 25 cm or more, how many of
+/// them stand within 5 cm of the bare ground, and how many of the levelled
+/// one. Without parts that level it themselves and what is 5 m around those,
+/// which are on it by the rule.
+fn parts(assets: &AssetSource, body: &Body, surface: &Surface) -> [usize; 3] {
+    let marks = ["modificationobject.xml", "terrainmodifier.xml"];
+    let (levels, others) = nested_parts(assets, body, &marks);
+    let cell = |p: [f64; 3]| p.map(|c| (c / 5.0).floor() as i64);
+    let mut near = HashSet::new();
+    for [x, y, z] in levels.into_iter().map(cell) {
+        near.extend((0..27).map(|i| [x + i % 3 - 1, y + i / 3 % 3 - 1, z + i / 9 - 1]));
+    }
+    let mut out = [0; 3];
+    for at in others.into_iter().filter(|p| !near.contains(&cell(*p))) {
+        let over = length(at) - surface.radius();
+        let [bare, level] = [surface.bare_height(at), surface.height(at)].map(|h| over - h);
+        if (bare - level).abs() >= 0.25 {
+            out[0] += 1;
+            out[1] += usize::from(bare.abs() < 0.05);
+            out[2] += usize::from(level.abs() < 0.05);
+        }
+    }
+    out
+}
+
+/// Where the parts of a body's places are: those with a file that ends in one
+/// of `marks`, and all others.
+fn nested_parts(
+    assets: &AssetSource,
+    body: &Body,
+    marks: &[&str],
+) -> (Vec<[f64; 3]>, Vec<[f64; 3]>) {
+    let root = InteriorRoot::new(body.container.clone());
+    let nested = NestedContainers::read(assets, &[root], f64::INFINITY, |pak, _| {
+        Ok((0..pak.len()).any(|i| {
+            let name = pak.name(i).unwrap_or_default().to_ascii_lowercase();
+            marks.iter().any(|mark| name.ends_with(mark))
+        }))
+    })
+    .expect("it was read before");
+    let (marked, others): (Vec<_>, Vec<_>) = (nested.containers.iter())
+        .filter(|c| c.parent.is_some())
+        .partition(|c| nested.contents_of(c) == Some(&true));
+    let at = |list: Vec<&InteriorContainer>| {
+        let at = list.into_iter().map(|c| c.transform.map(|row| row[3]));
+        at.filter(|p| length(*p) > 1_000.0).collect()
+    };
+    (at(marked), at(others))
+}
+
+/// Rocks and plants keep away from buildings: at parts on the ground of
+/// Hurston that clear it there are far fewer than 150 m beside them. Placed
+/// trees and heaps of sand do not clear it.
+fn clearings(w: &World) -> Outcome {
+    const LUDLOW: [f64; 3] = [-878_661.6, -467_857.4, 111_092.0];
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let presets = ObjectPresets::build(&w.assets)?;
+    let hurston = body(w, "stanton1")?;
+    let start = Instant::now();
+    let surface = Surface::read_with_ground_types(&w.assets, &ecosystems, hurston)?;
+    let surface = surface.ok_or("no terrain")?;
+    let read = start.elapsed().as_millis();
+    let (clearing, _) = nested_parts(&w.assets, hurston, &["planetarea.xml"]);
+    let around = |p: [f64; 3]| {
+        surface
+            .objects(&presets, p, 3.0, 0)
+            .map_or(0, Iterator::count)
+    };
+    let (mut at, mut beside, mut parts) = (0, 0, 0);
+    for p in clearing.into_iter().step_by(4) {
+        if (length(p) - surface.radius() - surface.height(p)).abs() < 0.5 {
+            parts += 1;
+            at += around(p);
+            beside += around([p[0], p[1], p[2] + 150.0]);
+        }
+    }
+    let middle = surface.ground(LUDLOW);
+    let mut rings = [0; 10];
+    for o in (surface.objects(&presets, LUDLOW, 200.0, 0)).ok_or("v4")? {
+        let far = length(std::array::from_fn(|i| o.position[i] - middle[i]));
+        rings[(far / 20.0) as usize % 10] += 1;
+    }
+    let start = Instant::now();
+    let sum: f64 = (0..100_000)
+        .map(|i| f64::from(i) / 317.0)
+        .map(|i| surface.height([LUDLOW[0], LUDLOW[1] + i, LUDLOW[2]]))
+        .sum();
+    assert!(sum.is_finite());
+    let took = start.elapsed().as_micros() as f64 / 1e5;
+    let holes = surface.holes().count();
+    let found = format!(
+        "{at} rocks and plants within 3 m of {parts} parts on Hurston, {beside} as near to the \
+         same places moved 150 m; every 20 m from Ludlow's middle: {rings:?}; {holes} holes; \
+         read in {read} ms, {took:.2} µs per height"
+    );
+    assert!(parts > 200 && beside > 25 && at * 10 < beside, "{found}");
+    assert!(holes > 100, "{found}");
+    Ok(found)
 }
 
 /// Deposits visited on Pyro II lie at a point the library names. The rocks of

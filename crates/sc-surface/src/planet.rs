@@ -2,8 +2,10 @@
 
 use sc_extract::object_container::{Socpak, chunks_of};
 use sc_extract::{AssetSource, Error, Guid, Result};
-use sc_locations::Body;
+use sc_locations::{Body, Transform};
 use serde::Deserialize;
+
+use crate::vector::Vector;
 
 /// CrCh chunk type of the planet document.
 const DOCUMENT: u16 = 0x0011;
@@ -41,6 +43,55 @@ pub(crate) struct Planet {
     pub(crate) rock_colors: ColorTable,
     #[serde(rename = "oceanParams", default)]
     pub(crate) ocean: Ocean,
+    #[serde(default)]
+    pub(crate) areas: Vec<Area>,
+    #[serde(rename = "geometryModifiers", default)]
+    pub(crate) levelings: Vec<Modifier>,
+}
+
+/// Ground kept clear, or a hole in it.
+#[derive(Deserialize)]
+pub(crate) struct Area {
+    #[serde(rename = "type")]
+    pub(crate) kind: String,
+    /// The columns are as long as the box reaches from its middle.
+    #[serde(rename = "planetRelativeTM")]
+    pub(crate) at: Transform,
+}
+
+/// A change to the ground; four in microTech's document are of kinds that
+/// are not read.
+#[derive(Deserialize)]
+pub(crate) struct Modifier {
+    #[serde(rename = "noisySmoothingArea")]
+    pub(crate) noisy: Option<NoisyLeveling>,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct NoisyLeveling {
+    #[serde(rename = "transform")]
+    pub(crate) center: Vector,
+    #[serde(rename = "upDir")]
+    pub(crate) up: Vector,
+    #[serde(rename = "obb")]
+    pub(crate) shape: Extent,
+    #[serde(rename = "sortOrder")]
+    pub(crate) order: i64,
+    #[serde(rename = "rollOff")]
+    pub(crate) fade: f64,
+    pub(crate) strength: f64,
+    #[serde(rename = "Noise")]
+    pub(crate) noise: f64,
+    #[serde(rename = "NoiseFreq")]
+    pub(crate) frequency: f64,
+    #[serde(rename = "NoiseSeed")]
+    pub(crate) seed: f64,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct Extent {
+    #[serde(rename = "h")]
+    pub(crate) half: Vector,
 }
 
 /// The largest of a table's sizes; the smaller ones are not read.

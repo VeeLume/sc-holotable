@@ -321,8 +321,8 @@ pub mod prelude {
     #[cfg(feature = "locations")]
     pub use sc_locations::{
         Amenities, Amenity, AmenityKind, Bodies, Body, InteriorRoot, JumpLink, JumpLinks, Location,
-        LocationInterior, LocationKind, Locations, ObjectContainers, PadSize, Place, Placement,
-        PlacementId, Universe, Waypoint, Waypoints,
+        LocationInterior, LocationKind, Locations, NestedContainers, ObjectContainers, PadSize,
+        Place, Placement, PlacementId, Universe, Waypoint, Waypoints,
     };
     #[cfg(feature = "loot")]
     pub use sc_loot::{
@@ -352,8 +352,8 @@ pub mod prelude {
     };
     #[cfg(feature = "surface")]
     pub use sc_surface::{
-        Ecosystem, Ecosystems, GroundType, ObjectGroup, ObjectPreset, ObjectPresets, ObjectRecipe,
-        OrePoint, Picture, Sea, Surface, SurfaceObject,
+        Ecosystem, Ecosystems, GroundBox, GroundType, ObjectGroup, ObjectPreset, ObjectPresets,
+        ObjectRecipe, OrePoint, Picture, Sea, Surface, SurfaceObject,
     };
     #[cfg(feature = "tags")]
     pub use sc_tags::Tags;

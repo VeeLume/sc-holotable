@@ -6,7 +6,7 @@ use sc_extract::Guid;
 use sc_extract::object_container::XmlNode;
 use serde::{Deserialize, Serialize};
 
-use crate::interior::{Transform, placed, spelled_transform};
+use crate::interior::{Transform, parse_transform, spelled_transform};
 use crate::object_containers::ObjectContainers;
 
 /// The tag `Harvestable/SpawnPoint`, which makes an entity a spawn point.
@@ -66,7 +66,7 @@ impl SpawnPoint {
             tags: point_tags(tags),
             cooked: false,
             preview: None,
-            transform: placed(entity.attr("Pos"), entity.attr("Rotate"), None),
+            transform: parse_transform(entity.attr("Pos"), entity.attr("Rotate"), None),
         })
     }
 }

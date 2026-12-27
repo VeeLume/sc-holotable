@@ -58,8 +58,10 @@ mod interior;
 pub use interior::{
     AreaShape, CollisionShape, IDENTITY, InteriorArea, InteriorBrush, InteriorContainer,
     InteriorEntity, InteriorFloor, InteriorGeometry, InteriorLink, InteriorRoot,
-    InteriorSpawnPoint, LinkKind, LocationInterior, Transform,
+    InteriorSpawnPoint, LinkKind, LocationInterior, Transform, compose, parse_transform,
 };
+mod nested;
+pub use nested::NestedContainers;
 mod spawn_points;
 pub use spawn_points::{SpawnPoint, slot_config};
 mod universe;

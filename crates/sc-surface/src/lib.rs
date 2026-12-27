@@ -42,15 +42,23 @@
 //! - The points that can carry a deposit, and those of rocks and plants: a
 //!   fixed pattern laid over cells of about 600 m ([`Surface::ore_points`],
 //!   [`Surface::objects`]).
+//! - What places do to the ground around them: the containers a body nests list
+//!   what levels it, what keeps it clear and what opens a hole in it
+//!   ([`Surface::holes`]).
 //! - What stands at a point: the `.opr` files ([`ObjectPresets`]), of which the
 //!   same climate picks one.
 //!
 //! # How good it is (LIVE 5.0)
 //!
 //! Within 3 cm of the height the client itself prints, at 14 points over Pyro
-//! VI and 6 over Pyro II. Outposts on the planets and moons of Stanton and Pyro
-//! stand within centimetres of it. Nyx I, built with the game's newer planet
-//! format, is less exact: its nine places are up to 1.5 m off.
+//! VI and 6 over Pyro II. That is the ground before places level it
+//! ([`Surface::bare_height`]), on which the origins of places stand as well,
+//! within centimetres on the planets and moons of Stanton and Pyro. The
+//! levelled ground was not measured in the game, but the parts of places fit
+//! it: thousands of them, down to heaps of sand, lie within centimetres of it
+//! and metres off the bare ground. Nyx I, built with the game's newer planet
+//! format, is less exact before levelling: its nine places are up to 1.5 m
+//! off.
 //!
 //! Averaged over a body, the ground's colours are those of the game's star map
 //! picture on 16 of 25 bodies. The other pictures are brighter, Hurston's and
@@ -66,9 +74,8 @@
 //! another preset, where the climate is right at the border of two: moving a
 //! point by 30 cm does that.
 //!
-//! Not read: rivers, holes and other local changes to the terrain (`areas`
-//! and `geometryModifiers` in the document). A cave mouth or a levelled
-//! building site can differ. Rocks and buildings are not part of the height.
+//! Not read: rivers, and four changes to the ground of microTech that its own
+//! document lists. Rocks and buildings are not part of the height.
 
 mod cell;
 mod climate;
@@ -81,6 +88,7 @@ mod pattern;
 mod picture;
 mod planet;
 mod scatter;
+mod site;
 mod surface;
 mod trig;
 mod vector;
@@ -94,4 +102,5 @@ pub use picture::Picture;
 /// `get` / `iter` / `len` / `values` surface into scope alongside the collections.
 pub use sc_extract::RecordCollection;
 pub use scatter::SurfaceObject;
+pub use site::GroundBox;
 pub use surface::{Sea, Surface};
