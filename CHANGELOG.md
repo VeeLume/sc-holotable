@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.72.1] - 2026-12-27
+
 ### Fixed
 
 - **Which meshes ignore their node (`sc-extract`)**: v0.72.0 went by the wrong flag, so parts of ship guns, some floors and other files with one mesh node were placed without its transform. `MeshGeometry::ignores_nodes` is true now only where the file counts no mesh nodes, and `parse` sets it too.
