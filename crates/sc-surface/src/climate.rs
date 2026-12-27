@@ -22,7 +22,7 @@ impl ClimateMap {
             .ok_or_else(|| Error::Texture(format!("{path}: not a BC5 climate map")))
     }
 
-    fn from_dds(texture: &Texture) -> Option<Self> {
+    pub(crate) fn from_dds(texture: &Texture) -> Option<Self> {
         let (width, height) = (texture.width() as usize, texture.height() as usize);
         let whole = width > 0 && width.is_multiple_of(4) && height > 0 && height.is_multiple_of(4);
         if texture.format() != TextureFormat::Dxgi(BC5_UNORM) || !whole {
@@ -51,6 +51,22 @@ impl ClimateMap {
         self.texel(texel(x, self.width), texel(y, self.height))
     }
 
+    /// Bilinear as a graphics card reads a repeating texture: texel `i` lies
+    /// at `(i + 0.5) / size`.
+    pub(crate) fn blend(&self, [x, y]: [f64; 2]) -> Climate {
+        let split = |at: f64, size: usize| {
+            let at = at * size as f64 - 0.5;
+            let texel = |i: f64| (i as i64).rem_euclid(size as i64) as usize;
+            let first = at.floor();
+            (texel(first), texel(first + 1.0), at - first)
+        };
+        let (west, east, fx) = split(x, self.width);
+        let (north, south, fy) = split(y, self.height);
+        let corners = [(west, north), (east, north), (west, south), (east, south)]
+            .map(|(x, y)| self.texel(x, y));
+        mixed(corners, fx, fy)
+    }
+
     /// Bilinear on a map of the whole body. Texel `i` lies at `i / size`.
     pub(crate) fn sample(&self, [x, y]: [f64; 2]) -> Climate {
         let (x, y) = (x * self.width as f64, y * self.height as f64);
@@ -59,11 +75,15 @@ impl ClimateMap {
         let (east, south) = ((west + 1) % self.width, (north + 1).min(self.height - 1));
         let corners = [(west, north), (east, north), (west, south), (east, south)]
             .map(|(x, y)| self.texel(x, y));
-        [0, 1].map(|c| {
-            (corners[0][c] * (1.0 - fx) + corners[1][c] * fx) * (1.0 - fy)
-                + (corners[2][c] * (1.0 - fx) + corners[3][c] * fx) * fy
-        })
+        mixed(corners, fx, fy)
     }
+}
+
+fn mixed(corners: [Climate; 4], fx: f64, fy: f64) -> Climate {
+    [0, 1].map(|c| {
+        (corners[0][c] * (1.0 - fx) + corners[1][c] * fx) * (1.0 - fy)
+            + (corners[2][c] * (1.0 - fx) + corners[3][c] * fx) * fy
+    })
 }
 
 /// Share of a block's second end value by a texel's code, of 257: with six

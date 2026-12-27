@@ -5,6 +5,7 @@ use sc_extract::{AssetSource, Error, Guid, Result};
 use sc_locations::{Body, Transform};
 use serde::Deserialize;
 
+use crate::air::{RawAir, RawFog};
 use crate::vector::Vector;
 
 /// CrCh chunk type of the planet document.
@@ -35,6 +36,9 @@ pub(crate) struct Planet {
     /// Index into `General::object_presets`, likewise.
     #[serde(rename = "objectPresetLUT")]
     pub(crate) object_table: Vec<Vec<u8>>,
+    /// Index into `TextureLayers::ground` in the low five bits, likewise.
+    #[serde(rename = "groundTexIDLUT", default)]
+    pub(crate) layer_table: Vec<Vec<u8>>,
     /// Colour and gloss of the ground, likewise.
     #[serde(rename = "nearColorGlossLUT", default)]
     pub(crate) soil_colors: ColorTable,
@@ -43,6 +47,10 @@ pub(crate) struct Planet {
     pub(crate) rock_colors: ColorTable,
     #[serde(rename = "oceanParams", default)]
     pub(crate) ocean: Ocean,
+    #[serde(rename = "atmoParams")]
+    pub(crate) air: Option<RawAir>,
+    #[serde(rename = "groundFogParams")]
+    pub(crate) fog: Option<RawFog>,
     #[serde(default)]
     pub(crate) areas: Vec<Area>,
     #[serde(rename = "geometryModifiers", default)]
@@ -94,11 +102,11 @@ pub(crate) struct Extent {
     pub(crate) half: Vector,
 }
 
-/// The largest of a table's sizes; the smaller ones are not read.
+/// A table in several sizes, of which the client reads the second.
 #[derive(Default, Deserialize)]
 pub(crate) struct ColorTable {
     #[serde(default)]
-    pub(crate) mip0: Vec<Vec<[u8; 4]>>,
+    pub(crate) mip1: Vec<Vec<[u8; 4]>>,
 }
 
 #[derive(Default, Deserialize)]
@@ -134,7 +142,7 @@ pub(crate) struct General {
     pub(crate) object_presets: Vec<Guid>,
     pub(crate) brushes: Vec<Brush>,
     #[serde(rename = "textureLayers")]
-    pub(crate) influence: Influence,
+    pub(crate) layers: TextureLayers,
     /// What grows by the sea as well, unless the brush has its own.
     #[serde(rename = "coastDressing", default)]
     pub(crate) coast: Dressing,
@@ -188,13 +196,27 @@ pub(crate) struct WeightedPreset {
     pub(crate) weight: u32,
 }
 
-/// How far an ecosystem's own climate moves the body's, 255 for fully.
 #[derive(Deserialize)]
-pub(crate) struct Influence {
+pub(crate) struct TextureLayers {
+    #[serde(rename = "groundLayers", default)]
+    pub(crate) ground: Vec<LayerTexture>,
+    /// Coarser ones, one for every two of the others.
+    #[serde(rename = "mediumLayers", default)]
+    pub(crate) relief: Vec<LayerTexture>,
+    /// How far an ecosystem's own climate moves the body's, 255 for fully.
     #[serde(rename = "localHumidityInfluence")]
     pub(crate) humidity: f64,
     #[serde(rename = "localTemperatureInfluence")]
     pub(crate) temperature: f64,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct LayerTexture {
+    /// Within the folder of its kind.
+    #[serde(rename = "textureName")]
+    pub(crate) file: String,
+    #[serde(rename = "surfaceTypeName", default)]
+    pub(crate) surface: String,
 }
 
 #[derive(Deserialize)]

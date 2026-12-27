@@ -28,3 +28,4 @@ sc-surface = { workspace = true }
 sc-prospects = { workspace = true }
 sc-tags = { workspace = true }
 sc-vehicles = { workspace = true }
+serde_json = { workspace = true }

@@ -3530,6 +3530,7 @@ dependencies = [
  "sc-surface",
  "sc-tags",
  "sc-vehicles",
+ "serde_json",
 ]
 
 [[package]]

@@ -352,8 +352,9 @@ pub mod prelude {
     };
     #[cfg(feature = "surface")]
     pub use sc_surface::{
-        Ecosystem, Ecosystems, GroundBox, GroundType, ObjectGroup, ObjectPreset, ObjectPresets,
-        ObjectRecipe, OrePoint, Picture, Sea, Surface, SurfaceObject,
+        Absorption, Air, Ecosystem, Ecosystems, FogClearing, FogLayer, GroundBox, GroundFog,
+        GroundTexture, GroundType, Haze, ObjectGroup, ObjectPreset, ObjectPresets, ObjectRecipe,
+        OrePoint, Picture, Sea, Surface, SurfaceObject,
     };
     #[cfg(feature = "tags")]
     pub use sc_tags::Tags;

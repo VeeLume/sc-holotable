@@ -1,14 +1,14 @@
 //! `sc-surface`.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
 
-use sc_extract::object_container::{Socpak, decode};
+use sc_extract::object_container::{Socpak, chunks_of, decode};
 use sc_extract::{AssetSource, RecordCollection, Texture, TextureFormat};
 use sc_locations::{Body, InteriorContainer, InteriorRoot, NestedContainers};
-use sc_surface::{Ecosystems, ObjectPresets, Picture, Surface};
+use sc_surface::{Air, Ecosystems, GroundTexture, ObjectPresets, Picture, Surface};
 
 use crate::world::World;
 use crate::{Check, Outcome};
@@ -21,6 +21,9 @@ pub const CHECKS: &[Check] = &[
     ("surface::ground_types", ground_types),
     ("surface::objects", objects),
     ("surface::colors", colors),
+    ("surface::textures", textures),
+    ("surface::photographs", photographs),
+    ("surface::air", air),
 ];
 
 /// Body-frame positions, and the ground height under them as the client's
@@ -582,12 +585,7 @@ fn colors(w: &World) -> Outcome {
                     let sea = surface.sea();
                     let (mut ground, mut shown) = (Vec::new(), vec![Vec::new(); 4]);
                     let (mut under, mut means) = (0, [[0.0; 3]; 2]);
-                    for i in 0..POINTS {
-                        // Evenly over the ball.
-                        let z = 1.0 - (2.0 * i as f64 + 1.0) / POINTS as f64;
-                        let (sin, cos) = (i as f64 * 2.399_963_229_728_653).sin_cos();
-                        let flat = (1.0 - z * z).sqrt();
-                        let p = [cos * flat, sin * flat, z];
+                    for p in spread(POINTS) {
                         let wet = sea.is_some_and(|s| surface.height(p) < s.height);
                         under += usize::from(wet);
                         let uv = Picture::uv(p);
@@ -642,4 +640,216 @@ fn colors(w: &World) -> Outcome {
     assert_eq!(found.len(), 26, "{out}");
     assert!(near >= 14, "{near} average the same{out}");
     Ok(format!("{near} of 25 average the same{out}"))
+}
+
+/// Points spread evenly over a ball of radius 1.
+fn spread(points: usize) -> impl Iterator<Item = [f64; 3]> {
+    (0..points).map(move |i| {
+        let z = 1.0 - (2.0 * i as f64 + 1.0) / points as f64;
+        let (sin, cos) = (i as f64 * 2.399_963_229_728_653).sin_cos();
+        let flat = (1.0 - z * z).sqrt();
+        [cos * flat, sin * flat, z]
+    })
+}
+
+/// The close-up textures each brush of a body names itself.
+fn painted(assets: &AssetSource, body: &Body) -> HashMap<String, Vec<u64>> {
+    let mut pak =
+        Socpak::open(assets.read_data(&body.container).expect("a container")).expect("a socpak");
+    let ale = (0..pak.len())
+        .find(|&i| pak.name(i).is_some_and(|n| n.ends_with(".ale")))
+        .expect("a planet document");
+    let ale = pak.read(ale).expect("it reads");
+    let json = chunks_of(&ale, 0x11).expect("chunks")[0];
+    let json: serde_json::Value =
+        serde_json::from_slice(json.strip_suffix(b"\0").unwrap_or(json)).expect("JSON");
+    let brushes = json["data"]["General"]["brushes"].as_array();
+    (brushes.expect("brushes").iter())
+        .map(|b| {
+            let layers = b["surfaceBrush"]["weightedLayerTextures"].as_array();
+            let layers = (layers.into_iter().flatten()).filter_map(|l| l["layerIndex"].as_u64());
+            (
+                b["name"].as_str().unwrap_or_default().into(),
+                layers.collect(),
+            )
+        })
+        .collect()
+}
+
+/// The close-up texture at a point is one of those its brush lists, which the
+/// library does not look at, but for borders, where the game draws the ground
+/// by a smoother climate than it picks the brush by. All files can be read.
+fn textures(w: &World) -> Outcome {
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let bodies: Vec<&Body> = w.bodies().values().collect();
+    let next = AtomicUsize::new(0);
+    let found = Mutex::new((Vec::new(), HashSet::new()));
+    std::thread::scope(|scope| {
+        for _ in 0..4 {
+            scope.spawn(|| {
+                while let Some(body) = bodies.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    let surface = Surface::read_with_ground_types(&w.assets, &ecosystems, body);
+                    let Some(surface) = surface.expect("it reads") else {
+                        continue;
+                    };
+                    let all = surface.ground_textures();
+                    if all.is_empty() {
+                        continue;
+                    }
+                    let own = painted(&w.assets, body);
+                    let mut used = HashSet::from([0]);
+                    let (mut listed, id) = (0, body.short_id());
+                    for p in spread(5_000) {
+                        let ground = surface.ground_type(p).expect("a kind of ground");
+                        let brush = ground.brush.expect("a brush");
+                        listed += usize::from(own[brush].contains(&(ground.texture as u64)));
+                        used.insert(ground.texture);
+                    }
+                    let mut found = found.lock().expect("no panic holds it");
+                    let share = listed as f64 / 5_000.0;
+                    assert!(share > 0.8, "{id}: {share}");
+                    (found.0).push(format!("{id} {} ({:.0} %)", used.len(), share * 100.0));
+                    for i in used {
+                        let GroundTexture {
+                            color,
+                            normal,
+                            height,
+                            relief,
+                            ..
+                        } = all[i].clone();
+                        found.1.extend([color, normal, height, relief]);
+                    }
+                }
+            });
+        }
+    });
+    let (mut on, files) = found.into_inner().expect("no panic holds it");
+    on.sort();
+    assert_eq!(on.len(), 25, "{on:?}");
+    let files: Vec<String> = files.into_iter().collect();
+    let next = AtomicUsize::new(0);
+    std::thread::scope(|scope| {
+        for _ in 0..4 {
+            scope.spawn(|| {
+                while let Some(file) = files.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    let texture = Texture::read(&w.assets, file);
+                    let texture = texture.unwrap_or_else(|e| panic!("{file}: {e}"));
+                    assert!(texture.width() >= 256, "{file}");
+                }
+            });
+        }
+    });
+    Ok(format!("{} files; {}", files.len(), on.join(", ")))
+}
+
+/// What the ground looks like close up in photographs of Pyro II, at body-frame
+/// positions a few metres apart (LIVE 5.0, 2026-12-27).
+const PHOTOGRAPHED: &[([f64; 3], &str)] = &[
+    ([-477894.1, 229574.8, -9753.5], "rippled"),
+    ([-477887.1, 229587.4, -9755.2], "rippled"),
+    ([-477923.2, 229540.3, -9715.7], "bumpy"),
+    ([-477941.7, 229516.0, -9726.5], "rippled"),
+    ([-477942.2, 229515.8, -9724.6], "rippled"),
+    ([-477939.7, 229520.9, -9722.5], "cracked"),
+    ([-477940.9, 229519.0, -9722.0], "cracked"),
+    ([-477939.8, 229521.1, -9721.6], "cracked"),
+    ([-477940.0, 229521.2, -9720.2], "cracked"),
+    ([-477970.4, 229470.2, -9768.3], "cracked"),
+    ([-477969.5, 229471.2, -9767.7], "cracked"),
+    ([-477975.9, 229459.6, -9782.3], "rippled"),
+    ([-477975.0, 229459.9, -9783.6], "rippled"),
+    ([-477971.7, 229462.1, -9785.1], "rippled"),
+    // A patch about a metre wide, and around it.
+    ([-477991.45, 229435.15, -9812.1], "rippled"),
+    ([-477991.2, 229435.7, -9811.0], "cracked"),
+    ([-477991.7, 229434.6, -9813.3], "cracked"),
+    ([-477992.6, 229434.2, -9811.9], "cracked"),
+];
+
+/// The close-up texture is the one the game draws.
+fn photographs(w: &World) -> Outcome {
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let surface = Surface::read_with_ground_types(&w.assets, &ecosystems, body(w, "pyro2")?)?;
+    let surface = surface.ok_or("no terrain")?;
+    for (position, kind) in PHOTOGRAPHED {
+        let ground = surface.ground_type(*position).ok_or("no kind of ground")?;
+        let file = &surface.ground_textures()[ground.texture].color;
+        assert!(file.contains(kind), "{file} for {kind} at {position:?}");
+    }
+    Ok(format!("{} spots", PHOTOGRAPHED.len()))
+}
+
+/// Every body has air that reads, also those without ground. The map of the
+/// ground fog follows the terrain, though neither knows of the other: over a
+/// body its height above the ground varies less than with the map turned by a
+/// quarter. On Hurston and eight more the fog reaches as high over the ground as
+/// the least of its levels says, to 100 m; on the other
+/// five it is off by more, from 160 m to 900 m.
+fn air(w: &World) -> Outcome {
+    const POINTS: usize = 5_000;
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let bodies: Vec<&Body> = w.bodies().values().collect();
+    let next = AtomicUsize::new(0);
+    let found = Mutex::new(Vec::new());
+    std::thread::scope(|scope| {
+        for _ in 0..4 {
+            scope.spawn(|| {
+                while let Some(body) = bodies.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    let id = body.short_id();
+                    let air = Air::read(&w.assets, body);
+                    let Some(air) = air.unwrap_or_else(|e| panic!("{id}: {e}")) else {
+                        found.lock().expect("no panic holds it").push((id, None));
+                        continue;
+                    };
+                    // Over 5 km, 2 m over ground at the radius.
+                    let r = air.radius + 2.0;
+                    let clear = air.transmittance([r, 0.0, 0.0], [r, 5000.0, 0.0]);
+                    assert!(
+                        clear.iter().all(|c| (0.0..=1.0).contains(c)),
+                        "{id}: {clear:?}"
+                    );
+                    let surface = Surface::read(&w.assets, &ecosystems, body).expect("it reads");
+                    let fits = air.fog.as_ref().zip(surface).map(|(fog, surface)| {
+                        let points: Vec<_> = spread(POINTS).collect();
+                        let off = |turned: bool| {
+                            let mut off: Vec<f64> = (points.iter())
+                                .map(|&[x, y, z]| {
+                                    let at = if turned { [-y, x, z] } else { [x, y, z] };
+                                    fog.level(at)[0] - surface.bare_height([x, y, z])
+                                })
+                                .collect();
+                            off.sort_by(f64::total_cmp);
+                            // The middle, and how far apart the quarters are.
+                            [off[POINTS / 2], off[POINTS * 3 / 4] - off[POINTS / 4]]
+                        };
+                        (fog.levels[0], off(false), off(true))
+                    });
+                    let row = (id, Some((clear, fits)));
+                    found.lock().expect("no panic holds it").push(row);
+                }
+            });
+        }
+    });
+    let mut found = found.into_inner().expect("no panic holds it");
+    found.sort_by_key(|row| row.0);
+    let mut out = String::new();
+    let mut near = 0;
+    for (id, row) in &found {
+        if let Some((_, Some((least, [over, apart], [_, turned])))) = row {
+            assert!(apart < turned, "{id}: {apart} {turned}");
+            near += usize::from((over - least).abs() < 100.0);
+        }
+        out += &match row {
+            None => format!("\n      {id:10} no document"),
+            Some((clear, None)) => format!("\n      {id:10} {clear:.2?}"),
+            Some((clear, Some((least, [over, apart], [_, turned])))) => {
+                format!(
+                    "\n      {id:10} {clear:.2?} fog {over:.0} m over ground of {least:.0}, \
+                     within {apart:.0}, turned {turned:.0}"
+                )
+            }
+        };
+    }
+    assert!(near >= 9, "{near}: {out}");
+    Ok(out)
 }
