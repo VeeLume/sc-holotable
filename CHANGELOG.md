@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.73.0] - 2026-12-28
+
 ### Added
 
 - **Ground heights (`sc-surface`, new crate, umbrella feature `surface`)**: `Surface::read` loads the terrain of one planet or moon, `Surface::height` gives the ground height at any point of it and `Surface::ground` the point itself, both in the body's own frame. It is `None` for gas giants and ArcCorp. `Ecosystems` is the index it needs. Away from buildings it is within 3 cm of the height the client prints, on Pyro VI and Pyro II; Nyx I is up to 1.5 m off. A loaded body holds up to 140 MB, freed when it is dropped.
