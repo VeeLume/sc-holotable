@@ -35,8 +35,9 @@ pub struct GroundType<'a> {
     /// `libs/objectpresets` ([`ObjectPresets`](crate::ObjectPresets)). Not a
     /// DataCore record.
     pub objects: Option<Guid>,
-    /// The colour of the ground, sRGB. The game blends its close-up texture
-    /// into it.
+    /// The colour of the ground, sRGB, before any light falls on it: that of
+    /// the [`Sun`](crate::Sun) changes it a lot. The game blends its close-up
+    /// texture into it.
     pub color: [u8; 3],
     /// The close-up texture, an index into
     /// [`ground_textures`](Surface::ground_textures).
@@ -132,8 +133,8 @@ fn blended(table: &[Vec<[u8; 4]>], climate: Climate) -> [u8; 3] {
     })
 }
 
-fn to_linear(value: u8) -> f64 {
-    let c = f64::from(value) / 255.0;
+/// Of an sRGB value, 0..1.
+pub(crate) fn linear(c: f64) -> f64 {
     if c < 0.04045 {
         c / 12.92
     } else {
@@ -141,13 +142,21 @@ fn to_linear(value: u8) -> f64 {
     }
 }
 
-fn to_srgb(light: f64) -> u8 {
-    let c = if light < 0.003_130_8 {
+/// The sRGB value of light, 0..1.
+pub(crate) fn srgb(light: f64) -> f64 {
+    if light < 0.003_130_8 {
         light * 12.92
     } else {
         1.055 * light.powf(1.0 / 2.4) - 0.055
-    };
-    (c * 255.0).round() as u8
+    }
+}
+
+fn to_linear(value: u8) -> f64 {
+    linear(f64::from(value) / 255.0)
+}
+
+fn to_srgb(light: f64) -> u8 {
+    (srgb(light) * 255.0).round() as u8
 }
 
 /// The close-up textures of a body.

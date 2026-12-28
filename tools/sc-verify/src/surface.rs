@@ -8,7 +8,9 @@ use std::time::Instant;
 use sc_extract::object_container::{Socpak, chunks_of, decode};
 use sc_extract::{AssetSource, RecordCollection, Texture, TextureFormat};
 use sc_locations::{Body, InteriorContainer, InteriorRoot, NestedContainers};
-use sc_surface::{Air, Ecosystems, GroundTexture, ObjectPresets, Picture, Surface};
+use sc_surface::{
+    Air, ColorFilters, Ecosystems, GroundTexture, ObjectPresets, Picture, Suns, Surface,
+};
 
 use crate::world::World;
 use crate::{Check, Outcome};
@@ -23,6 +25,8 @@ pub const CHECKS: &[Check] = &[
     ("surface::colors", colors),
     ("surface::textures", textures),
     ("surface::photographs", photographs),
+    ("surface::suns", suns),
+    ("surface::color_filters", color_filters),
     ("surface::air", air),
 ];
 
@@ -777,6 +781,100 @@ fn photographs(w: &World) -> Outcome {
         assert!(file.contains(kind), "{file} for {kind} at {position:?}");
     }
     Ok(format!("{} spots", PHOTOGRAPHED.len()))
+}
+
+/// Every system has a sun, and in the light of Pyro's the ground of Pyro II has
+/// the hue it has in three photographs, with nothing set but the exposure. In
+/// white light it has not.
+fn suns(w: &World) -> Outcome {
+    /// The ground, and what it looks like in the photograph, sRGB.
+    const SEEN: [([f64; 3], [f64; 3]); 3] = [
+        ([-477_939.6, 229_521.4, -9_721.7], [157.0, 58.0, 41.0]),
+        ([-477_969.5, 229_471.2, -9_767.7], [152.0, 56.0, 39.0]),
+        ([-477_992.6, 229_434.2, -9_811.9], [161.0, 59.0, 41.0]),
+    ];
+    /// To the sun at that time, in the body's frame.
+    const TO_SUN: [f64; 3] = [-0.533, 0.846, 0.0];
+    let suns = Suns::build(&w.assets, w.bodies())?;
+    let systems: HashSet<_> = w.bodies().values().filter_map(|b| b.system).collect();
+    assert_eq!(suns.len(), systems.len());
+    let mut out: Vec<String> = Vec::new();
+    for body in w.bodies().values() {
+        let sun = body.system.and_then(|s| suns.get(&s)).ok_or("no sun")?;
+        let far = length([0, 1, 2].map(|i| sun.position[i] - body.position[i]));
+        assert!(far > 5.0 * sun.radius, "{}: {far} m", body.short_id());
+        if ["stanton1", "pyro1", "nyx1"].contains(&body.short_id()) {
+            let far = far / 1e9;
+            out.push(format!(
+                "{} {:?} at {far:.2} million km",
+                body.short_id(),
+                sun.color
+            ));
+        }
+    }
+
+    let linear = |c: f64| ((c / 255.0 + 0.055) / 1.055).powf(2.4);
+    let srgb = |l: f64| (1.055 * l.powf(1.0 / 2.4) - 0.055) * 255.0;
+    let body = body(w, "pyro2")?;
+    let sun = body.system.and_then(|s| suns.get(&s)).ok_or("no sun")?;
+    let air = Air::read(&w.assets, body)?.ok_or("no air")?;
+    let filters = ColorFilters::read(&w.assets, &body.container)?;
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let surface = Surface::read_with_ground_types(&w.assets, &ecosystems, body)?;
+    let surface = surface.ok_or("no terrain")?;
+    for (at, seen) in SEEN {
+        let ground = surface.ground_type(at).ok_or("no kind of ground")?.color;
+        let above = [0, 1, 2].map(|i| at[i] + TO_SUN[i] * 300_000.0);
+        let through = air.transmittance(above, at);
+        let filter = filters.at(at).ok_or("no filter")?;
+        let off = |sun: [u8; 3]| {
+            let lit =
+                [0, 1, 2].map(|i| linear(ground[i].into()) * linear(sun[i].into()) * through[i]);
+            let exposure = linear(seen[0]) / lit[0];
+            let looks = filter.apply(lit.map(|c| c * exposure)).map(srgb);
+            (looks[1] - seen[1]).abs().max((looks[2] - seen[2]).abs())
+        };
+        let (own, white) = (off(sun.color), off([255; 3]));
+        assert!(own < 12.0 && white > 15.0, "{own} {white}");
+        out.push(format!("off by {own:.0} of 255, in white light {white:.0}"));
+    }
+    Ok(out.join(", "))
+}
+
+/// Every body has colour filters that read. On the ground another entry holds
+/// than far out; it leaves grey close to grey, and brighter light brighter.
+fn color_filters(w: &World) -> Outcome {
+    let mut out = String::new();
+    let mut bodies: Vec<&Body> = w.bodies().values().collect();
+    bodies.sort_by_key(|b| b.short_id());
+    for body in bodies {
+        let id = body.short_id();
+        let filters = ColorFilters::read(&w.assets, &body.container)?;
+        let ground = filters.at([0.0, 0.0, body.radius + 100.0]);
+        let orbit = filters.at([0.0, 0.0, body.radius * 1.5]);
+        let Some(ground) = ground else {
+            out += &format!("\n      {id:10} none of {}", filters.iter().count());
+            continue;
+        };
+        let mut before = 0.0;
+        for light in [0.01, 0.05, 0.18, 0.5, 1.0, 4.0] {
+            let seen = ground.apply([light; 3]);
+            let mean = seen.iter().sum::<f64>() / 3.0;
+            assert!(mean > before, "{id}: {light} looks like {seen:?}");
+            before = mean;
+        }
+        let grey = ground.apply([0.18; 3]);
+        assert!(
+            grey.iter().all(|c| (0.08..0.4).contains(c)),
+            "{id}: {grey:?}"
+        );
+        out += &format!(
+            "\n      {id:10} {:42} grey {grey:.3?}, far out {:.3?}",
+            ground.file.rsplit(['/', '\\']).next().unwrap_or_default(),
+            orbit.map(|f| f.apply([0.18; 3])).unwrap_or_default(),
+        );
+    }
+    Ok(out)
 }
 
 /// Every body has air that reads, also those without ground. The map of the

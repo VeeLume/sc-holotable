@@ -35,7 +35,8 @@ const HAZE_ALBEDO: f64 = 0.9;
 ///
 /// `scattering * (sun * phase(angle) + sky)`
 ///
-/// where `sun` is the sunlight that gets through the air to that point,
+/// where `sun` is the sunlight that gets through the air to that point, in
+/// the colour of the [`Sun`](crate::Sun),
 /// `phase` is [`Haze::phase`] for the angle between the ray and the direction
 /// to the sun, and `sky` is light scattered more than once, which the game
 /// works out in advance and which is not given here. The sum is multiplied by

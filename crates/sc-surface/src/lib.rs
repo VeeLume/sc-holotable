@@ -1,7 +1,8 @@
 //! The ground of planets and moons: how high it is at any point, what kind
 //! and colour it is, where the sea stands, the rocks and plants on it, and the
-//! points that can carry a deposit; the [`Picture`] of a whole body; and its
-//! [`Air`], with the dust in it.
+//! points that can carry a deposit; the [`Picture`] of a whole body; its
+//! [`Air`], with the dust in it; and what gives all of it the colours the
+//! game shows: the [`Sun`] and the [`ColorFilter`].
 //!
 //! A [`Surface`] is one body's terrain, read from the archive and computed as
 //! the client computes it. Everything is in the body's own frame, the one
@@ -43,6 +44,9 @@
 //! - The texture close up: another table of the document gives its place in
 //!   the list the terrain material names ([`Surface::ground_textures`]).
 //! - The air: the document's atmosphere and ground fog ([`Air::read`]).
+//! - The colour of sunlight: an entity in the star's container ([`Suns`]).
+//! - The colour filters: entities in the body's container
+//!   ([`ColorFilters`]).
 //! - The points that can carry a deposit, and those of rocks and plants: a
 //!   fixed pattern laid over cells of about 600 m ([`Surface::ore_points`],
 //!   [`Surface::objects`]).
@@ -70,9 +74,11 @@
 //!
 //! The texture close up is the one in photographs at 18 spots of one place on
 //! Pyro II, down to a patch a metre wide, and on one of them its cracks lie
-//! within 10 cm of where [`Surface::texture_uv`] puts them. The air was not
-//! measured in the game: on renders of that place the sky is bluer than in the
-//! photographs, which also have clouds, and colours the game grades.
+//! within 10 cm of where [`Surface::texture_uv`] puts them. In the light of
+//! Pyro's sun its colours are within 5 of 255 of three of the photographs,
+//! once the exposure is set; in white light they are 20 off. The filter
+//! there is one that changes nothing; the others, and the air by itself, were
+//! not compared with the game.
 //!
 //! The kind of ground fits what grows in photographs at 11 of 13 spots, all in
 //! one place on Pyro VI. Ore points are checked at four deposits on
@@ -90,8 +96,10 @@
 mod air;
 mod cell;
 mod climate;
+mod color_filter;
 mod cover;
 mod ecosystem;
+mod entity;
 mod map;
 mod object_preset;
 mod ore;
@@ -100,11 +108,13 @@ mod picture;
 mod planet;
 mod scatter;
 mod site;
+mod sun;
 mod surface;
 mod trig;
 mod vector;
 
 pub use air::{Absorption, Air, FogClearing, FogLayer, GroundFog, Haze};
+pub use color_filter::{ColorFilter, ColorFilters};
 pub use cover::{GroundTexture, GroundType};
 pub use ecosystem::{Ecosystem, Ecosystems};
 pub use object_preset::{ObjectGroup, ObjectPreset, ObjectPresets, ObjectRecipe};
@@ -115,4 +125,5 @@ pub use picture::Picture;
 pub use sc_extract::RecordCollection;
 pub use scatter::SurfaceObject;
 pub use site::GroundBox;
+pub use sun::{Sun, Suns};
 pub use surface::{Sea, Surface};
