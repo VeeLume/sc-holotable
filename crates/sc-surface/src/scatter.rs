@@ -1,6 +1,8 @@
 //! The rocks and plants on a body.
 
-use sc_extract::RecordCollection;
+use std::collections::HashSet;
+
+use sc_extract::{Guid, RecordCollection};
 
 use crate::cell::Cell;
 use crate::cover::{Cover, Growing};
@@ -164,14 +166,26 @@ impl Surface {
     ) -> Option<impl Iterator<Item = SurfaceObject<'a>> + 'a> {
         let cover = self.cover.as_ref()?;
         let from = self.ground(position);
-        // Things stand up to so far from their point.
-        let spread = (cover.presets(presets))
-            .flat_map(|preset| &preset.groups)
-            .flat_map(|group| &group.objects)
-            .fold(0.0f64, |far, o| far.max(o.placement.offset[1]))
-            * std::f64::consts::SQRT_2;
-        let reach = distance + spread;
-        let cells = self.cells_around(position, reach);
+        // Asked at every point, so worked out once: the presets with anything
+        // to show, and how far those things stand from their point.
+        let mut spread = 0.0f64;
+        let mut shown = HashSet::new();
+        for guid in cover.guids() {
+            let recipes = (presets.get(guid).into_iter())
+                .flat_map(|preset| &preset.groups)
+                .flat_map(|group| &group.objects)
+                .filter(|recipe| recipe.level >= min_level);
+            for recipe in recipes {
+                spread = spread.max(recipe.placement.offset[1]);
+                shown.insert(*guid);
+            }
+        }
+        let reach = distance + spread * std::f64::consts::SQRT_2;
+        let cells = if shown.is_empty() {
+            Vec::new()
+        } else {
+            self.cells_around(position, reach)
+        };
         Some(cells.into_iter().flat_map(move |cell| {
             let plane = self.plane(cell);
             let mut out = Vec::new();
@@ -183,7 +197,7 @@ impl Surface {
                 // Cheap: the plane is off by the relief of a cell only.
                 let across = sub(unit(at), unit(from)).map(|c| c * self.radius);
                 if length(across) <= reach {
-                    self.objects_at(presets, cell, point, at, min_level, &mut out);
+                    self.objects_at(presets, &shown, cell, point, at, min_level, &mut out);
                 }
             }
             out.retain(|o: &SurfaceObject<'_>| length(sub(o.position, from)) <= distance);
@@ -191,10 +205,12 @@ impl Surface {
         }))
     }
 
-    /// The things of one point.
+    /// The things of one point. `shown` has the presets worth a look.
+    #[allow(clippy::too_many_arguments)]
     fn objects_at<'a>(
         &'a self,
         presets: &'a ObjectPresets,
+        shown: &HashSet<Guid>,
         cell: Cell,
         point: &PatternPoint,
         at: Vector,
@@ -203,19 +219,11 @@ impl Surface {
     ) {
         let Some(cover) = &self.cover else { return };
         let growing = self.growing(cover, at);
-        let shown = |preset: &ObjectPreset| {
-            (preset.groups.iter())
-                .flat_map(|g| &g.objects)
-                .any(|o| o.level >= min_level)
-        };
-        let coast = (self.sea.and(cover.coast(growing.kind[0]))).and_then(|guid| presets.get(guid));
-        if !(cover.choices(growing.kind))
-            .filter_map(|guid| presets.get(guid))
-            .chain(coast)
-            .any(shown)
-        {
+        let coast = self.sea.and(cover.coast(growing.kind[0]));
+        if !(cover.choices(growing.kind).chain(coast)).any(|guid| shown.contains(guid)) {
             return;
         }
+        let coast = coast.and_then(|guid| presets.get(guid));
         let seed = self.point_seed(cell, at, point.number);
         let spot = self.spot(cover, at, seed, growing);
         let coast = coast.filter(|_| spot.on_coast);

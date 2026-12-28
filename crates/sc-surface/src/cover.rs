@@ -288,6 +288,11 @@ impl Cover {
         (self.object_presets.iter()).filter_map(|guid| presets.get(guid))
     }
 
+    /// Of every preset the body uses, those by the sea too; some twice.
+    pub(crate) fn guids(&self) -> impl Iterator<Item = &Guid> {
+        (self.object_presets.iter()).chain(self.coasts.iter().flatten())
+    }
+
     /// Every preset that can stand on a kind of ground.
     pub(crate) fn choices(&self, [brush, object]: [usize; 2]) -> impl Iterator<Item = &Guid> {
         let choices = self.choices.get(brush).into_iter().flatten();
