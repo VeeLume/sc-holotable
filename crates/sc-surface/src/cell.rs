@@ -44,12 +44,36 @@ impl Plane {
 }
 
 /// The other two axes, in order.
-fn plane_axes(axis: usize) -> [usize; 2] {
+pub(crate) fn plane_axes(axis: usize) -> [usize; 2] {
     match axis {
         0 => [1, 2],
         1 => [0, 2],
         _ => [0, 1],
     }
+}
+
+/// The faces of the cube with something within `reach`, a share of the radius,
+/// of a direction: the axis and sign of each, and the stretch of its other two
+/// axes, -1 to 1.
+pub(crate) fn faces_near(
+    dir: Vector,
+    reach: f64,
+) -> impl Iterator<Item = (usize, bool, [[f64; 2]; 2])> {
+    let faces = (0..3).flat_map(|a| [(a, false), (a, true)]);
+    faces.filter_map(move |(axis, negative)| {
+        // On a face this is 1 in the middle and 0.58 at a corner.
+        let toward = if negative { -dir[axis] } else { dir[axis] };
+        if reach > 0.1 {
+            return Some((axis, negative, [[-1.0, 1.0]; 2]));
+        }
+        let stretch = plane_axes(axis).map(|a| {
+            let middle = dir[a] / toward;
+            // Things get smaller towards the edge of the face.
+            let half = reach / (toward - reach).powi(2);
+            [middle - half, middle + half]
+        });
+        (toward >= 0.45).then_some((axis, negative, stretch))
+    })
 }
 
 impl Surface {
@@ -58,25 +82,14 @@ impl Surface {
         let reach = (distance + CELL) / self.radius;
         let dir = unit(position);
         let last = (self.radius / CELL) as i32;
+        let columns = |[from, to]: [f64; 2]| {
+            let [from, to] = [from, to].map(|c| (c * self.radius / CELL) as i32);
+            (from - 1).max(-last)..=(to + 1).min(last)
+        };
         let mut out = Vec::new();
-        for (axis, negative) in (0..3).flat_map(|a| [(a, false), (a, true)]) {
-            // On a face this is 1 in the middle and 0.58 at a corner.
-            let toward = if negative { -dir[axis] } else { dir[axis] };
-            let columns = |a: usize| {
-                if reach > 0.1 {
-                    return -last..=last;
-                }
-                let middle = dir[a] / toward * self.radius / CELL;
-                // Cells get smaller towards the edge of the face.
-                let half = reach * self.radius / CELL / (toward - reach).powi(2);
-                ((middle - half) as i32 - 1).max(-last)..=((middle + half) as i32 + 1).min(last)
-            };
-            if reach <= 0.1 && toward < 0.45 {
-                continue;
-            }
-            let [a, b] = plane_axes(axis);
-            for x in columns(a) {
-                for y in columns(b) {
+        for (axis, negative, [across, along]) in faces_near(dir, reach) {
+            for x in columns(across) {
+                for y in columns(along) {
                     let cell = Cell {
                         axis,
                         negative,
@@ -134,7 +147,7 @@ impl Surface {
 }
 
 /// Thomas Wang's 32-bit integer hash, with arithmetic shifts.
-fn hash(x: u32) -> u32 {
+pub(crate) fn hash(x: u32) -> u32 {
     let shift = |x: u32, by: u32| (x as i32 >> by) as u32;
     let x = x.wrapping_add(!(x << 15));
     let x = x ^ shift(x, 10);

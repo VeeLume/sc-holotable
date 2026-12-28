@@ -22,6 +22,7 @@ pub const CHECKS: &[Check] = &[
     ("surface::ore_points", ore_points),
     ("surface::ground_types", ground_types),
     ("surface::objects", objects),
+    ("surface::ground_cover", ground_cover),
     ("surface::colors", colors),
     ("surface::textures", textures),
     ("surface::photographs", photographs),
@@ -481,6 +482,91 @@ fn objects(w: &World) -> Outcome {
     Ok(format!(
         "{} on photographs; by level in {SPOTS} square kilometres of each body:\n      {table}",
         SEEN.len()
+    ))
+}
+
+/// The ground cover of one place on Pyro II is where photographs show it
+/// (LIVE 5.0, 2026-12-27), and on every body it stands on the
+/// ground or floats on the sea.
+fn ground_cover(w: &World) -> Outcome {
+    /// Where the stems of two dead shrubs, some four metres from the camera,
+    /// put the shrub's origin.
+    const SEEN: &[[f64; 3]] = &[
+        [-477_968.13, 229_471.94, -9_769.12],
+        [-477_969.77, 229_469.81, -9_770.82],
+    ];
+    const SPOTS: usize = 40;
+    const DISTANCE: f64 = 100.0;
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let presets = ObjectPresets::build(&w.assets)?;
+    let read = |id| -> Result<Surface, Box<dyn std::error::Error>> {
+        let body = body(w, id)?;
+        Ok(Surface::read_with_ground_types(&w.assets, &ecosystems, body)?.ok_or("no terrain")?)
+    };
+    let pyro2 = read("pyro2")?;
+    let near: Vec<_> = (pyro2.ground_cover(&presets, SEEN[0], 30.0))
+        .ok_or("none")?
+        .filter(|o| o.recipe.model.ends_with("/dead_shrub_01_a.cgf"))
+        .collect();
+    let off: Vec<f64> = (SEEN.iter())
+        .map(|at| {
+            (near.iter())
+                .map(|o| length(std::array::from_fn(|i| o.position[i] - at[i])))
+                .fold(f64::MAX, f64::min)
+        })
+        .collect();
+    assert!(off.iter().all(|off| *off < 0.5), "{off:.2?}");
+
+    let ids: Vec<String> = (w.bodies().values())
+        .map(|b| b.short_id().to_string())
+        .filter(|id| id != "nyx1")
+        .collect();
+    let next = AtomicUsize::new(0);
+    let rows = Mutex::new(Vec::new());
+    std::thread::scope(|scope| {
+        for _ in 0..4 {
+            scope.spawn(|| {
+                while let Some(id) = ids.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    let Ok(surface) = read(id) else { continue };
+                    let start = Instant::now();
+                    let (mut count, mut most) = (0, 0);
+                    let (mut far, mut kinds) = (0, HashSet::new());
+                    for at in spread(SPOTS) {
+                        let all = surface.ground_cover(&presets, at, DISTANCE);
+                        let before = count;
+                        for o in all.into_iter().flatten() {
+                            count += 1;
+                            kinds.insert(o.recipe.model.as_str());
+                            let p = o.position;
+                            // Some things float on the sea. The deepest
+                            // stones are sunk 1 m, square to the slope.
+                            let up = length(p) - surface.radius();
+                            let on_sea = surface.sea().is_some_and(|s| (up - s.height).abs() < 0.01);
+                            let off = up - surface.height(p);
+                            far += usize::from(off.abs() > 1.5 && !(on_sea && off > 0.0));
+                        }
+                        most = most.max(count - before);
+                    }
+                    let took = start.elapsed().as_millis() / SPOTS as u128;
+                    let mean = count / SPOTS;
+                    let row = format!(
+                        "{id:10} {took:3} ms {mean:6} on average, {most:6} at most, {} models, {far} off",
+                        kinds.len()
+                    );
+                    rows.lock().expect("no panic").push((id, row, far));
+                }
+            });
+        }
+    });
+    let mut rows = rows.into_inner().expect("no panic");
+    rows.sort();
+    let table: Vec<_> = rows.iter().map(|(_, row, _)| row.as_str()).collect();
+    let table = table.join("\n      ");
+    assert!(rows.iter().all(|(_, _, far)| *far == 0), "{table}");
+    let nyx = read("nyx1")?;
+    assert!((nyx.ground_cover(&presets, [1.0, 0.0, 0.0], 100.0)).is_none());
+    Ok(format!(
+        "shrubs {off:.2?} m from the photographs; within {DISTANCE} m of {SPOTS} spots:\n      {table}"
     ))
 }
 

@@ -17,6 +17,8 @@ const CELL: f64 = 256.0;
 const WIDE: f64 = 5_000.0;
 /// The client tests a thing as a box of so much to each side, m.
 const THING: f64 = 2.0;
+/// The same for a point of ground cover, m.
+const COVER: f64 = 3.0;
 /// Entries of a noisy edge, all around.
 const NOISE: usize = 100;
 /// A round levelling moves the ground this much of the way to its plane.
@@ -228,8 +230,10 @@ fn beside_rectangle([x, y]: [f64; 2], half: [f64; 2], corner: f64) -> (f64, f64)
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Kind {
     Hole,
-    /// Large rocks and plants; some keep all ground cover away too.
-    Clear,
+    /// Large rocks and plants.
+    Large,
+    /// Everything that is strewn.
+    All,
     /// Nothing that is read here.
     Other,
 }
@@ -406,6 +410,14 @@ impl Sites {
         })
     }
 
+    /// Whether the ground at `position` is kept free of ground cover too.
+    pub(crate) fn is_bare(&self, position: Vector) -> bool {
+        (self.area_index.near(unit(position))).any(|i| {
+            let (kind, area) = &self.areas[i];
+            matches!(kind, Kind::Hole | Kind::All) && area.touches(position, COVER)
+        })
+    }
+
     pub(crate) fn holes(&self) -> impl Iterator<Item = &GroundBox> {
         let holes = self.areas.iter().filter(|(kind, _)| *kind == Kind::Hole);
         holes.map(|(_, at)| at)
@@ -486,7 +498,8 @@ impl Area {
     fn placed(&self) -> (Kind, GroundBox) {
         let kind = match self.kind.as_str() {
             "eHole" => Kind::Hole,
-            "eExcludeAllObjects" | "eExcludeLargeScaleObjects" => Kind::Clear,
+            "eExcludeLargeScaleObjects" => Kind::Large,
+            "eExcludeAllObjects" => Kind::All,
             _ => Kind::Other,
         };
         let mut at = GroundBox::new(&self.at, [0.0; 3]);
@@ -525,8 +538,9 @@ impl What {
     fn area(entity: &XmlNode) -> Option<Self> {
         let kind = match entity.attr("areaType")? {
             "0" => Kind::Hole,
-            // Only large things, everything, only animals.
-            "1" | "2" => Kind::Clear,
+            "1" => Kind::Large,
+            "2" => Kind::All,
+            // Only animals.
             "3" => Kind::Other,
             _ => return None,
         };
@@ -777,12 +791,13 @@ mod tests {
             ],
             half: [10.0, 10.0, 5.0],
         };
-        let clear = sites(&[], vec![(Kind::Clear, turned)]);
+        let clear = sites(&[], vec![(Kind::Large, turned)]);
         // Its corner points east, at 14.1 m; the thing's own side adds 2 m.
         assert!(clear.is_clear([RADIUS, 16.0, 0.0]));
         assert!(!clear.is_clear([RADIUS, 16.3, 0.0]));
         assert!(!clear.is_clear([RADIUS + 7.1, 0.0, 0.0]));
         // Beside its slanted side the boxes' corners meet sooner than that.
         assert!(!clear.is_clear([RADIUS, 11.0, 7.4]));
+        assert!(!clear.is_bare([RADIUS, 0.0, 0.0]), "grass still grows");
     }
 }

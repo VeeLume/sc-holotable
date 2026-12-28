@@ -62,7 +62,7 @@ const RANDOM: [u8; 256] = [
 ];
 
 /// 0..1.
-fn random(at: u32) -> f64 {
+pub(crate) fn random(at: u32) -> f64 {
     f64::from(RANDOM[at as usize & 255]) / 255.0
 }
 
@@ -72,7 +72,7 @@ fn blend(from: Vector, to: Vector, share: f64) -> Vector {
 }
 
 /// Axes with Z along `up`, turned about it.
-fn upright(up: Vector, angle: f64) -> [Vector; 3] {
+pub(crate) fn upright(up: Vector, angle: f64) -> [Vector; 3] {
     let mut side = [up[1], -up[0], 0.0];
     if dot(side, side) < f64::from(f32::EPSILON) {
         side = [1.0, 0.0, 0.0];
@@ -82,6 +82,14 @@ fn upright(up: Vector, angle: f64) -> [Vector; 3] {
     let x = unit(std::array::from_fn(|i| side[i] * cos + across[i] * sin));
     let z = unit(up);
     [x, cross(z, x), z]
+}
+
+/// Whether bare rock shows on ground of a slope, for a group that moves the
+/// slope it begins at.
+pub(crate) fn is_rock(slope: f64, offset: f64, rock_slope: f64, humidity: u8) -> bool {
+    let humid = (f64::from(humidity) / 255.0 - 1.0) * 1.4 + 1.0;
+    let over = (slope + offset - rock_slope) / (1.0 - rock_slope + offset).max(0.001);
+    (over.clamp(0.0, 1.0) * humid).min(1.0) >= 0.01
 }
 
 /// Axes turned about the body's own X, Y and Z in turn.
@@ -110,14 +118,7 @@ impl Spot {
         // The client takes the seed through an f32.
         let first = spot.seed as f32 as u64 as u32;
         let mut state = u64::from(spot.seed);
-        let bare = {
-            let humid = (f64::from(spot.growing.humidity) / 255.0 - 1.0) * 1.4 + 1.0;
-            move |offset: f64| {
-                let over =
-                    (spot.slope + offset - rock_slope) / (1.0 - rock_slope + offset).max(0.001);
-                (over.clamp(0.0, 1.0) * humid).min(1.0) >= 0.01
-            }
-        };
+        let bare = |offset| is_rock(spot.slope, offset, rock_slope, spot.growing.humidity);
         (0..count).find_map(|k| {
             let at = (first.wrapping_add(k) % count) as usize;
             let group = own.get(at).unwrap_or_else(|| &added[at - own.len()]);
@@ -149,10 +150,11 @@ impl Surface {
     /// [with ground types](Self::read_with_ground_types), and on Nyx I, whose
     /// newer planet format has another rule, which is not known here.
     ///
-    /// Not part of it: grass, pebbles and other ground cover, which follow a
-    /// rule of their own, and the few groups that stand in a fixed layout
-    /// ([`ObjectGroup::layout`]), and what rivers add on their banks. What the
-    /// game keeps clear around buildings is left out as it does it.
+    /// Grass, pebbles and other small things are
+    /// [`ground_cover`](Self::ground_cover). In neither are the few groups that
+    /// stand in a fixed layout ([`ObjectGroup::layout`]) and what rivers add on
+    /// their banks. What the game keeps clear around buildings is left out as
+    /// it does it.
     pub fn objects<'a>(
         &'a self,
         presets: &'a ObjectPresets,
@@ -231,17 +233,22 @@ impl Surface {
         }
     }
 
+    /// Of the ground at a point of it, measured over `step` metres.
+    pub(crate) fn normal(&self, up: Vector, ground: Vector, step: f64) -> Vector {
+        // One-sided, as the client does it.
+        let [east, north] = around(up).map(|axis| {
+            let there: Vector = std::array::from_fn(|i| ground[i] + axis[i] * step);
+            sub(self.ground(there), ground)
+        });
+        unit(cross(north, east))
+    }
+
     fn spot(&self, cover: &Cover, at: Vector, seed: u32, growing: Growing) -> Spot {
         let up = unit(at);
         let height = self.height(up);
         let on_coast = cover.on_coast(height);
         let ground = up.map(|c| c * (self.radius + height));
-        // One-sided, as the client does it.
-        let [east, north] = around(up).map(|axis| {
-            let there: Vector = std::array::from_fn(|i| ground[i] + axis[i] * SLOPE_STEP);
-            sub(self.ground(there), ground)
-        });
-        let normal = unit(cross(north, east));
+        let normal = self.normal(up, ground, SLOPE_STEP);
         let ice = self
             .sea
             .filter(|sea| sea.frozen && height <= sea.height + ICE_MARGIN);

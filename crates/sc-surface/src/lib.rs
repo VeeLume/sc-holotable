@@ -1,6 +1,6 @@
 //! The ground of planets and moons: how high it is at any point, what kind
-//! and colour it is, where the sea stands, the rocks and plants on it, and the
-//! points that can carry a deposit; the [`Picture`] of a whole body; its
+//! and colour it is, where the sea stands, the rocks and plants on it down to
+//! grass and pebbles, and the points that can carry a deposit; the [`Picture`] of a whole body; its
 //! [`Air`], with the dust in it; and what gives all of it the colours the
 //! game shows: the [`Sun`] and the [`ColorFilter`].
 //!
@@ -50,6 +50,9 @@
 //! - The points that can carry a deposit, and those of rocks and plants: a
 //!   fixed pattern laid over cells of about 600 m ([`Surface::ore_points`],
 //!   [`Surface::objects`]).
+//! - The points of grass, pebbles and other ground cover: a grid of some 3.8 m
+//!   in square patches, whose size the document gives
+//!   ([`Surface::ground_cover`]).
 //! - What places do to the ground around them: the containers a body nests list
 //!   what levels it, what keeps it clear and what opens a hole in it
 //!   ([`Surface::holes`]).
@@ -90,6 +93,13 @@
 //! another preset, where the climate is right at the border of two: moving a
 //! point by 30 cm does that.
 //!
+//! Ground cover was compared with photographs of one place each on Pyro II and
+//! Pyro VI: every dead shrub, patch of stones and patch of broken coral near
+//! the camera is where it is calculated, two shrubs within half a metre. Many
+//! of the stones do not show in the photographs. They are up to a few
+//! centimetres thick and probably sunk in the bumps the game draws on the
+//! ground, which [`Surface::height`] leaves out.
+//!
 //! Not read: clouds, rivers, and four changes to the ground of microTech that its own
 //! document lists. Rocks and buildings are not part of the height.
 
@@ -100,6 +110,7 @@ mod color_filter;
 mod cover;
 mod ecosystem;
 mod entity;
+mod ground_cover;
 mod map;
 mod object_preset;
 mod ore;
@@ -117,7 +128,10 @@ pub use air::{Absorption, Air, FogClearing, FogLayer, GroundFog, Haze};
 pub use color_filter::{ColorFilter, ColorFilters};
 pub use cover::{GroundTexture, GroundType};
 pub use ecosystem::{Ecosystem, Ecosystems};
-pub use object_preset::{ObjectGroup, ObjectPreset, ObjectPresets, ObjectRecipe};
+pub use ground_cover::GroundCover;
+pub use object_preset::{
+    GroundCoverRecipe, ObjectGroup, ObjectPreset, ObjectPresets, ObjectRecipe,
+};
 pub use ore::OrePoint;
 pub use picture::Picture;
 /// Re-export the canonical accessor trait so consumers can bring the

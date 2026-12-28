@@ -146,8 +146,12 @@ pub(crate) struct General {
     /// What grows by the sea as well, unless the brush has its own.
     #[serde(rename = "coastDressing", default)]
     pub(crate) coast: Dressing,
-    /// It grows between these two heights over the radius, m. Nearer to the sea
-    /// the 5.0 client works it out and then does not use it.
+    /// It grows between the second and the third of these heights over the
+    /// radius, m. Between the first two its ground cover grows in place of the
+    /// ground's own; its large things the 5.0 client works out there and then
+    /// does not use.
+    #[serde(rename = "coastOPRElevationMin", default)]
+    pub(crate) coast_least: f64,
     #[serde(rename = "coastOPRElevationMax", default)]
     pub(crate) coast_from: f64,
     #[serde(rename = "coastOPRElevationBlendMax", default)]
@@ -240,6 +244,10 @@ pub(crate) struct Sphere {
     /// Tiles shift along both axes on their own, not together.
     #[serde(rename = "bRandomOffsetsIn2D")]
     pub(crate) shifts_2d: bool,
+    /// How often the client halves the sides of the cube around the body for
+    /// its ground cover, less 9.
+    #[serde(rename = "iTessDepth", default)]
+    pub(crate) depth: i32,
     /// How steep the ground is where bare rock begins, as 1 minus the cosine.
     #[serde(rename = "fBedrockSlopeCutoff", default)]
     pub(crate) rock_slope: f64,

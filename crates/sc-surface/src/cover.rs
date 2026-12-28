@@ -99,8 +99,9 @@ pub(crate) struct Cover {
     object_presets: Vec<Guid>,
     /// By the sea, per brush.
     coasts: Vec<Option<Guid>>,
-    /// Heights over the radius it stands between, m.
-    coast_heights: [f64; 2],
+    /// Heights over the radius, m: between the first two its ground cover
+    /// replaces that of the ground, between the last two it adds to it.
+    coast_heights: [f64; 3],
     /// Both by temperature, then humidity.
     brush_table: Vec<Vec<u8>>,
     object_table: Vec<Vec<u8>>,
@@ -108,6 +109,9 @@ pub(crate) struct Cover {
     textures: Vec<GroundTexture>,
     /// How steep the ground is where bare rock begins.
     rock_slope: f64,
+    /// Patches of ground cover along a side of the cube around the body, as a
+    /// power of two.
+    pub(crate) patch_level: i32,
     /// Red, green, blue and gloss.
     soil_colors: Vec<Vec<[u8; 4]>>,
     rock_colors: Vec<Vec<[u8; 4]>>,
@@ -248,12 +252,13 @@ impl Cover {
             choices,
             object_presets: general.object_presets,
             coasts,
-            coast_heights: [general.coast_from, general.coast_to],
+            coast_heights: [general.coast_least, general.coast_from, general.coast_to],
             brush_table: planet.brush_table,
             object_table: planet.object_table,
             layer_table: planet.layer_table,
             textures,
             rock_slope: general.sphere.rock_slope,
+            patch_level: general.sphere.depth + 9,
             soil_colors,
             rock_colors,
         })
@@ -300,8 +305,14 @@ impl Cover {
 
     /// Whether it grows at a height over the radius.
     pub(crate) fn on_coast(&self, height: f64) -> bool {
-        let [from, to] = self.coast_heights;
+        let [_, from, to] = self.coast_heights;
         from < height && height < to
+    }
+
+    /// Whether its ground cover replaces that of the ground there.
+    pub(crate) fn by_the_sea(&self, height: f64) -> bool {
+        let [least, from, _] = self.coast_heights;
+        least < height && height <= from
     }
 
     /// The preset at a point by its seed, and how many there are to pick

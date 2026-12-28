@@ -40,8 +40,39 @@ pub struct ObjectGroup {
     /// Number of a fixed layout its things stand in, in place of a random
     /// one. Where the client has the layouts from is not known.
     pub layout: Option<u32>,
-    /// Empty for groups of ground cover, decals or sounds, which are not read.
+    /// Large things. Most groups have either these or ground cover, some only
+    /// decals or sounds, which are not read.
     pub objects: Vec<ObjectRecipe>,
+    /// Grass, pebbles and other small things.
+    pub ground_cover: Vec<GroundCoverRecipe>,
+    /// Slopes the ground cover grows on: 1 minus the cosine of the ground's
+    /// angle to the horizontal.
+    pub cover_slope: [f64; 2],
+    /// The ground cover lies on the sea, and only there.
+    pub cover_on_sea: bool,
+}
+
+/// A small model and how it is put on the ground.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct GroundCoverRecipe {
+    /// Archive path of the `.cgf`.
+    pub model: String,
+    /// Material in place of the model's own: an archive path without `.mtl`.
+    pub material: Option<String>,
+    /// How many stand around one point.
+    pub count: u32,
+    /// The game's number for how far it shows the model, 5 to 255 and mostly
+    /// 20. What that is in metres is not known.
+    pub view_distance: u8,
+    /// Smallest and largest, as a multiple of the model.
+    pub scale: [f64; 2],
+    /// None where the ground within 3.75 m is further off a plane, m.
+    pub(crate) unevenness: f64,
+    pub(crate) raise: f64,
+    /// At most from the point along both axes, m.
+    pub(crate) offset: f64,
+    /// Square on the ground, not upright.
+    pub(crate) leans: bool,
 }
 
 /// A model and how it is put on the ground.
@@ -125,6 +156,29 @@ struct Group {
     advanced: Advanced,
     #[serde(rename = "BrushProperties", default)]
     brushes: Vec<Brush>,
+    #[serde(rename = "Procedural Distribution")]
+    distribution: Distribution,
+}
+
+#[derive(Deserialize)]
+struct Distribution {
+    #[serde(rename = "GroundCoverProperties", default)]
+    ground_cover: Vec<SmallThing>,
+}
+
+#[derive(Deserialize)]
+#[expect(non_snake_case, reason = "the game's own names")]
+struct SmallThing {
+    sPath: String,
+    sMaterialOverride: String,
+    nInstances: u32,
+    nViewDistanceRatio: u8,
+    fMinScale: f64,
+    fMaxScale: f64,
+    fPlaneMaxDistError: f64,
+    fZOffset: f64,
+    fXYOffset: f64,
+    bAlignToSurface: bool,
 }
 
 #[derive(Deserialize)]
@@ -137,6 +191,9 @@ struct Advanced {
     iOffsetArray: i64,
     fBedrockOffset: f64,
     bBedrockOnly: bool,
+    fGroundCoverMinSlope: f64,
+    fGroundCoverMaxSlope: f64,
+    bSpawnOceanLevel: bool,
 }
 
 #[derive(Deserialize)]
@@ -181,6 +238,27 @@ impl From<Group> for ObjectGroup {
             rock_offset: advanced.fBedrockOffset,
             layout: u32::try_from(advanced.iOffsetArray).ok(),
             objects: group.brushes.into_iter().map(ObjectRecipe::from).collect(),
+            ground_cover: (group.distribution.ground_cover.into_iter())
+                .map(GroundCoverRecipe::from)
+                .collect(),
+            cover_slope: [advanced.fGroundCoverMinSlope, advanced.fGroundCoverMaxSlope],
+            cover_on_sea: advanced.bSpawnOceanLevel,
+        }
+    }
+}
+
+impl From<SmallThing> for GroundCoverRecipe {
+    fn from(thing: SmallThing) -> Self {
+        Self {
+            model: thing.sPath,
+            material: Some(thing.sMaterialOverride).filter(|m| !m.is_empty()),
+            count: thing.nInstances,
+            view_distance: thing.nViewDistanceRatio,
+            scale: [thing.fMinScale, thing.fMaxScale],
+            unevenness: thing.fPlaneMaxDistError,
+            raise: thing.fZOffset,
+            offset: thing.fXYOffset,
+            leans: thing.bAlignToSurface,
         }
     }
 }
