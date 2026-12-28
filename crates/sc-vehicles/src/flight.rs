@@ -2,11 +2,14 @@
 //! (LIVE 5.0: `IFCSGameModeParams_Default.enableNewModel` is false).
 
 use std::collections::HashMap;
+use std::f64::consts::FRAC_PI_2;
 
 use sc_extract::RecordCollection;
 use sc_extract::generated::EThrusterType;
 use sc_items::Items;
-use sc_items_ship_components::{ShipComponentKind, ShipComponents, Thruster};
+use sc_items_ship_components::{
+    AeroSurface, ShipComponentKind, ShipComponents, ThrustInAir, Thruster,
+};
 use serde::{Deserialize, Serialize};
 use tracing::warn;
 
@@ -18,6 +21,11 @@ const G: f64 = 9.80665;
 /// How well a thruster has to line up with a direction to count for it: the
 /// cosine the client compares with, 45°.
 const ALIGNED: f64 = 0.707;
+
+/// How much of a surface the air pushes against: edge on, and flat on. Not in
+/// the data, the client builds it in (`sub_144c6fbc0`).
+const EDGE_ON: f64 = 0.025;
+const FLAT_ON: f64 = 1.0;
 
 /// A loadout's flight figures.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -45,6 +53,15 @@ pub struct Flight {
     pub hydrogen_burn: Burn,
     /// What the loadout's hydrogen tanks hold, SCU.
     pub hydrogen_capacity: f64,
+    /// What air pushes against in straight flight nose first, m², with the
+    /// flight controller's factor on drag in it (5 on every ship), so larger
+    /// than the ship looks: see [`drag`](Self::drag). 0 on the few vehicles
+    /// whose flight controller names no surface, such as the Dragonfly, the
+    /// Nox and the X1.
+    pub drag_area: f64,
+    /// What air leaves of the ship's thrust: see
+    /// [`thrust_share`](Self::thrust_share).
+    pub thrust_in_air: Option<ThrustInAir>,
 }
 
 /// Hydrogen per minute at full thrust, SCU, by thruster type.
@@ -206,8 +223,72 @@ impl Flight {
             acceleration_boosted,
             hydrogen_burn: burn,
             hydrogen_capacity,
+            drag_area: drag_area(&control.aero_surfaces) * f64::from(control.drag_multiplier),
+            thrust_in_air: control.thrust_in_air,
         })
     }
+
+    /// How hard air of a density, kg/m³, slows the ship when it flies nose
+    /// first at a speed, m/s: in m/s², `density / 2 * speed² * drag_area /
+    /// mass`.
+    ///
+    /// The client adds up the surfaces the flight controller names
+    /// (`sub_144bee630`); the hull's shape, its landing gear and what is
+    /// mounted count for nothing, and cargo only by its mass, which
+    /// [`mass`](Self::mass) does not include. A Hermes in the game is slowed
+    /// just as much, within the 1 % it was measured to; no other ship was
+    /// compared.
+    ///
+    /// It holds for a ship that flies where it points. Belly or side first
+    /// the drag is many times that, and its surfaces lift and turn the ship
+    /// too, which is not read.
+    ///
+    /// ```no_run
+    /// # fn f(flight: sc_vehicles::Flight, air: impl Fn(f64) -> f64) {
+    /// // The fastest it can fly level 5 km up; `air` is the density there.
+    /// let density = air(5_000.0);
+    /// if let Some(a) = flight.acceleration {
+    ///     let push = a.forward * 9.80665 * flight.thrust_share(density);
+    ///     let speed = (push / flight.drag(density, 1.0)).sqrt();
+    ///     println!("{:.0} m/s", speed.min(flight.max_speed.into()));
+    /// }
+    /// # }
+    /// ```
+    pub fn drag(&self, density: f64, speed: f64) -> f64 {
+        if self.mass <= 0.0 {
+            return 0.0;
+        }
+        0.5 * density * speed * speed * self.drag_area / self.mass
+    }
+
+    /// The share of its thrust, and so of each
+    /// [`acceleration`](Self::acceleration), the ship has left in air of a
+    /// density, kg/m³. 1 in vacuum and 0.56 from 1.5 kg/m³ on, the same for
+    /// every ship of LIVE 5.0.
+    pub fn thrust_share(&self, density: f64) -> f64 {
+        self.thrust_in_air.as_ref().map_or(1.0, |t| t.at(density))
+    }
+}
+
+/// What air from straight ahead pushes against, m². Air along a surface's own
+/// x does nothing.
+fn drag_area(surfaces: &[AeroSurface]) -> f64 {
+    let of = |s: &AeroSurface| {
+        let [(sx, cx), (sy, _), (sz, cz)] =
+            (s.orientation).map(|d| f64::from(d).to_radians().sin_cos());
+        // Straight ahead in the surface's own frame: its y and z parts.
+        let along = cz * cx + sz * sy * sx;
+        let across = sz * sy * cx - cz * sx;
+        let seen = along.hypot(across);
+        if seen < 1e-6 {
+            return 0.0;
+        }
+        // 0 edge on, 1 flat on.
+        let tilt = 1.0 - ((along / seen).clamp(-1.0, 1.0).acos() / FRAC_PI_2 - 1.0).abs();
+        let share = EDGE_ON + (FLAT_ON - EDGE_ON) * tilt;
+        f64::from(s.size[0]) * f64::from(s.size[1]) * share * seen * seen
+    };
+    surfaces.iter().map(of).sum()
 }
 
 /// The frame of a thruster's port, or of the outermost port above it (a
@@ -343,5 +424,25 @@ mod tests {
         // Pitch reaches up; straight back is reached by a full turn.
         let t = thrust(&LEVEL, [0.0, 180.0], [0.0; 2]);
         assert_eq!(t, [0.0, 0.0, 1000.0, 1000.0, 1000.0, 0.0]);
+    }
+
+    /// The Hermes' surfaces (LIVE 5.0): wings and fins edge on, and one plate
+    /// the air hits flat.
+    #[test]
+    fn a_ship_drags_by_the_plate_and_a_little_by_its_wings() {
+        let surface = |x: f32, y: f32, orientation: [f32; 3]| AeroSurface {
+            size: [x, y],
+            orientation,
+        };
+        let plate = surface(18.0, 9.0, [90.0, 0.0, 0.0]);
+        let mut all = vec![plate, surface(12.0, 45.0, [0.0; 3])];
+        all.push(surface(9.0, 50.0, [0.0, 90.0, 0.0]));
+        all.extend([surface(6.5, 15.0, [0.0; 3]); 2]);
+        all.push(surface(10.0, 3.0, [0.0; 3]));
+        all.extend([surface(6.0, 5.0, [0.0, 90.0, 0.0]); 2]);
+        let area = drag_area(&all);
+        assert!((area - 193.875).abs() < 1e-3, "{area}");
+        // With its span along the way the air slips past.
+        assert!(drag_area(&[surface(5.0, 5.0, [0.0, 0.0, 90.0])]) < 1e-6);
     }
 }

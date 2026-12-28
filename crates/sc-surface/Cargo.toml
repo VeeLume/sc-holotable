@@ -5,8 +5,9 @@ edition.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-# Reads planet files from the live p4k; needs no records of its own.
-sc-extract = { workspace = true }
+# Reads planet files from the live p4k. The feature is for the records that
+# say how dense the air is (`AirDensity`).
+sc-extract = { workspace = true, features = ["entities-roomsystem"] }
 # `Body`: which container holds a planet or moon.
 sc-locations = { workspace = true }
 serde = { workspace = true }

@@ -348,6 +348,11 @@ fn per_metre(strength: [f64; 3], radius: f64) -> [f64; 3] {
 }
 
 impl RawAir {
+    /// Where the air ends over the radius, m.
+    pub(crate) fn top(&self) -> f64 {
+        self.general.height * 1000.0
+    }
+
     fn scaled(self, radius: f64, fog: Option<GroundFog>) -> Air {
         let haze = |raw: &RawHaze, albedo: f64| {
             let scattering = per_metre(raw.scattering, radius);
@@ -362,7 +367,7 @@ impl RawAir {
         let absorption = &self.absorption;
         Air {
             radius,
-            height: self.general.height * 1000.0,
+            height: self.top(),
             gas: haze(&self.gas, 1.0),
             haze: haze(&self.haze, HAZE_ALBEDO),
             // The client leaves shorter ones out.

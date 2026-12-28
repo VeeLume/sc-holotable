@@ -62,6 +62,25 @@ impl Map {
         })
     }
 
+    /// The lowest texel, 0..1, of each cell when the map is cut into
+    /// `columns` by `rows`, row by row.
+    pub(crate) fn lowest_by_cell(
+        &self,
+        [columns, rows]: [usize; 2],
+    ) -> impl Iterator<Item = f64> + '_ {
+        let span = |i: usize, cells: usize, texels: usize| {
+            let first = (i * texels / cells).min(texels - 1);
+            first..((i + 1) * texels / cells).clamp(first + 1, texels)
+        };
+        (0..rows * columns).map(move |i| {
+            let across = span(i % columns, columns, self.width);
+            let lowest = span(i / columns, rows, self.height)
+                .flat_map(|y| &self.texels[y * self.width..][across.clone()])
+                .min();
+            f64::from(*lowest.expect("a cell has a texel")) / 65_535.0
+        })
+    }
+
     /// Bilinear, 0..1. Texel `i` lies at `i / size`, not at its middle.
     pub(crate) fn sample(&self, [x, y]: [f64; 2], edge: Edge) -> f64 {
         let (x, y) = (x * self.width as f64, y * self.height as f64);

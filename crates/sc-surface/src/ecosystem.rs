@@ -4,7 +4,7 @@ use std::collections::HashMap;
 
 use sc_extract::{AssetSource, Error, Guid, RecordCollection, Result};
 use serde::{Deserialize, Serialize};
-use tracing::info;
+use tracing::{debug, info};
 
 /// One ecosystem: a square of ground that repeats wherever a body uses it.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -19,6 +19,10 @@ pub struct Ecosystem {
     /// Two ecosystems name one the archive does not have.
     #[serde(default)]
     pub growth: String,
+    /// The lowest its relief goes, m, as the file beside its maps says. 0
+    /// where the archive has no such file.
+    #[serde(default)]
+    pub lowest: f64,
 }
 
 /// Every ecosystem, by the GUID in its file.
@@ -43,6 +47,14 @@ struct Textures {
     climate: String,
     #[serde(rename = "ObjectPresetSpawnMask", default)]
     growth: String,
+    #[serde(rename = "ecoSystemDataTexture", default)]
+    data: String,
+}
+
+/// The `.json` beside an ecosystem's data texture.
+#[derive(Deserialize)]
+struct Relief {
+    min_elevation: f64,
 }
 
 impl Ecosystems {
@@ -57,15 +69,30 @@ impl Ecosystems {
                 .is_some_and(|(_, ext)| ext.eq_ignore_ascii_case("eco"))
         };
         let mut out = Self::new();
+        let bad = |path: &str, e| Error::Planet(format!("{path}: {e}"));
         for entry in assets.find(is_eco) {
             let file: File = serde_json::from_slice(&assets.read_entry(&entry)?)
-                .map_err(|e| Error::Planet(format!("{}: {e}", entry.name)))?;
+                .map_err(|e| bad(entry.name, e))?;
             let path = |name: String| format!("textures/planets/terrain/{name}");
+            let data = path(file.textures.data);
+            let relief = format!("{}.json", data.trim_end_matches(".tif"));
+            let lowest = match assets.read_data(&relief) {
+                Err(Error::FileNotInP4k(_)) => {
+                    debug!(ecosystem = entry.name, "no lowest relief");
+                    0.0
+                }
+                raw => {
+                    serde_json::from_slice::<Relief>(&raw?)
+                        .map_err(|e| bad(&relief, e))?
+                        .min_elevation
+                }
+            };
             out.insert(Ecosystem {
                 guid: file.guid,
                 elevation: path(file.textures.elevation),
                 climate: path(file.textures.climate),
                 growth: path(file.textures.growth),
+                lowest,
             });
         }
         info!(ecosystems = out.len(), "built ecosystems");

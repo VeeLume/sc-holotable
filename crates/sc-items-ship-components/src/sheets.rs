@@ -221,6 +221,46 @@ pub struct FlightControl {
     pub angular_accel_decay: f32,
     /// `afterburner`.
     pub afterburner: Option<Afterburner>,
+    /// `aeroSurfaces`: what the air pushes against.
+    #[serde(default)]
+    pub aero_surfaces: Vec<AeroSurface>,
+    /// `dragMultiplier`.
+    #[serde(default)]
+    pub drag_multiplier: f32,
+    /// `legacyThrusterEfficiencyParams`: what air leaves of the thrust.
+    #[serde(default)]
+    pub thrust_in_air: Option<ThrustInAir>,
+}
+
+/// `AeroSurface`: a flat piece of a ship that the air pushes against. Its
+/// lift is not read.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct AeroSurface {
+    /// `size`, m: across and along the surface, its own x and y.
+    pub size: [f32; 2],
+    /// `orientation`, degrees around the ship's x (right), y (forward) and
+    /// z (up).
+    pub orientation: [f32; 3],
+}
+
+/// `SIFCSThrusterEfficiencyParams`: thrusters are weaker in dense air.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ThrustInAir {
+    /// `maxSupportedAtmosphericEfficiency`, kg/m³: from here on thrust falls
+    /// no further.
+    pub max_density: f32,
+    /// `atmosphericEfficiencyCurve`: the share left, over the density as a
+    /// share of `max_density`.
+    pub curve: Curve,
+}
+
+impl ThrustInAir {
+    /// The share of its thrust a thruster has left in air of a density,
+    /// kg/m³: 1 in vacuum, 0.56 in the densest on every ship of LIVE 5.0.
+    pub fn at(&self, density: f64) -> f64 {
+        let share = density / f64::from(self.max_density);
+        f64::from(self.curve.at(share.clamp(0.0, 1.0) as f32))
+    }
 }
 
 /// `AfterburnerParams` (the legacy `IFCSParams.afterburner`).
@@ -728,6 +768,24 @@ fn flight(f: &IFCSParams, store: &RecordStore) -> FlightControl {
         negative_linear_scale: v(f.negative_linear_scale),
         linear_accel_decay: f.linear_accel_decay,
         angular_accel_decay: f.angular_accel_decay,
+        aero_surfaces: (f.aero_surfaces.iter())
+            .filter_map(|h| {
+                let a = h.get(pools)?;
+                let size = a.size?.get(pools)?;
+                Some(AeroSurface {
+                    size: [size.x, size.y],
+                    orientation: v(a.orientation),
+                })
+            })
+            .collect(),
+        drag_multiplier: f.drag_multiplier,
+        thrust_in_air: f.legacy_thruster_efficiency_params.and_then(|h| {
+            let e = h.get(pools)?;
+            Some(ThrustInAir {
+                max_density: e.max_supported_atmospheric_efficiency,
+                curve: Curve::from_dcb(e.atmospheric_efficiency_curve?.get(pools)?, pools)?,
+            })
+        }),
         afterburner: f
             .afterburner
             .and_then(|h| h.get(pools))

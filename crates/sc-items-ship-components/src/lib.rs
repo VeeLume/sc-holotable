@@ -37,10 +37,10 @@ pub use sc_extract::RecordCollection;
 mod sheets;
 
 pub use sheets::{
-    Afterburner, Ammo, Boost, ComponentHealth, Curve, DEFAULT_CAPACITOR_LEVEL, Distortion,
-    FlightControl, JumpDrive, MinMax, MissileController, PerDamageType, QuantumDrive,
-    QuantumTravel, Radar, ShieldEmitter, ShieldGenerator, SignatureDetection, Thruster,
-    VehicleArmor, component_health,
+    AeroSurface, Afterburner, Ammo, Boost, ComponentHealth, Curve, DEFAULT_CAPACITOR_LEVEL,
+    Distortion, FlightControl, JumpDrive, MinMax, MissileController, PerDamageType, QuantumDrive,
+    QuantumTravel, Radar, ShieldEmitter, ShieldGenerator, SignatureDetection, ThrustInAir,
+    Thruster, VehicleArmor, component_health,
 };
 
 /// Which ship-component family a piece belongs to.

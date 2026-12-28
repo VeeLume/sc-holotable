@@ -122,21 +122,12 @@ impl Surface {
         let ground_types = ground_types && v4;
         let bad = |why: String| Error::Planet(format!("{}: {why}", body.container));
 
-        let stem = sphere.material.trim_end_matches(".mtl");
-        let material = Material::read(assets, &format!("{stem}.mtl"))?;
-        let slot = |slot: &str| {
-            (material.submaterials.iter())
-                .find_map(|m| m.texture(slot))
-                .map(|t| t.file.as_str())
-                .ok_or_else(|| bad(format!("{stem}.mtl has no {slot}")))
-        };
+        let material = terrain_material(assets, &planet)?;
+        let slot = |slot| texture(&material, slot, body);
         let global = Map::read(assets, slot(HEIGHT_SLOT)?)?;
 
         let [w, h] = planet.cells;
-        let cells: Vec<u8> = (planet.splat_map.as_chunks::<4>().0.iter())
-            .take(w * h)
-            .map(|c| c[2] >> 4)
-            .collect();
+        let cells = pattern_cells(&planet);
         let [sw, sh] = planet.shift_cells;
         let shifts = (0..w * h)
             .map(|i| {
@@ -336,4 +327,58 @@ impl Surface {
             ((flat[1] + shift[1]) * h as f64) as u32,
         ]
     }
+}
+
+/// The material that names a body's maps.
+fn terrain_material(assets: &AssetSource, planet: &Planet) -> Result<Material> {
+    let stem = planet.general.sphere.material.trim_end_matches(".mtl");
+    Material::read(assets, &format!("{stem}.mtl"))
+}
+
+fn texture<'a>(material: &'a Material, slot: &str, body: &Body) -> Result<&'a str> {
+    (material.submaterials.iter())
+        .find_map(|m| m.texture(slot))
+        .map(|t| t.file.as_str())
+        .ok_or_else(|| {
+            let why = "its terrain material has no";
+            Error::Planet(format!("{}: {why} {slot}", body.container))
+        })
+}
+
+/// Which of the body's ecosystems each cell is made of, row by row.
+fn pattern_cells(planet: &Planet) -> Vec<u8> {
+    let [w, h] = planet.cells;
+    (planet.splat_map.as_chunks::<4>().0.iter())
+        .take(w * h)
+        .map(|c| c[2] >> 4)
+        .collect()
+}
+
+/// The lowest ground of a body over its radius, m, as the client reckons it:
+/// every cell's lowest texel of the body's own map plus the lowest relief of
+/// the cell's ecosystem. Nothing need be that low, as the two rarely meet.
+/// `None` where the ground is not a height map.
+pub(crate) fn lowest_ground(
+    assets: &AssetSource,
+    ecosystems: &Ecosystems,
+    body: &Body,
+    planet: &Planet,
+) -> Result<Option<f64>> {
+    let sphere = &planet.general.sphere;
+    if sphere.gas_giant || sphere.hemispheres {
+        return Ok(None);
+    }
+    let material = terrain_material(assets, planet)?;
+    let global = Map::read(assets, texture(&material, HEIGHT_SLOT, body)?)?;
+    let mut relief = [0.0; 16];
+    for (relief, guid) in relief.iter_mut().zip(&planet.general.ecosystems) {
+        if let Some(ecosystem) = ecosystems.get(guid) {
+            *relief = ecosystem.lowest;
+        }
+    }
+    let lowest = (global.lowest_by_cell(planet.cells))
+        .zip(pattern_cells(planet))
+        .map(|(texel, pattern)| (texel - sphere.zero) * sphere.scale + relief[usize::from(pattern)])
+        .min_by(f64::total_cmp);
+    Ok(lowest)
 }

@@ -6,10 +6,10 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
 
 use sc_extract::object_container::{Socpak, chunks_of, decode};
-use sc_extract::{AssetSource, RecordCollection, Texture, TextureFormat};
+use sc_extract::{AssetSource, RecordCollection, Texture, TextureFormat, Value};
 use sc_locations::{Body, InteriorContainer, InteriorRoot, NestedContainers};
 use sc_surface::{
-    Air, ColorFilters, Ecosystems, GroundTexture, ObjectPresets, Picture, Suns, Surface,
+    Air, AirDensity, ColorFilters, Ecosystems, GroundTexture, ObjectPresets, Picture, Suns, Surface,
 };
 
 use crate::world::World;
@@ -29,6 +29,7 @@ pub const CHECKS: &[Check] = &[
     ("surface::suns", suns),
     ("surface::color_filters", color_filters),
     ("surface::air", air),
+    ("surface::air_density", air_density),
 ];
 
 /// Body-frame positions, and the ground height under them as the client's
@@ -1035,5 +1036,111 @@ fn air(w: &World) -> Outcome {
         };
     }
     assert!(near >= 9, "{near}: {out}");
+    Ok(out)
+}
+
+/// Air density by km over the radius, kg/m³, as the game reported it in
+/// flight (LIVE 5.0, 2026-12-27).
+const DENSITIES: &[(&str, &[(f64, f64)])] = &[
+    (
+        "pyro2",
+        &[
+            (2.0, 0.6105),
+            (6.0, 0.3891),
+            (10.0, 0.2859),
+            (16.0, 0.1891),
+            (22.0, 0.1067),
+            (28.0, 0.0270),
+        ],
+    ),
+    (
+        "pyro3",
+        &[
+            (10.0, 0.5704),
+            (14.0, 0.4707),
+            (18.0, 0.3991),
+            (24.0, 0.3085),
+        ],
+    ),
+    (
+        "pyro6",
+        &[
+            (2.0, 2.3220),
+            (4.0, 1.8502),
+            (8.0, 1.3444),
+            (14.0, 0.9292),
+            (20.0, 0.6062),
+            (26.0, 0.3029),
+            (30.0, 0.1003),
+        ],
+    ),
+    (
+        "stanton1",
+        &[(2.0, 0.8217), (6.0, 0.6575), (10.0, 0.5445), (16.0, 0.4332)],
+    ),
+];
+
+/// The same over Nyx I, where the game has less than the rule.
+const NYX_DENSITIES: &[(f64, f64)] = &[
+    (0.0, 1.2172),
+    (10.0, 0.3874),
+    (20.0, 0.1210),
+    (40.0, 0.0118),
+];
+
+/// How dense the air is, against what the game reported on five planets; and
+/// every body has air that thins with height. The share of the pressure that
+/// falls evenly is still the entity class's own.
+fn air_density(w: &World) -> Outcome {
+    let class = "091a3431-4336-4724-b520-ea422ddb3382".parse()?;
+    let record = w.datacore.db().record(&class).ok_or("no planet class")?;
+    let share = (record.as_instance().get_array("Components"))
+        .ok_or("a planet without components")?
+        .filter_map(|c| match c {
+            Value::StrongPointer(Some(r)) | Value::ClassRef(r) => {
+                Some(w.datacore.db().instance(r.struct_index, r.instance_index))
+            }
+            _ => None,
+        })
+        .find_map(|c| {
+            c.get_instance("Atmosphere")?
+                .get_f64("PressureLinearFalloffInterpolation")
+        });
+    assert_eq!(share, Some(0.5), "the class has another linear share");
+
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let read = |body: &Body| AirDensity::read(&w.assets, w.datacore.records(), &ecosystems, body);
+    let mut worst = 0.0f64;
+    for (id, seen) in DENSITIES {
+        let air = read(body(w, id)?)?.ok_or("no air")?;
+        for (km, seen) in *seen {
+            let got = air.at(km * 1000.0);
+            assert!(
+                (got - seen).abs() < 0.021,
+                "{id} {km} km: {got}, not {seen}"
+            );
+            worst = worst.max((got - seen).abs());
+        }
+    }
+    let nyx = read(body(w, "nyx1")?)?.ok_or("no air")?;
+    for (km, seen) in NYX_DENSITIES {
+        let share = seen / nyx.at(km * 1000.0);
+        assert!((0.82..0.88).contains(&share), "nyx1 {km} km: {share}");
+    }
+
+    let mut out = format!("within {worst:.3} kg/m³ on four planets; at the radius:");
+    let mut bodies: Vec<&Body> = w.bodies().values().collect();
+    bodies.sort_by_key(|b| b.short_id());
+    for body in bodies {
+        let id = body.short_id();
+        let Some(air) = read(body)? else {
+            out += &format!(" {id} none,");
+            continue;
+        };
+        assert_eq!(Some(air.top), body.atmosphere_height, "{id}");
+        let falls = (0..=20).map(|i| air.at(air.zero + air.top * f64::from(i) / 20.0));
+        assert!(falls.is_sorted_by(|a, b| a > b), "{id}: {air:?}");
+        out += &format!(" {id} {:.3} from {:.0} m,", air.at(0.0), air.zero);
+    }
     Ok(out)
 }

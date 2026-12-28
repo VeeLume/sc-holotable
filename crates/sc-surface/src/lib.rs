@@ -1,7 +1,7 @@
 //! The ground of planets and moons: how high it is at any point, what kind
 //! and colour it is, where the sea stands, the rocks and plants on it down to
 //! grass and pebbles, and the points that can carry a deposit; the [`Picture`] of a whole body; its
-//! [`Air`], with the dust in it; and what gives all of it the colours the
+//! [`Air`], with the dust in it, and its [`AirDensity`]; and what gives all of it the colours the
 //! game shows: the [`Sun`] and the [`ColorFilter`].
 //!
 //! A [`Surface`] is one body's terrain, read from the archive and computed as
@@ -44,6 +44,8 @@
 //! - The texture close up: another table of the document gives its place in
 //!   the list the terrain material names ([`Surface::ground_textures`]).
 //! - The air: the document's atmosphere and ground fog ([`Air::read`]).
+//! - How dense it is: the state its entity names, a DataCore record
+//!   ([`AirDensity`]).
 //! - The colour of sunlight: an entity in the star's container ([`Suns`]).
 //! - The colour filters: entities in the body's container
 //!   ([`ColorFilters`]).
@@ -104,6 +106,7 @@
 //! document lists. Rocks and buildings are not part of the height.
 
 mod air;
+mod air_density;
 mod cell;
 mod climate;
 mod color_filter;
@@ -125,6 +128,7 @@ mod trig;
 mod vector;
 
 pub use air::{Absorption, Air, FogClearing, FogLayer, GroundFog, Haze};
+pub use air_density::AirDensity;
 pub use color_filter::{ColorFilter, ColorFilters};
 pub use cover::{GroundTexture, GroundType};
 pub use ecosystem::{Ecosystem, Ecosystems};

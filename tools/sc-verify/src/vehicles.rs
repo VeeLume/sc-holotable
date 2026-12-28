@@ -16,6 +16,7 @@ pub const CHECKS: &[Check] = &[
     ("vehicles::centaurus", centaurus),
     ("vehicles::centaurus_figures", centaurus_figures),
     ("vehicles::accelerations", accelerations),
+    ("vehicles::drag", drag),
     ("vehicles::listing", listing),
     ("vehicles::vital_parts", vital_parts),
     ("vehicles::same_ships", same_ships),
@@ -378,6 +379,71 @@ fn accelerations(w: &World) -> Outcome {
     Ok(format!(
         "{} as spviewer has them, {all} in all",
         SPVIEWER.len()
+    ))
+}
+
+/// What air does to ships: a Hermes flown in the game (LIVE 5.0, 2026-12-27)
+/// lost 7.3e-4 of `density * speed²` in m/s², and at full thrust flew level
+/// where that product was 29,000 to 29,300. Every ship is slowed, but for the
+/// few that name no surface.
+fn drag(w: &World) -> Outcome {
+    let flight = |v: &Vehicle| {
+        let frames = flight_frames(&w.assets, v);
+        Flight::compute(
+            v,
+            &v.stock,
+            w.vehicles(),
+            w.items(),
+            w.components(),
+            &frames,
+        )
+    };
+    let hermes = flight(vehicle(w, "RSI_Hermes")?).ok_or("no controller")?;
+    let slowed = hermes.drag(1.0, 1.0);
+    assert!((slowed / 7.3e-4 - 1.0).abs() < 0.02, "{slowed}");
+    let forward = hermes.acceleration.ok_or("no thrust")?.forward * 9.80665;
+    let level = forward * hermes.thrust_share(1.5) / slowed;
+    assert!((28_500.0..30_000.0).contains(&level), "{level}");
+
+    // For the report only: at which throttle, limiter setting and density
+    // these were flown is not known.
+    let mut others = String::new();
+    for (name, seen) in [
+        ("RSI_Constellation_Mk5_Centaurus", 23_400.0),
+        ("DRAK_Golem_OX", 40_900.0),
+    ] {
+        let f = flight(vehicle(w, name)?).ok_or("no controller")?;
+        let forward = f.acceleration.ok_or("no thrust")?.forward * 9.80665;
+        let level = forward * f.thrust_share(1.5) / f.drag(1.0, 1.0);
+        others += &format!(" {name} {level:.0}, flown {seen:.0};");
+    }
+
+    let (mut all, mut free, mut fastest) = (0, Vec::new(), Vec::new());
+    for (g, v) in w.vehicles().listed() {
+        // Only the figures of the flight controller count here.
+        let none = HashMap::new();
+        let Some(f) = Flight::compute(v, &v.stock, w.vehicles(), w.items(), w.components(), &none)
+        else {
+            continue;
+        };
+        all += 1;
+        let share = [0.0, 0.75, 1.5, 9.0].map(|d| f.thrust_share(d));
+        assert!(
+            share[0] == 1.0 && share[1] < 1.0 && share[2] < share[1] && share[3] == share[2],
+            "{}: {share:?}",
+            w.name(g)
+        );
+        if f.drag_area == 0.0 {
+            free.push(w.name(g));
+        } else {
+            fastest.push((f.drag(1.0, 100.0), w.name(g)));
+        }
+    }
+    fastest.sort_by(|a, b| a.0.total_cmp(&b.0));
+    assert!(free.len() < all / 10, "no drag: {free:?}");
+    let [least, most] = [fastest.first(), fastest.last()].map(|f| f.map(|(a, n)| (n, a)));
+    Ok(format!(
+        "the Hermes {slowed:.2e}, level at {level:.0};{others} {all} in all, {free:?} without; m/s² at 100 m/s in 1 kg/m³ from {least:?} to {most:?}"
     ))
 }
 
