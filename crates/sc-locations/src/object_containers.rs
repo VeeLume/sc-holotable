@@ -704,6 +704,11 @@ impl ObjectContainers {
     /// universe (mission CRCs of unreached places) see less than [`cook`].
     /// Empty for a snapshot-backed [`AssetSource`].
     ///
+    /// It reads gigabytes on every core and allocates all the time, which
+    /// Windows' own allocator makes the threads wait for: with another
+    /// `#[global_allocator]` (mimalloc) the program gets the same in about
+    /// half the time.
+    ///
     /// [`cook`]: Self::cook
     pub fn walk<T, F>(
         assets: &AssetSource,

@@ -43,7 +43,7 @@
 
 use std::io::{Cursor, Read};
 
-use svarog_cryxml::CryXml;
+use svarog_cryxml::{CryXml, CryXmlNode};
 
 use crate::error::{Error, Result};
 
@@ -136,12 +136,46 @@ pub fn decode(bytes: &[u8]) -> Result<Option<XmlNode>> {
 }
 
 /// Decode a CryXmlB byte slice (a whole file or a `.soc` chunk) into a tree.
+///
+/// Built from the binary nodes: writing them out as XML text and parsing that
+/// gives the same tree, but takes many times as long.
 fn decode_cryxml(bytes: &[u8]) -> Result<XmlNode> {
-    let doc = CryXml::parse(bytes).map_err(|e| Error::CryXml(e.to_string()))?;
-    let xml = doc
-        .to_xml_string()
-        .map_err(|e| Error::CryXml(e.to_string()))?;
-    parse_xml(&xml)
+    let bad = |e: svarog_cryxml::Error| Error::CryXml(e.to_string());
+    let doc = CryXml::parse(bytes).map_err(bad)?;
+    let read = |node: &CryXmlNode| -> Result<XmlNode> {
+        let string = |offset: u32| doc.get_string(offset).map_err(bad);
+        let mut attrs = Vec::with_capacity(usize::from(node.attribute_count));
+        for a in doc.node_attributes(node) {
+            let key = string(a.key_string_offset)?;
+            if !key.starts_with("xmlns") {
+                attrs.push((key.to_string(), string(a.value_string_offset)?.to_string()));
+            }
+        }
+        Ok(XmlNode {
+            tag: string(node.tag_string_offset)?.to_string(),
+            attrs,
+            children: Vec::with_capacity(usize::from(node.child_count)),
+        })
+    };
+
+    let mut root = None;
+    // The nodes from the root down to where we are, each with the children it
+    // has left. Not recursive: trees can be deep.
+    let mut open = match doc.root() {
+        Some(node) => vec![(read(node)?, doc.children(node))],
+        None => Vec::new(),
+    };
+    while let Some((_, left)) = open.last_mut() {
+        if let Some(child) = left.next() {
+            open.push((read(child)?, doc.children(child)));
+        } else if let Some((done, _)) = open.pop() {
+            match open.last_mut() {
+                Some((parent, _)) => parent.children.push(done),
+                None => root = Some(done),
+            }
+        }
+    }
+    root.ok_or_else(|| Error::ObjectContainerXml("document has no root element".to_string()))
 }
 
 /// Walk a CrCh chunk table and return every chunk whose payload begins with the
@@ -590,6 +624,32 @@ mod tests {
     fn non_xml_bytes_are_a_format_error() {
         let err = decode(&[0xff, 0xfe, 0x00, 0x01, 0x02]).unwrap_err();
         assert!(matches!(err, Error::ObjectContainerFormat(_)));
+    }
+
+    /// The tree built from the binary is the one its XML text gives.
+    #[test]
+    fn binary_xml_decodes_like_its_text() {
+        use svarog_cryxml::builder::{BuilderNode, CryXmlBuilder};
+        let leaf = |id: &str| BuilderNode::new("Leaf").attr("id", id).attr("empty", "");
+        let mut deep = BuilderNode::new("Deep");
+        for _ in 0..200 {
+            deep = BuilderNode::new("Deep").child(deep);
+        }
+        let root = BuilderNode::new("Entity")
+            .attr("Name", "a < b & \"c\" \u{fc}")
+            .attr("xmlns:x", "left out")
+            .child(leaf("1").child(leaf("2")).child(leaf("3")))
+            .child(BuilderNode::new("Text").content("not kept"))
+            .child(deep)
+            .child(leaf("4"));
+        let bytes = CryXmlBuilder::new(root).build().unwrap();
+        let text = CryXml::parse(&bytes).unwrap().to_xml_string().unwrap();
+
+        let tree = decode(&bytes).unwrap().unwrap();
+        assert!(tree == decode(text.as_bytes()).unwrap().unwrap());
+        assert_eq!(tree.attrs, [("Name".into(), "a < b & \"c\" \u{fc}".into())]);
+        let ids: Vec<_> = tree.find_all("Leaf").filter_map(|n| n.attr("id")).collect();
+        assert_eq!(ids, ["1", "2", "3", "4"]);
     }
 
     #[test]

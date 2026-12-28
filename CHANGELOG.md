@@ -42,6 +42,7 @@ pinned. Both tag kinds are monotonic and immutable.
 ### Changed
 
 - **The game database reads in a sixth of the time (`sc-extract`)**: opening the game's files and `Datacore::parse` take about 6.5 s together instead of 41 s on LIVE 5.0, `ReferenceGraph::from_database` 2.6 s instead of 8.8 s, with the same results. svarog now comes from a fork, `github.com/VeeLume/svarog` at `b8ecc05`: a consumer that names svarog itself has to name that one, or its types do not match those `sc-extract` gives.
+- **The map files read faster (`sc-extract`)**: `object_container::decode` builds the tree from the binary instead of writing it out as XML text and parsing that, a third of the time for the same tree. `ObjectContainers::systems`, `LootPlacements::cook` and `ProviderLocations::cook` take about 40 % less processor time. On Windows a program gets them in about half the time again with another global allocator, such as mimalloc.
 
 ### Fixed
 

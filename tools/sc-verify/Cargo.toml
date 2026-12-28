@@ -28,4 +28,7 @@ sc-surface = { workspace = true }
 sc-prospects = { workspace = true }
 sc-tags = { workspace = true }
 sc-vehicles = { workspace = true }
+# Windows' own allocator makes the threads that read the map files wait for
+# each other: with it, those loads take about twice as long.
+mimalloc = { version = "0.1", default-features = false }
 serde_json = { workspace = true }

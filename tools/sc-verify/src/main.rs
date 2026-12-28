@@ -39,6 +39,9 @@ use std::time::Instant;
 
 use world::World;
 
+#[global_allocator]
+static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 /// What a check found, in one line.
 type Outcome = Result<String, Box<dyn Error>>;
 /// Its name (`crate::what`) and the function.
