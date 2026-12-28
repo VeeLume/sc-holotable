@@ -266,12 +266,17 @@ impl Index {
         };
         for (i, (center, reach)) in balls.enumerate() {
             let far = length(center);
-            if reach > WIDE || far <= reach {
+            // On the sphere, seen from the body's centre: something small deep
+            // below the ground can cover much of it.
+            let reach = if far > reach {
+                (reach / far).asin() * radius
+            } else {
+                f64::INFINITY
+            };
+            if reach > WIDE {
                 out.wide.push(i as u32);
                 continue;
             }
-            // Seen from the body's centre, on the sphere.
-            let reach = (reach / far).asin() * radius;
             let at = unit(center).map(|c| c * radius);
             let [x, y, z] =
                 [0, 1, 2].map(|i| Self::line(at[i] - reach)..=Self::line(at[i] + reach));
@@ -672,6 +677,16 @@ mod tests {
     use super::*;
 
     const RADIUS: f64 = 100_000.0;
+
+    #[test]
+    fn a_small_area_near_the_centre_takes_no_cells() {
+        let balls = [([964.0, 0.0, 0.0], 98.0), ([RADIUS, 0.0, 0.0], 98.0)];
+        let index = Index::new(RADIUS, balls.into_iter());
+        assert_eq!(index.wide, [0]);
+        assert!(index.cells.len() <= 8, "{}", index.cells.len());
+        assert_eq!(index.near([1.0, 0.0, 0.0]).collect::<Vec<_>>(), [0, 1]);
+        assert_eq!(index.near([0.0, 1.0, 0.0]).collect::<Vec<_>>(), [0]);
+    }
 
     fn sites(numbers: &[Numbers], areas: Vec<(Kind, GroundBox)>) -> Sites {
         // Ten metres over the ground, at the equator, X up.
