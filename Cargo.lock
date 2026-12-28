@@ -3915,7 +3915,7 @@ dependencies = [
 [[package]]
 name = "svarog-common"
 version = "0.1.0"
-source = "git+https://github.com/19h/Svarog.git?rev=7f06225#7f0622520e65e55feb386d79064bf75075fbc729"
+source = "git+https://github.com/VeeLume/svarog.git?rev=b8ecc05#b8ecc052a556c27f9592c06a0b64c0b5ecc521a0"
 dependencies = [
  "byteorder",
  "crc32c",
@@ -3929,7 +3929,7 @@ dependencies = [
 [[package]]
 name = "svarog-cryxml"
 version = "0.1.0"
-source = "git+https://github.com/19h/Svarog.git?rev=7f06225#7f0622520e65e55feb386d79064bf75075fbc729"
+source = "git+https://github.com/VeeLume/svarog.git?rev=b8ecc05#b8ecc052a556c27f9592c06a0b64c0b5ecc521a0"
 dependencies = [
  "byteorder",
  "quick-xml 0.37.5",
@@ -3941,7 +3941,7 @@ dependencies = [
 [[package]]
 name = "svarog-datacore"
 version = "0.1.0"
-source = "git+https://github.com/19h/Svarog.git?rev=7f06225#7f0622520e65e55feb386d79064bf75075fbc729"
+source = "git+https://github.com/VeeLume/svarog.git?rev=b8ecc05#b8ecc052a556c27f9592c06a0b64c0b5ecc521a0"
 dependencies = [
  "bumpalo",
  "byteorder",
@@ -3961,7 +3961,7 @@ dependencies = [
 [[package]]
 name = "svarog-p4k"
 version = "0.1.0"
-source = "git+https://github.com/19h/Svarog.git?rev=7f06225#7f0622520e65e55feb386d79064bf75075fbc729"
+source = "git+https://github.com/VeeLume/svarog.git?rev=b8ecc05#b8ecc052a556c27f9592c06a0b64c0b5ecc521a0"
 dependencies = [
  "aes",
  "byteorder",

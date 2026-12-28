@@ -39,6 +39,10 @@ pinned. Both tag kinds are monotonic and immutable.
 - **`Flight` and `FlightControl` have new fields (`sc-vehicles`, `sc-items-ship-components`)**: `drag_area` and `thrust_in_air`; `aero_surfaces`, `drag_multiplier` and `thrust_in_air`. Cook persisted `ShipComponents` again.
 - **`Provider` and `GatherableElement` have new fields (`sc-gathering`)**: code that builds one by hand has to name `areas` and `entity_class`. Persisted `Providers`, `ProviderLocations` (`COOK_SCHEMA_VERSION` 5) and `HolotableSnapshot`s (`HOLOTABLE_COOK_VERSION` 13) have to be cooked again.
 
+### Changed
+
+- **The game database reads in a sixth of the time (`sc-extract`)**: opening the game's files and `Datacore::parse` take about 6.5 s together instead of 41 s on LIVE 5.0, `ReferenceGraph::from_database` 2.6 s instead of 8.8 s, with the same results. svarog now comes from a fork, `github.com/VeeLume/svarog` at `b8ecc05`: a consumer that names svarog itself has to name that one, or its types do not match those `sc-extract` gives.
+
 ### Fixed
 
 - **Parts of ship guns (`sc-items-visuals`)**: `Port::helper` is read for ports that attach an entity or a static object too, not for bones only. Barrels, mechanisms, power arrays and ventilation of ship guns were left out of a `Scene` with a `NoPort` note, and `HullGeometry` placed them at the gun's origin. Screens, relays and other items on such ports of a ship are drawn too; some name a helper that the hull does not have, and their `Attachment::offset` is then from the ship's origin. Persisted `Visuals` have to be built again.

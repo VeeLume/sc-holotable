@@ -92,10 +92,12 @@ regex = "1"
 
 # svarog — Star Citizen data access. Pinned to a specific commit for
 # reproducible builds. Every workspace crate uses `{ workspace = true }`.
-svarog-common = { git = "https://github.com/19h/Svarog.git", rev = "7f06225", features = ["serde"] }
-svarog-datacore = { git = "https://github.com/19h/Svarog.git", rev = "7f06225" }
-svarog-p4k = { git = "https://github.com/19h/Svarog.git", rev = "7f06225" }
-svarog-cryxml = { git = "https://github.com/19h/Svarog.git", rev = "7f06225" }
+# A fork of github.com/19h/Svarog at 7f06225 with two commits more: fields are
+# found by name without reading past all before them.
+svarog-common = { git = "https://github.com/VeeLume/svarog.git", rev = "b8ecc05", features = ["serde"] }
+svarog-datacore = { git = "https://github.com/VeeLume/svarog.git", rev = "b8ecc05" }
+svarog-p4k = { git = "https://github.com/VeeLume/svarog.git", rev = "b8ecc05" }
+svarog-cryxml = { git = "https://github.com/VeeLume/svarog.git", rev = "b8ecc05" }
 
 # ── Profiles ────────────────────────────────────────────────────────────────
 #

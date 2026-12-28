@@ -75,7 +75,7 @@ After a regen, compare bucket sizes with the previous one: `core/` ballooning, c
 
 ## svarog
 
-Git dep on `https://github.com/19h/Svarog.git`; all four crates (`svarog-common`, `-datacore`, `-p4k`, `-cryxml`) pinned by `rev` in the root `Cargo.toml`, members use `{ workspace = true }` — bump in one place. No `[patch]` section. `svarog-common` needs its `serde` feature (forgetting it yields ~1000 `CigGuid: Deserialize` errors). `RecordRef` has no serde; `Reference` fields are `Option<CigGuid>`. `Instance` hides its database — anything materializing array-of-Class elements goes through the `Builder`.
+Git dep on `https://github.com/VeeLume/svarog.git`, a fork of `19h/Svarog` that finds fields by name without reading past all before them (go back to upstream once it has that); all four crates (`svarog-common`, `-datacore`, `-p4k`, `-cryxml`) pinned by `rev` in the root `Cargo.toml`, members use `{ workspace = true }` — bump in one place. No `[patch]` section. `svarog-common` needs its `serde` feature (forgetting it yields ~1000 `CigGuid: Deserialize` errors). `RecordRef` has no serde; `Reference` fields are `Option<CigGuid>`. `Instance` hides its database — anything materializing array-of-Class elements goes through the `Builder`.
 
 ## Regenerating bindings and releasing
 
