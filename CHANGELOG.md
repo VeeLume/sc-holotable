@@ -13,6 +13,8 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+## [v0.74.0] - 2027-01-01
+
 ### Added
 
 - **Groups in a fixed layout (`sc-surface`)**: `Surface::objects` places them too, among them most of microTech's spruces, which were left out. `ObjectPresets::layout` gives the places of a layout, and `SurfaceObject::group` says which group a thing stands with. Compared with four screenshots of microTech's forests.
