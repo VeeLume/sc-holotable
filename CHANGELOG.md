@@ -13,6 +13,17 @@ pinned. Both tag kinds are monotonic and immutable.
 
 ## [Unreleased]
 
+### Added
+
+- **Groups in a fixed layout (`sc-surface`)**: `Surface::objects` places them too, among them most of microTech's spruces, which were left out. `ObjectPresets::layout` gives the places of a layout, and `SurfaceObject::group` says which group a thing stands with. Compared with four screenshots of microTech's forests.
+- **What the game shows from afar (`sc-surface`)**: `ObjectRecipe::cluster` marks one model of all the things of a group, which the game shows in place of them from the level after `ObjectGroup::swap_level` on. `ObjectRecipe::lod_ratio` is how long it keeps the finer models of a thing. Where the levels change follows from the names and values in the files, and was not found in the client.
+- **Only some presets (`sc-surface`)**: `ObjectPresets::only` keeps those of the given GUIDs.
+
+### Changed (breaking)
+
+- **`Surface::objects` gives clusters beside the single things (`sc-surface`)**: show one or the other, by `ObjectRecipe::cluster` and the distance, or a forest stands there twice.
+- **New fields (`sc-surface`)**: `ObjectGroup::swap_level`, `ObjectRecipe::cluster` and `lod_ratio`, `SurfaceObject::group`. Persisted `ObjectPresets` load without layouts, so cook them again.
+
 ## [v0.73.0] - 2026-12-28
 
 ### Added

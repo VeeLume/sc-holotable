@@ -22,6 +22,7 @@ pub const CHECKS: &[Check] = &[
     ("surface::ore_points", ore_points),
     ("surface::ground_types", ground_types),
     ("surface::objects", objects),
+    ("surface::layouts", layouts),
     ("surface::ground_cover", ground_cover),
     ("surface::colors", colors),
     ("surface::textures", textures),
@@ -482,6 +483,50 @@ fn objects(w: &World) -> Outcome {
     assert!(nyx.objects(&presets, [1.0, 0.0, 0.0], 100.0, 0).is_none());
     Ok(format!(
         "{} on photographs; by level in {SPOTS} square kilometres of each body:\n      {table}",
+        SEEN.len()
+    ))
+}
+
+/// Groups in a fixed layout: every one has its places, and trees of a forest on
+/// microTech stand where two screenshots have them (LIVE 5.0, 2027-01-01), as
+/// well as the camera's direction is known, which the client prints in whole
+/// degrees. The numbers are the rule's own.
+fn layouts(w: &World) -> Outcome {
+    const SEEN: &[(&str, [f64; 3])] = &[
+        ("picea_mariana_01_b", [-112_011.0, 963_124.1, -247_865.6]),
+        ("picea_mariana_01_b", [-112_085.7, 963_095.6, -247_912.0]),
+        ("picea_mariana_01_f", [-112_064.2, 963_103.4, -247_948.4]),
+    ];
+    let ecosystems = Ecosystems::build(&w.assets)?;
+    let presets = ObjectPresets::build(&w.assets)?;
+    let (mut groups, mut clusters) = (0, 0);
+    for group in presets.values().flat_map(|p| &p.groups) {
+        let has_cluster = group.objects.iter().any(|o| o.cluster);
+        clusters += usize::from(has_cluster);
+        if let Some(number) = group.layout {
+            assert!(presets.layout(number).is_some(), "no layout {number}");
+            groups += 1;
+        } else {
+            assert!(!has_cluster, "a cluster without a layout");
+        }
+    }
+    let microtech = body(w, "stanton4")?;
+    let surface = Surface::read_with_ground_types(&w.assets, &ecosystems, microtech)?;
+    let surface = surface.ok_or("no terrain")?;
+    let near = surface.objects(&presets, SEEN[0].1, 200.0, 0);
+    let near: Vec<_> = near.ok_or("none")?.collect();
+    let missing: Vec<_> = (SEEN.iter())
+        .filter(|(model, at)| {
+            !near.iter().any(|o| {
+                o.recipe.model.ends_with(&format!("/{model}.cgf"))
+                    && length(std::array::from_fn(|i| o.position[i] - at[i])) < 0.3
+            })
+        })
+        .collect();
+    assert!(missing.is_empty(), "{missing:?}");
+    let in_layout = near.iter().filter(|o| o.group.layout.is_some()).count();
+    Ok(format!(
+        "{groups} groups, {clusters} with a cluster; {} trees on screenshots, of {in_layout} things around",
         SEEN.len()
     ))
 }

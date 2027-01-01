@@ -22,6 +22,8 @@ const ICE_MARGIN: f64 = 0.1;
 pub struct SurfaceObject<'a> {
     /// What it is.
     pub recipe: &'a ObjectRecipe,
+    /// What it stands there with.
+    pub group: &'a ObjectGroup,
     /// Of the model's origin, in the body's frame, m.
     pub position: [f64; 3],
     /// The model's X, Y and Z axes in the body's frame, of length 1.
@@ -105,14 +107,14 @@ fn tumbled(angles: [f64; 3]) -> [Vector; 3] {
 }
 
 impl Spot {
-    /// The one group that stands here, by the client's rolls. `coast` is a
-    /// preset that adds its groups.
+    /// The one group that stands here, by the client's rolls, and a number for
+    /// all of it. `coast` is a preset that adds its groups.
     fn group<'a>(
         &self,
         preset: Option<&'a ObjectPreset>,
         coast: Option<&'a ObjectPreset>,
         rock_slope: f64,
-    ) -> Option<&'a ObjectGroup> {
+    ) -> Option<(&'a ObjectGroup, u32)> {
         let spot = self;
         let groups = |p: Option<&'a ObjectPreset>| p.map_or(&[][..], |p| p.groups.as_slice());
         let (own, added) = (groups(preset), groups(coast));
@@ -125,7 +127,8 @@ impl Spot {
             let at = (first.wrapping_add(k) % count) as usize;
             let group = own.get(at).unwrap_or_else(|| &added[at - own.len()]);
             state = state.wrapping_mul(0x343FD).wrapping_add(0x26_9EC3);
-            let roll = f64::from((state >> 16) as u32) / 4_294_967_296.0 * 100.0;
+            let number = (state >> 16) as u32;
+            let roll = f64::from(number) / 4_294_967_296.0 * 100.0;
             let high = (spot.over_sea)
                 .is_none_or(|height| height > group.heights[0] && height <= group.heights[1]);
             let stands = !group.objects.is_empty()
@@ -134,7 +137,7 @@ impl Spot {
                 && spot.growing.within(group.growth)
                 && bare(group.rock_offset) == group.on_rock
                 && !(group.on_rock && coast.is_some());
-            stands.then_some(group)
+            stands.then_some((group, number.wrapping_add(k)))
         })
     }
 }
@@ -153,10 +156,13 @@ impl Surface {
     /// newer planet format has another rule, which is not known here.
     ///
     /// Grass, pebbles and other small things are
-    /// [`ground_cover`](Self::ground_cover). In neither are the few groups that
-    /// stand in a fixed layout ([`ObjectGroup::layout`]) and what rivers add on
-    /// their banks. What the game keeps clear around buildings is left out as
-    /// it does it.
+    /// [`ground_cover`](Self::ground_cover). In neither is what rivers add on
+    /// their banks. What the game keeps clear around buildings is left out as it
+    /// does it.
+    ///
+    /// Of a group with a [cluster](ObjectRecipe::cluster) both that and the
+    /// single things come: show one or the other, as
+    /// [`ObjectGroup::swap_level`] says.
     pub fn objects<'a>(
         &'a self,
         presets: &'a ObjectPresets,
@@ -171,13 +177,16 @@ impl Surface {
         let mut spread = 0.0f64;
         let mut shown = HashSet::new();
         for guid in cover.guids() {
-            let recipes = (presets.get(guid).into_iter())
-                .flat_map(|preset| &preset.groups)
-                .flat_map(|group| &group.objects)
-                .filter(|recipe| recipe.level >= min_level);
-            for recipe in recipes {
-                spread = spread.max(recipe.placement.offset[1]);
-                shown.insert(*guid);
+            for group in presets.get(guid).iter().flat_map(|preset| &preset.groups) {
+                let layout = group.layout.and_then(|n| presets.layout(n));
+                let wide = (layout.into_iter().flatten())
+                    .map(|[x, y, _]| x.hypot(*y))
+                    .fold(0.0, f64::max);
+                let recipes = (group.objects.iter()).filter(|r| r.shows(min_level));
+                for recipe in recipes {
+                    spread = spread.max(recipe.placement.offset[1] + wide);
+                    shown.insert(*guid);
+                }
             }
         }
         let reach = distance + spread * std::f64::consts::SQRT_2;
@@ -234,8 +243,9 @@ impl Surface {
             tries = count.map_or(tries, |count| count as u32);
             tried += 1;
             let preset = guid.and_then(|guid| presets.get(guid));
-            if let Some(group) = spot.group(preset, coast, self.rock_slope) {
-                self.stand(group, &spot, min_level, out);
+            if let Some((group, number)) = spot.group(preset, coast, self.rock_slope) {
+                let layout = group.layout.and_then(|n| presets.layout(n));
+                self.stand(group, layout.map(|l| (l, number)), &spot, min_level, out);
                 return;
             }
         }
@@ -274,26 +284,29 @@ impl Surface {
         }
     }
 
-    /// Put the things of a group around their point.
+    /// Put the things of a group around their point. `layout`: the fixed one it
+    /// has, and the group's own number.
     fn stand<'a>(
         &self,
         group: &'a ObjectGroup,
+        layout: Option<(&[Vector], u32)>,
         spot: &Spot,
         min_level: u8,
         out: &mut Vec<SurfaceObject<'a>>,
     ) {
-        if group.layout.is_some() {
-            return;
-        }
         let mut number = 0;
         for recipe in &group.objects {
             for _ in 0..recipe.count {
                 number += 1;
                 let grows = recipe.placement.on_slope(spot.slope)
                     && spot.growing.within(recipe.placement.growth);
-                if recipe.level >= min_level && grows {
+                if recipe.shows(min_level) && grows {
                     let roll = spot.seed.wrapping_add(number);
-                    let thing = self.stand_one(group, recipe, spot, roll);
+                    let place = layout.map(|(places, of_group)| {
+                        let at = places[(number as usize - 1) % places.len()];
+                        (if recipe.cluster { [0.0; 3] } else { at }, of_group)
+                    });
+                    let thing = self.stand_one(group, recipe, spot, roll, place);
                     out.extend(thing.filter(|o| !self.sites.is_clear(o.position)));
                 }
             }
@@ -302,17 +315,22 @@ impl Surface {
 
     fn stand_one<'a>(
         &self,
-        group: &ObjectGroup,
+        group: &'a ObjectGroup,
         recipe: &'a ObjectRecipe,
         spot: &Spot,
         roll: u32,
+        place: Option<(Vector, u32)>,
     ) -> Option<SurfaceObject<'a>> {
         let how = &recipe.placement;
         let turn = how.turn.to_radians();
-        let [about_up, own] = if how.right_angles {
-            [f64::from(roll & 3) * std::f64::consts::FRAC_PI_2; 2]
-        } else {
-            [random(roll.wrapping_mul(0xD7)) * turn, random(roll) * turn]
+        // In a fixed layout the group's number turns and raises what its own
+        // does elsewhere.
+        let common = place.map_or(roll, |(_, of_group)| of_group);
+        let about_up = random(roll.wrapping_mul(0xD7)) * turn;
+        let [about_up, own] = match place {
+            _ if how.right_angles => [f64::from(common & 3) * std::f64::consts::FRAC_PI_2; 2],
+            Some(_) => [about_up, random(common) * how.layout_turn.to_radians()],
+            None => [about_up, random(roll) * turn],
         };
         let lean = if spot.on_ice { 0.0 } else { how.lean };
         let [low, high] = how.tilt;
@@ -330,10 +348,19 @@ impl Surface {
         let mut axes = upright(up, about_up);
 
         let mut position = spot.position;
-        let mut raise = [0.0; 3];
+        let raised = how.raise[0] + (how.raise[1] - how.raise[0]) * random(common);
+        let mut raise = axes[2].map(|c| c * raised);
+        if let Some((at, _)) = place {
+            // The layout turns as a whole, and each thing once more in its place.
+            // The raise counts here and again below: the client adds it twice.
+            let all = upright(up, own);
+            position = std::array::from_fn(|i| {
+                let along: f64 = (0..3).map(|k| all[k][i] * at[k]).sum();
+                position[i] + along + raise[i]
+            });
+            axes = upright(up, own + about_up);
+        }
         if how.offset[1] > 0.0 || how.raise[1] != 0.0 {
-            let raised = how.raise[0] + (how.raise[1] - how.raise[0]) * random(roll);
-            raise = axes[2].map(|c| c * raised);
             let [x, y] = [roll, roll.wrapping_add(3)].map(|at| {
                 let r = random(at) * 2.0 - 1.0;
                 let least = if r == 0.0 {
@@ -344,6 +371,8 @@ impl Surface {
                 least + (how.offset[1] - how.offset[0]) * r
             });
             position = std::array::from_fn(|i| position[i] + axes[0][i] * x + axes[1][i] * y);
+        } else {
+            raise = [0.0; 3];
         }
         let raised = |p: Vector| std::array::from_fn(|i| p[i] + raise[i]);
         if how.on_ground && !spot.on_ice {
@@ -380,6 +409,7 @@ impl Surface {
         let most = most - how.climate_bias.abs() * climate * (most - least);
         Some(SurfaceObject {
             recipe,
+            group,
             position,
             axes,
             scale: (least + (most - least) * random(roll)).min(most).max(least),

@@ -2,9 +2,15 @@
 
 use std::collections::HashMap;
 
-use sc_extract::{AssetSource, Error, Guid, RecordCollection, Result};
+use sc_extract::{
+    AssetSource, Error, Guid, Mesh, MeshNode, RecordCollection, Result, node_transforms,
+};
 use serde::{Deserialize, Serialize};
 use tracing::info;
+
+/// Models with the places of a fixed layout, and how many there can be of both.
+const LAYOUTS: &str = "Data/objects/planets/helper_01/opr_offset_";
+const MOST: usize = 100;
 
 /// One object preset file.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -38,8 +44,12 @@ pub struct ObjectGroup {
     /// Moves the slope bare rock begins at for this group.
     pub rock_offset: f64,
     /// Number of a fixed layout its things stand in, in place of a random
-    /// one. Where the client has the layouts from is not known.
+    /// one: [`ObjectPresets::layout`].
     pub layout: Option<u32>,
+    /// The game shows up to this [`ObjectRecipe::level`] the group's single
+    /// things, and from the next one on its [`cluster`](ObjectRecipe::cluster).
+    #[serde(default)]
+    pub swap_level: Option<u8>,
     /// Large things. Most groups have either these or ground cover, some only
     /// decals or sounds, which are not read.
     pub objects: Vec<ObjectRecipe>,
@@ -84,12 +94,29 @@ pub struct ObjectRecipe {
     pub material: Option<String>,
     /// How many stand around one point.
     pub count: u32,
-    /// How far the game shows it, 0 to 10. 0 and 1 are shrubs and small rocks
-    /// (three of four recipes), 5 to 8 trees and cliffs, 10 landmarks.
+    /// How far the game shows it, 0 to 10: up to (level + 1) times the distance
+    /// that its setting `w_planetsideScatterLevelDist` says, 750 to 2,500 m by
+    /// the quality chosen, and nothing beyond 10 times. 0 and 1 are shrubs and
+    /// small rocks (three of four recipes), 5 to 8 trees and cliffs, 10
+    /// landmarks.
     pub level: u8,
+    /// How long the game keeps its finer models, in percent: a level of detail
+    /// holds until its triangles, by the root of their mean size, times this
+    /// are smaller than `e_LodFaceAreaTargetSize` (1.2 to 3 by the quality
+    /// chosen) in 1,080ths of the distance.
+    #[serde(default = "whole")]
+    pub lod_ratio: u8,
     /// Smallest and largest, as a multiple of the model.
     pub scale: [f64; 2],
+    /// One model of all its group's things together, which the game shows from
+    /// afar in place of them.
+    #[serde(default)]
+    pub cluster: bool,
     pub(crate) placement: Placement,
+}
+
+fn whole() -> u8 {
+    100
 }
 
 /// How a thing stands. Angles in degrees, lengths in metres.
@@ -100,6 +127,9 @@ pub(crate) struct Placement {
     pub(crate) raise: [f64; 2],
     /// Range of the random turn.
     pub(crate) turn: f64,
+    /// Of the random turn of a whole fixed layout.
+    #[serde(default)]
+    pub(crate) layout_turn: f64,
     pub(crate) right_angles: bool,
     /// Turned about all three axes.
     pub(crate) any_way: bool,
@@ -120,6 +150,13 @@ pub(crate) struct Placement {
     pub(crate) climate_bias: f64,
 }
 
+impl ObjectRecipe {
+    /// Whether it is among the things of a level and above.
+    pub(crate) fn shows(&self, min_level: u8) -> bool {
+        self.level >= min_level
+    }
+}
+
 impl Placement {
     /// Whether it stands on ground of a slope, 1 minus the cosine of the tilt.
     pub(crate) fn on_slope(&self, slope: f64) -> bool {
@@ -138,6 +175,9 @@ impl Placement {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ObjectPresets {
     by_guid: HashMap<Guid, ObjectPreset>,
+    /// By their number.
+    #[serde(default)]
+    layouts: Vec<Vec<[f64; 3]>>,
 }
 
 #[derive(Deserialize)]
@@ -189,6 +229,7 @@ struct Advanced {
     fMinSpawnMask: f64,
     fMaxSpawnMask: f64,
     iOffsetArray: i64,
+    iOffsetArraySwapLevel: i64,
     fBedrockOffset: f64,
     bBedrockOnly: bool,
     fGroundCoverMinSlope: f64,
@@ -203,6 +244,7 @@ struct Brush {
     sMaterialOverride: String,
     nNumInstances: u32,
     nMipLevel: u8,
+    nLodRatio: u8,
     fMinScale: f64,
     fMaxScale: f64,
     fHumidScaleBias: f64,
@@ -211,6 +253,8 @@ struct Brush {
     fRandomZOffsetMin: f64,
     fRandomZOffsetMax: f64,
     fRandomRotationRange: f64,
+    fLODClusterRandomRotationRange: f64,
+    bOaCluster: bool,
     b90DegreesRandomRotation: bool,
     bRandomRotationOnAllAxis: bool,
     bRandom180Flip: bool,
@@ -237,6 +281,7 @@ impl From<Group> for ObjectGroup {
             on_rock: advanced.bBedrockOnly,
             rock_offset: advanced.fBedrockOffset,
             layout: u32::try_from(advanced.iOffsetArray).ok(),
+            swap_level: u8::try_from(advanced.iOffsetArraySwapLevel).ok(),
             objects: group.brushes.into_iter().map(ObjectRecipe::from).collect(),
             ground_cover: (group.distribution.ground_cover.into_iter())
                 .map(GroundCoverRecipe::from)
@@ -270,11 +315,14 @@ impl From<Brush> for ObjectRecipe {
             material: Some(brush.sMaterialOverride).filter(|m| !m.is_empty()),
             count: brush.nNumInstances,
             level: brush.nMipLevel,
+            lod_ratio: brush.nLodRatio,
             scale: [brush.fMinScale, brush.fMaxScale],
+            cluster: brush.bOaCluster,
             placement: Placement {
                 offset: [brush.fRandomOffsetMin, brush.fRandomOffsetMax],
                 raise: [brush.fRandomZOffsetMin, brush.fRandomZOffsetMax],
                 turn: brush.fRandomRotationRange,
+                layout_turn: brush.fLODClusterRandomRotationRange,
                 right_angles: brush.b90DegreesRandomRotation,
                 any_way: brush.bRandomRotationOnAllAxis,
                 flips: brush.bRandom180Flip,
@@ -314,14 +362,61 @@ impl ObjectPresets {
                 groups: file.groups.into_iter().map(ObjectGroup::from).collect(),
             });
         }
-        info!(object_presets = out.len(), "built object presets");
+        out.layouts = layouts(assets)?;
+        info!(
+            object_presets = out.len(),
+            layouts = out.layouts.len(),
+            "built object presets"
+        );
         Ok(out)
+    }
+
+    /// Where the things of a group with a fixed layout stand, from their point:
+    /// the first thing at the first place and so on, and from the start again.
+    /// X, Y and up, m. `None` when there is no layout of that number.
+    pub fn layout(&self, number: u32) -> Option<&[[f64; 3]]> {
+        let layout = self.layouts.get(number as usize)?;
+        (!layout.is_empty()).then_some(layout)
+    }
+
+    /// Only the presets of these GUIDs, with all layouts.
+    pub fn only<'a>(&self, guids: impl IntoIterator<Item = &'a Guid>) -> Self {
+        let found = guids.into_iter().filter_map(|guid| self.by_guid.get(guid));
+        Self {
+            by_guid: found.map(|p| (p.guid, p.clone())).collect(),
+            layouts: self.layouts.clone(),
+        }
     }
 
     /// Insert or replace a preset.
     pub fn insert(&mut self, preset: ObjectPreset) {
         self.by_guid.insert(preset.guid, preset);
     }
+}
+
+/// The places in the layouts' models, as the client reads them: files and nodes
+/// are counted from 0, and the first missing one ends the list.
+fn layouts(assets: &AssetSource) -> Result<Vec<Vec<[f64; 3]>>> {
+    let mut out = Vec::new();
+    for number in 0..MOST {
+        let path = format!("{LAYOUTS}{number:02}.cgf");
+        let Some(bytes) = assets.try_read(&path)? else {
+            break;
+        };
+        let nodes = Mesh::parse(&bytes, None)?.nodes;
+        out.push(places(&nodes));
+    }
+    Ok(out)
+}
+
+fn places(nodes: &[MeshNode]) -> Vec<[f64; 3]> {
+    let transforms = node_transforms(nodes);
+    let place = |number| {
+        let name = format!("helper_{number:02}");
+        let at = (nodes.iter()).position(|n| n.name.eq_ignore_ascii_case(&name))?;
+        Some(transforms[at].map(|row| f64::from(row[3])))
+    };
+    (0..MOST).map_while(place).collect()
 }
 
 fn record_path(path: &str) -> String {
@@ -348,7 +443,7 @@ impl RecordCollection for ObjectPresets {
 
 #[cfg(test)]
 mod tests {
-    use super::record_path;
+    use super::{MeshNode, places, record_path};
 
     #[test]
     fn paths_are_spelled_as_in_records() {
@@ -357,5 +452,30 @@ mod tests {
             record_path(archive),
             "libs/objectpresets/pu/trash_dump_01.opr"
         );
+    }
+
+    /// Counted from 0 up to the first that is missing, in whichever order the
+    /// file has them.
+    #[test]
+    fn places_of_a_layout_are_its_helpers() {
+        let node = |name: &str, x: f32| MeshNode {
+            name: name.into(),
+            parent: None,
+            properties: String::new(),
+            volume: 0.0,
+            transform: [
+                [1.0, 0.0, 0.0, x],
+                [0.0, 1.0, 0.0, 2.0],
+                [0.0, 0.0, 1.0, 3.0],
+            ],
+        };
+        let nodes = [
+            ("helper_01", 5.0),
+            ("other", 7.0),
+            ("helper_00", 4.0),
+            ("helper_03", 9.0),
+        ];
+        let nodes = nodes.map(|(name, x)| node(name, x));
+        assert_eq!(places(&nodes), [[4.0, 2.0, 3.0], [5.0, 2.0, 3.0]]);
     }
 }
